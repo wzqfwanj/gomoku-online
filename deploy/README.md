@@ -620,3 +620,169 @@ scp -r .\web dev:/opt/gomoku/
 ssh dev "systemctl restart gomoku"
 # 之后 git checkout e02ca09 -- server.py web 恢复本地新版
 ```
+
+---
+
+### 9.8 2026-11-29/30 实时语音上线（/gomoku 免 SSO + dev coturn TURN + 部署验收）
+
+实时语音聊天（WebRTC + TURN 中转）上线记录。代码基线 `bf8bac3`（merge `feat/voice-chat`）。
+本次涉及两处基础设施：aliyun Caddy 的 SSO 豁免、dev 的 coturn（TURN/STUN）。**未改 gomoku unit、未改 Caddy CSP、未改云控制台**。
+
+#### 9.8.1 Caddy：/gomoku 公开免全站 SSO（aliyun）
+
+- 备份：`/etc/caddy/Caddyfile.bak-gomoku-sso-20261129-234902`，md5 `7c4604a6b4a1ceb0e615f7b1f44a4a2c`
+- 改动仅 **+1 行**（仅 `wkeeli.cn` 块的 `@sso_protected` matcher；其余站点/路径不动）：
+
+```diff
+ 	@sso_protected {
+ 		not path /login /login/* /logout /auth /auth/*
+ 		not path /pc2mb/* /context/s/*
++		not path /gomoku /gomoku/*
+ 		not remote_ip 127.0.0.1 ::1 8.133.209.25 10.0.0.0/8 172.16.0.0/12
+ 	}
+```
+
+- 改后 md5 `807d03cfe7b95b4fec8b5d84c339e5bf`；`caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile` → **Valid configuration**；`systemctl reload caddy` → `active`、`NRestarts=0`（进程未重启）
+- 外网无 Cookie 实测（不跟随重定向）：
+
+| URL | 期望 | 实测 |
+| --- | --- | --- |
+| `https://wkeeli.cn/gomoku/` | 200（不再 303） | **200**（12368 B HTML） |
+| `https://wkeeli.cn/gomoku/api/health` | 200 | **200** `{"ok":true,"rooms":0}` |
+| `https://wkeeli.cn/` | 303 → /login | 303 → `/login?next=%2F` |
+| `https://wkeeli.cn/arch/`、`/schedul/` | 303 不变 | 303 不变 |
+| `https://wkeeli.cn/login` | 200 | 200 |
+| `https://dsh.wkeeli.cn/`、`https://attu.wkeeli.cn/` | 仍 303 | 仍 303 |
+
+回滚（恢复 SSO 保护）：
+
+```bash
+# aliyun（root）
+cp -a /etc/caddy/Caddyfile.bak-gomoku-sso-20261129-234902 /etc/caddy/Caddyfile
+caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile && systemctl reload caddy
+```
+
+#### 9.8.2 dev coturn（TURN/STUN）
+
+- 安装：`apt-get update && apt-get install -y coturn` → **4.6.1-1build4**（Ubuntu 24.04）
+- `/etc/turnserver.conf`（`640 root:turnserver`）关键配置：
+
+```ini
+listening-port=3478
+listening-ip=192.168.0.2
+fingerprint
+use-auth-secret
+static-auth-secret=<64 位 hex；不入库>
+realm=wkeeli.cn
+external-ip=180.76.180.249/192.168.0.2
+relay-ip=192.168.0.2
+min-port=49200
+max-port=49299
+no-cli
+no-multicast-peers
+stale-nonce
+no-tls
+no-dtls
+denied-peer-ip=10.0.0.0-10.255.255.255
+denied-peer-ip=172.16.0.0-172.31.255.255
+denied-peer-ip=192.168.0.0-192.168.255.255
+denied-peer-ip=127.0.0.0-127.255.255.255
+denied-peer-ip=0.0.0.0-0.255.255.255
+```
+
+- `/etc/default/coturn`：`TURNSERVER_ENABLED=1`；`systemctl enable coturn` + `systemctl restart coturn` → `active (enabled)`
+- 监听：`192.168.0.2:3478`（UDP + TCP）；分配时 relay 动态绑定 `49200-49299`
+- **TURN secret**：同一 32 字节 hex 同时作为 `static-auth-secret` 与 `/opt/gomoku/turn.secret`
+  （`600 root:root`，64 字节无换行，文件与 coturn 配置 md5 一致）。`gomoku` 服务以 root 运行，可直接读取该文件。
+  **secret 不写入仓库、不回传、不贴日志。**
+- 后端 `/api/ice` 生成 REST 临时凭证（RFC 5766 long-term credential）：
+  - `username = "<过期 unix 时间戳>:wkeeli"`（TTL 7200 s）
+  - `credential = base64(HMAC-SHA1(secret, username))`
+  - ICE 服务器：`stun:stun.miwifi.com:3478`、`stun:180.76.180.249:3478`、
+    `turn:180.76.180.249:3478?transport=udp`、`turn:180.76.180.249:3478?transport=tcp`
+
+**dev 本机 TURN 自测（全部 PASS）**
+
+- `turnutils_stunclient -p 3478 192.168.0.2` → `UDP reflexive addr: 180.76.180.249:52989`
+- 自写 STUN/TURN 客户端（REST 凭证）：
+  - 无凭证 Allocate → **401**（`realm=wkeeli.cn`，带 nonce）
+  - 带 REST 凭证 Allocate → **0x0103 成功**，`XOR-RELAYED-ADDRESS=180.76.180.249:49209`（在 49200–49299 内）、lifetime=600 s；`ss` 可见 `192.168.0.2:49209`
+  - 错误 secret Allocate → **437**（拒绝，非开放中继）
+
+#### 9.8.3 公网端口连通性实测（百度云安全组，**当前被拦，需用户放行**）
+
+| 测试视角 | TCP 3478 | UDP 3478 STUN |
+| --- | --- | --- |
+| aliyun 8.133.209.25（与 Caddy 同源）→ dev | **PASS**：connect OK + 88 B STUN 响应（首 4 字节 `01010044`） | **TIMEOUT** |
+| 本机经 SOCKS5 代理节点（外网出口）→ dev | 无 STUN 响应 | **TIMEOUT**（同一代理对 `stun.l.google.com:19302` 正常 → 代理 UDP 通路 OK） |
+| 本机直连 dev 公网 IP | 22/443/8060/8086/3478 全不可达 | — |
+
+- 定位过程：dev 上 `tcpdump -n -i any udp port 3478` 与上面两路 UDP 探测**同时**抓包 → **0 packets captured**（数据包未到网卡）；
+  dev 机内 `ufw inactive`、`iptables INPUT policy ACCEPT`（仅 docker FORWARD 链）→ **不是主机防火墙**，是百度云安全组未放行 UDP 入站
+  （TCP 3478 仅对 aliyun 源放行）。`ssh dev` 走 `~/.ssh/config` 的 `ProxyJump aliyun`，故"本机直连"不能作为 dev 公网可达性判据；
+  真正判据是 aliyun + 代理节点两个外网视角。
+- **需要用户在百度云控制台为 dev（180.76.180.249）安全组新增的入站规则**（ops 不擅改控制台）：
+
+| 协议 | 端口 | 源 | 用途 |
+| --- | --- | --- | --- |
+| UDP | 3478 | 0.0.0.0/0 | STUN / TURN |
+| TCP | 3478 | 0.0.0.0/0 | TURN over TCP 兜底 |
+| UDP | 49200-49299 | 0.0.0.0/0 | TURN relay 媒体端口 |
+
+- 放行后复测：`Test-NetConnection 180.76.180.249 -Port 3478`；UDP 用 20 字节 STUN Binding Request（期望响应首 2 字节 `0x0101`），
+  或直接在 dev 上 `turnutils_stunclient -p 3478 180.76.180.249`，再走一次浏览器双端语音确认 relay 生效。
+- 放行前的影响：WebRTC 仍可经 host/srflx 候选在部分网络直连（本次同机 E2E 即如此），
+  但**对称 NAT / 移动网络等场景需要 TURN relay，会不通**；正式对外用语音前必须先放行上述规则。
+
+#### 9.8.4 代码部署清单（dev:/opt/gomoku）
+
+| 项目 | 值 |
+| --- | --- |
+| 代码基线 | `bf8bac3`（merge `feat/voice-chat`） |
+| 部署时间 | 2026-11-30 00:04 CST |
+| 旧版备份（回滚用） | `/opt/gomoku/backup-prevoice-e02ca09-20261130-000337.tar.gz`（sha256 `047419d6…0e76f`，78169 B，含旧 server.py + web/） |
+| server.py sha256 | `b50aaba7f141908511924d054656280670e2995f782c007940bb5c6dc54cbb60` |
+| web/ sha256 | app.js `f54b9fe0…f6bee`、favicon.svg `6a99a1b4…64bd7`、index.html `28153195…4bffe`、llk.css `57a6a8a5…c053a`、llk.js `56dbb8e6…e4fa4`、monopoly.css `54d20930…acbc6`、monopoly.js `78379ec5…ea3a9`、MUSIC-CREDITS.md `e4440502…12c7f`、playlist.json `859f9645…5ab7e`、style.css `0ea1e457…5daa7`、voice.css `c3a76b8b…1bce`、voice.js `b4acbabd…6aee0`（全部与本机一致） |
+| 校验 | `python3 -m py_compile server.py` OK（已删 `__pycache__`） |
+| 服务 | `systemctl restart gomoku` → active；MainPID 34653；`NRestarts=0`；健康 `{"ok":true,"rooms":0}` |
+| unit | 未改动（仍 `--host 0.0.0.0 --port 8086`，root 运行，可读 `turn.secret`） |
+
+#### 9.8.5 线上验收（2026-11-30 00:04–00:18 CST）
+
+- 静态资源（经 Caddy，无 Cookie）：`/gomoku/` 200、`app.js` 200（70195 B）、`llk.js` 200、`monopoly.js` 200、
+  `voice.js` 200（54158 B）、`voice.css` 200（9243 B）、`style.css` 200、`playlist.json` 200
+- `/gomoku/api/health` 200；`/gomoku/api/ice` 200（261 B）含 STUN + TURN：
+  `username` 形如 `1795…:wkeeli`、`credential` 为 20 B HMAC-SHA1 的 base64、`ttl=7200`；
+  用 secret 复算 HMAC **MATCH**，响应体**不含 secret**；凭证明细见 §9.8.2
+- `/gomoku/api/rtc` 线上校验：无效房 404 `room_not_found`、观战者 400 `not_player`、非法 type 400 `invalid_signal`
+- dev 上 `tests/test_api.py` 全量通过（含 `[18] /api/ice`、`[19] /api/rtc` 语音信令 13 项）
+- **Playwright + Edge 线上 E2E：62 项全部 PASS**（`python tests/test_e2e.py --base https://wkeeli.cn/gomoku/`），
+  含首页/音乐/主题、五子棋悔棋与跨局比分、连连看、大富翁、移动端、无控制台错误；
+  语音专项 `[3.5]`：双 context 建房 → 双方点语音 → **A/B `connected=true`**、双方有远端音轨、观战者无语音按钮、静音状态同步、退出释放连接。
+  仅 1 项 WARN：外链音乐 18 s 内未缓冲完成（第三方网络，脚本设计允许，非回归）。
+- **语音专项独立复测**（fake media 双 context，`window.VOICE.getState()`）：
+  A/B 均 `connected=true`、`iceConnectionState=connected`、`connectionState=connected`、双方远端音轨存在、静音同步对方、挂断后 `active=false`/`closed`、观战者无按钮。
+  截图：`docs/screenshots/voice-chat-live.png`（A 视角，左上角显示「语音已连接 语音通话中」）、`docs/screenshots/voice-chat-live-b.png`。
+- 主站回归：`/` 303 → /login、`/arch/` 303、`/schedul/` 303、`/login` 200、dsh/attu 仍 303（与 §9.8.1 一致）
+
+#### 9.8.6 回滚
+
+```bash
+# 1) aliyun：恢复 Caddy 备份并 reload（恢复 /gomoku 的 SSO 保护）
+cp -a /etc/caddy/Caddyfile.bak-gomoku-sso-20261129-234902 /etc/caddy/Caddyfile
+caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile && systemctl reload caddy
+
+# 2) dev：停用 coturn，删配置与 secret
+systemctl disable --now coturn
+rm -f /etc/turnserver.conf /opt/gomoku/turn.secret
+
+# 3) dev：恢复旧版代码（可选，纯回滚语音功能时）
+cd /opt/gomoku && tar xzf backup-prevoice-e02ca09-20261130-000337.tar.gz && systemctl restart gomoku
+curl -sS http://127.0.0.1:8086/api/health
+```
+
+#### 9.8.7 遗留 / 注意
+
+- 安全组未放行前，`/api/ice` 的 TURN 条目对跨网络用户不可用（STUN 条目亦依赖 UDP 3478 放行）；放行后需复测 relay。
+- 同机双 context 的 E2E 走 host 候选连通，**不能证明 TURN relay 可用**，TURN 正确性以 §9.8.2 的 Allocate 自测为准。
+- coturn 未配 TLS（`no-tls/no-dtls`）；若要 `turns:`/443 需另发证书并放行对应端口。
