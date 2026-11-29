@@ -6,8 +6,12 @@
 """
 
 import argparse
+import base64
+import hashlib
+import hmac
 import http.client
 import json
+import os
 import sys
 import threading
 import time
@@ -53,6 +57,7 @@ class SSEClient:
         self.room = room
         self.token = token
         self.states = []
+        self.rtc_events = []
         self.lock = threading.Lock()
         self.stop = False
         self.conn = http.client.HTTPConnection(HOST, PORT, timeout=20)
@@ -63,6 +68,7 @@ class SSEClient:
         self.thread.start()
 
     def _run(self):
+        event = ""
         while not self.stop:
             try:
                 line = self.resp.readline()
@@ -71,13 +77,29 @@ class SSEClient:
             if not line:
                 break
             text = line.decode("utf-8").strip()
-            if text.startswith("data: "):
+            if text.startswith("event: "):
+                event = text[7:].strip()
+            elif text.startswith("data: "):
                 try:
-                    state = json.loads(text[6:])
+                    payload = json.loads(text[6:])
                 except json.JSONDecodeError:
                     continue
                 with self.lock:
-                    self.states.append(state)
+                    if event == "rtc":
+                        self.rtc_events.append(payload)
+                    else:
+                        self.states.append(payload)
+                event = ""
+
+    def wait_for_rtc(self, predicate=lambda ev: True, timeout=5.0):
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            with self.lock:
+                for ev in reversed(self.rtc_events):
+                    if predicate(ev):
+                        return ev
+            time.sleep(0.02)
+        raise AssertionError("SSE rtc 事件等待超时")
 
     def count(self):
         with self.lock:
@@ -380,6 +402,92 @@ def monopoly_flow():
     black_sse.close()
 
 
+def voice_flow():
+    print("[18] /api/ice TURN 凭证")
+    status, ice = get("/api/ice")
+    check("ice 200", status == 200 and isinstance(ice.get("iceServers"), list), str(ice)[:200])
+    servers = ice.get("iceServers") or []
+    check("含 STUN", any(any(str(u).startswith("stun:") for u in s.get("urls", [])) for s in servers))
+    turn_servers = [s for s in servers if s.get("username")]
+    if turn_servers:
+        turn = turn_servers[0]
+        username = str(turn.get("username", ""))
+        credential = str(turn.get("credential", ""))
+        check("TURN username 格式", ":" in username and username.endswith(":wkeeli"), username)
+        try:
+            decoded = base64.b64decode(credential, validate=True)
+            check("TURN credential base64(20B)", len(decoded) == 20, str(len(decoded)))
+        except Exception:
+            check("TURN credential base64(20B)", False, credential[:40])
+        secret = os.environ.get("GOMOKU_TURN_SECRET", "").strip()
+        if secret:
+            expected = base64.b64encode(
+                hmac.new(secret.encode(), username.encode(), hashlib.sha1).digest()
+            ).decode()
+            check("TURN credential HMAC 正确", expected == credential)
+        check("TURN urls 含 udp/tcp",
+              any("transport=udp" in str(turn.get("urls")) for _ in [0])
+              and any("transport=tcp" in str(turn.get("urls")) for _ in [0]), str(turn.get("urls")))
+    else:
+        print("  NOTE  未配置 TURN secret（本地 STUN-only 模式）")
+
+    print("[19] /api/rtc 语音信令中转")
+    status, created = post("/api/room", {"game": "gomoku"})
+    room = created["roomId"]
+    black = created["token"]
+    status, join = post("/api/join", {"roomId": room})
+    white = join["token"]
+    status, spectator = post("/api/join", {"roomId": room})
+    spectator_token = spectator.get("token") or ""
+
+    black_sse = SSEClient(room, black)
+    white_sse = SSEClient(room, white)
+    black_sse.wait_for(lambda s: s["players"]["black"]["connected"])
+
+    status, body = post("/api/rtc", {"roomId": room, "token": black, "data": {"type": "offer", "sdp": "v=0 test"}})
+    check("黑方发 offer", status == 200, str(body))
+    ev = white_sse.wait_for_rtc(lambda e: e.get("data", {}).get("type") == "offer")
+    check("白方收到 offer", ev.get("from") == 1 and ev["data"]["sdp"] == "v=0 test", str(ev))
+
+    status, body = post("/api/rtc", {"roomId": room, "token": white, "data": {"type": "answer", "sdp": "v=0 answer"}})
+    check("白方发 answer", status == 200, str(body))
+    ev = black_sse.wait_for_rtc(lambda e: e.get("data", {}).get("type") == "answer")
+    check("黑方收到 answer", ev.get("from") == 2 and ev["data"]["sdp"] == "v=0 answer", str(ev))
+
+    status, body = post("/api/rtc", {"roomId": room, "token": black,
+                                     "data": {"type": "voice", "active": True, "muted": False}})
+    check("语音状态转发", status == 200, str(body))
+    ev = white_sse.wait_for_rtc(lambda e: e.get("data", {}).get("type") == "voice")
+    check("对方收到 voice 状态", ev["data"]["active"] is True and ev["data"]["muted"] is False, str(ev))
+
+    status, body = post("/api/rtc", {"roomId": room, "token": black,
+                                     "data": {"type": "ice", "candidate": {"candidate": "candidate:1 1 udp 1 1.2.3.4 1 typ host", "sdpMid": "0", "sdpMLineIndex": 0}}})
+    check("ICE 转发", status == 200, str(body))
+    ev = white_sse.wait_for_rtc(lambda e: e.get("data", {}).get("type") == "ice")
+    check("对方收到 ICE", "candidate:1" in ev["data"]["candidate"]["candidate"], str(ev))
+
+    status, body = post("/api/rtc", {"roomId": room, "token": spectator_token, "data": {"type": "offer", "sdp": "x"}})
+    check("观战者发信令 400 not_player", body.get("error") == "not_player", str(body))
+    status, body = post("/api/rtc", {"roomId": room, "token": black, "data": {"type": "hack"}})
+    check("非法 type 400 invalid_signal", body.get("error") == "invalid_signal", str(body))
+    status, body = post("/api/rtc", {"roomId": room, "token": black, "data": {"type": "offer", "sdp": "x" * 40000}})
+    check("超大信令 400 invalid_signal", body.get("error") == "invalid_signal", str(body))
+    status, body = post("/api/rtc", {"roomId": "ZZZZZZ", "token": black, "data": {"type": "offer", "sdp": "x"}})
+    check("不存在房间 404", status == 404 and body.get("error") == "room_not_found", str(body))
+
+    white_sse.close()
+    offline = False
+    deadline = time.time() + 8
+    while time.time() < deadline:
+        status, body = post("/api/rtc", {"roomId": room, "token": black, "data": {"type": "offer", "sdp": "x"}})
+        if status == 400 and body.get("error") == "peer_offline":
+            offline = True
+            break
+        time.sleep(0.4)
+    check("对手离线 400 peer_offline", offline, str(body))
+    black_sse.close()
+
+
 def misc_flow():
     print("[13] 静态与健康检查")
     status, health = get("/api/health")
@@ -416,6 +524,7 @@ def main():
     gomoku_flow()
     lianliankan_flow()
     monopoly_flow()
+    voice_flow()
     misc_flow()
 
     print()

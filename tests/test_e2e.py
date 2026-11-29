@@ -66,7 +66,15 @@ def main():
     music_requests = []
 
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(channel="msedge", headless=True)
+        browser = pw.chromium.launch(
+            channel="msedge",
+            headless=True,
+            args=[
+                "--use-fake-device-for-media-stream",
+                "--use-fake-ui-for-media-stream",
+                "--autoplay-policy=no-user-gesture-required",
+            ],
+        )
         ctx_a = browser.new_context(viewport={"width": 1280, "height": 900})
         ctx_b = browser.new_context(viewport={"width": 1280, "height": 900})
         ctx_c = browser.new_context(viewport={"width": 1280, "height": 900})
@@ -153,6 +161,52 @@ def main():
         wait_status(page_a, "轮到你落子")
         check("B 执白等待", "等待对手落子" in status_text(page_b))
 
+        print("[3.5] 语音通话（WebRTC）")
+        check("语音浮窗可见", page_a.locator("#voice-root").is_visible())
+        check("语音默认关闭", page_a.evaluate("window.VOICE && window.VOICE.getState().active") is False)
+        page_a.locator("#voice-toggle").click()
+        page_b.locator("#voice-toggle").click()
+        voice_state_a = voice_state_b = None
+        deadline = time.time() + 30
+        while time.time() < deadline:
+            voice_state_a = page_a.evaluate("window.VOICE && window.VOICE.getState()")
+            voice_state_b = page_b.evaluate("window.VOICE && window.VOICE.getState()")
+            if voice_state_a and voice_state_b and voice_state_a.get("connected") and voice_state_b.get("connected"):
+                break
+            time.sleep(0.5)
+        check("A 语音已连接", bool(voice_state_a and voice_state_a.get("connected")),
+              str(voice_state_a)[:220])
+        check("B 语音已连接", bool(voice_state_b and voice_state_b.get("connected")),
+              str(voice_state_b)[:220])
+        check("A 有远端音轨", page_a.evaluate(
+            "(() => { const a=document.getElementById('voice-remote-audio');"
+            " return !!(a && a.srcObject && a.srcObject.getAudioTracks && a.srcObject.getAudioTracks().length); })()"
+        ))
+        check("B 有远端音轨", page_b.evaluate(
+            "(() => { const a=document.getElementById('voice-remote-audio');"
+            " return !!(a && a.srcObject && a.srcObject.getAudioTracks && a.srcObject.getAudioTracks().length); })()"
+        ))
+        goto(page_c, base + "?room=" + room)
+        expect(page_c.locator("#view-game")).to_be_visible(timeout=8000)
+        page_c.wait_for_timeout(500)
+        check("观战者无语音按钮", not page_c.locator("#voice-toggle").is_visible())
+        page_a.locator("#voice-mute").click()
+        deadline = time.time() + 8
+        remote_muted = False
+        while time.time() < deadline:
+            state_b = page_b.evaluate("window.VOICE && window.VOICE.getState()")
+            if state_b and state_b.get("remoteMuted"):
+                remote_muted = True
+                break
+            time.sleep(0.3)
+        check("静音状态同步对方", remote_muted, str(state_b)[:220])
+        page_a.locator("#voice-toggle").click()
+        time.sleep(1.0)
+        check("退出语音释放", page_a.evaluate("window.VOICE.getState().active") is False)
+        check("退出语音关闭连接", page_a.evaluate("window.VOICE.getState().connectionState") == "closed")
+        page_b.locator("#voice-toggle").click()
+        time.sleep(0.8)
+
         print("[4] 五子棋悔棋（请求 → 对方同意）")
         click_point(page_a, 7, 7)
         wait_status(page_b, "轮到你落子", timeout=8)
@@ -206,6 +260,7 @@ def main():
         wait_status(page_a, "轮到你落子", timeout=10)
         check("刷新后仍是黑方", "轮到你落子" in status_text(page_a))
         check("刷新后房间还在", page_a.locator("#view-game").is_visible())
+        check("刷新后语音默认关闭", page_a.evaluate("window.VOICE && window.VOICE.getState().active") is False)
 
         print("[8] 明暗主题")
         page_a.locator("#theme-toggle").click()

@@ -1131,6 +1131,62 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   90%, 100% { transform: translateX(0); }
 }
 
+/* ============================ 语音浮窗容器 ============================ */
+/* 容器只负责「定位 + 层级」：内部按钮/通话面板的样式由 voice.css 维护。
+   宽屏（≥1366px）放左下角：此时音乐胶囊左缘 ≥403px，与浮窗 16+360 不重叠；
+   1366px 以下改放左上角（主题按钮在右上角，左上空闲），避免压住底部居中音乐胶囊
+   与 game-actions 按钮；≤560px 再收紧尺寸。
+   首页 / 未初始化时容器为空（:empty）或带 hidden，都不占位、不显示。 */
+.voice-root {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  top: calc(16px + env(safe-area-inset-top));
+  z-index: 26; /* 低于音乐胶囊(30) / 主题按钮(40) / toast(50)，不遮挡弹层 */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: min(360px, calc(100vw - 32px));
+  color: var(--text);
+  font: inherit;
+}
+
+.voice-root[hidden],
+.voice-root:empty {
+  display: none !important;
+}
+
+/* 矮屏 / 手机横屏：顶部留给对局头部的空间只有约 48px，收紧上边距 */
+@media (max-height: 640px) {
+  .voice-root {
+    top: calc(4px + env(safe-area-inset-top));
+  }
+}
+
+/* 窄屏：左上角（右侧避开右上角主题按钮） */
+@media (max-width: 560px) {
+  .voice-root {
+    top: calc(6px + env(safe-area-inset-top));
+    left: max(10px, env(safe-area-inset-left));
+    max-width: min(240px, calc(100vw - 76px));
+  }
+}
+
+@media (max-width: 560px) and (max-height: 640px) {
+  .voice-root {
+    top: calc(3px + env(safe-area-inset-top));
+    max-width: min(200px, calc(100vw - 72px));
+  }
+}
+
+/* 宽屏桌面：回到左下角（必须放在最后，覆盖矮屏的 top 规则） */
+@media (min-width: 1366px) {
+  .voice-root {
+    top: auto;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+}
+
 /* ============================ Toast ============================ */
 .toast {
   position: fixed;

@@ -1,0 +1,393 @@
+/* ============================================================================
+ * 语音聊天浮窗 · 内部样式（web/voice.css）
+ * ----------------------------------------------------------------------------
+ * 容器 #voice-root 的 fixed 定位 / 左上或左下 / z-index 由平台 style.css 负责，
+ * 本文件只负责容器内部的玻璃胶囊、按钮、状态、说话指示灯与响应式，
+ * 不设置 .voice-root 的任何布局属性，避免覆盖平台容器规则。
+ * 主题变量全部复用 style.css（--glass / --text / --accent / --music-glass ...）。
+ * 无外域资源，纯 CSS。
+ * ========================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* 玻璃胶囊                                                            */
+/* ------------------------------------------------------------------ */
+
+.voice-widget {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(72vw, 360px);
+  padding: 6px 10px 6px 7px;
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.72));
+  border-radius: 999px;
+  background: var(--music-glass, var(--glass-strong, rgba(255, 255, 255, 0.84)));
+  color: var(--text, #14161b);
+  font: inherit;
+  box-shadow: var(--shadow-sm, 0 8px 24px -14px rgba(20, 30, 55, 0.45));
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.voice-widget[hidden],
+.voice-widget [hidden] {
+  display: none !important;
+}
+
+.voice-widget[data-state="error"] {
+  border-style: dashed;
+  border-color: var(--border-strong, rgba(20, 26, 40, 0.34));
+}
+
+.voice-widget[data-state="connected"] {
+  border-color: var(--border-strong, rgba(20, 26, 40, 0.34));
+}
+
+/* 不支持 backdrop-filter 时用更实的底色（与平台一致） */
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  .voice-widget {
+    background: var(--glass-strong, rgba(255, 255, 255, 0.84));
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 按钮                                                                */
+/* ------------------------------------------------------------------ */
+
+.voice-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.16s ease, opacity 0.16s ease, transform 0.16s ease;
+}
+
+.voice-btn:hover:not(:disabled) {
+  background: var(--border, rgba(20, 26, 40, 0.12));
+}
+
+.voice-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.voice-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.voice-btn:focus-visible {
+  outline: 2px solid var(--focus-ring, rgba(20, 22, 27, 0.6));
+  outline-offset: 2px;
+}
+
+.voice-btn--main {
+  min-height: 40px;
+  padding: 0 13px 0 11px;
+  border: 1px solid transparent;
+  background: var(--accent, #14161b);
+  color: var(--accent-text, #ffffff);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+}
+
+.voice-btn--main:hover:not(:disabled) {
+  background: var(--accent, #14161b);
+  opacity: 0.88;
+}
+
+/* 已加入语音：主按钮改为描边“退出语音”，弱化视觉、避免误触 */
+.voice-widget.is-active .voice-btn--main {
+  background: transparent;
+  color: var(--text, #14161b);
+  border-color: var(--border, rgba(20, 26, 40, 0.12));
+}
+
+.voice-widget.is-active .voice-btn--main:hover:not(:disabled) {
+  background: var(--border, rgba(20, 26, 40, 0.12));
+  opacity: 1;
+}
+
+.voice-btn--mute {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  min-height: 34px;
+  border-radius: 50%;
+  color: var(--text-muted, #5d6470);
+}
+
+.voice-widget.is-muted .voice-btn--mute {
+  background: var(--border, rgba(20, 26, 40, 0.12));
+  color: var(--text, #14161b);
+}
+
+.voice-ico {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.voice-btn--main .voice-ico {
+  width: 16px;
+  height: 16px;
+}
+
+/* 图标切换：加入/退出、麦克风/静音 */
+.voice-ico--leave {
+  display: none;
+}
+
+.voice-widget.is-active .voice-ico--join {
+  display: none;
+}
+
+.voice-widget.is-active .voice-ico--leave {
+  display: block;
+}
+
+.voice-ico--mic-off {
+  display: none;
+}
+
+.voice-widget.is-muted .voice-ico--mic {
+  display: none;
+}
+
+.voice-widget.is-muted .voice-ico--mic-off {
+  display: block;
+}
+
+/* ------------------------------------------------------------------ */
+/* 状态文案                                                            */
+/* ------------------------------------------------------------------ */
+
+.voice-info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  max-width: 168px;
+  overflow: hidden;
+}
+
+.voice-status {
+  display: block;
+  color: var(--text, #14161b);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.voice-hint {
+  display: block;
+  color: var(--text-muted, #5d6470);
+  font-size: 10.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.voice-widget[data-state="error"] .voice-status {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* 说话指示灯                                                          */
+/* ------------------------------------------------------------------ */
+
+.voice-meters {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 0 1px;
+}
+
+.voice-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted, #5d6470);
+  opacity: 0.26;
+  transform: scale(1);
+  transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.voice-dot--local {
+  background: var(--text, #14161b);
+}
+
+.voice-dot--remote {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--text-muted, #5d6470);
+}
+
+.voice-dot.is-on {
+  opacity: 1;
+  transform: scale(1.22);
+}
+
+.voice-dot--local.is-on {
+  box-shadow: 0 0 0 3px var(--focus-ring-soft, rgba(20, 22, 27, 0.16));
+  animation: voice-pulse-local 0.9s ease-in-out infinite alternate;
+}
+
+.voice-dot--remote.is-on {
+  box-shadow: inset 0 0 0 1.5px var(--text, #14161b),
+    0 0 0 3px var(--focus-ring-soft, rgba(20, 22, 27, 0.16));
+  animation: voice-pulse-remote 0.9s ease-in-out infinite alternate;
+}
+
+.voice-dot.is-idle {
+  opacity: 0.1;
+}
+
+.voice-dot.is-muted {
+  opacity: 0.1;
+  animation: none !important;
+}
+
+@keyframes voice-pulse-local {
+  from {
+    transform: scale(1.12);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 1;
+  }
+}
+
+@keyframes voice-pulse-remote {
+  from {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.34);
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 隐藏的远端 audio（必须能播放，故用视觉隐藏而不是 display:none）      */
+/* ------------------------------------------------------------------ */
+
+.voice-remote-audio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ */
+/* 响应式：窄屏压缩为紧凑胶囊（按钮 ≥40px，隐藏次要文案）              */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 720px) {
+  .voice-widget {
+    gap: 6px;
+    max-width: calc(100vw - 20px);
+    padding: 5px 8px 5px 5px;
+  }
+
+  .voice-btn--main {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+  }
+
+  .voice-toggle-text {
+    display: none;
+  }
+
+  .voice-info {
+    max-width: 118px;
+  }
+
+  .voice-hint {
+    display: none;
+  }
+
+  .voice-btn--mute {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 400px) {
+  .voice-info {
+    max-width: 100px;
+  }
+
+  .voice-status {
+    font-size: 12px;
+  }
+}
+
+/* 矮屏：进一步压缩高度，避免遮挡对局操作 */
+@media (max-height: 640px) {
+  .voice-widget {
+    padding: 4px 8px 4px 4px;
+  }
+
+  .voice-btn--main,
+  .voice-btn--mute {
+    height: 38px;
+    min-height: 38px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 减少动态效果：指示灯静止，仅保留明暗变化                            */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-widget,
+  .voice-dot,
+  .voice-btn {
+    transition: none !important;
+  }
+
+  .voice-dot.is-on {
+    animation: none !important;
+    transform: scale(1.22);
+  }
+}

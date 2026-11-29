@@ -11,7 +11,10 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import functools
+import hashlib
+import hmac
 import json
 import os
 import queue
@@ -39,6 +42,13 @@ EMPTY, BLACK, WHITE, DRAW = 0, 1, 2, 3
 LLK_SIZE = 8                  # 连连看棋盘 8x8
 LLK_TYPES = 16                # 图案种类
 LLK_PAIRS = LLK_SIZE * LLK_SIZE // 2   # 32 对
+
+# ---------------------------------------------------------------- 语音 / WebRTC
+
+VOICE_SIGNAL_TYPES = ("offer", "answer", "ice", "voice", "bye")
+VOICE_SIGNAL_MAX = 32 * 1024  # 单条信令最大字节数
+TURN_TTL = 2 * 60 * 60        # TURN 临时凭证有效期
+TURN_DEFAULT_HOST = "180.76.180.249"
 
 # ---------------------------------------------------------------- 大富翁
 
@@ -147,6 +157,8 @@ STATIC_FILES = {
     "/llk.css": ("llk.css", "text/css; charset=utf-8"),
     "/monopoly.js": ("monopoly.js", "text/javascript; charset=utf-8"),
     "/monopoly.css": ("monopoly.css", "text/css; charset=utf-8"),
+    "/voice.js": ("voice.js", "text/javascript; charset=utf-8"),
+    "/voice.css": ("voice.css", "text/css; charset=utf-8"),
     "/favicon.svg": ("favicon.svg", "image/svg+xml"),
     "/playlist.json": ("playlist.json", "application/json; charset=utf-8"),
 }
@@ -155,6 +167,44 @@ STATIC_FILES = {
 def log(message: str) -> None:
     sys.stderr.write("[%s] %s\n" % (time.strftime("%H:%M:%S"), message))
     sys.stderr.flush()
+
+
+def turn_secret() -> str:
+    """TURN REST 共享密钥：优先环境变量，其次 BASE_DIR/turn.secret；没有则只用 STUN。"""
+    secret = os.environ.get("GOMOKU_TURN_SECRET", "").strip()
+    if secret:
+        return secret
+    try:
+        with open(os.path.join(BASE_DIR, "turn.secret"), "r", encoding="utf-8") as handle:
+            return handle.read().strip()
+    except OSError:
+        return ""
+
+
+def turn_host() -> str:
+    return os.environ.get("GOMOKU_TURN_HOST", "").strip() or TURN_DEFAULT_HOST
+
+
+def ice_payload() -> dict:
+    host = turn_host()
+    servers: list[dict] = [
+        {"urls": ["stun:stun.miwifi.com:3478", "stun:%s:3478" % host]},
+    ]
+    secret = turn_secret()
+    if secret:
+        expiry = int(time.time()) + TURN_TTL
+        username = "%d:wkeeli" % expiry
+        digest = hmac.new(secret.encode("utf-8"), username.encode("utf-8"), hashlib.sha1).digest()
+        credential = base64.b64encode(digest).decode("ascii")
+        servers.append({
+            "urls": [
+                "turn:%s:3478?transport=udp" % host,
+                "turn:%s:3478?transport=tcp" % host,
+            ],
+            "username": username,
+            "credential": credential,
+        })
+    return {"iceServers": servers, "ttl": TURN_TTL}
 
 
 # ---------------------------------------------------------------- 玩家 / 房间基类
@@ -248,6 +298,30 @@ class Room:
         timer = threading.Timer(DISCONNECT_GRACE, run)
         timer.daemon = True
         timer.start()
+
+    def send_event(self, token: str, event: str, payload: dict) -> bool:
+        """把事件只推给指定 token 的 SSE 订阅者（用于语音信令的定向转发）。"""
+        if not token:
+            return False
+        message = "event: %s\ndata: %s\n\n" % (
+            event, json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+        )
+        delivered = False
+        with self.lock:
+            for box, subscriber_token in list(self.subscribers):
+                if subscriber_token != token:
+                    continue
+                try:
+                    box.put_nowait(message)
+                    delivered = True
+                except queue.Full:
+                    try:
+                        box.get_nowait()
+                        box.put_nowait(message)
+                        delivered = True
+                    except queue.Empty:
+                        pass
+        return delivered
 
     # -- SSE 订阅 -------------------------------------------------
 
@@ -1289,6 +1363,8 @@ class Handler(BaseHTTPRequestHandler):
             self._handle_stream(parsed.query)
         elif path == "/api/health":
             self._send_json(200, {"ok": True, "rooms": room_count()})
+        elif path == "/api/ice":
+            self._send_json(200, ice_payload())
         else:
             self._serve_static(path)
 
@@ -1329,6 +1405,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/build": self._handle_mono_build,
             "/api/mortgage": self._handle_mono_mortgage,
             "/api/endturn": self._handle_mono_endturn,
+            "/api/rtc": self._handle_rtc,
             "/api/restart": self._handle_restart,
         }
         handler = routes.get(parsed.path)
@@ -1560,6 +1637,59 @@ class Handler(BaseHTTPRequestHandler):
         error = room.end_turn(token)
         if error is not None:
             self._error(400, error)
+            return
+        self._send_json(200, {"ok": True})
+
+    def _handle_rtc(self, data: dict) -> None:
+        room_id, token = self._room_token(data)
+        room = self._room_or_error(room_id)
+        if room is None:
+            return
+        color = room._player_color(token)
+        if color is None:
+            self._error(400, "not_player")
+            return
+        other = WHITE if color == BLACK else BLACK
+        peer = room.players.get(other)
+        if peer is None:
+            self._error(400, "no_peer")
+            return
+        signal = data.get("data")
+        if not isinstance(signal, dict) or signal.get("type") not in VOICE_SIGNAL_TYPES:
+            self._error(400, "invalid_signal")
+            return
+        stype = signal["type"]
+        clean: dict = {"type": stype}
+        if stype in ("offer", "answer"):
+            sdp = signal.get("sdp")
+            if not isinstance(sdp, str) or not sdp:
+                self._error(400, "invalid_signal")
+                return
+            clean["sdp"] = sdp
+        elif stype == "ice":
+            candidate = signal.get("candidate")
+            if candidate is None:
+                clean["candidate"] = None
+            elif isinstance(candidate, dict) and isinstance(candidate.get("candidate"), str):
+                clean["candidate"] = {
+                    "candidate": candidate.get("candidate"),
+                    "sdpMid": candidate.get("sdpMid"),
+                    "sdpMLineIndex": candidate.get("sdpMLineIndex"),
+                }
+            else:
+                self._error(400, "invalid_signal")
+                return
+        elif stype == "voice":
+            clean["active"] = bool(signal.get("active"))
+            clean["muted"] = bool(signal.get("muted"))
+        if len(json.dumps(clean, ensure_ascii=False)) > VOICE_SIGNAL_MAX:
+            self._error(400, "invalid_signal")
+            return
+        if room._subscriber_count(peer.token) <= 0:
+            self._error(400, "peer_offline")
+            return
+        if not room.send_event(peer.token, "rtc", {"from": color, "data": clean}):
+            self._error(400, "peer_offline")
             return
         self._send_json(200, {"ok": True})
 
