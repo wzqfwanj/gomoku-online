@@ -72,6 +72,7 @@
     restartBtn: $('restart-btn'),
     leaveBtn: $('leave-btn'),
     toast: $('toast'),
+    voiceRoot: $('voice-root'),
     musicBar: $('music-bar'),
     musicPlay: $('music-play'),
     musicNext: $('music-next'),
@@ -100,6 +101,7 @@
     undoBusy: false,
     llkInited: false,
     monoInited: false,
+    voiceInited: false, // 语音模块只 init 一次，进出房间靠 updateRoom/stop 切换
     seen: { black: false, white: false },
     spectatorHintShown: false,
     toastTimer: null,
@@ -459,7 +461,19 @@
     es.addEventListener('open', function () {
       var wasDisconnected = app.needsRejoin;
       app.needsRejoin = false;
-      if (wasDisconnected) rejoinAfterReconnect();
+      // 语音：首次连上先确保模块就绪；断线重连后再补齐一次房间状态
+      ensureVoiceInit();
+      if (wasDisconnected) {
+        rejoinAfterReconnect()
+          .then(function () {
+            voiceUpdateRoom();
+          })
+          .catch(function () {
+            /* 重连失败由 rejoinAfterReconnect 内部处理 */
+          });
+      } else {
+        voiceUpdateRoom();
+      }
     });
 
     es.addEventListener('state', function (ev) {
@@ -481,6 +495,23 @@
       }
       onServerState(data);
     };
+
+    // 语音信令：服务端定向转发 peers 的 WebRTC 信令，原样交给 voice.js
+    es.addEventListener('rtc', function (ev) {
+      var payload = null;
+      try {
+        payload = JSON.parse(ev.data);
+      } catch (err) {
+        return;
+      }
+      if (!payload || typeof payload !== 'object') return;
+      if (!ensureVoiceInit()) return;
+      try {
+        window.VOICE.onSignal(payload);
+      } catch (err) {
+        /* 语音信令异常不影响游戏 */
+      }
+    });
 
     es.addEventListener('error', function () {
       if (!app.roomId || app.es !== es) return;
@@ -534,6 +565,9 @@
     // 以服务器 state.game 为准切换视图，旧链接 / 连接竞态都能纠正
     var game = normalizeGame(state.game);
     if (game !== app.game) setGameView(game);
+
+    // 语音：每次房间状态都同步一次（三款游戏通用，异常不影响游戏）
+    voiceUpdateRoom(state);
 
     if (game === 'lianliankan') {
       updatePresence();
@@ -614,6 +648,7 @@
   }
 
   function showHome() {
+    voiceStop();
     closeStream();
     resetFxState();
     if (window.LLK && app.llkInited && typeof window.LLK.reset === 'function') {
@@ -648,6 +683,7 @@
     ui.game.hidden = true;
     ui.llk.hidden = true;
     if (ui.monopoly) ui.monopoly.hidden = true;
+    setVoiceVisible(false);
     ui.joinCode.value = '';
     ui.roomCode.textContent = '';
     if (ui.llkRoomCode) ui.llkRoomCode.textContent = '';
@@ -682,6 +718,7 @@
   }
 
   function enterRoom(roomId, color, token, game) {
+    voiceStop(); // 切换房间/游戏前先结束上一段语音（首进房间时为无害空操作）
     closeStream();
     resetFxState();
     app.roomId = roomId;
@@ -705,6 +742,9 @@
     ui.game.hidden = !isGomoku;
     ui.llk.hidden = !isLlk;
     if (ui.monopoly) ui.monopoly.hidden = app.game !== 'monopoly';
+    // 语音：进入任意游戏房间后显示浮窗容器，并确保 VOICE 已初始化（只 init 一次）
+    setVoiceVisible(true);
+    ensureVoiceInit();
     ui.roomCode.textContent = roomId;
     if (ui.llkRoomCode) ui.llkRoomCode.textContent = roomId;
     if (ui.monoRoomCode) ui.monoRoomCode.textContent = roomId;
@@ -1088,6 +1128,71 @@
     } catch (err) {
       /* 大富翁模块异常不拖垮主页面 */
     }
+  }
+
+  /* ============================ 语音聊天（VOICE 生命周期接线） ============================ */
+  /* 平台侧只负责 #voice-root 的可见性与 VOICE 的调用时机；
+     通话 UI / PeerConnection / 信令格式全部由 voice.js 维护。
+     所有 VOICE 调用都包 try/catch：语音模块异常不能影响游戏本身。 */
+
+  function createVoiceBridge() {
+    return {
+      getRoom: function () {
+        return app.roomId;
+      },
+      getToken: function () {
+        return app.token;
+      },
+      getColor: function () {
+        return app.color;
+      },
+      apiPost: function (path, body) {
+        return apiPost(normalizeApiPath(path), body);
+      },
+      toast: toast
+    };
+  }
+
+  function ensureVoiceInit() {
+    if (!window.VOICE || typeof window.VOICE.init !== 'function') return false;
+    if (app.voiceInited) return true;
+    try {
+      window.VOICE.init(createVoiceBridge());
+      app.voiceInited = true;
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  // 每次 SSE state 到达：同步房间 / 座位 / 对方在线状态
+  function voiceUpdateRoom(state) {
+    if (!app.roomId || !ensureVoiceInit()) return;
+    var payload = state || app.state;
+    if (!payload) return;
+    try {
+      window.VOICE.updateRoom(payload, app.color);
+    } catch (err) {
+      /* 语音模块异常不影响游戏 */
+    }
+  }
+
+  // 离开房间 / 回首页：结束通话并清空状态
+  function voiceStop() {
+    if (!app.voiceInited) return;
+    if (!window.VOICE || typeof window.VOICE.stop !== 'function') return;
+    try {
+      window.VOICE.stop();
+    } catch (err) {
+      /* 语音模块异常不影响游戏 */
+    }
+  }
+
+  // #voice-root 是否参与布局由平台控制：首页隐藏，房间内显示（空容器由 CSS :empty 兜底）
+  function setVoiceVisible(visible) {
+    if (!ui.voiceRoot) return;
+    if (visible) ui.voiceRoot.removeAttribute('hidden');
+    else ui.voiceRoot.setAttribute('hidden', '');
   }
 
   function canPlayNow() {
