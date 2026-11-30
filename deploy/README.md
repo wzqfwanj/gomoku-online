@@ -709,7 +709,9 @@ denied-peer-ip=0.0.0.0-0.255.255.255
   - 带 REST 凭证 Allocate → **0x0103 成功**，`XOR-RELAYED-ADDRESS=180.76.180.249:49209`（在 49200–49299 内）、lifetime=600 s；`ss` 可见 `192.168.0.2:49209`
   - 错误 secret Allocate → **437**（拒绝，非开放中继）
 
-#### 9.8.3 公网端口连通性实测（百度云安全组，**当前被拦，需用户放行**）
+#### 9.8.3 公网端口连通性实测（百度云安全组：**首次放行后 UDP 仍未生效，需用户复核**）
+
+**放行前基线（2026-11-29 23:5x CST）**
 
 | 测试视角 | TCP 3478 | UDP 3478 STUN |
 | --- | --- | --- |
@@ -718,10 +720,9 @@ denied-peer-ip=0.0.0.0-0.255.255.255
 | 本机直连 dev 公网 IP | 22/443/8060/8086/3478 全不可达 | — |
 
 - 定位过程：dev 上 `tcpdump -n -i any udp port 3478` 与上面两路 UDP 探测**同时**抓包 → **0 packets captured**（数据包未到网卡）；
-  dev 机内 `ufw inactive`、`iptables INPUT policy ACCEPT`（仅 docker FORWARD 链）→ **不是主机防火墙**，是百度云安全组未放行 UDP 入站
-  （TCP 3478 仅对 aliyun 源放行）。`ssh dev` 走 `~/.ssh/config` 的 `ProxyJump aliyun`，故"本机直连"不能作为 dev 公网可达性判据；
-  真正判据是 aliyun + 代理节点两个外网视角。
-- **需要用户在百度云控制台为 dev（180.76.180.249）安全组新增的入站规则**（ops 不擅改控制台）：
+  dev 机内 `ufw inactive`、`iptables -S INPUT` 仅 `tcp dport 22`（policy ACCEPT）→ 不是主机防火墙。`ssh dev` 走 `~/.ssh/config` 的
+  `ProxyJump aliyun`，故"本机直连"不能单独作为判据；判据是 aliyun + 代理节点两个外网视角。
+- 需要用户为 dev（180.76.180.249）安全组放行的入站规则（首次请求，ops 未擅改控制台）：
 
 | 协议 | 端口 | 源 | 用途 |
 | --- | --- | --- | --- |
@@ -729,10 +730,32 @@ denied-peer-ip=0.0.0.0-0.255.255.255
 | TCP | 3478 | 0.0.0.0/0 | TURN over TCP 兜底 |
 | UDP | 49200-49299 | 0.0.0.0/0 | TURN relay 媒体端口 |
 
-- 放行后复测：`Test-NetConnection 180.76.180.249 -Port 3478`；UDP 用 20 字节 STUN Binding Request（期望响应首 2 字节 `0x0101`），
-  或直接在 dev 上 `turnutils_stunclient -p 3478 180.76.180.249`，再走一次浏览器双端语音确认 relay 生效。
+**放行后复测（2026-11-30 00:52 用户回复「已放行」；00:56–01:05 CST 实测）：UDP 入站仍未生效**
+
+| 复测项 | 测试来源 | 结果 |
+| --- | --- | --- |
+| UDP 3478 STUN Binding | aliyun 8.133.209.25（外部主机；其 UDP egress 已验证可到 `stun.l.google.com:19302`） | **TIMEOUT ×5 轮**，无 `0x0101` 响应 |
+| UDP 3478 原始包是否到 dev | dev 上**停掉 coturn**，`python` 绑定 `0.0.0.0:3478` 收包 | **收到 0 包**；同时 aliyun 侧 tcpdump 只见 3 个 Out 包、0 回包 |
+| UDP relay 范围 49250 | dev 上绑定 `0.0.0.0:49250` 收包 | **收到 0 包** |
+| UDP 对照 3480 / 3481 / 3482 | aliyun 直发 / 本机经 SOCKS5 代理节点 | **均收到 0 包** |
+| TCP 3478 + STUN over TCP | aliyun | **PASS**（88 B，`01010044`）——但放行前已 PASS，不能证明新规则生效 |
+| TCP 3478 | 本机直连（`0.0.0.0/0` 规则应命中） | **FAIL**；同环境直连 `www.baidu.com:443`、`114.114.114.114:53` **均成功**，排除本机网络问题 |
+| TCP 22/5432/3306/8060/9999 | aliyun | 22/5432/3306/8060 **OPEN**、9999 **RST** → EIP 直达 dev 且安全组已对 aliyun 源放行全部 TCP |
+| **TURN Allocate over TCP**（外部） | aliyun，凭证取自公网 `/api/ice` | **PASS**：无凭证 401 → 带凭证 `0x0103 成功`，`XOR-RELAYED-ADDRESS=180.76.180.249:49237`（在范围内）、lifetime 600 s |
+
+- 抓包有效性自证：同一 dev 上同时捕获 TCP 22 会话（30 包）正常 → "0 包"不是 tcpdump/过滤问题。
+- 结论：**百度云安全组新增的 UDP 入站（以及 `0.0.0.0/0` 的 TCP 3478）规则未生效**；coturn 本身正常
+  （外部 TCP 通道 Allocate 成功、relay 端口落在 49200–49299），也不是 dev 主机防火墙（`ufw inactive`、`iptables INPUT` 仅 tcp 22、nft 无 UDP drop）。
+- 请用户按优先级复核：
+  1. 规则是否加在**绑定到 dev 实例子网卡的那个安全组**上（实例 `instance-oiy5jvy8` / instance-id `966c2ca2-a8d9-47c6-bef8-b68fb126525b` / 内网 `192.168.0.2`）——不是 aliyun 的，也不是别的实例/未被绑定的默认安全组；
+  2. 方向必须是**入站**（不是出站）；协议 **UDP**；端口 `3478`、`49200-49299`；源 `0.0.0.0/0`；动作**允许**；确认已点保存/应用；
+  3. 入站规则若有优先级更高的**拒绝/deny**规则（如"拒绝所有"），新允许规则会被遮蔽，需上移或删除 deny；
+  4. 若 dev 公网入口前还有 **NAT 网关/端口映射、子网 ACL、云防火墙**，UDP 也要在那一层放行（仅安全组不够）。
+     旁证：dev 元数据 `public-ipv4=100.74.107.123`（≠ 180.76.180.249），说明公网入口存在 NAT/EIP 映射层，建议一并核对。
+- 放行生效后的复测命令（ops 会重跑）：aliyun 上 `python3` 发 20 B STUN Binding Request 期望响应首 2 字节 `0x0101`；
+  或 dev 停 coturn 后 `python3` 绑 `0.0.0.0:3478` 看是否收包；再跑外部 TURN Allocate over UDP 验证 relay。
 - 放行前的影响：WebRTC 仍可经 host/srflx 候选在部分网络直连（本次同机 E2E 即如此），
-  但**对称 NAT / 移动网络等场景需要 TURN relay，会不通**；正式对外用语音前必须先放行上述规则。
+  但**对称 NAT / 移动网络等场景需要 TURN relay，会不通**；正式对外用语音前必须让 UDP 入站生效。
 
 #### 9.8.4 代码部署清单（dev:/opt/gomoku）
 
@@ -783,6 +806,7 @@ curl -sS http://127.0.0.1:8086/api/health
 
 #### 9.8.7 遗留 / 注意
 
-- 安全组未放行前，`/api/ice` 的 TURN 条目对跨网络用户不可用（STUN 条目亦依赖 UDP 3478 放行）；放行后需复测 relay。
+- 安全组 UDP 入站仍未生效（见 §9.8.3 放行后复测）：外部 TCP 3478 的 TURN Allocate 已 PASS，但 UDP 3478/relay 端口收不到任何包，
+  **TURN relay 对公网用户暂不可用**；用户复核生效后需重跑外部 UDP STUN + Allocate 并更新本节结论。
 - 同机双 context 的 E2E 走 host 候选连通，**不能证明 TURN relay 可用**，TURN 正确性以 §9.8.2 的 Allocate 自测为准。
 - coturn 未配 TLS（`no-tls/no-dtls`）；若要 `turns:`/443 需另发证书并放行对应端口。
