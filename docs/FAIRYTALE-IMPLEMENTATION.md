@@ -9,7 +9,7 @@
 
 - **已上线**：C 水彩森系 · 柔化版 v2 全站 4 页（首页/五子棋/连连看/大富翁），自托管字体 ZCOOL KuaiLe + LXGW WenKai；玩法/规则/协议/WebRTC/SSE/语音/音乐逻辑未改；Caddy 未改。
 - **已按用户反馈修正主题（本轮）**：**移除右上角主题切换按钮、所有手动切换/覆盖 UI、`?theme=` 入口与手动 API**；主题严格按本地现实时间自动（北纬约 30° 日出/日落近似，约 06:00–18:00 晨光、其余星夜）；跨过日出/日落自动换装；刷新/重新打开保持自动；不写 localStorage；旧 `gomoku:theme` 与 `?theme=day|night` 均被忽略；无 JS 固定优雅日间。**已重新部署并线上验证通过**。
-- **Blender 3D 素材改造进行中**：dev2 的 3 套风格样例（手作黏土/毛毡、低多边形纸艺、水彩 3D）正在产出/已出预览；完整素材清单+规格已写入 [BLENDER-ASSET-SPEC.md](BLENDER-ASSET-SPEC.md) 并同步到 dev2 `/root/game-art/PLATFORM-MANIFEST.md`。**等 top 看样例选风格后再批量生产/替换**；当前线上仍为 2D 水彩版（本记录第 1–8 节），Blender 阶段见第 9 节。
+- **Blender 3D 素材改造进行中**：dev2 的 3 套风格样例预览（手作黏土/毛毡、低多边形纸艺、水彩 3D，各 fox / mushroom_forest / gomoku_icon × 日/夜共 18 张）已全部拉回并制作对比联系表 `docs/blender/samples/contact-sheet-3styles.png`；完整素材清单+规格已写入 [BLENDER-ASSET-SPEC.md](BLENDER-ASSET-SPEC.md) 并同步到 dev2 `/root/game-art/PLATFORM-MANIFEST.md`。**等 top 看样例选风格后再批量生产/替换**；当前线上仍为 2D 水彩版（本记录第 1–8 节），Blender 阶段见第 9 节。
 - 最新代码提交：`23fa168`（严格自动主题 + Blender 清单 + 新截图；已 push）；文档/截图如有后续微调见 `git log`。
 
 ## 1. 本轮主题修正（严格自动，无手动入口）
@@ -62,7 +62,7 @@
 | `tests/capture_forest_screenshots.py` | 16 张截图生成脚本（Clock 驱动日夜；不含任何 URL 主题参数） |
 | `docs/screenshots/forest/*.png` | 4 页 × 日/夜 × 桌面/手机 16 张（已按严格自动主题重拍，无按钮） |
 | `docs/BLENDER-ASSET-SPEC.md` | Blender 3D 全量素材清单+规格+预算+批次+集成/回滚+给 top 的样例评审问题 |
-| `docs/blender/samples/` | 从 dev2 拉回的 3 套风格预览（a_clay 6 张、b_paper 6 张、c_watercolor 当前可用预览；详见第 9 节） |
+| `docs/blender/samples/` | 从 dev2 拉回的 3 套风格预览（a_clay 6 张、b_paper 6 张、c_watercolor 6 张；各 3 资产 × 日/夜）+ 对比联系表与单风格大图（详见第 9 节） |
 | `docs/FAIRYTALE-IMPLEMENTATION.md` | 本文件 |
 
 ### 修改
@@ -151,7 +151,7 @@
 |---|---|---|
 | 原始极简版（实施前） | dev `/opt/gomoku/backup-prefairytale-20261217-231819.tar.gz`；sha256 `44ee7b47be9d6b073226d804a159b3b575b76d9934f7017e397638d34caad452`；本地源码备份目录 `C:\Users\26876\Desktop\游戏平台-backup-prefairytale-20261217-231819`；tag `pre-fairytale-impl-20261217` → `11544de`（已 push） | 回滚到最初极简版 |
 | **2D 水彩版（严格自动前、含手动按钮）** | dev `/opt/gomoku/backup-forest-2d-before-strict-auto-20261218-074942.tar.gz`（9.9MB）；sha256 `87d748a3a71ec13fec5a6d4107d94ac489f90d578d1183129a923a6dfcd310c2` | 回滚本轮主题修正（恢复上一版 2D 水彩+手动按钮） |
-| 当前严格自动 2D 版 | git `23fa168`；dev 部署包 `deploy-strict-auto-20261218-074942.tar.gz`；后续 Blender 集成前将另建 tag/备份 | 回滚 Blender 改造到当前线上状态 |
+| 当前严格自动 2D 版 | git `23fa168`（tag `forest-2d-strict-auto-20261218` → `415d6bb`，已 push）；dev 部署包 `deploy-strict-auto-20261218-074942.tar.gz`；Blender 集成前将另建新备份 | 回滚 Blender 改造到当前线上状态 |
 
 ### 6.3 回滚步骤
 
@@ -207,7 +207,7 @@ python tests/test_forest_ui.py --base https://wkeeli.cn/gomoku/
   - 阅读 dev2 `~/game-art/BRIEF.md`（3 套样例：`a_clay`/`b_paper`/`c_watercolor` × `fox`/`mushroom_forest`/`gomoku_icon` × 日/夜，1024 透明 PNG + .blend；Cycles CPU）。
   - 写全量清单/规格 [BLENDER-ASSET-SPEC.md](BLENDER-ASSET-SPEC.md)，覆盖：hero/4 页日夜背景、7 位角色立绘+头像、3 游戏图标、LLK 16 图案、五子棋盘+黑白棋子、大富翁 6 特殊格图标+骰子 6 面精灵+黑白棋子+房屋/旅馆+地产卡/机会卡/底板、音乐/语音/装饰/弹窗/favicon、P0/P1/P2 批次、Web 尺寸/体积上限、首屏预算、集成技术路线（Canvas 绘制替换/对齐、LLK data-kind、骰子 sprite、只加载当前主题图、无内联/无 data:/CSP）、验收清单、回滚与风险。
   - 已发消息给 dev2/开发（taskId `games-blender-art-1`）确认样例 ETA/预览目录、要求先样例后全量、按 manifest 命名与预算；manifest 已同步到 dev2 `/root/game-art/PLATFORM-MANIFEST.md`。
-  - 已从 dev2 拉回当前可用预览到 `docs/blender/samples/`：`a_clay` 6 张、`b_paper` 6 张、`c_watercolor` 狐狸日/夜；详见 9.2 与样例联系表。
+- 已从 dev2 拉回 3 套完整预览到 `docs/blender/samples/`：`a_clay` 6 张、`b_paper` 6 张、`c_watercolor` 6 张（各 fox / mushroom_forest / gomoku_icon × 日/夜）；已合成 `contact-sheet-3styles.png` 与三张单风格大图；详见 9.2 与 `docs/blender/samples/README.md`。
 
 ### 9.2 三套样例现状（截至 2026-12-18 08:00 左右）
 
@@ -215,9 +215,9 @@ python tests/test_forest_ui.py --base https://wkeeli.cn/gomoku/
 |---|---|---|---|
 | A 手作黏土/毛毡玩具 `a_clay` | `docs/blender/samples/a_clay/` | fox 日/夜、mushroom_forest 日/夜、gomoku_icon 日/夜（预览 448×448；dev2 还在正式 1024 输出/打包） | 粉嫩马卡龙色黏土/软胶玩具感；圆润治愈、低攻击性；狐狸偏粉橘/奶油；蘑菇林像黏土摆件；五子棋图标厚实有童趣。可能偏甜/偏浅，需留意与现有奶油纸+苔绿品牌色的对比度。 |
 | B 低多边形纸艺绘本 `b_paper` | `docs/blender/samples/b_paper/` | fox 日/夜、mushroom_forest 日/夜、gomoku_icon 日/夜（1024 RGBA 预览） | 折纸/低多边形，色块干净、立体层次强；狐狸橘色很正、书/蘑菇/花细节丰富；蘑菇林有纸艺小屋/小树，夜版氛围好；五子棋图标像立体纸艺棋盘（网格/棋子/胶带/叶枝），可读性与装饰性都不错。最「立体童书」。 |
-| C 水彩手绘 3D `c_watercolor` | `docs/blender/samples/c_watercolor/` | 目前仅 fox 日/夜预览（448×448）；mushroom_forest/gomoku_icon 官方样例待 dev2 补齐 | 水彩晕染+纸纹 3D，最接近现线上 C 水彩色系；狐狸柔软、有手绘笔触和一点 3D 体积；夜景有月亮/萤火；若 top 想延续当前水彩气质又去「AI 扁平味」，C 是最平滑迁移、与现有 CSS/品牌色最贴。 |
+| C 水彩手绘 3D `c_watercolor` | `docs/blender/samples/c_watercolor/` | fox、mushroom_forest、gomoku_icon × 日/夜 6 张（448×448 预览；正式输出/打包待 dev2） | 水彩晕染+纸纹 3D，最接近现线上 C 水彩色系；狐狸柔软有手绘笔触；蘑菇林像水彩立体小景（日间暖阳、夜间月亮/萤火）；五子棋图标是手绘木牌（日暖木/夜靛蓝）；若 top 想延续当前水彩气质又去「AI 扁平味」，C 是最平滑迁移、与现有 CSS/品牌色最贴。 |
 
-> 说明：以上是从 dev2 工作目录拉回的**预览**，不是最终交付；正式样例/contact sheet 以 dev2 打包为准。C 风格的完整三资产可能稍后补齐；本记录/样例目录会随 dev2 更新。样例仅供 top 选风格；**未替换任何线上素材**。
+> 说明：以上是从 dev2 工作目录拉回的**预览**，不是最终交付；正式 1024 PNG/.blend/contact sheet 以 dev2 `/root/game-art/out/` 打包为准（截至本记录写入时 out 仍为空，dev2 还在做正式输出/打包/迭代）。样例仅供 top 选风格；**未替换任何线上素材**。
 
 ### 9.3 后续步骤（G1→G4）
 
@@ -225,4 +225,4 @@ python tests/test_forest_ui.py --base https://wkeeli.cn/gomoku/
 2. **Batch 1–3 全量**（dev2 按 manifest 出 PNG+blend+contact sheet；我逐批验收透明边/清晰度/日夜一致/体积）。
 3. **集成**（只动表现层）：WebP 压缩、hero/背景/角色 CSS 背景主题切换、LLK `data-kind` 图案、五子棋棋盘/棋子 sprite（Canvas 对齐与 fallback）、大富翁骰子/特殊图标/token/材质；保留所有文案/id/焦点/aria；CSP 0 违规；无外链。
 4. **回归**：主题 47、UI 150（更新为新资源断言/预算）、E2E 66、API 130、大富翁单元 63；新增 4 页×日/夜×桌面/手机新截图；性能对比；本地→备份/tag→部署→线上 E2E/UI→文档→回报。
-5. **回滚**：集成前在 dev 建 `backup-forest-2d-strict-auto-*.tar.gz` + git tag `pre-blender-art-20261218`；如 3D 集成异常，用备份 tar + `systemctl restart gomoku` 回滚到本记录当前 2D 线上版；旧 SVG 保留在 `web/assets/forest/` 历史中。
+5. **回滚**：已打基线 tag `forest-2d-strict-auto-20261218`（`415d6bb`，已 push）；集成前再在 dev 建 `backup-forest-2d-strict-auto-*.tar.gz`；如 3D 集成异常，用备份 tar + `systemctl restart gomoku` 回滚到本记录当前 2D 线上版；旧 SVG 保留在 `web/assets/forest/` 历史中。
