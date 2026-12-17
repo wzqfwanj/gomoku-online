@@ -31,7 +31,7 @@
 
 > 完整的 4 页 × 日/夜 × 桌面/手机共 16 张截图在 `docs/screenshots/forest/`；旧的极简版见证截图保留在 `docs/screenshots/` 根目录。实现记录与部署/回滚说明见 [docs/FAIRYTALE-IMPLEMENTATION.md](docs/FAIRYTALE-IMPLEMENTATION.md)。
 
-> **3D 素材改造进行中**：用户已决定下一阶段全部美术改用 Blender 建模渲染；全量素材清单、尺寸/透明底/日夜/WebP 体积预算、批次与集成/回滚方案见 [docs/BLENDER-ASSET-SPEC.md](docs/BLENDER-ASSET-SPEC.md)。当前线上仍为本文档所述水彩 2D 版，待 dev2 出 3 套风格样例、top 选定后再批量替换；玩法/协议/语音/音乐不受影响。
+> **3D 素材改造进行中**：用户已决定下一阶段全部美术改用 Blender 建模渲染；全量素材清单、尺寸/透明底/日夜/WebP 体积预算、批次与集成/回滚方案见 [docs/BLENDER-ASSET-SPEC.md](docs/BLENDER-ASSET-SPEC.md)；3 套风格样例预览与对比联系表见 [docs/blender/samples/](docs/blender/samples/README.md)（A 黏土/毛毡、B 纸艺绘本、C 水彩 3D，等 top 选定）。当前线上仍为本文档所述水彩 2D 版（已按反馈移除主题手动按钮，严格自动）；玩法/协议/语音/音乐不受影响。
 
 ## 主题与森林小伙伴
 
