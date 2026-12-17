@@ -10,6 +10,7 @@
 """
 
 import argparse
+import datetime
 import pathlib
 
 from playwright.sync_api import sync_playwright
@@ -25,7 +26,15 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     def join_url(room):
-        return base + "?room=" + room + "&theme=day"
+        return base + "?room=" + room
+
+    def install_day_clock(page):
+        # 固定在北京时间 17:56:30（日落 17:58 前，自动晨光）；截图前推过日落即自动星夜。
+        page.clock.install(time=datetime.datetime(2026, 3, 20, 17, 56, 30, tzinfo=datetime.timezone(datetime.timedelta(hours=8))))
+
+    def cross_sunset_to_night(page):
+        page.clock.run_for(5 * 60 * 1000)
+        page.wait_for_timeout(1000)
 
     def click_board(pg, x, y):
         box = pg.locator("#board").bounding_box()
@@ -48,15 +57,15 @@ def main():
             # ---------- 首页 ----------
             ctx = browser.new_context(viewport=vp, **common)
             pg = ctx.new_page()
-            pg.goto(base + "?theme=day", wait_until="networkidle")
+            install_day_clock(pg)
+            pg.goto(base, wait_until="networkidle")
             pg.evaluate("document.fonts.ready")
             pg.wait_for_timeout(650)
             if mobile:
                 pg.set_viewport_size({"width": 375, "height": pg.evaluate("document.documentElement.scrollHeight")})
                 pg.wait_for_timeout(350)
             pg.screenshot(path=str(out / ("home-day-%s.png" % mode)))
-            pg.locator("#theme-toggle").click()
-            pg.wait_for_timeout(1000)
+            cross_sunset_to_night(pg)
             pg.screenshot(path=str(out / ("home-night-%s.png" % mode)))
             ctx.close()
 
@@ -64,7 +73,8 @@ def main():
             ctx_a = browser.new_context(viewport=vp, **common)
             ctx_b = browser.new_context(viewport={"width": 1280, "height": 900}, timezone_id="Asia/Shanghai")
             a, b = ctx_a.new_page(), ctx_b.new_page()
-            a.goto(base + "?theme=day", wait_until="networkidle")
+            install_day_clock(a)
+            a.goto(base, wait_until="networkidle")
             a.evaluate("document.fonts.ready")
             a.wait_for_timeout(500)
             a.locator("#create-gomoku").click()
@@ -81,8 +91,7 @@ def main():
                 a.set_viewport_size({"width": 375, "height": a.evaluate("document.documentElement.scrollHeight")})
                 a.wait_for_timeout(350)
             a.screenshot(path=str(out / ("gomoku-day-%s.png" % mode)))
-            a.locator("#theme-toggle").click()
-            a.wait_for_timeout(1000)
+            cross_sunset_to_night(a)
             a.screenshot(path=str(out / ("gomoku-night-%s.png" % mode)))
             ctx_a.close()
             ctx_b.close()
@@ -91,7 +100,8 @@ def main():
             ctx_a = browser.new_context(viewport=vp, **common)
             ctx_b = browser.new_context(viewport={"width": 1280, "height": 900}, timezone_id="Asia/Shanghai")
             a, b = ctx_a.new_page(), ctx_b.new_page()
-            a.goto(base + "?theme=day", wait_until="networkidle")
+            install_day_clock(a)
+            a.goto(base, wait_until="networkidle")
             a.evaluate("document.fonts.ready")
             a.wait_for_timeout(500)
             a.locator("#create-llk").click()
@@ -119,8 +129,7 @@ def main():
                 a.set_viewport_size({"width": 375, "height": a.evaluate("document.documentElement.scrollHeight")})
                 a.wait_for_timeout(350)
             a.screenshot(path=str(out / ("llk-day-%s.png" % mode)))
-            a.locator("#theme-toggle").click()
-            a.wait_for_timeout(1000)
+            cross_sunset_to_night(a)
             a.screenshot(path=str(out / ("llk-night-%s.png" % mode)))
             ctx_a.close()
             ctx_b.close()
@@ -129,7 +138,8 @@ def main():
             ctx_a = browser.new_context(viewport=vp, **common)
             ctx_b = browser.new_context(viewport={"width": 1280, "height": 900}, timezone_id="Asia/Shanghai")
             a, b = ctx_a.new_page(), ctx_b.new_page()
-            a.goto(base + "?theme=day", wait_until="networkidle")
+            install_day_clock(a)
+            a.goto(base, wait_until="networkidle")
             a.evaluate("document.fonts.ready")
             a.wait_for_timeout(500)
             a.locator("#create-monopoly").click()
@@ -144,8 +154,7 @@ def main():
                 a.set_viewport_size({"width": 375, "height": a.evaluate("document.documentElement.scrollHeight")})
                 a.wait_for_timeout(350)
             a.screenshot(path=str(out / ("monopoly-day-%s.png" % mode)))
-            a.locator("#theme-toggle").click()
-            a.wait_for_timeout(1000)
+            cross_sunset_to_night(a)
             a.screenshot(path=str(out / ("monopoly-night-%s.png" % mode)))
             ctx_a.close()
             ctx_b.close()

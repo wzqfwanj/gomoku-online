@@ -436,85 +436,6 @@ html:not([data-theme]) .forest-wash {
   box-shadow: none;
 }
 
-/* ============================ 主题按钮 ============================ */
-.theme-toggle {
-  position: fixed;
-  top: calc(22px + env(safe-area-inset-top));
-  right: 26px;
-  z-index: 40;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 9px 19px 9px 15px;
-  border: 0;
-  border-radius: 24px 20px 26px 22px / 20px 26px 22px 24px;
-  background:
-    radial-gradient(120% 140% at 16% 12%, rgba(255, 255, 255, .5), transparent 52%),
-    linear-gradient(125deg, var(--card) 0%, var(--panel-bg-soft, var(--paper-2)) 100%);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 14.5px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  --toggle-rest: 0 16px 24px -18px var(--card-shadow-a), 0 0 22px 4px var(--card-halo), inset 0 1px 0 rgba(255, 255, 255, .4);
-  box-shadow: var(--toggle-rest);
-  transition: background .4s ease, color .4s ease, transform .16s ease, box-shadow .2s ease;
-}
-
-.theme-toggle::before {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border-radius: inherit;
-  border: 1.8px solid var(--moss);
-  opacity: .26;
-  filter: url(#wobbleControl);
-  pointer-events: none;
-}
-
-.theme-toggle > * {
-  position: relative;
-  z-index: 1;
-}
-
-.theme-toggle:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 28px 7px var(--card-halo), 0 18px 26px -18px var(--card-shadow-a), inset 0 1px 0 rgba(255, 255, 255, .4);
-}
-
-.theme-toggle:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--focus), 0 0 0 6px var(--focus-soft), 0 0 26px 9px var(--focus-glow), var(--toggle-rest);
-}
-
-.theme-toggle .icon {
-  display: block;
-  width: 17px;
-  height: 17px;
-}
-
-.theme-toggle .icon-sun {
-  display: none;
-}
-
-html[data-theme="dark"] .theme-toggle .icon-sun {
-  display: block;
-}
-
-html[data-theme="dark"] .theme-toggle .icon-moon {
-  display: none;
-}
-
-html[data-theme="dark"] .theme-toggle {
-  background:
-    radial-gradient(120% 140% at 16% 12%, rgba(255, 255, 255, .08), transparent 52%),
-    linear-gradient(125deg, var(--card) 0%, var(--card-warm) 100%);
-  --toggle-rest: 0 16px 24px -18px var(--card-shadow-a), 0 0 24px 6px var(--card-halo), inset 0 1px 0 rgba(255, 255, 255, .08);
-}
-
 /* ============================ 首页 · 水彩森林手账 ============================ */
 .fh-grid {
   display: grid;
@@ -3264,19 +3185,6 @@ html[data-theme="dark"] .voice-widget {
     padding: 52px 13px calc(100px + env(safe-area-inset-bottom));
   }
 
-  .theme-toggle {
-    top: calc(10px + env(safe-area-inset-top));
-    right: 10px;
-    min-height: 44px;
-    padding: 8px 15px 8px 12px;
-    font-size: 13px;
-    gap: 6px;
-    border-radius: 22px 18px 24px 20px / 18px 24px 20px 22px;
-  }
-
-  .theme-toggle .icon { width: 15px; height: 15px; }
-  .theme-toggle-text { display: inline; }
-
   /* 首页 */
   .fh-grid { gap: 10px; }
   .fh-art-frame { max-width: 218px; transform: rotate(-.3deg); border-radius: 112px 104px 24px 28px / 104px 100px 26px 30px; }
@@ -3473,13 +3381,10 @@ html[data-theme="dark"] .voice-widget {
 
 /* 无 JS 固定日间：压掉旧 CSS 的 prefers-color-scheme 深色分支 */
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme]) .theme-toggle .icon-sun { display: none; }
-  html:not([data-theme]) .theme-toggle .icon-moon { display: block; }
   html:not([data-theme]) body { background: var(--paper); color: var(--ink); }
 }
 
 @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
-  .theme-toggle,
   .music-bar,
   .voice-widget {
     background: var(--card);

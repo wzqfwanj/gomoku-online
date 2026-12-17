@@ -3,6 +3,7 @@
 > 状态：**方向 C 水彩森系 · 柔化版 v2 已全站实施并部署到 https://wkeeli.cn/gomoku/** · 2026-12-17/18  
 > 任务：`games-fairytale-design-1` → `games-fairytale-c-soft-1` → `games-fairytale-impl-2`（来源会话 `session-0dc8c30d-12c8-4b35-94b6-f9066c5b50f7`）  
 > 当前阶段交付：按用户「去掉 C 的硬线条/硬边缘」反馈完成 **C 柔化版 v2** 并落地全站 4 页（日/夜 × 桌面/手机，自托管字体，主题跟随本地时间）；玩法/规则/协议/WebRTC/SSE 未改，Caddy 未改；实现记录、测试、部署验证与回滚见 [FAIRYTALE-IMPLEMENTATION.md](FAIRYTALE-IMPLEMENTATION.md)，实现截图见 `docs/screenshots/forest/`。  
+> 后续变更（2026-12-18）：按用户反馈**已移除线上主题切换按钮与所有手动覆盖入口**，主题严格按本地现实时间自动切换（`theme-init.js` 不再读取 `?theme=`，不写存储）；本设计文档中关于「主题按钮/入夜/回到白天/手动切换」的描述仅保留为当时视觉稿与评审记录，**正式实现以严格自动为准**。Blender 3D 素材重制见 [BLENDER-ASSET-SPEC.md](BLENDER-ASSET-SPEC.md)。  
 > 所有视觉稿在 `docs/design/`，可直接双击打开；另附 [预览画廊](design/index.html)。
 
 ## 0. 给决策者的 30 秒摘要

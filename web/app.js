@@ -42,7 +42,6 @@
     joinForm: $('join-form'),
     joinCode: $('join-code'),
     joinSubmit: $('join-submit'),
-    themeToggle: $('theme-toggle'),
     roomCode: $('room-code'),
     copyBtn: $('copy-btn'),
     status: $('status'),
@@ -165,19 +164,7 @@
   }
 
   /* ============================ 主题 ============================ */
-  /* 默认按本地时间跟随晨光/星夜；手动切换只作临时预览（由 theme-init.js 管理，不写存储）。 */
-
-  function toggleTheme() {
-    if (window.FairytaleTheme && typeof window.FairytaleTheme.toggle === 'function') {
-      window.FairytaleTheme.toggle();
-      return;
-    }
-    // 兜底：主题脚本缺失时仍可手动切换（不会持久化）
-    var next = currentTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    app.palette = null;
-    redrawBoard();
-  }
+  /* 严格按本地现实时间自动跟随晨光/星夜（theme-init.js 负责首屏与跨阈值切换，不提供手动覆盖）。 */
 
   function initTheme() {
     var ft = window.FairytaleTheme;
@@ -2144,7 +2131,6 @@
       var cleaned = ui.joinCode.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 6);
       if (cleaned !== ui.joinCode.value) ui.joinCode.value = cleaned;
     });
-    ui.themeToggle.addEventListener('click', toggleTheme);
     ui.copyBtn.addEventListener('click', copyInvite);
     if (ui.llkCopyBtn) ui.llkCopyBtn.addEventListener('click', copyInvite);
     if (ui.monoCopyBtn) ui.monoCopyBtn.addEventListener('click', copyInvite);

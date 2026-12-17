@@ -15,6 +15,7 @@
 """
 
 import argparse
+import datetime
 import http.client
 import ssl
 import sys
@@ -122,8 +123,10 @@ def run_viewport(browser, base, label, viewport, mobile=False):
     for name, create_sel, mascot in GAMES:
         page = ctx.new_page()
         wire(page)
-        target = base + ("?theme=day" if "?" not in base else "&theme=day")
-        page.goto(target, wait_until="networkidle")
+        # 用 Playwright Clock 固定在北京时间 2026-03-20 17:56:30（日落 17:58 前，自动晨光）；
+        # 页面检查完后把时间推过日落，验证“无需点击/刷新，自动切到星夜”。
+        page.clock.install(time=datetime.datetime(2026, 3, 20, 17, 56, 30, tzinfo=datetime.timezone(datetime.timedelta(hours=8))))
+        page.goto(base, wait_until="networkidle")
         page.evaluate("document.fonts.ready")
         page.wait_for_timeout(450)
         if create_sel:
@@ -132,9 +135,9 @@ def run_viewport(browser, base, label, viewport, mobile=False):
             page.wait_for_selector(sel + ":not([hidden])", timeout=10000)
             page.wait_for_timeout(1100)
         prefix = "%s/%s" % (label, name)
-        check(prefix + " 日间主题（?theme=day）", page.evaluate("document.documentElement.dataset.theme") == "light")
+        check(prefix + " 日间自动主题（17:56 日落前）", page.evaluate("[document.documentElement.dataset.theme, document.documentElement.dataset.themeMode]") == ["light", "auto"])
         check(prefix + " 主角名字可见", mascot in page.locator("body").inner_text(), mascot)
-        check(prefix + " 主题按钮可用", page.locator("#theme-toggle").is_visible() and page.locator("#theme-toggle").is_enabled())
+        check(prefix + " 无主题按钮（严格自动）", page.locator("#theme-toggle,.theme-toggle").count() == 0)
         check(prefix + " 音乐条存在", page.locator("#music-bar").is_visible())
         check(prefix + " 森林风格 CSS 生效", page.evaluate("getComputedStyle(document.body).fontFamily").lower().find("lxgw") >= 0 or page.evaluate("getComputedStyle(document.body).fontFamily").lower().find("wenkai") >= 0)
         fonts = page.evaluate(
@@ -155,19 +158,12 @@ def run_viewport(browser, base, label, viewport, mobile=False):
         elif name == "大富翁":
             check(prefix + " 浣熊掌柜场景请求成功", any("char-raccoon.svg" in u for u in requests))
         elif name == "首页":
-            check(prefix + " 页脚主题说明存在", "跟随本地时间" in page.locator(".fh-footnote").inner_text() and "可手动临时切换" in page.locator(".fh-footnote").inner_text())
+            check(prefix + " 页脚主题说明为严格自动", "跟随本地时间自动切换" in page.locator(".fh-footnote").inner_text() and "可手动" not in page.locator(".fh-footnote").inner_text() and "回到白天" not in page.locator("body").inner_text())
             check(prefix + " 日间狐狸场景显示", page.locator(".fh-art--day").is_visible() and not page.locator(".fh-art--night").is_visible())
-            # 焦点可见性：Tab 到主题按钮
+            # 焦点可见性：Tab 到首页第一个可操作控件
             page.keyboard.press("Tab")
-            focus = page.evaluate("(() => { const e = document.activeElement, s = getComputedStyle(e); return { id: e.id, shadow: s.boxShadow, outline: s.outlineStyle }; })()")
-            check(prefix + " 首 Tab 焦点有可见柔环", focus["id"] == "theme-toggle" and focus["shadow"] != "none", str(focus))
-            home_metrics = page.evaluate(
-                "(() => { const nav = performance.getEntriesByType('navigation')[0] || {};"
-                " const res = performance.getEntriesByType('resource');"
-                " return { count: res.length, transfer: res.reduce((a, r) => a + (r.transferSize || 0), 0),"
-                " dom: Math.round(nav.domContentLoadedEventEnd || 0), load: Math.round(nav.loadEventEnd || 0),"
-                " resources: res.map(r => [r.name.split('/').pop(), Math.round(r.transferSize || 0), Math.round(r.duration || 0)]) }; })()"
-            )
+            focus = page.evaluate("(() => { const e = document.activeElement, s = getComputedStyle(e); return { tag: e.tagName, id: e.id, cls: e.className, text: (e.innerText || '').slice(0, 24), shadow: s.boxShadow, outline: s.outlineStyle }; })()")
+            check(prefix + " 首 Tab 焦点有可见柔环", focus["tag"] in ("BUTTON", "A") and focus["shadow"] not in ("none", "") and focus["outline"] == "none", str(focus))
         # 页面在 375 / 1440 不横向溢出（日间）
         if not create_sel:
             overflow_day = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
@@ -176,10 +172,10 @@ def run_viewport(browser, base, label, viewport, mobile=False):
             overflow_day = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
             check(prefix + " 日间无横向溢出", overflow_day <= 1, "%dpx" % overflow_day)
 
-        # 手动切到星夜
-        page.locator("#theme-toggle").click()
+        # 时间跨过日落阈值：自动从晨光切到星夜（无按钮可点、无需刷新）
+        page.clock.run_for(5 * 60 * 1000)
         page.wait_for_timeout(700)
-        check(prefix + " 切换星夜主题", page.evaluate("[document.documentElement.dataset.theme, document.documentElement.dataset.themeMode]") == ["dark", "manual"])
+        check(prefix + " 跨日落自动切到星夜", page.evaluate("[document.documentElement.dataset.theme, document.documentElement.dataset.themeMode]") == ["dark", "auto"], str(page.evaluate("document.documentElement.dataset.theme")))
         if name == "首页":
             check(prefix + " 夜间狐狸场景显示", page.locator(".fh-art--night").is_visible() and not page.locator(".fh-art--day").is_visible())
         overflow_night = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
@@ -207,6 +203,19 @@ def run_viewport(browser, base, label, viewport, mobile=False):
     check(label + " 无失败请求/4xx", len(bad) == 0, "; ".join(bad[:4]))
     check(label + " 无外部请求", len(external) == 0, "; ".join(external[:4]))
     ctx.close()
+    # 性能基线用独立的不带 Playwright Clock 的干净页面测量（Clock 会接管计时 API）
+    pctx = browser.new_context(viewport=viewport, device_scale_factor=1, is_mobile=mobile, has_touch=mobile, timezone_id="Asia/Shanghai")
+    ppage = pctx.new_page()
+    ppage.goto(base, wait_until="networkidle")
+    ppage.evaluate("document.fonts.ready")
+    ppage.wait_for_timeout(400)
+    home_metrics = ppage.evaluate(
+        "(() => { const nav = performance.getEntriesByType('navigation')[0] || {};"
+        " const res = performance.getEntriesByType('resource');"
+        " return { count: res.length, transfer: res.reduce((a, r) => a + (r.transferSize || 0), 0),"
+        " dom: Math.round(nav.domContentLoadedEventEnd || 0), load: Math.round(nav.loadEventEnd || 0) }; })()"
+    )
+    pctx.close()
     if home_metrics:
         print("  [性能基线] 首页资源 %d 项，传输约 %.0f KB，DOMContentLoaded %d ms，load %d ms"
               % (home_metrics.get("count", 0), home_metrics.get("transfer", 0) / 1024.0,
