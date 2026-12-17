@@ -17,7 +17,6 @@
   };
 
   var PLAYLIST_URL = './playlist.json';
-  var LS_THEME = 'gomoku:theme';
   var LS_TOKEN_PREFIX = 'gomoku:token.';
   var LS_MUSIC = {
     playing: 'gomoku:music:playing',
@@ -161,46 +160,34 @@
     return !!(reducedMotionQuery && reducedMotionQuery.matches);
   }
 
-  function systemPrefersDark() {
-    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  }
-
   function currentTheme() {
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
 
   /* ============================ 主题 ============================ */
+  /* 默认按本地时间跟随晨光/星夜；手动切换只作临时预览（由 theme-init.js 管理，不写存储）。 */
 
-  function applyTheme(theme, persist) {
-    document.documentElement.setAttribute('data-theme', theme);
-    if (persist) storageSet(LS_THEME, theme);
-    if (ui.themeToggle) {
-      var name = theme === 'dark' ? '深色' : '浅色';
-      ui.themeToggle.setAttribute('aria-label', '切换明暗主题（当前' + name + '）');
-      ui.themeToggle.setAttribute('title', '切换明暗主题（当前' + name + '）');
+  function toggleTheme() {
+    if (window.FairytaleTheme && typeof window.FairytaleTheme.toggle === 'function') {
+      window.FairytaleTheme.toggle();
+      return;
     }
+    // 兜底：主题脚本缺失时仍可手动切换（不会持久化）
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
     app.palette = null;
     redrawBoard();
   }
 
-  function toggleTheme() {
-    applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
-  }
-
   function initTheme() {
-    var stored = storageGet(LS_THEME);
-    var theme = stored === 'dark' || stored === 'light' ? stored : (systemPrefersDark() ? 'dark' : 'light');
-    applyTheme(theme, false);
-
-    if (window.matchMedia) {
-      var mq = window.matchMedia('(prefers-color-scheme: dark)');
-      var onChange = function (ev) {
-        var pref = storageGet(LS_THEME);
-        if (pref !== 'dark' && pref !== 'light') applyTheme(ev.matches ? 'dark' : 'light', false);
-      };
-      if (mq.addEventListener) mq.addEventListener('change', onChange);
-      else if (mq.addListener) mq.addListener(onChange);
-    }
+    var ft = window.FairytaleTheme;
+    if (!ft) return;
+    ft.start();
+    ft.onChange(function () {
+      app.palette = null;
+      redrawBoard();
+    });
+    app.palette = null;
   }
 
   function getPalette() {
@@ -626,6 +613,7 @@
     ui.game.hidden = !isGomoku;
     ui.llk.hidden = !isLlk;
     if (ui.monopoly) ui.monopoly.hidden = game !== 'monopoly';
+    document.body.setAttribute('data-view', game);
     if (isGomoku) {
       window.requestAnimationFrame(function () {
         redrawBoard();
@@ -683,6 +671,7 @@
     ui.game.hidden = true;
     ui.llk.hidden = true;
     if (ui.monopoly) ui.monopoly.hidden = true;
+    document.body.setAttribute('data-view', 'home');
     setVoiceVisible(false);
     ui.joinCode.value = '';
     ui.roomCode.textContent = '';
@@ -742,6 +731,7 @@
     ui.game.hidden = !isGomoku;
     ui.llk.hidden = !isLlk;
     if (ui.monopoly) ui.monopoly.hidden = app.game !== 'monopoly';
+    document.body.setAttribute('data-view', app.game);
     // 语音：进入任意游戏房间后显示浮窗容器，并确保 VOICE 已初始化（只 init 一次）
     setVoiceVisible(true);
     ensureVoiceInit();

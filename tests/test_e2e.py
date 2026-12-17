@@ -262,14 +262,44 @@ def main():
         check("刷新后房间还在", page_a.locator("#view-game").is_visible())
         check("刷新后语音默认关闭", page_a.evaluate("window.VOICE && window.VOICE.getState().active") is False)
 
-        print("[8] 明暗主题")
+        print("[8] 主题：自动跟随本地时间 + 手动临时切换")
+        initial_theme = page_a.evaluate("document.documentElement.dataset.theme")
+        check(
+            "主题初始为自动跟随本地时间",
+            initial_theme in ("light", "dark")
+            and page_a.evaluate("document.documentElement.dataset.themeMode") == "auto",
+            str(initial_theme),
+        )
+        if initial_theme == "dark":
+            page_a.screenshot(path=os.path.join(shots, "03-gomoku-dark.png"), full_page=True)
         page_a.locator("#theme-toggle").click()
-        page_a.wait_for_timeout(400)
-        check("切换到深色", page_a.evaluate("document.documentElement.dataset.theme") == "dark")
-        page_a.screenshot(path=os.path.join(shots, "03-gomoku-dark.png"), full_page=True)
+        page_a.wait_for_timeout(450)
+        flipped_theme = page_a.evaluate("document.documentElement.dataset.theme")
+        check(
+            "手动临时切换生效",
+            flipped_theme in ("light", "dark") and flipped_theme != initial_theme,
+            "%s -> %s" % (initial_theme, flipped_theme),
+        )
+        if flipped_theme == "dark":
+            page_a.screenshot(path=os.path.join(shots, "03-gomoku-dark.png"), full_page=True)
         page_a.locator("#theme-toggle").click()
-        page_a.wait_for_timeout(400)
-        check("切回浅色", page_a.evaluate("document.documentElement.dataset.theme") == "light")
+        page_a.wait_for_timeout(450)
+        check(
+            "再次点击切回",
+            page_a.evaluate("document.documentElement.dataset.theme") == initial_theme,
+        )
+        # 手动切换只作临时预览：刷新后应回到自动（夜间/日间由本地时间决定）
+        page_a.locator("#theme-toggle").click()
+        page_a.wait_for_timeout(250)
+        page_a.reload(wait_until="domcontentloaded")
+        wait_status(page_a, "轮到你落子", timeout=10)
+        page_a.wait_for_timeout(500)
+        check(
+            "刷新后回到自动主题",
+            page_a.evaluate("document.documentElement.dataset.theme") == initial_theme
+            and page_a.evaluate("document.documentElement.dataset.themeMode") == "auto",
+            str(page_a.evaluate("document.documentElement.dataset.theme")) + "/" + str(page_a.evaluate("document.documentElement.dataset.themeMode")),
+        )
 
         print("[9] 连连看：建房 / 加入 / 棋盘")
         goto(page_a, base)

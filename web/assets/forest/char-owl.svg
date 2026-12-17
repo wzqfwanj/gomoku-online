@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" role="img" aria-label="猫头鹰博士与小鸟">
+  <!-- 树枝 -->
+  <path d="M8 150C58 138 96 156 132 146S190 134 214 128" fill="none" stroke="#9A7652" stroke-width="6" stroke-linecap="round"/>
+  <path d="M166 142C176 132 188 130 200 132" fill="none" stroke="#9A7652" stroke-width="3.4" stroke-linecap="round"/>
+  <g fill="#8FAE8B">
+    <ellipse cx="30" cy="140" rx="18" ry="7" transform="rotate(-34 30 140)"/>
+    <ellipse cx="52" cy="150" rx="16" ry="6.5" transform="rotate(26 52 150)"/>
+    <ellipse cx="194" cy="124" rx="16" ry="6.5" transform="rotate(-36 194 124)"/>
+    <ellipse cx="207" cy="136" rx="13" ry="5.5" transform="rotate(28 207 136)"/>
+  </g>
+  <g fill="#A9C29E">
+    <ellipse cx="44" cy="140" rx="15" ry="6" transform="rotate(22 44 140)"/>
+    <ellipse cx="182" cy="132" rx="14" ry="6" transform="rotate(28 182 132)"/>
+  </g>
+  <!-- 小花 -->
+  <g transform="translate(20 132)">
+    <circle cx="0" cy="-5" r="4.5" fill="#F5E5E1"/><circle cx="5" cy="0" r="4.5" fill="#F5E5E1"/><circle cx="0" cy="5" r="4.5" fill="#F5E5E1"/><circle cx="-5" cy="0" r="4.5" fill="#F5E5E1"/>
+    <circle cx="0" cy="0" r="3.4" fill="#E7B45F"/>
+  </g>
+  <!-- 猫头鹰：身体与翅膀 -->
+  <ellipse cx="108" cy="98" rx="55" ry="49" fill="#8FAE8B"/>
+  <ellipse cx="108" cy="112" rx="34" ry="30" fill="#F8EFDD"/>
+  <path d="M57 86C43 100 46 124 70 134 64 118 64 100 70 88Z" fill="#6E9275"/>
+  <path d="M159 86C173 100 170 124 146 134 152 118 152 100 146 88Z" fill="#6E9275"/>
+  <!-- 脚 -->
+  <ellipse cx="90" cy="146" rx="10" ry="5.5" fill="#E7B45F"/>
+  <ellipse cx="126" cy="146" rx="10" ry="5.5" fill="#E7B45F"/>
+  <!-- 书 -->
+  <g>
+    <path d="M72 108C86 103 98 107 108 115 118 107 130 103 144 108L144 139C130 134 118 138 108 146 98 138 86 134 72 139Z" fill="#D08A92"/>
+    <path d="M76 107C88 103 100 107 108 114L108 139C100 132 88 128 76 132Z" fill="#FFF8E9" stroke="#B99A78" stroke-width="1.4"/>
+    <path d="M140 107C128 103 116 107 108 114L108 139C116 132 128 128 140 132Z" fill="#FFF8E9" stroke="#B99A78" stroke-width="1.4"/>
+    <path d="M108 114V139" stroke="#D9C6A6" stroke-width="2"/>
+    <path d="M84 115C90 114 96 116 101 120M84 122C90 121 96 123 101 127M132 115C126 114 120 116 115 120M132 122C126 121 120 123 115 127" fill="none" stroke="#B29B7D" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- 小爪子 -->
+    <ellipse cx="74" cy="132" rx="9" ry="6" fill="#6E9275"/>
+    <ellipse cx="142" cy="132" rx="9" ry="6" fill="#6E9275"/>
+  </g>
+  <!-- 猫头鹰：头、耳羽、眼镜 -->
+  <path d="M72 46C66 32 68 24 76 20 82 28 86 36 88 44Z" fill="#6E9275"/>
+  <path d="M144 46C150 32 148 24 140 20 134 28 130 36 128 44Z" fill="#6E9275"/>
+  <ellipse cx="108" cy="72" rx="49" ry="41" fill="#97B592"/>
+  <circle cx="88" cy="72" r="22" fill="#FBF1DD"/>
+  <circle cx="128" cy="72" r="22" fill="#FBF1DD"/>
+  <circle cx="88" cy="72" r="7.5" fill="#4A372B"/>
+  <circle cx="128" cy="72" r="7.5" fill="#4A372B"/>
+  <circle cx="90.5" cy="69.5" r="2.4" fill="#FFF9EE"/>
+  <circle cx="130.5" cy="69.5" r="2.4" fill="#FFF9EE"/>
+  <g fill="none" stroke="#C99A4A" stroke-width="3.4">
+    <circle cx="88" cy="72" r="25"/>
+    <circle cx="128" cy="72" r="25"/>
+    <path d="M112 70Q108 66 104 70"/>
+  </g>
+  <path d="M108 82C114 82 114 90 108 93 102 90 102 82 108 82Z" fill="#E7B45F"/>
+  <path d="M102 40C104 33 110 30 116 32 111 34 107 38 105 43Z" fill="#6E9275"/>
+  <!-- 小鸟搭档 -->
+  <g>
+    <ellipse cx="178" cy="118" rx="15" ry="13" fill="#E7A0A0"/>
+    <ellipse cx="181" cy="121" rx="9" ry="8" fill="#FFF4E1"/>
+    <circle cx="170" cy="106" r="10" fill="#E7A0A0"/>
+    <ellipse cx="183" cy="116" rx="9" ry="6" fill="#E7B45F" transform="rotate(24 183 116)"/>
+    <circle cx="167" cy="104" r="2" fill="#4A372B"/>
+    <path d="M160 107l-7 2 6 4Z" fill="#E7B45F"/>
+    <path d="M172 131v9M182 131v9" stroke="#B28B5A" stroke-width="2" stroke-linecap="round"/>
+    <path d="M154 88c4-5 9-6 12-2M186 86c5-3 9-1 11 4" fill="none" stroke="#B28B5A" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="150" cy="82" r="2.4" fill="#E7B45F"/><circle cx="196" cy="80" r="2" fill="#E7B45F"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="小鸟啾啾">
+  <path d="M36 5C51 4 67 17 67 36 67 55 53 67 35 67 17 67 5 54 5 36 5 19 19 6 36 5Z" fill="#FBF1DE" opacity=".94"/>
+  <!-- 小鸟 -->
+  <ellipse cx="36" cy="42" rx="15" ry="14" fill="#E7A0A0"/>
+  <ellipse cx="40" cy="46" rx="9" ry="8" fill="#FFF4E1"/>
+  <circle cx="29" cy="30" r="11" fill="#E7A0A0"/>
+  <path d="M33 34C42 31 48 35 49 42 43 44 37 41 33 34Z" fill="#E7B45F"/>
+  <circle cx="26" cy="29" r="2.3" fill="#4A372B"/>
+  <path d="M19 31l-6 2.4 6 3.4Z" fill="#E7B45F"/>
+  <path d="M34 55v6M41 55v6M31 62h6M38 62h6" fill="none" stroke="#B07C4D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M45 20c4-3 7-2 9 1" fill="none" stroke="#D9A24B" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="57" cy="25" r="2.6" fill="#D9A24B"/><circle cx="15" cy="19" r="2" fill="#C9828B"/>
+  <path d="M12 37c-1.6 2-1.8 4.6 0 6.6M60 48c1.4-1.8 1.4-4 0-5.8" fill="none" stroke="#A9C29E" stroke-width="2" stroke-linecap="round"/>
+</svg>

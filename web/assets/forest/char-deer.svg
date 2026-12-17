@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="小鹿点点">
+  <path d="M36 5C51 4 67 17 67 36 67 55 53 67 35 67 17 67 5 54 5 36 5 19 19 6 36 5Z" fill="#FBF1DE" opacity=".94"/>
+  <!-- 鹿角 -->
+  <path d="M25 22C20 15 19 10 20 5M20 12C16 12 13 14 12 17M47 22C52 15 53 10 52 5M52 12C56 12 59 14 60 17" fill="none" stroke="#B58F6A" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- 耳朵 -->
+  <ellipse cx="14" cy="34" rx="9" ry="5" transform="rotate(-24 14 34)" fill="#D8A66C"/>
+  <ellipse cx="58" cy="34" rx="9" ry="5" transform="rotate(24 58 34)" fill="#D8A66C"/>
+  <ellipse cx="14" cy="34" rx="5" ry="2.4" transform="rotate(-24 14 34)" fill="#F3C7AC"/>
+  <ellipse cx="58" cy="34" rx="5" ry="2.4" transform="rotate(24 58 34)" fill="#F3C7AC"/>
+  <!-- 头 -->
+  <ellipse cx="36" cy="42" rx="21" ry="22" fill="#D8A66C"/>
+  <ellipse cx="36" cy="37" rx="11" ry="8" fill="#F2D5AE" opacity=".8"/>
+  <circle cx="27" cy="45" r="2.4" fill="#4A372B"/><circle cx="45" cy="45" r="2.4" fill="#4A372B"/>
+  <circle cx="27.8" cy="44.2" r=".9" fill="#FFF9EE"/><circle cx="45.8" cy="44.2" r=".9" fill="#FFF9EE"/>
+  <ellipse cx="36" cy="58" rx="11" ry="9" fill="#F8E7CF"/>
+  <ellipse cx="36" cy="55" rx="4.4" ry="3.2" fill="#5A4234"/>
+  <path d="M36 58q-3 4-7 2M36 58q3 4 7 2" fill="none" stroke="#5A4234" stroke-width="1.8" stroke-linecap="round"/>
+  <ellipse cx="20" cy="54" rx="4.5" ry="3" fill="#E7A6A0" opacity=".65"/>
+  <ellipse cx="52" cy="54" rx="4.5" ry="3" fill="#E7A6A0" opacity=".65"/>
+  <!-- 头顶小芽与光点 -->
+  <path d="M36 25c0-5 4-8 8-8-1 5-4 7-8 8Z" fill="#7D9E7F"/>
+  <circle cx="20" cy="60" r="2" fill="#D9A24B"/><circle cx="55" cy="26" r="2.2" fill="#D9A24B"/>
+  <path d="M55 44l1.6 3.6 3.6 1.6-3.6 1.6-1.6 3.6-1.6-3.6-3.6-1.6 3.6-1.6Z" fill="#E7B45F" opacity=".9"/>
+</svg>

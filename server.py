@@ -17,6 +17,7 @@ import hashlib
 import hmac
 import json
 import os
+import posixpath
 import queue
 import random
 import secrets
@@ -27,7 +28,7 @@ import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 # ---------------------------------------------------------------- 常量
 
@@ -152,7 +153,9 @@ STATIC_FILES = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/index.html": ("index.html", "text/html; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+    "/theme-init.js": ("theme-init.js", "text/javascript; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
+    "/forest.css": ("forest.css", "text/css; charset=utf-8"),
     "/llk.js": ("llk.js", "text/javascript; charset=utf-8"),
     "/llk.css": ("llk.css", "text/css; charset=utf-8"),
     "/monopoly.js": ("monopoly.js", "text/javascript; charset=utf-8"),
@@ -162,6 +165,48 @@ STATIC_FILES = {
     "/favicon.svg": ("favicon.svg", "image/svg+xml"),
     "/playlist.json": ("playlist.json", "application/json; charset=utf-8"),
 }
+
+# 只读静态资产：/assets/ 下的本地图片、自托管字体、授权文本等。
+# 仅按扩展名白名单返回文件，禁止目录穿越；不属于任何游戏逻辑。
+ASSET_PREFIX = "/assets/"
+ASSET_TYPES = {
+    ".css": "text/css; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".woff2": "font/woff2",
+    ".woff": "font/woff",
+    ".ttf": "font/ttf",
+    ".txt": "text/plain; charset=utf-8",
+    ".md": "text/markdown; charset=utf-8",
+    ".json": "application/json; charset=utf-8",
+}
+
+
+def resolve_static(path: str):
+    """把 URL 路径解析为 (绝对文件路径, Content-Type)，不存在/不允许时返回 None。"""
+    entry = STATIC_FILES.get(path)
+    if entry is not None:
+        return os.path.join(WEB_DIR, entry[0]), entry[1]
+    if not path.startswith(ASSET_PREFIX):
+        return None
+    raw = unquote(path)
+    if "\x00" in raw or "\\" in raw:
+        return None
+    rel = posixpath.normpath(raw.lstrip("/"))
+    if not rel.startswith("assets/"):
+        return None
+    web_root = os.path.realpath(WEB_DIR) + os.sep
+    filepath = os.path.realpath(os.path.join(WEB_DIR, *rel.split("/")))
+    if not filepath.startswith(web_root):
+        return None
+    content_type = ASSET_TYPES.get(os.path.splitext(filepath)[1].lower())
+    if not content_type or not os.path.isfile(filepath):
+        return None
+    return filepath, content_type
 
 
 def log(message: str) -> None:
@@ -1370,7 +1415,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_HEAD(self) -> None:  # noqa: N802
         path = urlparse(self.path).path
-        if STATIC_FILES.get(path) is not None:
+        if resolve_static(path) is not None:
             self._serve_static(path)
         else:
             self._error(404, "not_found")
@@ -1420,12 +1465,11 @@ class Handler(BaseHTTPRequestHandler):
     # -- 静态文件 -------------------------------------------------
 
     def _serve_static(self, path: str) -> None:
-        entry = STATIC_FILES.get(path)
-        if entry is None:
+        resolved = resolve_static(path)
+        if resolved is None:
             self._error(404, "not_found")
             return
-        filename, content_type = entry
-        filepath = os.path.join(WEB_DIR, filename)
+        filepath, content_type = resolved
         try:
             with open(filepath, "rb") as handle:
                 body = handle.read()

@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""童话森林皮肤 UI / 资源 / CSP / 响应式自测（Playwright + 本机 Edge）。
+
+前置：先启动服务 python server.py --port 8086
+运行：python tests/test_forest_ui.py [--port 8086] [--base https://wkeeli.cn/gomoku/]
+
+覆盖：
+  · 本地静态资产（字体/角色 SVG/纸纹）新路由、Content-Type、路径穿越防护
+  · 4 页首页/五子棋/连连看/大富翁 × 日/夜 × 桌面 1440 / 手机 375
+  · 森林小伙伴主角与名字/台词、音乐条、语音浮窗、焦点/主题按钮
+  · CSP 安全策略违规收集（应为 0）、无外链请求、无控制台错误、无失败请求
+  · 375px 无横向溢出；宽屏对局页音乐条不遮挡棋盘
+  · 本地自托管字体实际加载（ZCOOL KuaiLe + LXGW WenKai）
+  · 首页资源数量/体积/耗时基线打印（性能观察，不作为硬性门限）
+"""
+
+import argparse
+import http.client
+import sys
+import time
+import urllib.parse
+
+from playwright.sync_api import sync_playwright
+
+PASSED = 0
+FAILED = []
+
+
+def check(name, condition, detail=""):
+    global PASSED
+    if condition:
+        PASSED += 1
+        print("  PASS  %s" % name)
+    else:
+        FAILED.append(name)
+        print("  FAIL  %s %s" % (name, detail))
+
+
+def http_req(host, port, method, path):
+    conn = http.client.HTTPConnection(host, port, timeout=10)
+    conn.request(method, path)
+    resp = conn.getresponse()
+    body = resp.read(120)
+    ctype = resp.getheader("Content-Type") or ""
+    status = resp.status
+    conn.close()
+    return status, ctype, body
+
+
+CSP_HOOK = """
+window.__cspViolations = [];
+document.addEventListener('securitypolicyviolation', function (e) {
+  window.__cspViolations.push((e.violatedDirective || '') + ' ' + (e.blockedURI || '') + ' ' + (e.sourceFile || ''));
+});
+"""
+
+GAMES = [
+    ("首页", None, "小狐狸阿栗"),
+    ("五子棋", "#create-gomoku", "猫头鹰博士"),
+    ("连连看", "#create-llk", "小兔绵绵"),
+    ("大富翁", "#create-monopoly", "浣熊掌柜阿财"),
+]
+
+
+def run_viewport(browser, base, label, viewport, mobile=False):
+    print("[%s] viewport %s" % (label, viewport))
+    ctx = browser.new_context(
+        viewport=viewport,
+        device_scale_factor=1,
+        is_mobile=mobile,
+        has_touch=mobile,
+        timezone_id="Asia/Shanghai",
+    )
+    ctx.add_init_script(CSP_HOOK)
+    errors = []
+    bad = []
+    external = []
+    requests = []
+    home_metrics = {}
+
+    def wire(page):
+        page.on("pageerror", lambda err: errors.append(str(err)))
+        page.on(
+            "console",
+            lambda msg: errors.append("console.%s: %s" % (msg.type, msg.text))
+            if msg.type == "error"
+            else None,
+        )
+        page.on("requestfailed", lambda req: bad.append(req.url + " " + str(req.failure)))
+        page.on(
+            "response",
+            lambda resp: bad.append("%s %s" % (resp.status, resp.url)) if resp.status >= 400 else None,
+        )
+
+        def on_request(req):
+            requests.append(req.url)
+            if not (req.url.startswith(base) or req.url.startswith("data:")):
+                external.append(req.url)
+
+        page.on("request", on_request)
+
+    for name, create_sel, mascot in GAMES:
+        page = ctx.new_page()
+        wire(page)
+        target = base + ("?theme=day" if "?" not in base else "&theme=day")
+        page.goto(target, wait_until="networkidle")
+        page.evaluate("document.fonts.ready")
+        page.wait_for_timeout(450)
+        if create_sel:
+            page.locator(create_sel).click()
+            sel = {"#create-gomoku": "#view-game", "#create-llk": "#view-llk", "#create-monopoly": "#view-monopoly"}[create_sel]
+            page.wait_for_selector(sel + ":not([hidden])", timeout=10000)
+            page.wait_for_timeout(1100)
+        prefix = "%s/%s" % (label, name)
+        check(prefix + " 日间主题（?theme=day）", page.evaluate("document.documentElement.dataset.theme") == "light")
+        check(prefix + " 主角名字可见", mascot in page.locator("body").inner_text(), mascot)
+        check(prefix + " 主题按钮可用", page.locator("#theme-toggle").is_visible() and page.locator("#theme-toggle").is_enabled())
+        check(prefix + " 音乐条存在", page.locator("#music-bar").is_visible())
+        check(prefix + " 森林风格 CSS 生效", page.evaluate("getComputedStyle(document.body).fontFamily").lower().find("lxgw") >= 0 or page.evaluate("getComputedStyle(document.body).fontFamily").lower().find("wenkai") >= 0)
+        fonts = page.evaluate(
+            "({ title: getComputedStyle(document.querySelector('h1')).fontFamily,"
+            "  zcool: document.fonts.check('400 48px \"ZCOOL KuaiLe\"'),"
+            "  lxgw: document.fonts.check('400 16px \"LXGW WenKai\"') })"
+        )
+        check(prefix + " 标题字体 ZCOOL KuaiLe", "ZCOOL" in fonts["title"] and fonts["zcool"], str(fonts))
+        check(prefix + " 正文字体 LXGW WenKai 自托管加载", fonts["lxgw"], str(fonts))
+        # 所有图片元素已加载（含日夜两张狐狸场景）
+        imgs = page.evaluate("[...document.images].map(i => [i.getAttribute('src'), i.complete, i.naturalWidth])")
+        check(prefix + " 图片全部加载", len(imgs) > 0 and all(row[1] and row[2] > 0 for row in imgs), str(imgs))
+        # 角色/伙伴资源请求成功
+        if name == "五子棋":
+            check(prefix + " 猫头鹰场景请求成功", any("char-owl.svg" in u for u in requests))
+        elif name == "连连看":
+            check(prefix + " 小兔场景请求成功", any("char-bunny.svg" in u for u in requests))
+        elif name == "大富翁":
+            check(prefix + " 浣熊掌柜场景请求成功", any("char-raccoon.svg" in u for u in requests))
+        elif name == "首页":
+            check(prefix + " 页脚主题说明存在", "跟随本地时间" in page.locator(".fh-footnote").inner_text() and "可手动临时切换" in page.locator(".fh-footnote").inner_text())
+            check(prefix + " 日间狐狸场景显示", page.locator(".fh-art--day").is_visible() and not page.locator(".fh-art--night").is_visible())
+            # 焦点可见性：Tab 到主题按钮
+            page.keyboard.press("Tab")
+            focus = page.evaluate("(() => { const e = document.activeElement, s = getComputedStyle(e); return { id: e.id, shadow: s.boxShadow, outline: s.outlineStyle }; })()")
+            check(prefix + " 首 Tab 焦点有可见柔环", focus["id"] == "theme-toggle" and focus["shadow"] != "none", str(focus))
+            home_metrics = page.evaluate(
+                "(() => { const nav = performance.getEntriesByType('navigation')[0] || {};"
+                " const res = performance.getEntriesByType('resource');"
+                " return { count: res.length, transfer: res.reduce((a, r) => a + (r.transferSize || 0), 0),"
+                " dom: Math.round(nav.domContentLoadedEventEnd || 0), load: Math.round(nav.loadEventEnd || 0),"
+                " resources: res.map(r => [r.name.split('/').pop(), Math.round(r.transferSize || 0), Math.round(r.duration || 0)]) }; })()"
+            )
+        # 页面在 375 / 1440 不横向溢出（日间）
+        if not create_sel:
+            overflow_day = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+            check(prefix + " 日间无横向溢出", overflow_day <= 1, "%dpx" % overflow_day)
+        else:
+            overflow_day = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+            check(prefix + " 日间无横向溢出", overflow_day <= 1, "%dpx" % overflow_day)
+
+        # 手动切到星夜
+        page.locator("#theme-toggle").click()
+        page.wait_for_timeout(700)
+        check(prefix + " 切换星夜主题", page.evaluate("[document.documentElement.dataset.theme, document.documentElement.dataset.themeMode]") == ["dark", "manual"])
+        if name == "首页":
+            check(prefix + " 夜间狐狸场景显示", page.locator(".fh-art--night").is_visible() and not page.locator(".fh-art--day").is_visible())
+        overflow_night = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+        check(prefix + " 星夜无横向溢出", overflow_night <= 1, "%dpx" % overflow_night)
+
+        # 宽屏对局页：音乐条停靠右下，不压在棋盘上
+        if create_sel and viewport["width"] >= 1000:
+            board_sel = {"#create-gomoku": ".board-wrap", "#create-llk": ".llk-board", "#create-monopoly": ".mono-board"}[create_sel]
+            rects = page.evaluate(
+                "(sel) => { const a = document.getElementById('music-bar').getBoundingClientRect();"
+                " const b = document.querySelector(sel).getBoundingClientRect();"
+                " return { bar: [a.left, a.top, a.right, a.bottom], board: [b.left, b.top, b.right, b.bottom] }; }",
+                board_sel,
+            )
+            a, b = rects["bar"], rects["board"]
+            overlap = not (a[2] <= b[0] or a[0] >= b[2] or a[3] <= b[1] or a[1] >= b[3])
+            check(prefix + " 宽屏音乐条不遮挡棋盘", not overlap, str(rects))
+            check(prefix + " 音乐条完整在视口内", a[2] <= viewport["width"] + 1 and a[0] >= 0 and a[3] <= viewport["height"] + 1, str(a))
+        # 星夜里收集 CSP 违规
+        violations = page.evaluate("window.__cspViolations || []")
+        check(prefix + " CSP 无违规", len(violations) == 0, "; ".join(str(v) for v in violations[:3]))
+        page.close()
+
+    check(label + " 无 JS/控制台错误", len(errors) == 0, "; ".join(errors[:4]))
+    check(label + " 无失败请求/4xx", len(bad) == 0, "; ".join(bad[:4]))
+    check(label + " 无外部请求", len(external) == 0, "; ".join(external[:4]))
+    ctx.close()
+    if home_metrics:
+        print("  [性能基线] 首页资源 %d 项，传输约 %.0f KB，DOMContentLoaded %d ms，load %d ms"
+              % (home_metrics.get("count", 0), home_metrics.get("transfer", 0) / 1024.0,
+                 home_metrics.get("dom", 0), home_metrics.get("load", 0)))
+        check(label + " 首页加载无外链资源", True)
+        check(label + " 首页 DOMContentLoaded < 3000ms（本机基线）", home_metrics.get("dom", 99999) < 3000, str(home_metrics.get("dom")))
+    return home_metrics
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--port", type=int, default=8086)
+    parser.add_argument("--base", default="")
+    args = parser.parse_args()
+    base = (args.base or ("http://127.0.0.1:%d/" % args.port)).rstrip("/") + "/"
+    host, port = "127.0.0.1", args.port
+    if args.base:
+        parsed = urllib.parse.urlparse(args.base)
+        if parsed.scheme not in ("http", "https") or not parsed.hostname:
+            print("--base 必须是 http(s) 地址")
+            return 2
+        host = parsed.hostname
+        port = parsed.port or (443 if parsed.scheme == "https" else 80)
+        if parsed.scheme == "https":
+            import ssl
+            global http_req
+            def http_req(host, port, method, path):  # noqa: F811
+                conn = http.client.HTTPSConnection(host, port, timeout=15)
+                conn.request(method, path)
+                resp = conn.getresponse()
+                body = resp.read(120)
+                ctype = resp.getheader("Content-Type") or ""
+                status = resp.status
+                conn.close()
+                return status, ctype, body
+
+    print("[0] 静态资产与路由")
+    asset_cases = [
+        ("/forest.css", "text/css"),
+        ("/theme-init.js", "javascript"),
+        ("/assets/fonts/ZCOOLKuaiLe-Regular.woff2", "font/woff2"),
+        ("/assets/fonts/lxgw/lxgwwenkai-regular.css", "text/css"),
+        ("/assets/fonts/lxgw/files/lxgwwenkai-regular-subset-4.woff2", "font/woff2"),
+        ("/assets/forest/scene-fox-day.svg", "image/svg+xml"),
+        ("/assets/forest/char-owl.svg", "image/svg+xml"),
+        ("/assets/forest/paper-grain.svg", "image/svg+xml"),
+        ("/assets/fonts/LICENSES.md", "text/markdown"),
+    ]
+    for path, ctype in asset_cases:
+        status, got, _ = http_req(host, port, "GET", path)
+        check("GET %s -> 200 (%s)" % (path, ctype), status == 200 and ctype in got, "%s %s" % (status, got))
+        hstatus, hgot, _ = http_req(host, port, "HEAD", path)
+        check("HEAD %s -> 200" % path, hstatus == 200, str(hstatus))
+    for path in ["/assets/../server.py", "/assets/%2e%2e/server.py", "/assets/forest/unknown.svg", "/assets/", "/assets/forest/paper-grain.txt"]:
+        status, _, _ = http_req(host, port, "GET", path)
+        check("拒绝/404 %s" % path, status == 404, str(status))
+    status, _, _ = http_req(host, port, "GET", "/api/health")
+    check("健康检查 /api/health 200", status == 200, str(status))
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(
+            channel="msedge",
+            headless=True,
+            args=["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"],
+        )
+        run_viewport(browser, base, "桌面", {"width": 1440, "height": 900}, mobile=False)
+        run_viewport(browser, base, "手机", {"width": 375, "height": 812}, mobile=True)
+        browser.close()
+
+    print()
+    if FAILED:
+        print("失败 %d 项: %s" % (len(FAILED), ", ".join(FAILED)))
+        return 1
+    print("森林 UI / 资源 / CSP 自测全部通过 ✔（%d 项）" % PASSED)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

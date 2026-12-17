@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="wash" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.016" numOctaves="2" seed="17" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="120" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="18"/>
+    </filter>
+  </defs>
+  <g filter="url(#wash)">
+    <ellipse cx="50" cy="10" rx="370" ry="270" fill="#3E6A6C" fill-opacity=".5"/>
+    <ellipse cx="380" cy="190" rx="230" ry="170" fill="#6F5278" fill-opacity=".3"/>
+    <ellipse cx="1280" cy="140" rx="300" ry="230" fill="#6F5278" fill-opacity=".38"/>
+    <ellipse cx="1380" cy="350" rx="220" ry="190" fill="#8C6B3C" fill-opacity=".3"/>
+    <ellipse cx="70" cy="860" rx="390" ry="250" fill="#8C6B3C" fill-opacity=".34"/>
+    <ellipse cx="400" cy="860" rx="230" ry="160" fill="#3E6A6C" fill-opacity=".28"/>
+    <ellipse cx="1310" cy="860" rx="340" ry="230" fill="#2F5C5F" fill-opacity=".46"/>
+    <ellipse cx="1080" cy="760" rx="200" ry="150" fill="#4F6B6C" fill-opacity=".28"/>
+  </g>
+</svg>

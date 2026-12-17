@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 600">
+<style>
+svg{
+  --art-glow:rgba(239,194,122,.12);
+  --art-vignette:rgba(18,30,30,.4);
+  --art-sky-1:#172A3F;
+  --art-sky-2:#253C4A;
+  --art-sky-3:#1A2E2D;
+  --art-sun:#F4DA92;
+  --art-sun-halo:#F4DA92;
+  --art-cloud:rgba(208,224,232,.16);
+  --art-hill-far:#27424D;
+  --art-hill-mid:#223B3A;
+  --art-hill-front:#172E2C;
+  --art-tree:#1F3D3A;
+  --art-tree-2:#2A4B43;
+  --art-tree-3:#355B50;
+  --art-trunk:#4A3A32;
+  --art-fox:#D98B55;
+  --art-fox-dark:#A85F36;
+  --art-cream:#F1E4CE;
+  --art-ear-inner:#C9947A;
+  --art-mush-cap:#D96F6F;
+  --art-mush-cap-2:#B95B6B;
+  --art-mush-spot:#FFF0C4;
+  --art-mush-stem:#D9CDB8;
+  --art-mush-stem-shade:#A89B85;
+  --art-leaf:#3F6653;
+  --art-leaf-2:#4F7861;
+  --art-grass:#4A735B;
+  --art-blossom:#D98F9B;
+  --art-blossom-2:#EFC27A;
+  --art-vine:#4F7861;
+  --art-book:#B0596A;
+  --art-page:#F4E9D2;
+  --art-ink:#3A332C;
+  --art-stone:#4B5C59;
+  --art-butterfly-1:#D98F7A;
+  --art-butterfly-2:#D9B36E;
+  --art-berry:#D98F9B;
+}
+.art-cloud{fill:var(--art-cloud)}
+.art-hill-far{fill:var(--art-hill-far)}.art-hill-mid{fill:var(--art-hill-mid)}.art-hill-front{fill:var(--art-hill-front)}
+.art-tree{fill:var(--art-tree)}.art-tree-2{fill:var(--art-tree-2)}.art-tree-3{fill:var(--art-tree-3)}.art-trunk{fill:var(--art-trunk)}
+.art-fox-body{fill:var(--art-fox)}.art-fox-dark{fill:var(--art-fox-dark)}.art-cream{fill:var(--art-cream)}.art-ear-inner{fill:var(--art-ear-inner)}
+.art-eye{fill:#2E211B}.art-blush{fill:#E99B93;opacity:.5}.art-book-cover{fill:var(--art-book)}.art-page{fill:var(--art-page)}
+.art-page-line{stroke:var(--art-ink);opacity:.42;fill:none}.art-spine{stroke:#D9C6A6;fill:none}
+.art-mush-cap{fill:var(--art-mush-cap)}.art-mush-cap-2{fill:var(--art-mush-cap-2)}.art-mush-spot{fill:var(--art-mush-spot)}.art-mush-stem{fill:var(--art-mush-stem)}.art-mush-stem-shade{fill:var(--art-mush-stem-shade)}
+.art-leaf{fill:var(--art-leaf)}.art-leaf-2{fill:var(--art-leaf-2)}.art-grass{stroke:var(--art-grass);fill:none;stroke-width:4;stroke-linecap:round}
+.art-vine{stroke:var(--art-vine);fill:none;stroke-linecap:round}.art-blossom{fill:var(--art-blossom)}.art-blossom-2{fill:var(--art-blossom-2)}
+.art-stone{fill:var(--art-stone)}.art-berry{fill:var(--art-berry)}.art-sun{fill:var(--art-sun)}.art-sun-halo{fill:var(--art-sun-halo)}
+.art-sun-rays{stroke:var(--art-sun);fill:none;stroke-width:4.5;stroke-linecap:round;transform-box:view-box;transform-origin:392px 118px;animation:spinSlow 160s linear infinite}
+.art-moon{fill:var(--art-sun)}.art-star{fill:#FFF2CE}
+
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+
+.art-sun,.art-sun-rays,.art-sun-halo{opacity:0}.art-moon{opacity:1}.art-stars{opacity:.9;animation:starPulse 5.5s ease-in-out infinite alternate}
+.art-fireflies{opacity:1}
+.art-fireflies circle{fill:#FFEFA8;filter:drop-shadow(0 0 5px rgba(255,225,140,.85));animation:fireFloat 6s ease-in-out infinite alternate}
+@keyframes starPulse{from{opacity:.55}to{opacity:1}}
+@keyframes fireFloat{from{transform:translate(0,6px);opacity:.55}to{transform:translate(10px,-14px);opacity:1}}
+
+</style>
+<defs>
+<g id="mushroom">
+      <path fill="var(--art-mush-stem)" d="M44 72C40 90 36 112 40 130L80 130C84 110 80 92 74 72Z"/>
+      <path fill="var(--art-mush-stem-shade)" d="M60 76C60 96 60 112 62 130L80 130C84 110 80 92 74 72Z" opacity=".35"/>
+      <path fill="var(--art-mush-cap)" d="M0 84C4 38 36 8 62 6 92 8 124 40 128 84 92 100 36 100 0 84Z"/>
+      <path fill="var(--art-mush-cap-2)" d="M62 6C92 8 124 40 128 84 110 92 92 96 74 97 86 68 82 32 62 6Z" opacity=".45"/>
+      <ellipse fill="var(--art-mush-spot)" cx="34" cy="48" rx="10" ry="8" transform="rotate(-18 34 48)"/>
+      <ellipse fill="var(--art-mush-spot)" cx="72" cy="28" rx="8" ry="6.5" transform="rotate(-8 72 28)"/>
+      <ellipse fill="var(--art-mush-spot)" cx="94" cy="56" rx="10" ry="8" transform="rotate(12 94 56)"/>
+      <circle fill="var(--art-mush-spot)" cx="52" cy="68" r="5"/>
+      <circle fill="var(--art-mush-spot)" cx="18" cy="70" r="4"/>
+    </g>
+    <g id="daisy">
+      <path d="M0 0C-1 12-2 22-4 32" fill="none" stroke="var(--art-grass)" stroke-width="3" stroke-linecap="round"/>
+      <path fill="var(--art-leaf-2)" d="M-2 18C-14 12-20 4-20 4-10 4-4 10-2 18ZM-2 24C6 18 14 16 14 16 10 22 4 25-2 24Z"/>
+      <g transform="translate(0 -2)">
+        <ellipse fill="var(--art-page)" cx="0" cy="-9" rx="5" ry="8"/>
+        <ellipse fill="var(--art-page)" cx="8.5" cy="-2.8" rx="5" ry="8" transform="rotate(72 8.5 -2.8)"/>
+        <ellipse fill="var(--art-page)" cx="5.3" cy="7.3" rx="5" ry="8" transform="rotate(144 5.3 7.3)"/>
+        <ellipse fill="var(--art-page)" cx="-5.3" cy="7.3" rx="5" ry="8" transform="rotate(216 -5.3 7.3)"/>
+        <ellipse fill="var(--art-page)" cx="-8.5" cy="-2.8" rx="5" ry="8" transform="rotate(288 -8.5 -2.8)"/>
+        <circle fill="var(--art-blossom-2)" cx="0" cy="0" r="5"/>
+      </g>
+    </g>
+  
+</defs>
+
+          <!-- 天空 -->
+          <g class="art-stars">
+            <circle class="art-star" cx="86" cy="84" r="2.4"/><circle class="art-star" cx="146" cy="56" r="1.8"/><circle class="art-star" cx="214" cy="100" r="2.2"/><circle class="art-star" cx="296" cy="52" r="1.7"/><circle class="art-star" cx="334" cy="152" r="2"/><circle class="art-star" cx="118" cy="160" r="1.7"/><circle class="art-star" cx="266" cy="172" r="1.7"/><circle class="art-star" cx="474" cy="70" r="2.2"/>
+          </g>
+          <g class="art-sun-halo"><circle cx="392" cy="118" r="74"/></g>
+          <g class="art-sun-rays">
+            <path d="M392 38v-14M392 198v14M312 118h-14M472 118h14M335.4 61.4l-10-10M448.6 174.6l10 10M448.6 61.4l10-10M335.4 174.6l-10 10"/>
+          </g>
+          <circle class="art-sun" cx="392" cy="118" r="43"/>
+          <g class="art-moon">
+            <circle cx="392" cy="118" r="70" opacity=".14"/>
+            <path d="M410 80a42 42 0 1 0 26 66 35 35 0 1 1-26-66Z"/>
+            <circle cx="372" cy="104" r="3" opacity=".6"/><circle cx="386" cy="130" r="2.2" opacity=".5"/>
+          </g>
+
+          <!-- 云 -->
+          <g class="art-cloud">
+            <ellipse cx="96" cy="176" rx="56" ry="18"/><ellipse cx="132" cy="160" rx="36" ry="19"/><ellipse cx="62" cy="164" rx="26" ry="13"/>
+          </g>
+          <g class="art-cloud" opacity=".55">
+            <ellipse cx="296" cy="126" rx="40" ry="13"/><ellipse cx="322" cy="114" rx="26" ry="14"/><ellipse cx="272" cy="117" rx="20" ry="10"/>
+          </g>
+
+          <!-- 蝴蝶 -->
+          <g class="art-butterfly art-butterfly--1" transform="translate(148 246)">
+            <path d="M0 0C-14-18-32-14-26-2-21 8-10 6 0 0Z" fill="var(--art-butterfly-1)"/>
+            <path d="M0 0C14-18 32-14 26-2 21 8 10 6 0 0Z" fill="var(--art-butterfly-2)"/>
+            <path d="M0 0C-12 16-26 16-20 4-16-2-8-2 0 0Z" fill="var(--art-butterfly-2)" opacity=".8"/>
+            <path d="M0 0C12 16 26 16 20 4 16-2 8-2 0 0Z" fill="var(--art-butterfly-1)" opacity=".8"/>
+            <path d="M0-8V8" stroke="#6B4A33" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+          <g class="art-butterfly art-butterfly--2" transform="translate(236 312) scale(.7)">
+            <path d="M0 0C-14-18-32-14-26-2-21 8-10 6 0 0Z" fill="var(--art-butterfly-2)"/>
+            <path d="M0 0C14-18 32-14 26-2 21 8 10 6 0 0Z" fill="var(--art-butterfly-1)"/>
+            <path d="M0 0C-12 16-26 16-20 4-16-2-8-2 0 0Z" fill="var(--art-butterfly-1)" opacity=".8"/>
+            <path d="M0 0C12 16 26 16 20 4 16-2 8-2 0 0Z" fill="var(--art-butterfly-2)" opacity=".8"/>
+            <path d="M0-8V8" stroke="#6B4A33" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+
+          <!-- 远山与树林 -->
+          <path class="art-hill-far" d="M-10 360C70 320 140 316 220 342 300 368 360 330 430 322 470 318 500 330 530 342L530 610-10 610Z"/>
+          <g class="art-tree-3" opacity=".8">
+            <circle cx="90" cy="346" r="30"/><circle cx="128" cy="352" r="24"/><circle cx="58" cy="356" r="22"/><circle cx="318" cy="346" r="26"/><circle cx="348" cy="352" r="20"/>
+          </g>
+
+          <!-- 大树（右侧框景） -->
+          <path class="art-trunk" d="M436 466C442 410 446 354 432 300L453 293C468 350 463 408 462 466Z"/>
+          <path class="art-trunk" d="M446 364C424 342 408 332 390 324L397 314C420 322 438 336 454 354Z"/>
+          <circle class="art-tree-3" cx="470" cy="190" r="68"/>
+          <circle class="art-tree-2" cx="408" cy="214" r="56"/>
+          <circle class="art-tree" cx="492" cy="254" r="58"/>
+          <circle class="art-tree-2" cx="436" cy="160" r="50"/>
+          <circle class="art-tree-3" cx="398" cy="272" r="42"/>
+          <circle class="art-tree" cx="454" cy="250" r="52"/>
+          <circle class="art-berry" cx="452" cy="196" r="5" opacity=".85"/>
+          <circle class="art-berry" cx="488" cy="232" r="4" opacity=".85"/>
+          <circle class="art-berry" cx="420" cy="244" r="4" opacity=".85"/>
+          <circle class="art-berry" cx="472" cy="300" r="4" opacity=".7"/>
+
+          <!-- 中景山丘 -->
+          <path class="art-hill-mid" d="M-10 420C90 388 200 392 300 414 390 434 460 410 530 396L530 610-10 610Z"/>
+
+          <!-- 左侧藤蔓 -->
+          <path class="art-vine" d="M26 320C20 252 38 186 80 134 104 104 132 86 166 78" stroke-width="4.5"/>
+          <g class="art-leaf">
+            <ellipse cx="30" cy="276" rx="17" ry="7.5" transform="rotate(-64 30 276)"/>
+            <ellipse cx="40" cy="216" rx="17" ry="7.5" transform="rotate(-38 42 216)"/>
+            <ellipse cx="66" cy="164" rx="17" ry="7.5" transform="rotate(-28 68 164)"/>
+            <ellipse cx="106" cy="122" rx="16" ry="7" transform="rotate(-26 108 122)"/>
+          </g>
+          <g class="art-leaf-2">
+            <ellipse cx="46" cy="248" rx="16" ry="7" transform="rotate(28 46 248)"/>
+            <ellipse cx="58" cy="188" rx="16" ry="7" transform="rotate(34 58 188)"/>
+            <ellipse cx="90" cy="140" rx="16" ry="7" transform="rotate(18 90 140)"/>
+            <ellipse cx="138" cy="98" rx="15" ry="6.6" transform="rotate(10 138 98)"/>
+          </g>
+          <g class="art-blossom">
+            <circle cx="40" cy="230" r="8"/><circle cx="78" cy="150" r="7"/><circle cx="124" cy="112" r="7.5"/><circle cx="50" cy="290" r="6.5"/>
+          </g>
+          <g fill="#FFF7E4">
+            <circle cx="40" cy="230" r="2.6"/><circle cx="78" cy="150" r="2.3"/><circle cx="124" cy="112" r="2.5"/><circle cx="50" cy="290" r="2.2"/>
+          </g>
+
+          <!-- 前山 -->
+          <path class="art-hill-front" d="M-10 500C90 474 200 480 300 498 390 514 470 494 530 476L530 610-10 610Z"/>
+
+          <!-- 蘑菇 -->
+          <use href="#mushroom" transform="translate(40 378) scale(1.14)"/>
+          <use href="#mushroom" transform="translate(152 456) scale(.6)"/>
+          <use href="#mushroom" transform="translate(436 486) scale(.5) rotate(-4)"/>
+
+          <!-- 小狐狸在读书 -->
+          <g transform="translate(178 354)">
+            <!-- 尾巴 -->
+            <path class="art-fox-body" d="M150 138C196 166 244 148 242 96 268 134 254 186 200 200 174 206 148 196 130 178Z"/>
+            <path class="art-cream" d="M242 96C252 114 254 134 248 152 240 132 224 118 206 110 222 108 234 104 242 96Z"/>
+            <!-- 身体 -->
+            <ellipse class="art-fox-body" cx="100" cy="132" rx="54" ry="58"/>
+            <ellipse class="art-cream" cx="100" cy="138" rx="34" ry="44"/>
+            <!-- 脚 -->
+            <ellipse class="art-fox-body" cx="68" cy="186" rx="20" ry="10"/>
+            <ellipse class="art-fox-body" cx="132" cy="186" rx="20" ry="10"/>
+            <ellipse class="art-cream" cx="60" cy="188" rx="7" ry="4.6"/>
+            <ellipse class="art-cream" cx="124" cy="188" rx="7" ry="4.6"/>
+            <!-- 耳朵 -->
+            <path class="art-fox-body" d="M36 62L42 4 90 40Z"/>
+            <path class="art-ear-inner" d="M49 50L52 20 74 40Z"/>
+            <path class="art-fox-body" d="M146 40L166 4 172 62Z"/>
+            <path class="art-ear-inner" d="M148 42L160 22 164 52Z"/>
+            <!-- 头 -->
+            <ellipse class="art-fox-body" cx="100" cy="68" rx="64" ry="52"/>
+            <ellipse class="art-cream" cx="66" cy="84" rx="31" ry="23"/>
+            <ellipse class="art-cream" cx="134" cy="84" rx="31" ry="23"/>
+            <ellipse class="art-cream" cx="100" cy="96" rx="27" ry="22"/>
+            <!-- 五官 -->
+            <ellipse class="art-blush" cx="48" cy="86" rx="9" ry="5"/>
+            <ellipse class="art-blush" cx="152" cy="86" rx="9" ry="5"/>
+            <ellipse class="art-eye" cx="74" cy="66" rx="5.2" ry="6.4"/>
+            <ellipse class="art-eye" cx="126" cy="66" rx="5.2" ry="6.4"/>
+            <circle cx="75.7" cy="64" r="1.7" fill="#FFF"/><circle cx="127.7" cy="64" r="1.7" fill="#FFF"/>
+            <ellipse cx="100" cy="84" rx="6.4" ry="4.6" fill="#33261F"/>
+            <path d="M100 88q-5 7-12 3M100 88q5 7 12 3" fill="none" stroke="#33261F" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- 打开的故事书 -->
+            <path class="art-book-cover" d="M26 124C56 112 82 120 100 134 118 120 144 112 174 124L174 168C144 158 118 166 100 180 82 166 56 158 26 168Z"/>
+            <path class="art-page" d="M30 118C58 108 82 114 100 128L100 168C82 156 58 148 30 158Z" stroke="#C8B79B" stroke-width="1.2"/>
+            <path class="art-page" d="M170 118C142 108 118 114 100 128L100 168C118 156 142 148 170 158Z" stroke="#C8B79B" stroke-width="1.2"/>
+            <path class="art-spine" d="M100 128V168" stroke-width="2"/>
+            <path class="art-page-line" d="M42 130c12-3 24-2 40 6M42 140c12-3 24-2 40 6M42 150c12-3 24-2 40 6" stroke-width="2" stroke-linecap="round"/>
+            <path class="art-page-line" d="M118 136c16-8 28-9 40-6M118 146c16-8 28-9 40-6M118 156c16-8 28-9 40-6" stroke-width="2" stroke-linecap="round"/>
+            <!-- 爪子 -->
+            <ellipse class="art-fox-body" cx="36" cy="158" rx="11" ry="9"/>
+            <ellipse class="art-fox-body" cx="164" cy="158" rx="11" ry="9"/>
+            <ellipse class="art-cream" cx="35" cy="160" rx="4.4" ry="3.4"/>
+            <ellipse class="art-cream" cx="165" cy="160" rx="4.4" ry="3.4"/>
+          </g>
+
+          <!-- 前景花草 -->
+          <g class="art-grass">
+            <path d="M206 556c-4-14-9-22-16-30M218 560c0-18 2-28 8-38M231 558c4-13 10-22 18-28" stroke-width="3.6"/>
+            <path d="M344 556c-4-12-9-19-15-25M355 559c1-16 3-25 8-34M367 557c4-11 9-18 16-23" stroke-width="3.4"/>
+            <path d="M170 566c-3-10-7-16-12-21M180 568c0-12 2-19 5-26" stroke-width="3"/>
+          </g>
+          <use href="#daisy" transform="translate(308 550) scale(1.05)"/>
+          <use href="#daisy" transform="translate(352 556) scale(.8)"/>
+          <use href="#daisy" transform="translate(128 548) scale(.86)"/>
+          <ellipse class="art-stone" cx="390" cy="566" rx="18" ry="8"/>
+          <ellipse class="art-stone" cx="270" cy="574" rx="10" ry="5" opacity=".8"/>
+
+          <!-- 萤火 -->
+          <g class="art-fireflies">
+            <circle cx="120" cy="330" r="3"/><circle cx="336" cy="356" r="2.6"/><circle cx="196" cy="438" r="3"/><circle cx="448" cy="404" r="2.6"/><circle cx="82" cy="304" r="2.4"/><circle cx="300" cy="272" r="2.4"/><circle cx="386" cy="330" r="2.2"/>
+          </g>
+        
+</svg>

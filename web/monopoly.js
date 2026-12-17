@@ -33,7 +33,8 @@
   var DICE_MIN_MS = 480;        /* 骰子滚动最短时长 */
   var MOVE_STEP_MS = 80;        /* 棋子逐格移动每步时长 */
 
-  var GROUP_COLORS = { A: '#b07a4a', B: '#5b9bd5', C: '#e07aa8', D: '#e0a03c' };
+  // 森林手账配色（仅视觉：地产分组色带）；不参与任何规则判定
+  var GROUP_COLORS = { A: '#B58A6A', B: '#7DA7A5', C: '#D8A0A8', D: '#D9B36A' };
   var GROUP_NAMES = { A: '棕色组', B: '蓝色组', C: '粉色组', D: '橙色组' };
   var TYPE_LIST = ['go', 'jail', 'free', 'gotojail', 'property', 'chance', 'tax'];
   var PHASE_LIST = ['waiting', 'roll', 'buy', 'action', 'over'];

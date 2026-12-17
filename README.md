@@ -1,30 +1,45 @@
 # 联机小游戏 · Online Games
 
-一个极简风格的**双人联机小游戏平台**，浏览器打开即可与朋友对战。目前包含三款游戏：
+一个**水彩森林手账风的双人联机小游戏平台**，浏览器打开即可与朋友对战。目前包含三款游戏：
 
 - **五子棋**：15×15 棋盘，黑先，五连获胜；支持**悔棋**（请求对方同意，每人每局 3 次）与**房间内跨局比分**
 - **连连看**：双人各自一块 8×8 棋盘竞速，先清空 32 对者胜；棋盘保证有解，支持提示与重排
 - **大富翁**：双人完整版——掷骰移动、买地收租、盖房/旅馆、抵押赎回、监狱与出狱卡、机会卡、破产判负
 
 - 在线地址：<https://wkeeli.cn/gomoku/>
-- 通用功能：创建 / 加入房间（6 位房号）、邀请链接、观战、再来一局、断线重连、明暗主题切换
+- 通用功能：创建 / 加入房间（6 位房号）、邀请链接、观战、再来一局、断线重连、**跟随本地时间的日/夜主题**（晨光 / 星夜，可手动临时预览）
 - **语音聊天**：每局两位玩家都可点「加入语音」实时通话（WebRTC + TURN 穿透），支持静音、挂断、连接状态；观战者不可用，离开房间自动挂断
 - 音乐：可选的免费版权背景音乐（外链 [Incompetech](https://incompetech.com) · Kevin MacLeod · CC BY 4.0），默认关闭、点按钮播放；曲目清单见 `web/playlist.json`，署名见 `web/MUSIC-CREDITS.md`
-- 视觉：黑白灰极简 UI + 低饱和彩色氛围背景、棋盘质感、落子/消除动画、胜利高光
+- 视觉：**C 水彩森系 · 柔化版 v2** 全套皮肤——奶油纸、水彩晕染、苔绿/干玫瑰/蜂蜜色，手绘 wobble 边、水彩洇边与柔和暖影；桌面/手机统一，棋盘/棋子/计分/弹窗/按钮/头像/语音浮窗/音乐条全部融入风格
+- 森林小伙伴（纯装饰，不加玩法）：首页=小狐狸阿栗；五子棋=猫头鹰博士（裁判/智者）；连连看=小兔绵绵；大富翁=浣熊掌柜阿财；语音浮窗=小鸟啾啾；音乐条=松鼠栗栗；页脚提醒=小鹿点点
+- 字体：标题/按钮 **ZCOOL KuaiLe（站酷快乐体）**，正文 **LXGW WenKai（霞鹜文楷）**；全部本地自托管（OFL-1.1），无外链 CDN
+- 主题：默认按本地时间自动（按北纬约 30° 的季节性日照近似日出/日落，约 06:00–18:00 为晨光、其余为星夜；纯前端无外网）；右上角按钮仅作**临时预览/覆盖**，不写 localStorage，刷新或跨过日出/日落时刻后回到自动；`?theme=day|night` 仅用于测试或临时覆盖；无 JS 时固定优雅显示日间
 
 ## 界面
 
-| 平台首页 | 五子棋（悔棋 / 比分） | 连连看（双人竞速） | 大富翁 |
+| 平台首页（日） | 五子棋（日） | 连连看（日） | 大富翁（日） |
 | --- | --- | --- | --- |
-| ![平台首页](docs/screenshots/home.png) | ![五子棋](docs/screenshots/gomoku-win.png) | ![连连看](docs/screenshots/llk.png) | ![大富翁](docs/screenshots/monopoly.png) |
+| ![平台首页](docs/screenshots/forest/home-day-desktop.png) | ![五子棋](docs/screenshots/forest/gomoku-day-desktop.png) | ![连连看](docs/screenshots/forest/llk-day-desktop.png) | ![大富翁](docs/screenshots/forest/monopoly-day-desktop.png) |
 
-| 语音通话（左下角浮窗） |
-| --- |
-| ![语音通话](docs/screenshots/voice-chat.png) |
+| 平台首页（夜） | 五子棋（夜） | 连连看（夜） | 大富翁（夜） |
+| --- | --- | --- | --- |
+| ![首页夜](docs/screenshots/forest/home-night-desktop.png) | ![五子棋夜](docs/screenshots/forest/gomoku-night-desktop.png) | ![连连看夜](docs/screenshots/forest/llk-night-desktop.png) | ![大富翁夜](docs/screenshots/forest/monopoly-night-desktop.png) |
 
-| 手机端首页 | 手机端连连看 |
-| --- | --- |
-| ![移动端首页](docs/screenshots/mobile-home.png) | ![移动端连连看](docs/screenshots/mobile-llk.png) |
+| 手机端首页（日） | 手机端五子棋（日） | 手机端连连看（日） | 手机端大富翁（日） |
+| --- | --- | --- | --- |
+| ![手机首页](docs/screenshots/forest/home-day-mobile.png) | ![手机五子棋](docs/screenshots/forest/gomoku-day-mobile.png) | ![手机连连看](docs/screenshots/forest/llk-day-mobile.png) | ![手机大富翁](docs/screenshots/forest/monopoly-day-mobile.png) |
+
+> 完整的 4 页 × 日/夜 × 桌面/手机共 16 张截图在 `docs/screenshots/forest/`；旧的极简版见证截图保留在 `docs/screenshots/` 根目录。实现记录与部署/回滚说明见 [docs/FAIRYTALE-IMPLEMENTATION.md](docs/FAIRYTALE-IMPLEMENTATION.md)。
+
+## 主题与森林小伙伴
+
+- **自动主题**：`theme-init.js` 在 `<head>` 同步执行、在首屏样式渲染前写入 `data-theme`，避免闪屏；按本地时间与北纬约 30° 的季节性日照模型近似日出/日落（不依赖定位、不联网、不需要外部接口）。约 06:00–18:00 为「晨光」，其余为「星夜」；冬夏日出日落会有约 1 小时的自然偏移。
+- **手动临时切换**：右上角按钮（显示「入夜 / 回到白天」）只作临时预览/覆盖，**不写入 localStorage**；刷新页面，或页面保持打开并跨过下一次日出/日落时刻，会自动回到跟随本地时间。首页页脚有说明：「跟随本地时间 · 可手动临时切换」。
+- **测试/覆盖参数**：`?theme=day` / `?theme=night` 仅用于测试或临时覆盖（同样属于手动预览，去掉参数刷新即回到自动）。旧的 `gomoku:theme` 本地偏好不再劫持自动主题。
+- **无 JS 降级**：没有 JavaScript 时固定显示日间（奶油纸/晨光狐狸场景），不会因系统深色偏好而变成未配色状态。
+- **森林小伙伴（纯装饰，不加玩法）**：首页=小狐狸阿栗（「今天，也要一起玩呀」）；五子棋=猫头鹰博士（「落子前，先数三颗星」）；连连看=小兔绵绵（「慢慢找，每一对都会遇见」）；大富翁=浣熊掌柜阿财（「每一枚金币，都有它的故事」）；语音浮窗=小鸟啾啾；音乐条=松鼠栗栗；主题提醒=小鹿点点。每个对局页头部有主角与 1–2 个小配角/装饰，宽屏音乐条停在右下角不遮棋盘；手机端保持同款角色与卡片纸感。
+- **头像/房间/计分**：对局头部的黑/白水彩头像牌、房间号小票、ZCOOL/文楷数字的计分牌、语音条纹均为纯前端表现层；不新增账号、上传或协议字段。
+- **字体与美术**：标题/按钮用 ZCOOL KuaiLe，正文用 LXGW WenKai；字体文件与 OFL 授权都在 `web/assets/fonts/`（详见 `LICENSES.md`）；角色/纸纹/水彩均为本项目原创 SVG，不使用 `data:` 纹理或外链 CDN。
 
 ## 语音聊天
 
@@ -47,7 +62,7 @@
 
 | 层 | 实现 |
 | --- | --- |
-| 前端 | 原生 HTML / CSS / JavaScript，Canvas 绘制棋盘，WebRTC 语音，无构建、无第三方依赖 |
+| 前端 | 原生 HTML / CSS / JavaScript，Canvas 绘制棋盘，WebRTC 语音，无构建、无第三方依赖；`forest.css` 作为最后的视觉覆盖层 + `theme-init.js` 首屏前定主题 + `assets/forest` 原创 SVG / `assets/fonts` 自托管字体（ZCOOL KuaiLe、LXGW WenKai） |
 | 后端 | Python 3 标准库 `http.server`，SSE（Server-Sent Events）实时推送与语音信令转发，内存房间状态，零第三方依赖 |
 | 语音 | WebRTC P2P + coturn（TURN/STUN）兜底，临时凭证由后端 HMAC 签发 |
 | 部署 | systemd 托管 Python 服务，Caddy 子路径反向代理 |
@@ -71,25 +86,38 @@ python server.py --port 9000     # 指定端口
 python tests/test_api.py --port 8086    # 需先启动服务
 python tests/test_e2e.py --port 8086    # 浏览器 E2E（Playwright + Edge，含假麦克风语音测试）
 python tests/test_monopoly.py           # 大富翁核心逻辑单元测试（无需启动服务）
+python tests/test_theme.py --port 8086  # 主题自动昼夜/跨阈值/手动临时覆盖/无 JS/URL 覆盖（Playwright Clock）
+python tests/test_forest_ui.py --port 8086  # 4 页×日夜×桌面/手机 UI、资源、CSP、字体、无外链（150 项）
+python tests/capture_forest_screenshots.py --port 8086  # 重新生成 docs/screenshots/forest/ 16 张截图
 ```
 
-- API 冒烟：**133 项断言**（三款游戏建房/加入/观战；五子棋轮次、五连、悔棋、比分；连连看提示/配对/胜负；
+- API 冒烟：**130 项通过断言**（三款游戏建房/加入/观战；五子棋轮次、五连、悔棋、比分；连连看提示/配对/胜负；
   大富翁掷骰/买地/回合/接口隔离；语音 `/api/ice` 凭证与 `/api/rtc` 信令中转；错误码与旧客户端兼容等）
-- 浏览器 E2E：**63 项断言**（平台首页三卡、双人实时对战、悔棋、比分、刷新保座、明暗主题、音乐、
+- 浏览器 E2E：**64 项断言**（平台首页三卡、双人实时对战、悔棋、比分、刷新保座、主题自动跟随/手动临时预览、音乐、
   连连看双棋盘/提示/进度、大富翁掷骰/买地/日志、**语音连接/静音/释放/观战不可用**、移动端、控制台无报错）
 - 大富翁单元测试：**63 项断言**（移动/过起点/租金/盖房/抵押/监狱/机会卡/破产/重开/state 序列化）
+- 主题专项：**39 项断言**（季节日出/日落近似、跨日出/日落阈值自动切换并清除手动预览、手动切换不落盘且刷新回到自动、`?theme=day|night` 覆盖、旧 `gomoku:theme` 不劫持、无 JS 固定日间）
+- 森林 UI/资源/CSP：**150 项断言**（4 页×日夜×桌面 1440/手机 375、图片/字体加载、无横向溢出、宽屏音乐条不遮棋盘、CSP 违规 0、无外链、静态 `/assets/` 路由与路径穿越防护）
+- 本地回归（2026-12-17）：API 130、E2E 64、大富翁单元 63、主题 39、森林 UI 150，全部通过；线上复测见实现文档。
 
 ## 目录结构
 
 ```
 server.py              后端服务（HTTP API + SSE + 语音信令 + 静态文件，多游戏房间）
-web/                   前端页面（index.html / style.css / app.js / llk.js / monopoly.js / voice.js / ...）
+web/                   前端页面（index.html / style.css / forest.css / theme-init.js / app.js / llk.js / monopoly.js / voice.js / ...）
+web/assets/forest/     原创水彩森林素材：狐狸日/夜场景、猫头鹰/小兔/浣熊/小鸟/松鼠/小鹿 SVG、纸张与水彩底纹
+web/assets/fonts/      自托管字体（ZCOOL KuaiLe woff2；LXGW WenKai Regular/Bold 分片 + 授权）
 web/playlist.json      背景音乐清单（外链）
 web/MUSIC-CREDITS.md   背景音乐署名与许可证说明
 tests/test_api.py      API 冒烟测试
 tests/test_e2e.py      浏览器端到端测试
 tests/test_monopoly.py 大富翁核心逻辑单元测试
+tests/test_theme.py    主题自动昼夜/阈值/临时覆盖/无 JS 测试
+tests/test_forest_ui.py 森林 UI 资源 CSP 响应式自测
+tests/capture_forest_screenshots.py 16 张实现截图生成脚本
 deploy/                部署配置（systemd unit、Caddy 路由片段、部署说明）
+docs/FAIRYTALE-IMPLEMENTATION.md  水彩森林全站实现记录（改动/测试/部署/回滚/已知问题）
+docs/screenshots/forest/          4 页×日/夜×桌面/手机共 16 张实现截图
 ```
 
 ## HTTP / SSE 接口

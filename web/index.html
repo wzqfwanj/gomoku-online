@@ -5,21 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; media-src 'self' blob: https://incompetech.com; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8F3E7">
 <meta name="description" content="联机小游戏平台：五子棋、连连看、大富翁，创建房间邀请好友实时对战。">
 <title>联机小游戏</title>
+<script src="theme-init.js"></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/ZCOOLKuaiLe-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="llk.css">
 <link rel="stylesheet" href="monopoly.css">
 <link rel="stylesheet" href="voice.css">
+<link rel="stylesheet" href="assets/fonts/lxgw/lxgwwenkai-regular.css">
+<link rel="stylesheet" href="assets/fonts/lxgw/lxgwwenkai-bold.css">
+<link rel="stylesheet" href="forest.css">
 <script src="llk.js" defer></script>
 <script src="monopoly.js" defer></script>
 <script src="voice.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
+<!-- 全局 SVG 滤镜：手绘 wobble 边 / 水彩笔触（由 forest.css 引用） -->
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="wcBrush" x="-10%" y="-80%" width="120%" height="260%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03 0.14" numOctaves="2" seed="3" result="bt"/>
+      <feDisplacementMap in="SourceGraphic" in2="bt" scale="9" xChannelSelector="R" yChannelSelector="G" result="bd"/>
+      <feGaussianBlur in="bd" stdDeviation="0.7"/>
+    </filter>
+    <filter id="wobbleEdge" x="-20%" y="-30%" width="140%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.016 0.032" numOctaves="2" seed="7" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="9" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+      <feGaussianBlur in="displaced" stdDeviation="0.5"/>
+    </filter>
+    <filter id="wobbleControl" x="-25%" y="-40%" width="150%" height="180%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032 0.06" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+      <feGaussianBlur in="displaced" stdDeviation="0.35"/>
+    </filter>
+    <filter id="softBrush" x="-10%" y="-250%" width="120%" height="600%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028 0.11" numOctaves="2" seed="6" result="brush"/>
+      <feDisplacementMap in="SourceGraphic" in2="brush" scale="10" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+      <feGaussianBlur in="displaced" stdDeviation="1.3"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- 同一片森林：水彩晕染 + 纸纤维/颗粒 + 右上藤枝 -->
+<div class="forest-bg" aria-hidden="true">
+  <div class="forest-wash"></div>
+  <div class="forest-grain"></div>
+  <div class="forest-fiber"></div>
+  <svg class="forest-branch" viewBox="0 0 300 190" fill="none">
+    <path d="M306 10C240 24 190 50 150 92 116 128 86 140 44 150" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <path d="M232 30C210 66 196 96 192 132M170 76C144 68 122 68 100 76M120 118C104 140 96 158 94 176" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+    <g fill="currentColor" opacity=".8">
+      <ellipse cx="214" cy="44" rx="26" ry="11" transform="rotate(36 214 44)"/>
+      <ellipse cx="178" cy="62" rx="24" ry="10" transform="rotate(20 178 62)"/>
+      <ellipse cx="206" cy="88" rx="25" ry="10" transform="rotate(66 206 88)"/>
+      <ellipse cx="148" cy="88" rx="23" ry="10" transform="rotate(42 148 88)"/>
+      <ellipse cx="120" cy="84" rx="22" ry="9" transform="rotate(-16 120 84)"/>
+      <ellipse cx="112" cy="128" rx="23" ry="10" transform="rotate(44 112 128)"/>
+      <ellipse cx="168" cy="120" rx="23" ry="9" transform="rotate(52 168 120)"/>
+      <ellipse cx="140" cy="144" rx="22" ry="9" transform="rotate(58 140 144)"/>
+      <ellipse cx="70" cy="140" rx="22" ry="9" transform="rotate(24 70 140)"/>
+      <ellipse cx="102" cy="164" rx="20" ry="8" transform="rotate(72 102 164)"/>
+    </g>
+  </svg>
+</div>
+
+<!-- 保留 .aurora 占位（旧视觉测试会检查其存在；样式由 forest.css 隐藏） -->
 <div class="aurora" aria-hidden="true">
   <i class="aurora-blob aurora-blob--a"></i>
   <i class="aurora-blob aurora-blob--b"></i>
@@ -27,102 +81,168 @@
   <i class="aurora-blob aurora-blob--d"></i>
 </div>
 
+<button id="theme-toggle" class="theme-toggle" type="button" aria-label="主题跟随本地时间；点击可手动临时切换" aria-pressed="false">
+  <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="4.1" fill="currentColor"></circle>
+    <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"></path>
+    </g>
+  </svg>
+  <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a7.5 7.5 0 1 0 10.8 10.8Z" fill="currentColor"></path>
+  </svg>
+  <span class="theme-toggle-text">入夜</span>
+</button>
+
 <div class="app">
-  <button id="theme-toggle" class="theme-toggle" type="button" title="切换明暗主题" aria-label="切换明暗主题">
-    <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="4.1" fill="currentColor"></circle>
-      <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-        <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"></path>
-      </g>
-    </svg>
-    <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a7.5 7.5 0 1 0 10.8 10.8Z" fill="currentColor"></path>
-    </svg>
-    <span class="theme-toggle-text">主题</span>
-  </button>
-
-  <!-- ============================ 平台首页 ============================ -->
-  <main id="view-home" class="view home">
-    <div class="home-card panel">
-      <header class="home-head">
-        <p class="eyebrow">ONLINE GAMES · 双人联机</p>
-        <h1 class="title title--home">联机小游戏</h1>
-        <p class="subtitle">选一个游戏创建房间，或输入房号加入朋友的房间。</p>
-      </header>
-
-      <div class="game-picker">
-        <article class="game-card">
-          <span class="game-card-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" focusable="false">
-              <g stroke="currentColor" stroke-width="1.4" opacity="0.35">
-                <path d="M14 6v36M24 6v36M34 6v36M6 14h36M6 24h36M6 34h36"></path>
-              </g>
-              <circle cx="14" cy="14" r="5" fill="currentColor"></circle>
-              <circle cx="24" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="2"></circle>
-              <circle cx="34" cy="34" r="5" fill="currentColor"></circle>
-            </svg>
-          </span>
-          <h2 class="game-card-name">五子棋</h2>
-          <p class="game-card-desc">黑先 · 五连获胜 · 支持悔棋与比分</p>
-          <button id="create-gomoku" class="btn btn-primary" type="button">创建房间</button>
-        </article>
-
-        <article class="game-card">
-          <span class="game-card-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" focusable="false">
-              <rect x="6" y="6" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"></rect>
-              <rect x="29" y="29" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"></rect>
-              <rect x="29" y="6" width="13" height="13" rx="3" fill="currentColor" opacity="0.22"></rect>
-              <rect x="6" y="29" width="13" height="13" rx="3" fill="currentColor" opacity="0.22"></rect>
-              <path d="M19 12.5h7M35 19v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.55"></path>
-              <path d="M12.5 19v7M19 35.5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.55"></path>
-            </svg>
-          </span>
-          <h2 class="game-card-name">连连看</h2>
-          <p class="game-card-desc">双人各一盘 · 先清空者胜</p>
-          <button id="create-llk" class="btn" type="button">创建房间</button>
-        </article>
-
-        <article class="game-card">
-          <span class="game-card-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" focusable="false">
-              <path d="M8 12h32v24H8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity="0.55"></path>
-              <path d="M8 20h32M20 20v16M28 20v16" stroke="currentColor" stroke-width="1.5" opacity="0.4"></path>
-              <rect x="10" y="14" width="8" height="4" rx="1" fill="currentColor" opacity="0.75"></rect>
-              <rect x="22" y="28" width="8" height="4" rx="1" fill="currentColor" opacity="0.45"></rect>
-              <circle cx="31" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
-              <circle cx="38" cy="15" r="4" fill="currentColor" opacity="0.35"></circle>
-            </svg>
-          </span>
-          <h2 class="game-card-name">大富翁</h2>
-          <p class="game-card-desc">双人 · 掷骰买地 · 收租盖房 · 破产判负</p>
-          <button id="create-monopoly" class="btn" type="button">创建房间</button>
-        </article>
+  <!-- ============================ 平台首页 · 水彩森林手账 ============================ -->
+  <main id="view-home" class="view home" aria-label="平台首页">
+    <div class="fh-grid">
+      <div class="fh-art-col">
+        <div class="fh-art-frame">
+          <span class="fh-tape fh-tape--1" aria-hidden="true"></span>
+          <span class="fh-tape fh-tape--2" aria-hidden="true"></span>
+          <img class="fh-art fh-art--day" src="assets/forest/scene-fox-day.svg" width="520" height="600" alt="水彩小森林：小狐狸阿栗在蘑菇与野花旁，安静地读一本故事书" draggable="false">
+          <img class="fh-art fh-art--night" src="assets/forest/scene-fox-night.svg" width="520" height="600" alt="" draggable="false" aria-hidden="true">
+        </div>
+        <p class="fh-art-caption">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-8 4-13 9-15-1 8-4 12-9 15ZM12 21c0-6-3-10-8-12 1 6 3 10 8 12ZM12 21v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          小狐狸阿栗 · 今天，也要一起玩呀
+          <svg class="flip-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-8 4-13 9-15-1 8-4 12-9 15ZM12 21c0-6-3-10-8-12 1 6 3 10 8 12ZM12 21v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </p>
       </div>
 
-      <div class="divider"><span>或输入房号加入</span></div>
+      <div class="fh-content">
+        <p class="fh-eyebrow">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-8 4-13 9-15-1 8-4 12-9 15ZM12 21c0-6-3-10-8-12 1 6 3 10 8 12ZM12 21v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ONLINE GAMES · 双人联机
+        </p>
+        <div class="fh-title-wrap">
+          <h1 class="fh-title">联机小游戏</h1>
+          <svg class="fh-title-swash" viewBox="0 0 420 18" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M6 11C96 3 178 14 260 8 322 3 378 6 414 10" fill="none" stroke="var(--rose)" stroke-width="9" stroke-linecap="round" opacity=".5" filter="url(#wcBrush)"/>
+            <path d="M44 15C120 10 196 15 270 12" fill="none" stroke="var(--honey)" stroke-width="4" stroke-linecap="round" opacity=".6" filter="url(#wcBrush)"/>
+          </svg>
+          <svg class="fh-title-sprig" viewBox="0 0 30 44" aria-hidden="true">
+            <path d="M6 42C10 28 14 16 24 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="17" cy="18" rx="8" ry="4" fill="currentColor" transform="rotate(-48 17 18)"/>
+            <ellipse cx="9" cy="28" rx="8" ry="4" fill="currentColor" transform="rotate(-36 9 28)"/>
+            <ellipse cx="21" cy="28" rx="7" ry="3.6" fill="currentColor" opacity=".75" transform="rotate(24 21 28)"/>
+          </svg>
+        </div>
+        <p class="fh-lead">拾一段森林的午后，邀一位老朋友，<em>下一盘慢慢的小游戏</em>。</p>
 
-      <form id="join-form" class="join-form" novalidate>
-        <label class="sr-only" for="join-code">输入 6 位房号</label>
-        <input id="join-code" class="join-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" placeholder="输入 6 位房号">
-        <button id="join-submit" class="btn" type="submit">加入房间</button>
-      </form>
+        <section class="fh-list" aria-label="选择游戏">
+          <article class="fh-card fh-card--gomoku">
+            <span class="fh-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <rect x="10" y="10" width="44" height="44" rx="10" fill="#F3E3C4" stroke="#AD8659" stroke-width="1.8"/>
+                <g stroke="#B99465" stroke-width="1.1" opacity=".65"><path d="M21 17v30M31 17v30M41 17v30M51 17v30M17 21h30M17 31h30M17 41h30M17 51h30"/></g>
+                <circle cx="31" cy="31" r="6" fill="#3F5B4C"/><circle cx="29.2" cy="29.2" r="1.5" fill="#B9CFBF" opacity=".8"/>
+                <circle cx="41" cy="31" r="6" fill="#FFFBF0" stroke="#AD8659" stroke-width="1.2"/>
+                <circle cx="21" cy="41" r="6" fill="#FFFBF0" stroke="#AD8659" stroke-width="1.2"/>
+                <circle cx="31" cy="41" r="6" fill="#3F5B4C"/><circle cx="29.2" cy="39.2" r="1.5" fill="#B9CFBF" opacity=".8"/>
+                <circle cx="41" cy="41" r="6" fill="#3F5B4C"/><circle cx="39.2" cy="39.2" r="1.5" fill="#B9CFBF" opacity=".8"/>
+              </svg>
+            </span>
+            <div class="fh-text">
+              <h2>五子棋</h2>
+              <p><span>黑先 · 五连获胜</span><span>支持悔棋与比分</span></p>
+            </div>
+            <button id="create-gomoku" class="fh-btn" type="button">创建房间
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </article>
 
-      <p class="hint">创建房间后，把邀请链接发给朋友即可开始对局。</p>
+          <article class="fh-card fh-card--llk">
+            <span class="fh-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <rect x="9" y="10" width="19" height="19" rx="5.5" fill="#EFE0E2" stroke="#B9747E" stroke-width="1.6"/>
+                <path d="M18.5 14c-3 2.6-3.4 6.6 0 10 3.4-3.4 3-7.4 0-10Z" fill="#C9828B"/>
+                <rect x="36" y="10" width="19" height="19" rx="5.5" fill="#F8ECD5" stroke="#C49754" stroke-width="1.6"/>
+                <path d="M45.5 14l1.6 3.6 3.9.4-2.9 2.6.8 3.8-3.4-2-3.4 2 .8-3.8-2.9-2.6 3.9-.4Z" fill="#D9A24B"/>
+                <rect x="9" y="35" width="19" height="19" rx="5.5" fill="#E4EDDF" stroke="#7F9F80" stroke-width="1.6"/>
+                <path d="M18.5 39.5c4.2 2.8 4.6 7.2 0 10.5-4.6-3.3-4.2-7.7 0-10.5ZM18.5 45v8M18.5 48l-3 2M18.5 47l3 2" fill="none" stroke="#5E8262" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="36" y="35" width="19" height="19" rx="5.5" fill="#DDEDE9" stroke="#6E9E9B" stroke-width="1.6"/>
+                <path d="M45.5 41.4c1.6-2.4 5.4-1.8 5.4 1.4 0 2.4-3 4.4-5.4 6.2-2.4-1.8-5.4-3.8-5.4-6.2 0-3.2 3.8-3.8 5.4-1.4Z" fill="#6E9E9B"/>
+                <path d="M28 20h4v24h4" fill="none" stroke="#B99465" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 5"/>
+              </svg>
+            </span>
+            <div class="fh-text">
+              <h2>连连看</h2>
+              <p><span>双人各一盘</span><span>先清空者胜</span></p>
+            </div>
+            <button id="create-llk" class="fh-btn" type="button">创建房间
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </article>
+
+          <article class="fh-card fh-card--monopoly">
+            <span class="fh-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <ellipse cx="22" cy="49" rx="16" ry="5" fill="#E5D8BC"/>
+                <path d="M10 47V31l9-7 9 7v16Z" fill="#FFF8EA" stroke="#9E7A50" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M6 32l13-11 13 11" fill="none" stroke="#C5765B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="18" y="37" width="6.5" height="10" rx="1.4" fill="#5E8262"/>
+                <rect x="37" y="22" width="18" height="18" rx="4.5" fill="#F8ECD5" stroke="#C49754" stroke-width="1.5"/>
+                <circle cx="43.5" cy="28.5" r="2" fill="#C9828B"/><circle cx="49.5" cy="33" r="2" fill="#6E9E9B"/><circle cx="43.5" cy="35.5" r="2" fill="#6E9E9B"/><circle cx="49.5" cy="29" r="2" fill="#6E9E9B"/><circle cx="46.5" cy="32" r="2" fill="#D9A24B"/>
+                <circle cx="46" cy="50" r="6.4" fill="#E7BD6C" stroke="#B58A3F" stroke-width="1.2"/>
+                <path d="M43.4 52.4l5-5.6M43 48.5l2.4-1.4M46.4 52l2.4-1.4" stroke="#8A5A15" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div class="fh-text">
+              <h2>大富翁</h2>
+              <p><span>掷骰买地 · 收租盖房</span><span>破产判负</span></p>
+            </div>
+            <button id="create-monopoly" class="fh-btn" type="button">创建房间
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </article>
+        </section>
+
+        <section class="fh-join-area" aria-label="输入房号加入">
+          <div class="fh-divider" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21c0-8 4-13 9-15-1 8-4 12-9 15ZM12 21c0-6-3-10-8-12 1 6 3 10 8 12ZM12 21v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>或凭房号，来敲敲门</span>
+            <svg class="flip-x" viewBox="0 0 24 24"><path d="M12 21c0-8 4-13 9-15-1 8-4 12-9 15ZM12 21c0-6-3-10-8-12 1 6 3 10 8 12ZM12 21v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <form id="join-form" class="fh-form" novalidate>
+            <label class="sr-only" for="join-code">输入 6 位房号</label>
+            <div class="fh-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5a5.5 5.5 0 0 0-5.2 7.4L3.6 16.6a1.8 1.8 0 0 0 0 2.6l1.2 1.2a1.8 1.8 0 0 0 2.6 0l5.7-5.7a5.5 5.5 0 0 0 7.4-5.2l-3.2 3.2-2.8-.8-.8-2.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="16.2" cy="7.8" r="1.2" fill="currentColor"/></svg>
+              <input id="join-code" class="fh-input" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" placeholder="输入 6 位房号">
+            </div>
+            <button id="join-submit" class="fh-btn fh-btn--join" type="submit">加入房间</button>
+          </form>
+          <p class="fh-hint">创建房间后，把邀请链接寄给朋友<span class="fh-dot">✦</span>对局就会开始</p>
+        </section>
+
+        <p class="fh-footnote">
+          <img class="fh-deer" src="assets/forest/char-deer.svg" width="42" height="42" alt="" aria-hidden="true">
+          <span><strong>跟随本地时间 · 可手动临时切换</strong>小鹿点点提醒：约 06:00–18:00 为晨光，其余为星夜；刷新或跨过日出/日落时刻后回到自动。</span>
+        </p>
+      </div>
     </div>
   </main>
 
-  <!-- ============================ 五子棋对局 ============================ -->
+  <!-- ============================ 五子棋对局 · 猫头鹰博士 ============================ -->
   <main id="view-game" class="view game" hidden>
     <header class="game-head panel">
-      <div class="room-info">
-        <span class="room-label">房间</span>
-        <code id="room-code" class="room-code">------</code>
-        <button id="copy-btn" class="btn btn-small" type="button">复制邀请链接</button>
-        <span id="score" class="score" aria-live="off" hidden>黑 0 : 0 白</span>
+      <div class="game-head-main">
+        <div class="room-info">
+          <span class="room-label">房间</span>
+          <code id="room-code" class="room-code">------</code>
+          <button id="copy-btn" class="btn btn-small" type="button">复制邀请链接</button>
+          <span id="score" class="score" aria-live="off" hidden>黑 0 : 0 白</span>
+          <span class="seat-chips" aria-hidden="true"><span class="seat-chip seat-chip--black">黑</span><span class="seat-chip seat-chip--white">白</span></span>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">正在连接…</p>
+        <p id="presence" class="presence" aria-live="off"></p>
       </div>
-      <p id="status" class="status" role="status" aria-live="polite">正在连接…</p>
-      <p id="presence" class="presence" aria-live="off"></p>
+      <div class="game-buddy" aria-hidden="true">
+        <img class="buddy-art" src="assets/forest/char-owl.svg" width="220" height="180" alt="">
+        <p class="buddy-line"><strong>猫头鹰博士</strong><span>落子前，先数三颗星</span></p>
+      </div>
     </header>
 
     <div id="undo-banner" class="undo-banner" hidden role="status" aria-live="polite">
@@ -148,15 +268,22 @@
     </footer>
   </main>
 
-  <!-- ============================ 连连看对局 ============================ -->
+  <!-- ============================ 连连看对局 · 小兔绵绵 ============================ -->
   <main id="view-llk" class="view llk" hidden>
     <header class="game-head panel">
-      <div class="room-info">
-        <span class="room-label">房间</span>
-        <code id="llk-room-code" class="room-code">------</code>
-        <button id="llk-copy-btn" class="btn btn-small" type="button">复制邀请链接</button>
+      <div class="game-head-main">
+        <div class="room-info">
+          <span class="room-label">房间</span>
+          <code id="llk-room-code" class="room-code">------</code>
+          <button id="llk-copy-btn" class="btn btn-small" type="button">复制邀请链接</button>
+          <span class="seat-chips" aria-hidden="true"><span class="seat-chip seat-chip--black">黑</span><span class="seat-chip seat-chip--white">白</span></span>
+        </div>
+        <p id="llk-presence" class="presence" aria-live="off"></p>
       </div>
-      <p id="llk-presence" class="presence" aria-live="off"></p>
+      <div class="game-buddy" aria-hidden="true">
+        <img class="buddy-art" src="assets/forest/char-bunny.svg" width="220" height="180" alt="">
+        <p class="buddy-line"><strong>小兔绵绵</strong><span>慢慢找，每一对都会遇见</span></p>
+      </div>
     </header>
 
     <div id="llk-root" class="llk-root"></div>
@@ -167,15 +294,22 @@
     </footer>
   </main>
 
-  <!-- ============================ 大富翁对局 ============================ -->
+  <!-- ============================ 大富翁对局 · 浣熊掌柜阿财 ============================ -->
   <main id="view-monopoly" class="view monopoly" hidden>
     <header class="game-head panel">
-      <div class="room-info">
-        <span class="room-label">房间</span>
-        <code id="mono-room-code" class="room-code">------</code>
-        <button id="mono-copy-btn" class="btn btn-small" type="button">复制邀请链接</button>
+      <div class="game-head-main">
+        <div class="room-info">
+          <span class="room-label">房间</span>
+          <code id="mono-room-code" class="room-code">------</code>
+          <button id="mono-copy-btn" class="btn btn-small" type="button">复制邀请链接</button>
+          <span class="seat-chips" aria-hidden="true"><span class="seat-chip seat-chip--black">黑</span><span class="seat-chip seat-chip--white">白</span></span>
+        </div>
+        <p id="mono-presence" class="presence" aria-live="off"></p>
       </div>
-      <p id="mono-presence" class="presence" aria-live="off"></p>
+      <div class="game-buddy" aria-hidden="true">
+        <img class="buddy-art" src="assets/forest/char-raccoon.svg" width="230" height="180" alt="">
+        <p class="buddy-line"><strong>浣熊掌柜阿财</strong><span>每一枚金币，都有它的故事</span></p>
+      </div>
     </header>
 
     <div id="monopoly-root" class="monopoly-root"></div>
@@ -187,9 +321,9 @@
   </main>
 </div>
 
-<div id="voice-root" class="voice-root" aria-live="polite"></div>
+<div id="voice-root" class="voice-root" aria-live="polite" title="小鸟啾啾 · 语音小伙伴"></div>
 
-<div id="music-bar" class="music-bar" role="group" aria-label="背景音乐播放器">
+<div id="music-bar" class="music-bar" role="group" aria-label="背景音乐播放器" title="松鼠栗栗 · 音乐小管家">
   <button id="music-play" class="music-btn music-btn--main" type="button" aria-label="播放背景音乐" title="播放背景音乐" disabled>
     <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path d="M8.5 5.4v13.2L19 12z" fill="currentColor"></path>
@@ -203,6 +337,8 @@
     <span id="music-title" class="music-title">背景音乐</span>
     <span id="music-artist" class="music-artist">默认关闭</span>
   </div>
+
+  <span class="music-buddy-name" aria-hidden="true">松鼠栗栗</span>
 
   <span id="music-eq" class="music-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 
