@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>方向 B · 星夜童话 — 联机小游戏 · 首页视觉稿</title>
+<!--
+  方向 B「星夜童话」首页静态视觉稿（仅设计展示，不含任何游戏逻辑/网络请求）。
+  默认星夜主题；?theme=day 或右上角按钮可预览「晨光」映射。
+  0 外链：装饰全部为内联 SVG / CSS；未加载任何远程字体。
+-->
+<style>
+/* ============================ 色板 B · 星夜（默认） ============================ */
+:root{
+  color-scheme:dark;
+  --sky-0:#040819;
+  --sky-1:#0A1236;
+  --sky-2:#131F55;
+  --sky-3:#252C78;
+  --ink:#F8F2E2;
+  --ink-soft:#DCD9EE;
+  --muted:#A9B4DC;
+  --placeholder:#98A5D4;
+  --gold:#F6C77A;
+  --gold-bright:#FFE5A8;
+  --gold-deep:#C9934A;
+  --coral:#F08C9C;
+  --mint:#8FE0C4;
+  --lavender:#B9B8FF;
+  --line:rgba(246,199,122,.24);
+  --line-strong:rgba(246,199,122,.46);
+  --card-1:rgba(27,39,98,.72);
+  --card-2:rgba(12,21,58,.8);
+  --card-border:rgba(246,199,122,.3);
+  --card-inset:rgba(255,255,255,.12);
+  --card-shadow:rgba(2,4,16,.65);
+  --input-bg:rgba(7,12,36,.6);
+  --input-border:rgba(185,184,255,.32);
+  --btn-1:#FFE8B0; --btn-2:#F6C273; --btn-3:#E4A24F; --btn-ink:#241A2E; --btn-shadow:#96622A;
+  --btn-glow:rgba(246,199,122,.45);
+  --focus:#FFE08A;
+  --toggle-bg:rgba(16,26,70,.66);
+  --toggle-ink:#FFE9BD;
+  --toggle-border:rgba(246,199,122,.38);
+  --music-bg:rgba(11,19,54,.74);
+  --music-ink:#F8F2E2;
+  --music-muted:#A9B4DC;
+  --music-border:rgba(246,199,122,.26);
+  --hill-far:#1F2D68;
+  --hill-mid:#131E50;
+  --hill-near:#08102C;
+  --tree-far:#253574;
+  --tree-near:#060C24;
+  --house:#131A44;
+  --house-roof:#232B66;
+  --window:#FFD98A;
+  --title-a:#FFF9E8;
+  --title-b:#F5C87E;
+  --title-c:#DDA052;
+  --title-glow:rgba(246,199,122,.38);
+  --stars-opacity:1;
+  --aurora-opacity:.42;
+  --lantern-opacity:1;
+  --fireflies-opacity:1;
+  --toast-bg:#F6C77A;
+  --toast-ink:#241A2E;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* ============================ 色板 B · 晨光（日间映射） ============================ */
+html[data-theme="day"]{
+  color-scheme:light;
+  --sky-0:#D7E2FF;
+  --sky-1:#E6EBFF;
+  --sky-2:#FFEADB;
+  --sky-3:#FFD6CC;
+  --ink:#262C5C;
+  --ink-soft:#3F487C;
+  --muted:#5C6899;
+  --placeholder:#6873A0;
+  --gold:#9A6414;
+  --gold-bright:#B47A22;
+  --gold-deep:#7E5210;
+  --coral:#C4526A;
+  --mint:#247D68;
+  --lavender:#4F55B8;
+  --line:rgba(70,80,150,.22);
+  --line-strong:rgba(70,80,150,.4);
+  --card-1:rgba(255,252,246,.82);
+  --card-2:rgba(255,246,238,.74);
+  --card-border:rgba(150,120,190,.28);
+  --card-inset:rgba(255,255,255,.8);
+  --card-shadow:rgba(78,84,150,.3);
+  --input-bg:rgba(255,255,255,.64);
+  --input-border:rgba(80,90,160,.3);
+  --toggle-bg:rgba(255,252,246,.76);
+  --toggle-ink:#3D447B;
+  --toggle-border:rgba(90,100,170,.3);
+  --music-bg:rgba(255,251,244,.84);
+  --music-ink:#262C5C;
+  --music-muted:#5C6899;
+  --music-border:rgba(90,80,150,.22);
+  --hill-far:#A9B8E9;
+  --hill-mid:#8798D8;
+  --hill-near:#6878C0;
+  --tree-far:#5E6EB6;
+  --tree-near:#4C5AA2;
+  --house:#6574B8;
+  --house-roof:#4E5CA4;
+  --window:#FFF0BC;
+  --title-a:#242A66;
+  --title-b:#4C4CA8;
+  --title-c:#6C5CB0;
+  --title-glow:rgba(110,100,200,.24);
+  --stars-opacity:.32;
+  --aurora-opacity:.5;
+  --lantern-opacity:.9;
+  --fireflies-opacity:.28;
+  --toast-bg:#2A2F66;
+  --toast-ink:#FFF6E4;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{min-height:100%}
+body{
+  min-height:100vh;min-height:100svh;overflow-x:hidden;
+  font-family:"LXGW WenKai","STKaiti","KaiTi","Noto Serif SC","Songti SC",serif;
+  font-size:16px;line-height:1.6;color:var(--ink);
+  background:var(--sky-0);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  transition:color .5s ease,background-color .5s ease;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{display:block}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ============================ 星夜背景 ============================ */
+.scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(1100px 700px at 12% 10%,rgba(120,150,255,.2),transparent 62%),
+    radial-gradient(900px 620px at 88% 28%,rgba(170,120,255,.2),transparent 64%),
+    radial-gradient(1000px 560px at 50% 108%,rgba(70,150,220,.28),transparent 68%),
+    linear-gradient(180deg,var(--sky-0) 0%,var(--sky-1) 34%,var(--sky-2) 72%,var(--sky-3) 100%);
+}
+html[data-theme="day"] .scene{
+  background:
+    radial-gradient(900px 600px at 82% 8%,rgba(255,224,190,.9),transparent 64%),
+    radial-gradient(900px 620px at 10% 20%,rgba(190,208,255,.8),transparent 66%),
+    linear-gradient(180deg,var(--sky-0) 0%,var(--sky-1) 32%,var(--sky-2) 72%,var(--sky-3) 100%);
+}
+.scene::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.07;mix-blend-mode:overlay}
+html[data-theme="night"] .scene::after{opacity:.12}
+
+.aurora{position:absolute;border-radius:50%;filter:blur(90px);opacity:var(--aurora-opacity);mix-blend-mode:screen;transition:opacity .6s ease}
+.aurora--1{width:640px;height:400px;top:-150px;right:6%;background:radial-gradient(ellipse at center,#6A74FF 0%,rgba(106,116,255,0) 68%);animation:aurora 20s ease-in-out infinite alternate}
+.aurora--2{width:560px;height:380px;top:20%;left:-180px;background:radial-gradient(ellipse at center,#2FC2B8 0%,rgba(47,194,184,0) 68%);opacity:calc(var(--aurora-opacity) * .62);animation:aurora 26s ease-in-out infinite alternate-reverse}
+.aurora--3{width:700px;height:360px;bottom:-180px;right:10%;background:radial-gradient(ellipse at center,#C47BFF 0%,rgba(196,123,255,0) 68%);opacity:calc(var(--aurora-opacity) * .5)}
+html[data-theme="day"] .aurora{mix-blend-mode:multiply}
+
+.stars{position:absolute;inset:0;opacity:var(--stars-opacity);transition:opacity .6s ease}
+.stars--a{animation:starPulse 7s ease-in-out infinite alternate;
+  background-image:
+    radial-gradient(1.5px 1.5px at 6% 10%,#FFF 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 13% 26%,#FFE9B8 50%,transparent 52%),
+    radial-gradient(2px 2px at 21% 8%,#FFF 50%,transparent 52%),
+    radial-gradient(1.3px 1.3px at 29% 19%,#DDE4FF 50%,transparent 52%),
+    radial-gradient(1.7px 1.7px at 36% 34%,#FFF 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 44% 6%,#FFE9B8 50%,transparent 52%),
+    radial-gradient(1.9px 1.9px at 51% 23%,#FFF 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 58% 11%,#DDE4FF 50%,transparent 52%),
+    radial-gradient(1.5px 1.5px at 66% 29%,#FFF 50%,transparent 52%),
+    radial-gradient(2.1px 2.1px at 73% 7%,#FFE9B8 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 79% 21%,#FFF 50%,transparent 52%),
+    radial-gradient(1.6px 1.6px at 87% 13%,#FFF 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 93% 30%,#DDE4FF 50%,transparent 52%),
+    radial-gradient(1.4px 1.4px at 97% 8%,#FFF 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 4% 40%,#FFF 50%,transparent 52%),
+    radial-gradient(1.4px 1.4px at 18% 44%,#FFE9B8 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 32% 39%,#FFF 50%,transparent 52%),
+    radial-gradient(1.3px 1.3px at 70% 42%,#DDE4FF 50%,transparent 52%),
+    radial-gradient(1.5px 1.5px at 82% 38%,#FFF 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 91% 45%,#FFE9B8 50%,transparent 52%);
+}
+.stars--b{animation:starPulse 4.6s -1.8s ease-in-out infinite alternate-reverse;
+  background-image:
+    radial-gradient(2.4px 2.4px at 10% 7%,#FFF 50%,transparent 52%),
+    radial-gradient(2.6px 2.6px at 25% 14%,#FFE9B8 50%,transparent 52%),
+    radial-gradient(2.2px 2.2px at 40% 4%,#FFF 50%,transparent 52%),
+    radial-gradient(2.8px 2.8px at 55% 17%,#DDE4FF 50%,transparent 52%),
+    radial-gradient(2.2px 2.2px at 68% 5%,#FFF 50%,transparent 52%),
+    radial-gradient(2.6px 2.6px at 83% 16%,#FFE9B8 50%,transparent 52%),
+    radial-gradient(2.2px 2.2px at 95% 4%,#FFF 50%,transparent 52%),
+    radial-gradient(2px 2px at 4% 31%,#DDE4FF 50%,transparent 52%),
+    radial-gradient(2px 2px at 76% 34%,#FFF 50%,transparent 52%),
+    radial-gradient(2px 2px at 90% 27%,#FFE9B8 50%,transparent 52%);
+}
+
+.moon{position:absolute;top:62px;left:5vw;width:146px;height:146px;filter:drop-shadow(0 0 34px rgba(255,222,150,.5)) drop-shadow(0 0 90px rgba(255,200,110,.22));transition:opacity .6s ease,transform .6s ease}
+.sunrise{position:absolute;top:84px;left:calc(5vw - 4px);width:128px;height:128px;opacity:0;transform:scale(.9);transition:opacity .6s ease,transform .6s ease;filter:drop-shadow(0 0 36px rgba(255,190,140,.55))}
+html[data-theme="day"] .moon{opacity:0;transform:translateY(-10px)}
+html[data-theme="day"] .sunrise{opacity:1;transform:none}
+
+.constellation{position:absolute;opacity:.6;color:#D8DCFF;transition:opacity .6s ease}
+.constellation--1{top:118px;right:9%;width:190px;height:110px}
+.constellation--2{top:240px;left:3%;width:130px;height:150px;opacity:.36}
+html[data-theme="day"] .constellation{opacity:.32}
+
+.shooting{position:absolute;top:100px;right:26%;width:150px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,244,210,.95));transform:rotate(24deg);opacity:0;animation:shoot 9s ease-in infinite;filter:drop-shadow(0 0 5px rgba(255,236,180,.8))}
+
+/* 吊灯串 */
+.lanterns{position:absolute;top:0;left:0;width:100%;height:170px;opacity:var(--lantern-opacity);transition:opacity .6s ease;z-index:2}
+.lantern-halo{transform-box:fill-box;transform-origin:center;animation:lanternGlow 5.5s ease-in-out infinite alternate}
+.lantern:nth-of-type(2n) .lantern-halo{animation-delay:-2.2s}
+.lantern:nth-of-type(3n) .lantern-halo{animation-delay:-3.6s}
+.lanterns-mobile{display:none}
+
+/* 远山、松林、小屋 */
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(190px,33vh,330px);z-index:1;transition:opacity .5s ease}
+.hills .hill-far{fill:var(--hill-far)}
+.hills .hill-mid{fill:var(--hill-mid)}
+.hills .hill-near{fill:var(--hill-near)}
+.hills .tree-far{fill:var(--tree-far)}
+.hills .tree-near{fill:var(--tree-near)}
+.hills .house{fill:var(--house)}
+.hills .roof{fill:var(--house-roof)}
+.hills .window{fill:var(--window)}
+.hills .window-glow{fill:var(--window);opacity:.16}
+
+.fireflies{position:absolute;inset:0;opacity:var(--fireflies-opacity);transition:opacity .6s ease}
+.fireflies i{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFEC9E;box-shadow:0 0 10px 3px rgba(255,220,120,.7),0 0 28px 9px rgba(255,205,100,.24);animation:float 10s ease-in-out infinite alternate}
+.fireflies i:nth-child(1){left:6%;top:48%;animation-delay:-1s}
+.fireflies i:nth-child(2){left:12%;top:66%;animation-delay:-4s;width:4px;height:4px}
+.fireflies i:nth-child(3){left:20%;top:38%;animation-delay:-3s;width:5px;height:5px}
+.fireflies i:nth-child(4){left:82%;top:44%;animation-delay:-6s}
+.fireflies i:nth-child(5){left:90%;top:62%;animation-delay:-2s;width:4px;height:4px}
+.fireflies i:nth-child(6){left:72%;top:56%;animation-delay:-7s;width:5px;height:5px}
+.fireflies i:nth-child(7){left:4%;top:78%;animation-delay:-5s}
+.fireflies i:nth-child(8){left:95%;top:74%;animation-delay:-3.4s}
+.fireflies i:nth-child(9){left:28%;top:70%;animation-delay:-8s;width:4px;height:4px}
+.fireflies i:nth-child(10){left:68%;top:72%;animation-delay:-1.8s;width:4px;height:4px}
+
+/* ============================ 主题切换 ============================ */
+.theme-toggle{
+  position:fixed;top:22px;right:26px;z-index:20;
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px 8px 14px;
+  background:var(--toggle-bg);color:var(--toggle-ink);border:1px solid var(--toggle-border);
+  border-radius:999px;font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:14px;font-weight:700;letter-spacing:.1em;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 14px 30px -18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:background .4s ease,color .4s ease,transform .16s ease,border-color .4s ease;
+}
+.theme-toggle:hover{transform:translateY(-2px);border-color:var(--line-strong)}
+.theme-toggle:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.theme-toggle svg{width:17px;height:17px}
+.theme-toggle .icon-moon{display:none}
+html[data-theme="day"] .theme-toggle .icon-moon{display:block}
+html[data-theme="day"] .theme-toggle .icon-sun{display:none}
+
+/* ============================ 布局 ============================ */
+.stage{position:relative;z-index:3;max-width:1200px;margin:0 auto;padding:54px 28px 112px}
+.hero{text-align:center;position:relative}
+.eyebrow{
+  display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;margin:0 auto 10px;
+  font-family:Georgia,"Times New Roman","Noto Serif SC",serif;font-size:13px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);
+}
+.eyebrow .star{width:12px;height:12px;color:var(--gold-bright);flex:none;animation:twinkle 4.2s ease-in-out infinite}
+.eyebrow .star:last-child{animation-delay:-2.1s}
+.eyebrow .rule{display:inline-block;width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--line-strong));vertical-align:middle}
+.eyebrow .rule:last-child{transform:scaleX(-1)}
+.title-wrap{position:relative;display:inline-block;padding:0 54px}
+.title{
+  margin:0;
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  font-size:clamp(56px,6.4vw,90px);font-weight:700;line-height:1.18;letter-spacing:.14em;text-indent:.14em;
+  background:linear-gradient(180deg,var(--title-a) 0%,var(--title-b) 52%,var(--title-c) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px var(--title-glow)) drop-shadow(0 3px 0 rgba(4,8,26,.55));
+}
+html[data-theme="day"] .title{filter:drop-shadow(0 6px 22px rgba(120,120,210,.25))}
+.title-spark{position:absolute;color:var(--gold-bright);animation:twinkle 3.8s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,220,140,.65))}
+.title-spark--a{width:22px;height:22px;left:12px;top:8px}
+.title-spark--b{width:15px;height:15px;right:20px;top:20px;animation-delay:-1.4s}
+.title-spark--c{width:11px;height:11px;right:36px;bottom:6px;animation-delay:-2.6s}
+.subtitle{margin:14px auto 0;max-width:640px;font-size:18px;line-height:1.75;color:var(--ink-soft);letter-spacing:.03em}
+.subtitle .br{color:var(--gold);margin:0 8px}
+
+/* ============================ 三张拱窗卡 ============================ */
+.chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:30px}
+.game-card{
+  position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:34px 26px 26px;
+  background:
+    radial-gradient(120% 70% at 50% 0%,rgba(246,199,122,.14),transparent 56%),
+    linear-gradient(165deg,var(--card-1) 0%,var(--card-2) 100%);
+  border:1px solid var(--card-border);
+  border-radius:160px 160px 28px 28px/104px 104px 28px 28px;
+  box-shadow:
+    inset 0 1px 0 var(--card-inset),
+    inset 0 0 0 1px rgba(255,255,255,.03),
+    0 34px 54px -28px var(--card-shadow);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .5s ease;
+  overflow:hidden;
+}
+.game-card::before{content:"";position:absolute;inset:9px;border-radius:152px 152px 21px 21px/96px 96px 21px 21px;border:1px solid rgba(246,199,122,.16);pointer-events:none;transition:border-color .25s ease}
+.game-card::after{content:"";position:absolute;left:50%;top:0;width:1px;height:46px;background:linear-gradient(180deg,transparent,var(--line-strong));pointer-events:none}
+.game-card:hover{transform:translateY(-6px);border-color:var(--line-strong);box-shadow:inset 0 1px 0 var(--card-inset),0 40px 62px -26px var(--card-shadow),0 0 44px -14px var(--accent-glow)}
+.game-card:hover::before{border-color:rgba(246,199,122,.3)}
+.game-card--gomoku{--accent:var(--gold);--accent-soft:rgba(246,199,122,.18);--accent-glow:rgba(246,199,122,.5)}
+.game-card--llk{--accent:var(--coral);--accent-soft:rgba(240,140,156,.18);--accent-glow:rgba(240,140,156,.5)}
+.game-card--monopoly{--accent:var(--mint);--accent-soft:rgba(143,224,196,.16);--accent-glow:rgba(143,224,196,.5)}
+.card-kicker{
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;
+  font-family:Georgia,"Noto Serif SC",serif;font-size:11.5px;font-weight:400;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--accent);
+}
+.card-kicker::before,.card-kicker::after{content:"";width:18px;height:1px;background:currentColor;opacity:.55}
+.medallion{
+  width:84px;height:84px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative;
+  background:radial-gradient(circle at 36% 28%,rgba(255,255,255,.24),transparent 48%),linear-gradient(160deg,#2C3B8E 0%,#131D54 100%);
+  border:1px solid rgba(246,199,122,.58);
+  box-shadow:0 0 0 5px rgba(246,199,122,.07),0 0 26px -4px var(--accent-glow),inset 0 0 18px rgba(4,8,26,.5);
+  margin-bottom:16px;
+}
+.medallion::after{content:"";position:absolute;inset:-11px;border-radius:50%;border:1px dashed rgba(246,199,122,.28);pointer-events:none}
+.medallion svg{width:52px;height:52px}
+.game-card h2{margin:0;font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:30px;font-weight:700;letter-spacing:.12em;text-indent:.12em;color:var(--ink);line-height:1.35}
+.game-card p{margin:7px 0 20px;min-height:48px;font-size:14.5px;line-height:1.7;color:var(--muted);letter-spacing:.02em}
+.game-card p span{display:block}
+
+/* ============================ 金色按钮 ============================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:11px 28px;border:0;border-radius:999px;
+  font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:16.5px;font-weight:700;letter-spacing:.1em;
+  color:var(--btn-ink);
+  background:linear-gradient(180deg,var(--btn-1) 0%,var(--btn-2) 56%,var(--btn-3) 100%);
+  box-shadow:0 4px 0 var(--btn-shadow),0 14px 26px -12px var(--btn-glow),inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+  position:relative;
+}
+.btn svg{width:15px;height:15px;flex:none}
+.btn:hover{filter:brightness(1.05);transform:translateY(-2px);box-shadow:0 6px 0 var(--btn-shadow),0 18px 30px -12px var(--btn-glow),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--btn-shadow),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.game-card .btn{min-width:176px;margin-top:auto}
+.btn--peace{background:linear-gradient(180deg,var(--btn-1) 0%,var(--btn-2) 56%,var(--btn-3) 100%);color:var(--btn-ink)}
+
+/* ============================ 加入房间 ============================ */
+.invite{margin-top:28px}
+.divider{display:flex;align-items:center; justify-content:center;gap:14px;max-width:620px;margin:0 auto 14px;color:var(--ink-soft);font-size:14.5px;letter-spacing:.08em}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line-strong))}
+.divider::after{transform:scaleX(-1)}
+.divider .star{width:11px;height:11px;color:var(--gold);flex:none}
+.join-form{display:flex;justify-content:center;align-items:center;gap:12px}
+.field{
+  position:relative;flex:0 1 300px;min-width:0;display:flex;align-items:center;height:50px;
+  background:var(--input-bg);border:1px solid var(--input-border);border-radius:14px;
+  box-shadow:inset 0 2px 8px rgba(2,4,16,.28);
+  transition:border-color .2s ease,box-shadow .2s ease,background .5s ease;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+html[data-theme="day"] .field{box-shadow:inset 0 2px 6px rgba(80,90,160,.12)}
+.field:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(246,199,122,.2),inset 0 2px 8px rgba(2,4,16,.22)}
+.field svg{width:20px;height:20px;margin:0 4px 0 14px;color:var(--gold);flex:none}
+.field input{flex:1;min-width:0;height:100%;padding:0 14px 0 8px;border:0;background:transparent;outline:none;font-size:16.5px;letter-spacing:.08em;font-weight:700;color:var(--ink)}
+.field input::placeholder{color:var(--placeholder);font-weight:400;letter-spacing:.05em;opacity:1}
+.join-form .btn{min-width:132px;padding:11px 24px}
+.hint{margin:12px 0 0;text-align:center;font-size:13.5px;color:var(--muted);letter-spacing:.04em}
+.hint .dot{color:var(--gold);margin:0 7px}
+html[data-theme="day"] .hint{
+  display:table;margin-left:auto;margin-right:auto;padding:3px 14px;border-radius:999px;
+  color:#2E3667;background:rgba(255,250,242,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+
+/* ============================ 音乐条 ============================ */
+.music{
+  position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;
+  display:flex;align-items:center;gap:11px;padding:7px 16px 7px 7px;
+  background:var(--music-bg);color:var(--music-ink);border:1px solid var(--music-border);border-radius:999px;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 20px 40px -18px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.1);
+  transition:background .5s ease,color .5s ease;
+  max-width:calc(100vw - 24px);
+}
+html[data-theme="day"] .music{box-shadow:0 18px 34px -18px rgba(70,80,150,.45),inset 0 1px 0 rgba(255,255,255,.8)}
+.music__play{width:38px;height:38px;border-radius:50%;border:0;color:var(--btn-ink);background:linear-gradient(180deg,var(--btn-1),var(--btn-2));display:grid;place-items:center;flex:none;box-shadow:0 0 18px -2px var(--btn-glow);transition:transform .16s ease}
+.music__play:hover{transform:scale(1.07)}
+.music__play:focus-visible,.music__icon:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.music__play svg{width:16px;height:16px;margin-left:2px}
+.music__text{display:flex;flex-direction:column;line-height:1.25;white-space:nowrap}
+.music__text strong{font-family:"Noto Serif SC","Songti SC",serif;font-size:14px;font-weight:700;letter-spacing:.04em}
+.music__text small{font-size:10.5px;color:var(--music-muted);letter-spacing:.03em}
+.music__eq{display:inline-flex;align-items:flex-end;gap:2.5px;height:16px;margin:0 2px}
+.music__eq i{display:block;width:3px;border-radius:2px;background:var(--gold);animation:eq 1.1s ease-in-out infinite alternate}
+.music__eq i:nth-child(1){height:7px}
+.music__eq i:nth-child(2){height:13px;animation-delay:-.35s}
+.music__eq i:nth-child(3){height:9px;animation-delay:-.7s}
+.music__eq i:nth-child(4){height:15px;animation-delay:-.2s}
+.music__icon{width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--music-muted);display:grid;place-items:center;flex:none;transition:background .16s ease,color .16s ease}
+.music__icon:hover{background:var(--line);color:var(--ink)}
+.music__icon svg{width:16px;height:16px}
+.music__credit{font-size:10px;color:var(--music-muted);border:1px solid var(--music-border);border-radius:999px;padding:2px 8px;white-space:nowrap;letter-spacing:.02em}
+
+/* ============================ 提示 ============================ */
+.toast{
+  position:fixed;left:50%;top:22px;transform:translate(-50%,-16px);z-index:40;
+  max-width:min(420px,calc(100vw - 32px));padding:11px 20px;border-radius:14px;
+  background:var(--toast-bg);color:var(--toast-ink);font-size:14px;line-height:1.5;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+  box-shadow:0 18px 36px -16px rgba(0,0,0,.45);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============================ 动画 ============================ */
+@keyframes starPulse{from{opacity:.55}to{opacity:1}}
+@keyframes aurora{from{transform:translate3d(-30px,-10px,0) scale(1)}to{transform:translate3d(40px,24px,0) scale(1.08)}}
+@keyframes lanternGlow{from{opacity:.72;transform:scale(.94)}to{opacity:1;transform:scale(1.06)}}
+@keyframes twinkle{0%,100%{opacity:.4;transform:scale(.86) rotate(-6deg)}50%{opacity:1;transform:scale(1.08) rotate(4deg)}}
+@keyframes float{from{transform:translate(0,8px)}to{transform:translate(16px,-18px)}}
+@keyframes eq{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+@keyframes shoot{0%,86%{opacity:0;transform:translate(0,0) rotate(24deg)}88%{opacity:1}94%{opacity:0;transform:translate(-260px,116px) rotate(24deg)}100%{opacity:0}}
+
+/* ============================ 响应式 ============================ */
+@media (max-width:1080px){
+  .stage{padding:72px 22px 112px}
+  .chapters{gap:18px}
+  .game-card{padding:34px 18px 26px}
+  .game-card .btn{min-width:156px}
+  .lanterns{height:150px}
+}
+@media (max-width:900px){
+  .stage{padding:68px 18px 104px}
+  .chapters{grid-template-columns:1fr;gap:14px;margin-top:30px;max-width:660px;margin-left:auto;margin-right:auto}
+  .game-card{
+    display:grid;grid-template-columns:72px minmax(0,1fr) auto;grid-template-areas:"medal name btn" "medal desc btn";
+    align-items:center;column-gap:16px;row-gap:2px;text-align:left;padding:16px 20px;border-radius:22px;
+    background:linear-gradient(150deg,var(--card-1) 0%,var(--card-2) 100%);
+  }
+  .game-card::before{inset:6px;border-radius:17px}
+  .game-card::after{display:none}
+  .card-kicker{display:none}
+  .medallion{grid-area:medal;width:64px;height:64px;margin:0;box-shadow:0 0 0 3px rgba(246,199,122,.07),0 0 20px -6px var(--accent-glow),inset 0 0 14px rgba(4,8,26,.5)}
+  .medallion::after{inset:-7px}
+  .medallion svg{width:40px;height:40px}
+  .game-card h2{grid-area:name;font-size:26px}
+  .game-card p{grid-area:desc;min-height:0;margin:0;font-size:13.5px;line-height:1.55}
+  .game-card .btn{grid-area:btn;min-width:0;margin:0;padding:10px 20px;font-size:15px}
+  .invite{margin-top:24px}
+}
+@media (max-width:640px){
+  .theme-toggle{top:12px;right:12px;min-height:40px;padding:6px 13px 6px 10px;font-size:12.5px;gap:6px}
+  .theme-toggle svg{width:15px;height:15px}
+  .lanterns{display:none}
+  .lanterns-mobile{display:block;position:absolute;top:0;left:0;width:100%;height:86px;opacity:var(--lantern-opacity);z-index:2}
+  .moon{top:46px;left:12px;width:72px;height:72px}
+  .sunrise{top:58px;left:8px;width:68px;height:68px}
+  .constellation--1{top:64px;right:8px;width:92px;height:56px;opacity:.38}
+  .constellation--2{display:none}
+  .shooting{display:none}
+  .stage{padding:58px 12px 88px}
+  .eyebrow{font-size:10.5px;letter-spacing:.2em;gap:7px;margin-bottom:8px}
+  .eyebrow .rule{width:20px}
+  .eyebrow .star{width:9px;height:9px}
+  .title{font-size:46px;letter-spacing:.08em;text-indent:.08em;line-height:1.2}
+  .title-wrap{padding:0 24px}
+  .title-spark--a{width:15px;height:15px;left:0;top:4px}
+  .title-spark--b{width:11px;height:11px;right:2px;top:14px}
+  .title-spark--c{display:none}
+  .subtitle{font-size:14.5px;line-height:1.65;margin-top:12px;max-width:318px}
+  .subtitle .br{display:inline;margin:0 4px}
+  .chapters{gap:11px;margin-top:22px}
+  .game-card{
+    grid-template-columns:52px minmax(0,1fr) auto;column-gap:10px;row-gap:1px;padding:13px 12px 13px 13px;border-radius:18px;
+  }
+  .game-card::before{display:none}
+  .medallion{width:50px;height:50px;box-shadow:0 0 0 2px rgba(246,199,122,.07),0 0 16px -6px var(--accent-glow),inset 0 0 12px rgba(4,8,26,.5)}
+  .medallion::after{inset:-5px}
+  .medallion svg{width:32px;height:32px}
+  .game-card h2{font-size:22px;letter-spacing:.08em;text-indent:0}
+  .game-card p{font-size:12px;line-height:1.45}
+  .game-card p span{display:block}
+  .game-card .btn{min-height:40px;padding:8px 12px;font-size:13.5px;letter-spacing:.02em;gap:0}
+  .game-card .btn svg{display:none}
+  .invite{margin-top:22px}
+  .divider{font-size:12.5px;gap:8px;letter-spacing:.02em;margin-bottom:12px}
+  .join-form{gap:8px}
+  .field{flex:1 1 auto;height:46px}
+  .field svg{width:17px;height:17px;margin:0 3px 0 10px}
+  .field input{font-size:15px;padding:0 8px 0 6px;letter-spacing:.04em}
+  .join-form .btn{min-width:0;min-height:46px;padding:8px 14px;font-size:14.5px;letter-spacing:.04em;flex:none}
+  .hint{font-size:12px;margin-top:10px;line-height:1.55}
+  .hills{height:170px}
+  .fireflies i{transform:scale(.8)}
+  .music{bottom:10px;gap:8px;padding:6px 12px 6px 6px}
+  .music__play{width:34px;height:34px}
+  .music__text strong{font-size:13px}
+  .music__text small{font-size:10px}
+  .music__icon,.music__eq{display:none}
+  .toast{top:58px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ 星夜场景 ============================ -->
+<div class="scene" aria-hidden="true">
+  <div class="aurora aurora--1"></div>
+  <div class="aurora aurora--2"></div>
+  <div class="aurora aurora--3"></div>
+  <div class="stars stars--a"></div>
+  <div class="stars stars--b"></div>
+  <div class="shooting"></div>
+
+  <!-- 星座 -->
+  <svg class="constellation constellation--1" viewBox="0 0 190 110" fill="none">
+    <g stroke="currentColor" stroke-width="1" opacity=".55">
+      <path d="M18 74L58 44L96 58L138 24L172 38"/>
+      <path d="M96 58L112 88L148 84"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="18" cy="74" r="3"/><circle cx="58" cy="44" r="2.2"/><circle cx="96" cy="58" r="2.8"/><circle cx="138" cy="24" r="2.4"/><circle cx="172" cy="38" r="2.2"/><circle cx="112" cy="88" r="2"/><circle cx="148" cy="84" r="2.4"/>
+    </g>
+    <path d="M58 44l0-12M58 44l-12 0M96 58l0-10M96 58l10 0M138 24l0-10M138 24l10 0" stroke="currentColor" stroke-width="1" opacity=".45"/>
+  </svg>
+  <svg class="constellation constellation--2" viewBox="0 0 130 150" fill="none">
+    <g stroke="currentColor" stroke-width="1" opacity=".5">
+      <path d="M20 120L44 86L76 94L98 52L118 30"/>
+      <path d="M76 94L60 52L44 86"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="20" cy="120" r="2.4"/><circle cx="44" cy="86" r="2.2"/><circle cx="76" cy="94" r="2.8"/><circle cx="98" cy="52" r="2.2"/><circle cx="118" cy="30" r="2.4"/><circle cx="60" cy="52" r="2"/>
+    </g>
+  </svg>
+
+  <!-- 月亮 -->
+  <svg class="moon" viewBox="0 0 146 146">
+    <defs>
+      <radialGradient id="bMoon" cx="36%" cy="30%" r="78%">
+        <stop offset="0" stop-color="#FFFCEB"/><stop offset=".5" stop-color="#FFF1C4"/><stop offset=".86" stop-color="#F3D58E"/><stop offset="1" stop-color="#E2BE74"/>
+      </radialGradient>
+      <radialGradient id="bMoonHalo" cx="50%" cy="50%" r="50%">
+        <stop offset=".55" stop-color="rgba(255,236,180,.3)"/><stop offset="1" stop-color="rgba(255,220,150,0)"/>
+      </radialGradient>
+    </defs>
+    <circle cx="73" cy="73" r="73" fill="url(#bMoonHalo)"/>
+    <circle cx="73" cy="73" r="48" fill="url(#bMoon)"/>
+    <circle cx="73" cy="73" r="48" fill="none" stroke="#FFF7DA" stroke-opacity=".6" stroke-width="1"/>
+    <g fill="#D9B46C" opacity=".42">
+      <ellipse cx="55" cy="58" rx="9" ry="7"/><ellipse cx="86" cy="49" rx="6" ry="5"/><ellipse cx="93" cy="80" rx="11" ry="8"/><ellipse cx="63" cy="92" rx="7" ry="5"/><ellipse cx="41" cy="82" rx="4" ry="3.4"/><circle cx="78" cy="68" r="3"/><circle cx="47" cy="40" r="2.6"/>
+    </g>
+    <!-- 月亮旁的小星 -->
+    <g fill="#FFF4CE">
+      <path d="M124 30l2.4 7 7 2.4-7 2.4-2.4 7-2.4-7-7-2.4 7-2.4Z"/>
+      <circle cx="132" cy="72" r="2"/><circle cx="20" cy="22" r="1.8"/><circle cx="26" cy="118" r="2.2"/>
+    </g>
+  </svg>
+
+  <!-- 晨光太阳（日间映射） -->
+  <svg class="sunrise" viewBox="0 0 128 128">
+    <defs>
+      <radialGradient id="bSun" cx="42%" cy="38%" r="70%">
+        <stop offset="0" stop-color="#FFF7E6"/><stop offset=".55" stop-color="#FFD9B0"/><stop offset="1" stop-color="#F7B48C"/>
+      </radialGradient>
+    </defs>
+    <circle cx="64" cy="64" r="58" fill="rgba(255,214,170,.32)"/>
+    <g stroke="#F5BE8E" stroke-width="3" stroke-linecap="round" opacity=".8">
+      <path d="M64 4v10M64 114v10M4 64h10M114 64h10M21.6 21.6l7 7M99.4 99.4l7 7M106.4 21.6l-7 7M28.6 99.4l-7 7"/>
+    </g>
+    <circle cx="64" cy="64" r="34" fill="url(#bSun)"/>
+  </svg>
+
+  <!-- 吊灯串（桌面） -->
+  <svg class="lanterns" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="lGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#FFE9A8" stop-opacity=".62"/><stop offset=".42" stop-color="#FFC66B" stop-opacity=".24"/><stop offset="1" stop-color="#FFB24D" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="lBody" cx="42%" cy="34%" r="72%">
+        <stop offset="0" stop-color="#FFFBE6"/><stop offset=".42" stop-color="#FFDD88"/><stop offset="1" stop-color="#E8933F"/>
+      </radialGradient>
+      <linearGradient id="lCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3B56A"/><stop offset="1" stop-color="#8A5A2B"/></linearGradient>
+    </defs>
+    <path d="M-10 10 Q360 128 720 54 Q1080 128 1450 10" fill="none" stroke="#B8935A" stroke-width="1.8" opacity=".8"/>
+    <!-- 左三盏 -->
+    <g class="lantern" transform="translate(120 44)">
+      <circle class="lantern-halo" cx="0" cy="58" r="76" fill="url(#lGlow)"/>
+      <line x1="0" y1="0" x2="0" y2="26" stroke="#B8935A" stroke-width="1.6"/>
+      <rect x="-10" y="24" width="20" height="6" rx="2" fill="url(#lCap)"/>
+      <path d="M-14 32C-18 42-18 68-11 78L11 78C18 68 18 42 14 32Z" fill="url(#lBody)" stroke="#F8D996" stroke-opacity=".55"/>
+      <path d="M-8 34v42M8 34v42" stroke="#C98335" stroke-width="1" opacity=".5"/>
+      <ellipse cx="0" cy="56" rx="5" ry="9" fill="#FFFBE8" opacity=".62"/>
+      <rect x="-8" y="78" width="16" height="5" rx="2" fill="url(#lCap)"/>
+      <line x1="0" y1="83" x2="0" y2="96" stroke="#D1A55E" stroke-width="1.3"/>
+      <circle cx="0" cy="98" r="2.6" fill="#F6C77A"/>
+    </g>
+    <g class="lantern" transform="translate(250 69)">
+      <circle class="lantern-halo" cx="0" cy="58" r="82" fill="url(#lGlow)"/>
+      <line x1="0" y1="0" x2="0" y2="30" stroke="#B8935A" stroke-width="1.6"/>
+      <rect x="-11" y="28" width="22" height="6" rx="2" fill="url(#lCap)"/>
+      <path d="M-15 36C-20 46-20 74-12 84L12 84C20 74 20 46 15 36Z" fill="url(#lBody)" stroke="#F8D996" stroke-opacity=".55"/>
+      <path d="M-9 38v44M9 38v44" stroke="#C98335" stroke-width="1" opacity=".5"/>
+      <ellipse cx="0" cy="61" rx="5.5" ry="10" fill="#FFFBE8" opacity=".62"/>
+      <rect x="-9" y="84" width="18" height="5" rx="2" fill="url(#lCap)"/>
+      <line x1="0" y1="89" x2="0" y2="102" stroke="#D1A55E" stroke-width="1.3"/>
+      <circle cx="0" cy="104" r="2.8" fill="#F6C77A"/>
+    </g>
+    <g class="lantern" transform="translate(386 82)">
+      <circle class="lantern-halo" cx="0" cy="50" r="70" fill="url(#lGlow)"/>
+      <line x1="0" y1="0" x2="0" y2="20" stroke="#B8935A" stroke-width="1.6"/>
+      <rect x="-9" y="18" width="18" height="5" rx="2" fill="url(#lCap)"/>
+      <path d="M-12 25C-16 34-16 58-10 67L10 67C16 58 16 34 12 25Z" fill="url(#lBody)" stroke="#F8D996" stroke-opacity=".55"/>
+      <path d="M-7 27v37M7 27v37" stroke="#C98335" stroke-width="1" opacity=".5"/>
+      <ellipse cx="0" cy="47" rx="4.6" ry="8" fill="#FFFBE8" opacity=".62"/>
+      <rect x="-7" y="67" width="14" height="4.5" rx="2" fill="url(#lCap)"/>
+      <line x1="0" y1="71.5" x2="0" y2="83" stroke="#D1A55E" stroke-width="1.3"/>
+      <circle cx="0" cy="85" r="2.4" fill="#F6C77A"/>
+    </g>
+    <!-- 右三盏（镜像位置） -->
+    <g class="lantern" transform="translate(1054 82)">
+      <circle class="lantern-halo" cx="0" cy="50" r="70" fill="url(#lGlow)"/>
+      <line x1="0" y1="0" x2="0" y2="20" stroke="#B8935A" stroke-width="1.6"/>
+      <rect x="-9" y="18" width="18" height="5" rx="2" fill="url(#lCap)"/>
+      <path d="M-12 25C-16 34-16 58-10 67L10 67C16 58 16 34 12 25Z" fill="url(#lBody)" stroke="#F8D996" stroke-opacity=".55"/>
+      <path d="M-7 27v37M7 27v37" stroke="#C98335" stroke-width="1" opacity=".5"/>
+      <ellipse cx="0" cy="47" rx="4.6" ry="8" fill="#FFFBE8" opacity=".62"/>
+      <rect x="-7" y="67" width="14" height="4.5" rx="2" fill="url(#lCap)"/>
+      <line x1="0" y1="71.5" x2="0" y2="83" stroke="#D1A55E" stroke-width="1.3"/>
+      <circle cx="0" cy="85" r="2.4" fill="#F6C77A"/>
+    </g>
+    <g class="lantern" transform="translate(1190 69)">
+      <circle class="lantern-halo" cx="0" cy="58" r="82" fill="url(#lGlow)"/>
+      <line x1="0" y1="0" x2="0" y2="30" stroke="#B8935A" stroke-width="1.6"/>
+      <rect x="-11" y="28" width="22" height="6" rx="2" fill="url(#lCap)"/>
+      <path d="M-15 36C-20 46-20 74-12 84L12 84C20 74 20 46 15 36Z" fill="url(#lBody)" stroke="#F8D996" stroke-opacity=".55"/>
+      <path d="M-9 38v44M9 38v44" stroke="#C98335" stroke-width="1" opacity=".5"/>
+      <ellipse cx="0" cy="61" rx="5.5" ry="10" fill="#FFFBE8" opacity=".62"/>
+      <rect x="-9" y="84" width="18" height="5" rx="2" fill="url(#lCap)"/>
+      <line x1="0" y1="89" x2="0" y2="102" stroke="#D1A55E" stroke-width="1.3"/>
+      <circle cx="0" cy="104" r="2.8" fill="#F6C77A"/>
+    </g>
+    <g class="lantern" transform="translate(1320 44)">
+      <circle class="lantern-halo" cx="0" cy="58" r="76" fill="url(#lGlow)"/>
+      <line x1="0" y1="0" x2="0" y2="26" stroke="#B8935A" stroke-width="1.6"/>
+      <rect x="-10" y="24" width="20" height="6" rx="2" fill="url(#lCap)"/>
+      <path d="M-14 32C-18 42-18 68-11 78L11 78C18 68 18 42 14 32Z" fill="url(#lBody)" stroke="#F8D996" stroke-opacity=".55"/>
+      <path d="M-8 34v42M8 34v42" stroke="#C98335" stroke-width="1" opacity=".5"/>
+      <ellipse cx="0" cy="56" rx="5" ry="9" fill="#FFFBE8" opacity=".62"/>
+      <rect x="-8" y="78" width="16" height="5" rx="2" fill="url(#lCap)"/>
+      <line x1="0" y1="83" x2="0" y2="96" stroke="#D1A55E" stroke-width="1.3"/>
+      <circle cx="0" cy="98" r="2.6" fill="#F6C77A"/>
+    </g>
+  </svg>
+
+  <!-- 吊灯串（手机：左上角一盏小灯） -->
+  <svg class="lanterns-mobile" viewBox="0 0 375 80" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="lGlowM" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#FFE9A8" stop-opacity=".6"/><stop offset=".45" stop-color="#FFC66B" stop-opacity=".22"/><stop offset="1" stop-color="#FFB24D" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="lBodyM" cx="42%" cy="34%" r="72%">
+        <stop offset="0" stop-color="#FFFBE6"/><stop offset=".42" stop-color="#FFDD88"/><stop offset="1" stop-color="#E8933F"/>
+      </radialGradient>
+      <linearGradient id="lCapM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3B56A"/><stop offset="1" stop-color="#8A5A2B"/></linearGradient>
+    </defs>
+    <path d="M-8 2 Q78 44 206 6" fill="none" stroke="#B8935A" stroke-width="1.3" opacity=".8"/>
+    <g transform="translate(36 17)">
+      <circle class="lantern-halo" cx="0" cy="23" r="40" fill="url(#lGlowM)"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B8935A" stroke-width="1.1"/>
+      <rect x="-6" y="5" width="12" height="3.4" rx="1.3" fill="url(#lCapM)"/>
+      <path d="M-8 9C-10.5 14-10.5 25-6 30L6 30C10.5 25 10.5 14 8 9Z" fill="url(#lBodyM)" stroke="#F8D996" stroke-opacity=".55"/>
+      <ellipse cx="0" cy="19.5" rx="3" ry="5.2" fill="#FFFBE8" opacity=".62"/>
+      <rect x="-5.4" y="30" width="10.8" height="3" rx="1.3" fill="url(#lCapM)"/>
+      <line x1="0" y1="33" x2="0" y2="39" stroke="#D1A55E" stroke-width="1"/>
+      <circle cx="0" cy="41" r="1.8" fill="#F6C77A"/>
+    </g>
+  </svg>
+
+  <!-- 远山、松林、小屋 -->
+  <svg class="hills" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <!-- 远山 -->
+    <path class="hill-far" d="M0 186C120 150 220 96 340 128 460 160 540 188 660 160 800 128 880 80 1010 100 1130 118 1230 164 1340 140 1380 132 1415 118 1440 108L1440 320 0 320Z"/>
+    <!-- 远松 -->
+    <g class="tree-far" opacity=".85">
+      <path d="M60 232l16 30h-9l18 30H49l18-30h-9zM127 218l13 25h-7l15 25h-42l15-25h-7zM1010 192l14 27h-8l16 27h-44l16-27h-8zM1080 204l11 21h-6l13 22h-36l13-22h-6z"/>
+    </g>
+    <!-- 中景山丘 -->
+    <path class="hill-mid" d="M0 234C160 196 320 190 500 218 680 246 840 250 1010 224 1160 200 1300 208 1440 232L1440 320 0 320Z"/>
+    <!-- 中景松树 -->
+    <g class="tree-near">
+      <!-- 左 -->
+      <path d="M52 196l18 34H59l22 38H66l24 40H12l24-40H25l22-38H36z"/>
+      <rect x="46" y="306" width="10" height="14"/>
+      <path d="M122 228l14 26h-8l17 30h-10l20 34H78l20-34H88l17-30h-8z"/>
+      <rect x="115" y="304" width="8" height="16"/>
+      <path d="M180 252l11 21h-6l13 23h-7l15 26h-52l15-26h-7l13-23h-6z"/>
+      <!-- 右 -->
+      <path d="M1388 202l18 34h-11l22 38h-15l24 40h-80l24-40h-15l22-38h-11z"/>
+      <rect x="1382" y="308" width="10" height="12"/>
+      <path d="M1318 230l14 26h-8l17 30h-10l20 34h-66l20-34h-10l17-30h-8z"/>
+      <rect x="1311" y="306" width="8" height="14"/>
+      <path d="M1262 254l11 21h-6l13 23h-7l15 26h-52l15-26h-7l13-23h-6z"/>
+    </g>
+    <!-- 近景山丘 -->
+    <path class="hill-near" d="M0 286C220 254 440 268 660 280 880 292 1100 270 1300 272 1360 272 1408 276 1440 280L1440 320 0 320Z"/>
+    <!-- 林间小屋（右） -->
+    <g transform="translate(1222 214)">
+      <ellipse class="window-glow" cx="46" cy="76" rx="100" ry="56"/>
+      <rect class="house" x="14" y="58" width="64" height="44" rx="3"/>
+      <path class="roof" d="M4 62L46 28l42 34Z"/>
+      <rect class="roof" x="60" y="24" width="10" height="24" rx="2"/>
+      <rect class="window" x="26" y="72" width="13" height="15" rx="2"/>
+      <rect class="window" x="53" y="72" width="13" height="15" rx="2"/>
+      <rect class="window" x="40" y="88" width="12" height="14" rx="2" opacity=".85"/>
+      <path d="M26 79.5h13M32.5 72v15M53 79.5h13M59.5 72v15M40 95h12M46 88v14" stroke="#6B4A2A" stroke-width="1" opacity=".55"/>
+      <g fill="#FFE7A8" opacity=".7"><circle cx="74" cy="16" r="3"/><circle cx="82" cy="6" r="4"/><circle cx="74" cy="-4" r="5"/></g>
+    </g>
+    <!-- 林间小屋（左，小） -->
+    <g transform="translate(214 256) scale(.62)">
+      <ellipse class="window-glow" cx="46" cy="76" rx="98" ry="54"/>
+      <rect class="house" x="14" y="58" width="64" height="44" rx="3"/>
+      <path class="roof" d="M4 62L46 28l42 34Z"/>
+      <rect class="roof" x="62" y="24" width="9" height="24" rx="2"/>
+      <rect class="window" x="27" y="72" width="13" height="15" rx="2"/>
+      <rect class="window" x="52" y="72" width="13" height="15" rx="2"/>
+      <rect class="window" x="40" y="88" width="12" height="14" rx="2" opacity=".85"/>
+    </g>
+  </svg>
+
+  <div class="fireflies"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换到晨光模式" aria-pressed="false">
+  <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></g></svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a7.5 7.5 0 1 0 10.8 10.8Z" fill="currentColor"/></svg>
+  <span class="toggle-label">晨光</span>
+</button>
+
+<!-- ============================ 首页主体 ============================ -->
+<main class="stage">
+  <header class="hero">
+    <p class="eyebrow">
+      <span class="rule"></span>
+      <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 7.8 7.8 2.4-7.8 2.4L12 22.2 9.6 14.4 1.8 12l7.8-2.4Z" fill="currentColor"/></svg>
+      ONLINE GAMES · 今夜，一起玩
+      <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 7.8 7.8 2.4-7.8 2.4L12 22.2 9.6 14.4 1.8 12l7.8-2.4Z" fill="currentColor"/></svg>
+      <span class="rule"></span>
+    </p>
+    <div class="title-wrap">
+      <svg class="title-spark title-spark--a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 7.8 7.8 2.4-7.8 2.4L12 22.2 9.6 14.4 1.8 12l7.8-2.4Z" fill="currentColor"/></svg>
+      <h1 class="title">联机小游戏</h1>
+      <svg class="title-spark title-spark--b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 7.8 7.8 2.4-7.8 2.4L12 22.2 9.6 14.4 1.8 12l7.8-2.4Z" fill="currentColor"/></svg>
+      <svg class="title-spark title-spark--c" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 7.8 7.8 2.4-7.8 2.4L12 22.2 9.6 14.4 1.8 12l7.8-2.4Z" fill="currentColor"/></svg>
+    </div>
+    <p class="subtitle">挑一个游戏，点亮一盏灯<span class="br">✦</span>把邀请链接寄给朋友，今夜一起开局。</p>
+  </header>
+
+  <section class="chapters" aria-label="选择游戏">
+    <!-- 五子棋 -->
+    <article class="game-card game-card--gomoku">
+      <span class="card-kicker">第一盏灯</span>
+      <span class="medallion" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <rect x="9" y="9" width="46" height="46" rx="10" fill="rgba(8,14,40,.5)" stroke="#F6C77A" stroke-width="1.4" opacity=".9"/>
+          <g stroke="#F6C77A" stroke-width="1" opacity=".5"><path d="M19 17v30M29 17v30M39 17v30M49 17v30M17 19h30M17 29h30M17 39h30M17 49h30"/></g>
+          <circle cx="29" cy="29" r="5" fill="#0A1236" stroke="#FFE5A8" stroke-width="1.4"/><circle cx="27.6" cy="27.4" r="1.3" fill="#FFE5A8" opacity=".7"/>
+          <circle cx="39" cy="29" r="5" fill="#FFF6DE"/>
+          <circle cx="19" cy="39" r="5" fill="#FFF6DE"/>
+          <circle cx="29" cy="39" r="5" fill="#0A1236" stroke="#FFE5A8" stroke-width="1.4"/><circle cx="27.6" cy="37.4" r="1.3" fill="#FFE5A8" opacity=".7"/>
+          <circle cx="39" cy="39" r="5" fill="#0A1236" stroke="#FFE5A8" stroke-width="1.4"/><circle cx="37.6" cy="37.4" r="1.3" fill="#FFE5A8" opacity=".7"/>
+        </svg>
+      </span>
+      <h2>五子棋</h2>
+      <p><span>黑先 · 五连获胜</span><span>支持悔棋与比分</span></p>
+      <button class="btn" type="button" data-demo="create">创建房间
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.6 6.6 7.1.5-5.5 4.5 1.7 6.9L12 17.3l-5.9 3.8 1.7-6.9L2.3 9.7l7.1-.5Z" fill="currentColor"/></svg>
+      </button>
+    </article>
+
+    <!-- 连连看 -->
+    <article class="game-card game-card--llk">
+      <span class="card-kicker">第二盏灯</span>
+      <span class="medallion" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <rect x="9" y="10" width="19" height="19" rx="5.5" fill="rgba(240,140,156,.2)" stroke="#F08C9C" stroke-width="1.5"/>
+          <path d="M20.5 14.2c-3 2.6-3.4 6.6 0 10 3.4-3.4 3-7.4 0-10Z" fill="#F08C9C"/>
+          <rect x="36" y="10" width="19" height="19" rx="5.5" fill="rgba(246,199,122,.18)" stroke="#FFD98A" stroke-width="1.5"/>
+          <path d="M45.5 14l1.6 3.6 3.9.4-2.9 2.6.8 3.8-3.4-2-3.4 2 .8-3.8-2.9-2.6 3.9-.4Z" fill="#FFD98A"/>
+          <rect x="9" y="35" width="19" height="19" rx="5.5" fill="rgba(143,224,196,.18)" stroke="#8FE0C4" stroke-width="1.5"/>
+          <path d="M18.5 39.5c4.2 2.8 4.6 7.2 0 10.5-4.6-3.3-4.2-7.7 0-10.5ZM18.5 45v8M18.5 48l-3 2M18.5 47l3 2" fill="none" stroke="#8FE0C4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="36" y="35" width="19" height="19" rx="5.5" fill="rgba(185,184,255,.18)" stroke="#B9B8FF" stroke-width="1.5"/>
+          <path d="M45.5 41.4c1.6-2.4 5.4-1.8 5.4 1.4 0 2.4-3 4.4-5.4 6.2-2.4-1.8-5.4-3.8-5.4-6.2 0-3.2 3.8-3.8 5.4-1.4Z" fill="#B9B8FF"/>
+          <path d="M28 20h4v24h4" fill="none" stroke="#FFE5A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 5"/>
+        </svg>
+      </span>
+      <h2>连连看</h2>
+      <p><span>双人各一盘</span><span>先清空者胜</span></p>
+      <button class="btn" type="button" data-demo="create">创建房间
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.6 6.6 7.1.5-5.5 4.5 1.7 6.9L12 17.3l-5.9 3.8 1.7-6.9L2.3 9.7l7.1-.5Z" fill="currentColor"/></svg>
+      </button>
+    </article>
+
+    <!-- 大富翁 -->
+    <article class="game-card game-card--monopoly">
+      <span class="card-kicker">第三盏灯</span>
+      <span class="medallion" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <ellipse cx="23" cy="49" rx="15" ry="5" fill="rgba(143,224,196,.2)"/>
+          <path d="M11 47V30l9-7 9 7v17Z" fill="rgba(8,14,40,.5)" stroke="#FFE5A8" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M8 31l12-10 12 10" fill="none" stroke="#8FE0C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="19" y="37" width="6" height="10" rx="1.4" fill="#FFD98A"/>
+          <rect x="37" y="21" width="19" height="19" rx="4.5" fill="#FFF3D4" stroke="#F6C77A" stroke-width="1.4"/>
+          <circle cx="43.5" cy="28" r="2" fill="#F08C9C"/><circle cx="49.5" cy="33" r="2" fill="#8FE0C4"/><circle cx="43.5" cy="36" r="2" fill="#8FE0C4"/><circle cx="49.5" cy="29" r="2" fill="#B9B8FF"/><circle cx="46.5" cy="32.5" r="2" fill="#F6C77A"/>
+          <circle cx="45" cy="50" r="6.6" fill="#F6C77A" stroke="#FFF0C4" stroke-width="1.2"/>
+          <path d="M42.4 52.6l5-6M42 48.6l2.4-1.4M45.6 52.4l2.4-1.4" stroke="#8A5A10" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <h2>大富翁</h2>
+      <p><span>掷骰买地 · 收租盖房</span><span>破产判负</span></p>
+      <button class="btn" type="button" data-demo="create">创建房间
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.6 6.6 7.1.5-5.5 4.5 1.7 6.9L12 17.3l-5.9 3.8 1.7-6.9L2.3 9.7l7.1-.5Z" fill="currentColor"/></svg>
+      </button>
+    </article>
+  </section>
+
+  <section class="invite" aria-label="输入房号加入">
+    <div class="divider" aria-hidden="true">
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.8l2.4 7.8 7.8 2.4-7.8 2.4L12 22.2 9.6 14.4 1.8 12l7.8-2.4Z" fill="currentColor"/></svg>
+      <span>或凭房号，敲响朋友家的窗</span>
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.8l2.4 7.8 7.8 2.4-7.8 2.4L12 22.2 9.6 14.4 1.8 12l7.8-2.4Z" fill="currentColor"/></svg>
+    </div>
+    <form class="join-form" id="join-form" novalidate>
+      <label class="sr-only" for="room-code">输入 6 位房号</label>
+      <div class="field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5a5.5 5.5 0 0 0-5.2 7.4L3.6 16.6a1.8 1.8 0 0 0 0 2.6l1.2 1.2a1.8 1.8 0 0 0 2.6 0l5.7-5.7a5.5 5.5 0 0 0 7.4-5.2l-3.2 3.2-2.8-.8-.8-2.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="16.2" cy="7.8" r="1.2" fill="currentColor"/></svg>
+        <input id="room-code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" placeholder="输入 6 位房号">
+      </div>
+      <button class="btn" type="submit">加入房间</button>
+    </form>
+    <p class="hint">创建房间后，把邀请链接寄给朋友<span class="dot">✦</span>对局就会开始</p>
+  </section>
+</main>
+
+<!-- ============================ 音乐条（装饰示意） ============================ -->
+<aside class="music" aria-label="背景音乐播放器">
+  <button class="music__play" type="button" aria-label="播放背景音乐" data-demo="music">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.4v13.2L19 12z" fill="currentColor"/></svg>
+  </button>
+  <span class="music__text"><strong>Happy Alley</strong><small>点击播放 · 背景音乐</small></span>
+  <span class="music__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <button class="music__icon" type="button" aria-label="下一首" data-demo="music">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.8 5.4v13.2L15 12zM16.6 5.5h2.2v13h-2.2z" fill="currentColor"/></svg>
+  </button>
+  <button class="music__icon" type="button" aria-label="音量" data-demo="music">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.3h3.4L12.4 5v14l-5-4.3H4z" fill="currentColor"/><path d="M15.6 8.7a4.7 4.7 0 0 1 0 6.6M18.2 6.2a8.2 8.2 0 0 1 0 11.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
+  </button>
+  <span class="music__credit">CC BY 4.0</span>
+</aside>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var toggle = document.getElementById("theme-toggle");
+  var label = toggle.querySelector(".toggle-label");
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+
+  function readTheme() {
+    var q = new URLSearchParams(location.search).get("theme");
+    if (q === "night" || q === "day") return q;
+    try { var saved = localStorage.getItem("fairytale-b-theme"); if (saved === "night" || saved === "day") return saved; } catch (e) {}
+    return "night";
+  }
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    var day = theme === "day";
+    label.textContent = day ? "星夜" : "晨光";
+    toggle.setAttribute("aria-label", day ? "切换到星夜模式" : "切换到晨光模式");
+    toggle.setAttribute("aria-pressed", String(day));
+  }
+  applyTheme(readTheme());
+  toggle.addEventListener("click", function () {
+    var next = root.dataset.theme === "day" ? "night" : "day";
+    applyTheme(next);
+    try { localStorage.setItem("fairytale-b-theme", next); } catch (e) {}
+  });
+
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2400);
+  }
+  document.querySelectorAll("[data-demo]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      showToast(el.dataset.demo === "music" ? "这是视觉稿：音乐控件仅作样式示意。" : "这是视觉稿：按钮仅作展示，不会真的创建房间。");
+    });
+  });
+  var form = document.getElementById("join-form");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    showToast("这是视觉稿：输入房号与加入流程仅作样式示意。");
+  });
+  var input = document.getElementById("room-code");
+  input.addEventListener("input", function () {
+    input.value = input.value.toUpperCase().replace(/\s+/g, "").slice(0, 6);
+  });
+})();
+</script>
+</body>
+</html>
