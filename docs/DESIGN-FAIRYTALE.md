@@ -1,8 +1,8 @@
 # 联机小游戏 · 童话风改版设计方案（DESIGN-FAIRYTALE）
 
-> 状态：**方向 C 水彩森系已选定；「C 柔化版 v2」视觉稿已完成，等待用户确认后再全站实施** · 2026-12-17  
-> 任务：`games-fairytale-design-1` → `games-fairytale-c-soft-1`（来源会话 `session-0dc8c30d-12c8-4b35-94b6-f9066c5b50f7`）  
-> 当前阶段交付：按用户「去掉 C 的硬线条/硬边缘」反馈完成 **C 柔化版 v2**（视觉稿 + 日/夜/手机截图 + gallery/文档更新）；**未修改 `web/`、未改游戏逻辑/协议、未部署**，等确认后再全站实施。  
+> 状态：**方向 C 水彩森系 · 柔化版 v2 已全站实施并部署到 https://wkeeli.cn/gomoku/** · 2026-12-17/18  
+> 任务：`games-fairytale-design-1` → `games-fairytale-c-soft-1` → `games-fairytale-impl-2`（来源会话 `session-0dc8c30d-12c8-4b35-94b6-f9066c5b50f7`）  
+> 当前阶段交付：按用户「去掉 C 的硬线条/硬边缘」反馈完成 **C 柔化版 v2** 并落地全站 4 页（日/夜 × 桌面/手机，自托管字体，主题跟随本地时间）；玩法/规则/协议/WebRTC/SSE 未改，Caddy 未改；实现记录、测试、部署验证与回滚见 [FAIRYTALE-IMPLEMENTATION.md](FAIRYTALE-IMPLEMENTATION.md)，实现截图见 `docs/screenshots/forest/`。  
 > 所有视觉稿在 `docs/design/`，可直接双击打开；另附 [预览画廊](design/index.html)。
 
 ## 0. 给决策者的 30 秒摘要

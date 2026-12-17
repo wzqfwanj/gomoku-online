@@ -16,6 +16,7 @@
 
 import argparse
 import http.client
+import ssl
 import sys
 import time
 import urllib.parse
@@ -39,6 +40,25 @@ def check(name, condition, detail=""):
 def http_req(host, port, method, path):
     conn = http.client.HTTPConnection(host, port, timeout=10)
     conn.request(method, path)
+    resp = conn.getresponse()
+    body = resp.read(120)
+    ctype = resp.getheader("Content-Type") or ""
+    status = resp.status
+    conn.close()
+    return status, ctype, body
+
+
+def fetch_url(base, method, path):
+    """请求部署地址下的相对路径（保留 /gomoku/ 之类的子路径前缀，支持 http/https）。"""
+    parsed = urllib.parse.urlparse(base)
+    full_path = parsed.path.rstrip("/") + path
+    if not full_path.startswith("/"):
+        full_path = "/" + full_path
+    if parsed.scheme == "https":
+        conn = http.client.HTTPSConnection(parsed.hostname, parsed.port or 443, timeout=20, context=ssl.create_default_context())
+    else:
+        conn = http.client.HTTPConnection(parsed.hostname, parsed.port or 80, timeout=12)
+    conn.request(method, full_path)
     resp = conn.getresponse()
     body = resp.read(120)
     ctype = resp.getheader("Content-Type") or ""
@@ -202,26 +222,10 @@ def main():
     parser.add_argument("--base", default="")
     args = parser.parse_args()
     base = (args.base or ("http://127.0.0.1:%d/" % args.port)).rstrip("/") + "/"
-    host, port = "127.0.0.1", args.port
-    if args.base:
-        parsed = urllib.parse.urlparse(args.base)
-        if parsed.scheme not in ("http", "https") or not parsed.hostname:
-            print("--base 必须是 http(s) 地址")
-            return 2
-        host = parsed.hostname
-        port = parsed.port or (443 if parsed.scheme == "https" else 80)
-        if parsed.scheme == "https":
-            import ssl
-            global http_req
-            def http_req(host, port, method, path):  # noqa: F811
-                conn = http.client.HTTPSConnection(host, port, timeout=15)
-                conn.request(method, path)
-                resp = conn.getresponse()
-                body = resp.read(120)
-                ctype = resp.getheader("Content-Type") or ""
-                status = resp.status
-                conn.close()
-                return status, ctype, body
+    parsed_base = urllib.parse.urlparse(base)
+    if parsed_base.scheme not in ("http", "https") or not parsed_base.hostname:
+        print("--base 必须是 http(s) 地址")
+        return 2
 
     print("[0] 静态资产与路由")
     asset_cases = [
@@ -236,14 +240,14 @@ def main():
         ("/assets/fonts/LICENSES.md", "text/markdown"),
     ]
     for path, ctype in asset_cases:
-        status, got, _ = http_req(host, port, "GET", path)
+        status, got, _ = fetch_url(base, "GET", path)
         check("GET %s -> 200 (%s)" % (path, ctype), status == 200 and ctype in got, "%s %s" % (status, got))
-        hstatus, hgot, _ = http_req(host, port, "HEAD", path)
+        hstatus, hgot, _ = fetch_url(base, "HEAD", path)
         check("HEAD %s -> 200" % path, hstatus == 200, str(hstatus))
     for path in ["/assets/../server.py", "/assets/%2e%2e/server.py", "/assets/forest/unknown.svg", "/assets/", "/assets/forest/paper-grain.txt"]:
-        status, _, _ = http_req(host, port, "GET", path)
+        status, _, _ = fetch_url(base, "GET", path)
         check("拒绝/404 %s" % path, status == 404, str(status))
-    status, _, _ = http_req(host, port, "GET", "/api/health")
+    status, _, _ = fetch_url(base, "GET", "/api/health")
     check("健康检查 /api/health 200", status == 200, str(status))
 
     with sync_playwright() as pw:
