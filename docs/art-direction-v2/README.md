@@ -30,10 +30,10 @@
 | [HERO-PILOT-PLAN.md](HERO-PILOT-PLAN.md) | 工程 | **1 张 hero 试点**（《橡树下的午后棋局》）：3 缩略→色稿→成片→盲测；规格/步骤/成本/交付目录/STOP 条件 |
 | 咨询 `research/01-references.md`、`02-asset-sources.md`、`03-directions.md`（**内部，gitignored**） | 咨询 | 12 参考分析；独立素材源核对；三案 + 推荐 A + hero 草图说明 |
 | 咨询 `references/`、`boards/`（**内部，gitignored，本地查看**） | 咨询 | 参考图（Steam/绘本/画师；版权归原作者，仅内部）；**`board-A-morning-dew.png|html`、`board-B-lamplit-miniature.png|html`、`board-C-mistwood-poem.png|html`、`hero-sketch-A.png|html`**（1600px 整页渲染/构图草图）；**不入公开 repo、不进游戏** |
-| **`hero/`（P1 已交 v0.1，本地原创）** | 工程/美术 | **`hero/P1-STATUS.md`**（交付/自检/约稿预算/下一步/咨询评审 P0 清单）；**`hero/P1-REVIEW-consult.md`**（咨询评审：关系/折耳/白子/光影/纸纹/角色修改点；同意进 v0.2）；`hero/thumbs/thumb-{A,B,C}.png`（3 灰阶，**选 A**）；`hero/color/hero-A-color-1440.png`（日间色稿；WebP 105.7KB）；`hero/characters/characters-v2.png`（4 角色设定）；源 `hero/src/`、`hero/exports/`；**未过闸、不进 `web/`** |
+| **`hero/`（P1 已交 v0.1，本地原创；lead 续作 taskId `art-v2-directionA-p1`）** | 工程/美术 | **`hero/P1-GALLERY.html` / `P1-GALLERY.png`**（**给 top 快速评审的一页画廊：3 缩略→选 A→色稿→4 角色→内部/约稿水平与预算**，本地打开）；**`hero/P1-STATUS.md`**（交付/自检/约稿预算/下一步/咨询评审 P0 清单/**§9 内部 vs 约稿能到什么水平**）；**`hero/P1-REVIEW-consult.md`**（咨询评审：关系/折耳/白子/光影/纸纹/角色修改点；同意进 v0.2）；`hero/thumbs/thumb-{A,B,C}.png`（3 灰阶，**选 A**）；`hero/color/hero-A-color-1440.png`（日间色稿；WebP 105.7KB）；`hero/characters/characters-v2.png`（4 角色设定）；源 `hero/src/`、`hero/exports/`；**未过闸、不进 `web/`** |
 | [STYLE-BIBLE-v2.md](STYLE-BIBLE-v2.md) · [PALETTE-v2.md](PALETTE-v2.md) · [CHARACTERS-v2.md](CHARACTERS-v2.md) | 工程/美术 | A 方向风格圣经 / 6 色板+对比+Token / 4 角色设定（阿栗/小团/博士/阿财）与规则 |
 
-## P1 内部 pilot 结果（21:00）
+## P1 内部 pilot 结果（21:00；给 top 评审：`hero/P1-GALLERY.html`）
 
 - **3 张灰阶缩略**（1440×900，46% 插画/54% 暖纸 UI）：`hero/thumbs/thumb-A.png`（**《橡树下的午后棋局》— 选中**）、`thumb-B.png`（窗边晨光·故事时间）、`thumb-C.png`（树屋门廊·伙伴茶会）。选 A 理由：单焦点最强、三游戏道具同桌最自然、阿栗/小团双焦点+围巾唯一高饱和、B 偏单人/C 群像焦点弱。
 - **日间色稿**：`hero/color/hero-A-color-1440.png`（1440×900；在咨询 A 构图/线稿基础上，工程统一 6 色、纸纹/暖光/暗角、字体与 UI；WebP 105.7KB；240px 缩略可读）；**色稿/结构稿 v0.1，不是最终手绘成片**；水彩笔触/毛羽/光影层次待精修。
