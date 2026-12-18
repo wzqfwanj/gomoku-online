@@ -112,13 +112,16 @@ web/assets/forest/     原创水彩森林素材：狐狸日/夜场景、猫头�
 web/assets/fonts/      自托管字体（ZCOOL KuaiLe woff2；LXGW WenKai Regular/Bold 分片 + 授权）
 web/playlist.json      背景音乐清单（外链）
 web/MUSIC-CREDITS.md   背景音乐署名与许可证说明
+web/sfx.js             Web Audio 实时合成音效源文件（0 素材；部署副本 web/assets/sfx.js 同字节）
 tests/test_api.py      API 冒烟测试
 tests/test_e2e.py      浏览器端到端测试
 tests/test_monopoly.py 大富翁核心逻辑单元测试
+tests/test_sfx.py      SFX 音效自测（AudioContext stub / 开关持久化 / 事件挂钩 / 无 AudioContext）
 tests/test_theme.py    主题自动昼夜/阈值/临时覆盖/无 JS 测试
 tests/test_forest_ui.py 森林 UI 资源 CSP 响应式自测
 tests/capture_forest_screenshots.py 16 张实现截图生成脚本
 deploy/                部署配置（systemd unit、Caddy 路由片段、部署说明）
+docs/SOUND-DESIGN.md   音效音色设计 / 事件表 / 开关 / 验收 / 已知限制
 docs/FAIRYTALE-IMPLEMENTATION.md  水彩森林全站实现记录（改动/测试/部署/回滚/已知问题）
 docs/BLENDER-ASSET-SPEC.md        Blender 3D 素材清单与规格（样例/全量/预算/集成/回滚）
 docs/BLENDER-INTEGRATION-MAP.md   C 主风格：资产→文件/HTML/CSS/Canvas 映射、测试项、回滚包
