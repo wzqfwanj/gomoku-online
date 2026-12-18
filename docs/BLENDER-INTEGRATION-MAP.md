@@ -1,0 +1,152 @@
+# C 水彩手绘 3D · 集成接入映射与实施清单（BLENDER-INTEGRATION-MAP）
+
+> 任务：`games-c-style-integration-1`（来源会话 `session-0dc8c30d-12c8-4b35-94b6-f9066c5b50f7`）；前置：`games-blender-art-1/2`、`publish-blender-samples-link-1`  
+> **G1 已定：C 水彩手绘 3D 为主风格**（top；可先 hero + 五子棋图标小范围验证；若小图标可读性不行再单换 B）。  
+> 全量规格：[BLENDER-ASSET-SPEC.md](BLENDER-ASSET-SPEC.md) · G0 正式样例：[design/blender-samples/](design/blender-samples/README-PLATFORM.md) · 公网 gallery：<https://wkeeli.cn/gomoku/blender-preview/>  
+> 本文档 = **哪个资产 → 哪个文件 / HTML / CSS / Canvas / JS 引用、怎么替换、怎么测试、怎么回滚**；素材一到按此执行。
+
+## 0. 当前状态（2026-12-18 08:35）
+
+| 项 | 状态 |
+|---|---|
+| G0 正式样例（C 狐狸/蘑菇林/五子棋图标 日/夜） | ✅ 已入仓/公网 gallery 可用；C 样例可直接用于 staging |
+| 主题严格自动（无按钮/无手动入口） | ✅ 已上线并回执（`23fa168`，线上实测通过） |
+| **G0 C 小范围 staging（hero + 五子棋图标）** | ✅ 已完成：本地 `http://127.0.0.1:18087/`（staging 副本 `C:\Users\26876\Desktop\游戏平台-staging-c`，**不影响主仓库/线上**）；截图在 [docs/blender/integration-preview/](blender/integration-preview/README.md)，公网预览页：<https://wkeeli.cn/gomoku/blender-preview/c-staging/> |
+| 主仓库集成（C） | ⏳ 等 dev2 **G2 Batch 1**（dedicated hero、猫头鹰/小兔、3 图标）到位后按本映射整合；当前主仓库/线上仍是 2D 水彩版（严格自动主题） |
+| 回滚包 | ✅ 集成前备份已建：`backup-before-c-integration-20261218-082854.tar.gz`（sha256 `6913a0968df26bcc6fde5b4315965d20096afa7a642151f0157a9eeb6957f815`）；tag `pre-c-integration-20261218` → `7bec341`；旧 2D 备份 `backup-forest-2d-before-strict-auto-20261218-074942.tar.gz`（`87d748a3…`） |
+| 素材批次 | G2 Batch 1 已向 dev2 派单：`hero_home` day/night、`char_owl`、`char_bunny`（可加 `char_raccoon`）、`icon_gomoku/llk/monopoly` day/night；随后 Batch 2（LLK 16 图案、五子棋盘+棋子、大富翁图标/骰子/token/房屋旅馆）与 Batch 3（背景/头像/装饰/favicon）。 |
+
+## 1. G0 C staging 实测结果（先给 lead 看效果）
+
+- **staging 做法**：复制当前 `web/` + `server.py` 到独立目录（不碰主仓库）；生成 WebP：
+  - `hero-fox-day.webp` / `hero-fox-night.webp`：C fox 1024 RGBA → 1024×1024 WebP q84，**92KB / 89KB**（≤220KB）；
+  - `gomoku-icon-day.webp` / `gomoku-icon-night.webp`：C gomoku 1024 → 192×192 WebP q88，**12.0KB / 10.6KB**（≤22KB）；
+  - 另备 B 纸艺 gomoku 图标 192 WebP **11.7KB / 12.3KB** 作可读性 fallback（未启用）。
+- **hero**：`<img class="fh-art fh-art--day fh-art--c" src="assets/blender/hero-fox-day.webp">` 叠在原有拱形 `.fh-art-frame` 水彩渐变纸上；`object-fit:cover`（520×600 框内 600×600 裁切，C 内容安全边足够）；日夜仍由现有 `.fh-art--day/.fh-art--night` 规则切换；C fox 自带蝴蝶/书/蘑菇/草坡/夜色月亮萤火；页面高度保持 1440×900、手机 375×1133 无横向溢出。
+- **五子棋图标**：直接原图放 66px 奶油圆底上时，C 水彩木牌偏浅、网格/五连在 66px（手机 52px）**不够清晰**；改为：
+  - 去掉奶油圆底与旧 wobble 环，隐藏旧 inline SVG；
+  - `filter: contrast(1.16) saturate(1.12) drop-shadow(...)`（夜 `contrast(1.08)`），`::after` inset -4px 放大到 74px（手机 60px）显示；
+  - 实测 **66px/52px 下五子棋木牌、网格、5 连清晰可辨**；**暂不需要换 B**（B 已做对照，若 lead/top 更偏好 B 可一键切：`c-g0-icon-compare.png`）。
+- **截图/对比**（[docs/blender/integration-preview/](blender/integration-preview/README.md)）：
+  - `c-g0-before-after-day.png` / `c-g0-before-after-night.png`：左=现线上 2D SVG，右=C staging 首屏；
+  - `c-g0-home-{day,night}-{desktop,mobile}.png`：C staging 1440×900 / 375×1133；
+  - `c-g0-icon-compare.png`：C 原始 / B 纸艺 / C 增强（决定依据）。
+- **预算**：G0 staging 增量仅 hero 2 张（~181KB，日夜两张都会加载）+ 当前主题图标（~11KB）≈ **192KB**，远低于 550KB 上限；首页总资源约 2.84MB（<3.4MB）。G2 新 hero/bg 到位后按第 4 节预算继续控制。
+- **CSP/主题**：staging 全程 `style-src 'self'` 严格 meta CSP 下工作（无 inline style/data:）；主题自动/跨阈值/刷新/无按钮逻辑不受影响；无 console error / 失败请求；手机 375 无横向溢出。
+
+> 说明：C 原始 gomoku 图标在 66px 直接放在奶油圆底时不够清晰是本次 staging 唯一需要调整的点；通过「去圆底 + 对比/放大」解决，不更换风格。G2 新 icon 若可读性更好则直接沿用同一 CSS；如仍不够清晰，再仅五子棋图标切 B 纸艺渲染（素材已备，大小 192×192）。
+
+## 2. 文件落盘与加载架构
+
+### 2.1 运行时目录（集成后）
+
+```
+web/assets/blender/
+  hero/          hero-home-{day,night}.webp（或沿用 staging 名 hero-fox-{day,night}.webp；最终以 G2 交付为准）
+  backgrounds/   bg-{home,gomoku,llk,monopoly}-{day,night}.webp（Batch 3）
+  characters/    owl|bunny|raccoon-{day,night}.webp
+  icons/         gomoku|llk|monopoly-{day,night}.webp
+  llk/           tile-01..16.webp（Batch 2）
+  gomoku/        board-{day,night}.webp、stone-{black,white}-{day,night}.webp（Batch 2）
+  monopoly/      icon-*.webp、dice-{day,night}.webp、token-*.webp、house.webp、hotel.webp、board-{day,night}.webp、property-card-{day,night}.webp（Batch 2/3）
+  avatars/       fox|deer|squirrel|bird|bear.webp（Batch 3）
+  ui/            decor/icons/favicon（Batch 3）
+  blender.css    或 web/blender.css：C 皮肤覆盖层（本 staging 的 blender-c.css 正式化）
+```
+
+> 正式集成建议把本 staging 的 `blender-c.css` 整理为 **`web/assets/blender/blender.css`**（放在已白名单的 `/assets/` 下，无需改 server.py 静态路由；index 在 `forest.css` 之后引用）；若最终需要独立 `web/blender.css`，则在 `server.py` `STATIC_FILES` 加一行即可。G0 staging 的 CSS 在 `staging/web/assets/blender/blender-c.css`（源临时目录），正式合入时清理文件名/注释并并入版本库。
+
+### 2.2 HTML / CSS / JS 触点总表
+
+| 资产（C，G2/G3） | 源文件（dev2 `out/final/c_watercolor/...`） | 运行时文件（Web） | 落点/引用 | 改法（只表现层） | 回退 |
+|---|---|---|---|---|---|
+| 首页 hero | `hero_home_day/night.png`（1040×1200；或 G0 `c_watercolor_fox_*` 1024） | `assets/blender/hero/hero-home-{day,night}.webp`（G0 staging 用 `hero-fox-*.webp` 1024） | `web/index.html` `.fh-art-frame` 内两张 `.fh-art`；`assets/blender/blender.css` `.fh-art--c`；现有 `.fh-art--day/night` 主题切换 | 替换 `src`（webp）、更新 alt/width/height；CSS object-fit/框背景按 G2 图调整；保留 `.fh-tape`、`.fh-art-caption`；**不新增/删除 id** | 旧 `web/assets/forest/scene-fox-{day,night}.svg` 保留；回退时把 src 改回旧 SVG、撤 CSS 覆盖（或按备份 tar 回滚） |
+| 五子棋首页图标 | `icon_gomoku_{day,night}.png`（可复用 G0 C 已定稿） | `assets/blender/icons/gomoku-{day,night}.webp` 192×192 | `index.html` `.fh-card--gomoku .fh-icon` 加 `fh-icon--c`；`blender.css` `.fh-icon--c::after` 背景图（day/night 切换）+ 对比/放大；隐藏旧 inline SVG | 隐藏旧 SVG（保留在 DOM 作 fallback/不动结构）；CSS 按主题切图；aria-hidden 保持（旁边有「五子棋」文字） | 移除 `fh-icon--c` class/规则 → 旧 SVG 立即回来；旧资源在 index.html 中保留未删除 |
+| 连连看/大富翁首页图标 | `icon_llk_*`、`icon_monopoly_*` | `icons/llk-{day,night}.webp`、`icons/monopoly-{day,night}.webp` 192×192 | 同上 `.fh-card--llk/.fh-card--monopoly .fh-icon` 加 `fh-icon--c`；同类 CSS（各自独立类名/背景图） | 按同一规则加 class/CSS，复用 G0 staging 的增强参数；保留旧 SVG fallback | 同上 |
+| 对局主角（猫头鹰/小兔/浣熊+小熊） | `char_owl_*`、`char_bunny_*`、`char_raccoon_*` 1024×896 | `characters/owl-{day,night}.webp` 等 384×336（≤55–60KB） | `index.html` 三个 `.game-buddy` 内 `<img class="buddy-art" src="assets/forest/char-*.svg">`；`blender.css` | 把 `<img>` 改为 `<span class="buddy-art buddy-art--c buddy-art--owl" role="img" aria-label="猫头鹰博士">`（或保留 `<img>` 用 JS 按 data-theme 切 src，不推荐）；CSS 背景 `contain` + day/night 规则；保留 `.buddy-line` 名字/台词；尺寸 118px/92px 占位 | 旧 SVG 文件保留；回退恢复 `<img>` 或移除 CSS 类；`buddy-art` 布局占位不变 |
+| 4 页背景 | `bg_home/gomoku/llk/monopoly_{day,night}.png` 1600×1000 | `backgrounds/bg-*-{day,night}.webp`（≤150KB/张） | `blender.css`：`body[data-view="home"]` 等 + `.forest-wash`（或新增 `::before` 层）；可保留旧 wash 叠纸纹 | 用 data-view 选择每页背景；只加载当前主题图（CSS bg）；降对比/雾化；保持正文对比度；`html[data-theme=dark]` 对应夜图 | 删背景覆盖规则 → 旧 wash SVG 仍在；旧文件不删 |
+| 小头像（小鹿/松鼠/小鸟/狐狸；小熊可选） | `avatar_deer/squirrel/bird/fox/bear.png` 512→192 | `avatars/deer.webp` 等 192×192（≤20KB） | `index.html` 页脚 `<img class="fh-deer" src="assets/forest/char-deer.svg">`；`forest.css` `.music-bar::before`、`.voice-widget::before` 背景 | 页脚 img 换 webp（或 CSS 背景）；音乐条/语音浮窗 `::before` URL 换 `avatars/squirrel.webp`、`bird.webp`；保留 title/aria/尺寸 | 旧 SVG 保留；改回 URL 即可 |
+| 五子棋棋盘/棋子 | `gomoku_board_*` 1024；`stone_*` 256 | `gomoku/board-{day,night}.webp`（≤140KB）；`stone-{black,white}-{day,night}.webp` 128×128（≤12KB） | `web/app.js`：`drawBoardBase`（背景/网格）、`drawStone`（当前径向渐变）→ 有 sprite 时 `ctx.drawImage`，否则原绘制 fallback；`blender.css`/`.board-stage` 背景可选 | **仅表现层**：保留落子/悔棋/比分/坐标计算/点击区域/幽灵/最后落子/胜利连线；棋盘图 15×15 线需对齐 6.5% pad + 14 等距；若对齐风险大用 fallback 方案（Blender 只做外框/盘面材质，Canvas 仍画网格）；`--board-*` 变量兜底 | 新图加载失败/开关关闭 → 原 `drawBoardBase/drawStone` 渐变逻辑；旧 canvas 版即回退；不改规则 |
+| 连连看 16 图案 | `llk_tile_01..16.png` 512 | `llk/tile-01..16.webp` 160×160（≤14KB/张） | `web/llk.js` 渲染 tile 处加 `data-kind`（1–16，纯表现属性）；`blender.css` `.llk-tile[data-kind="N"]` 背景图；可保留 emoji 为 fallback/aria 文本 | 隐藏 emoji 视觉（`font-size:0` 或子 span 透明），但保留 `aria-label`/title 供读屏与测试；保留 `is-empty/is-hint/is-selected/is-clearing/is-flash` 动画/焦点环；保留 64 格 DOM/点击/提示/匹配逻辑 | 移除 data-kind CSS/恢复 emoji 样式 → 原 emoji 版；llk.js 逻辑不改（仅加属性） |
+| 大富翁图标/骰子/棋子/房屋/底板 | `mono_icon_*`、`mono_dice_{day,night}`、`mono_token_*`、`mono_house/hotel`、`mono_board_bg_*`、`mono_property_card_*` | `monopoly/*.webp`（见规格预算） | `monopoly.js` 仅加表现属性：骰子 `data-face`（已有 sum/点阵逻辑旁）、特殊格 class 已存在（`mono-tile--go` 等）；`blender.css`/`monopoly.css` 覆盖 `.mono-tile-icon`、`.mono-die`、`.mono-token--*`、`.mono-house`、`.mono-board` 背景 | 保留 `.mono-tile-icon` 文本节点但视觉隐藏（`font-size:0/color:transparent`）或背景图叠加；骰子用 sprite `background-position` 按 `data-face`（隐藏 dot）；保留 `is-rolling`/sum/日志/买地/盖房/抵押/回合全部逻辑；aria-label/可访问文本兜底 | 移除新 class/CSS → 旧字形/点阵/CSS 圆点/渐变仍在；monopoly.js 仅新增 data 属性，无逻辑改动 |
+| 音乐/语音/弹窗/装饰/favicon | UI 素材（Batch 3） | `ui/*.webp`、`favicon` | `.music-bar::before`、`.voice-widget::before`、`.fh-title-sprig`/装饰、`favicon` link | 只替换图片/装饰；**不动 voice.js/music 播放逻辑/按钮文案/id**；favicon 可改为 PNG/WebP（link type） | 旧 SVG/旧 favicon 保留；移除 CSS/恢复 link |
+
+> **总原则**：新资产尽量走 CSS 背景图（按 `html[data-theme]` 只加载当前主题），旧 SVG 文件不删除，必要时 CSS 一行切回；HTML 结构/id/文案/按钮/aria 不变；`app.js/llk.js/monopoly.js` 只加表现层属性或 sprite 绘制，不动规则/状态机/网络；任何「需要改玩法才能显示」的方案都拒绝。
+
+## 3. G0 staging 具体改动（参考实现，未入主仓库）
+
+staging 副本：`C:\Users\26876\Desktop\游戏平台-staging-c`（`web/` + `server.py`，端口 18087；忽略/未入 git）。
+
+1. `web/assets/blender/`：`hero-fox-day.webp` 91.5KB、`hero-fox-night.webp` 88.8KB、`gomoku-icon-day.webp` 12.0KB、`gomoku-icon-night.webp` 10.6KB、`blender-c.css` ~2KB（另 B fallback 图标文件未引用）。
+2. `web/index.html`：引入 `assets/blender/blender-c.css`；hero 两张 `<img>` 的 src 换 webp（加 `fh-art--c`、width/height 1024、alt 更新）；五子棋 `.fh-icon` 加 `fh-icon--c`；其余不动。
+3. `web/assets/blender/blender-c.css`：hero 的 object-fit/框背景/投影（`:has(.fh-art--c)`）、手机 scale 1.045；图标去圆底 + `::after` 背景图 + 对比/放大 + hover + 夜版规则（详见 `docs/blender/integration-preview/README.md` 摘录）。
+4. 验证：Playwright Clock 固定 17:56→过日落；1440×900 / 375×1133 日夜；无 console error/失败请求；无横向溢出；hero/图标 loaded；实际字节 91.5+88.8+12+10.6（当前主题只显示一个 hero；DOM 两张都会加载 ≈181KB）。主题自动不受影响；无 inline style/data:（CSP 严格）。**未部署主站**；截图仅在本机+预览目录 staging 页。
+
+## 4. 性能预算与 G2 落盘策略
+
+| 项目 | G0 staging 实测 | G2+ 上限 |
+|---|---|---|
+| hero day/night | 91.5KB / 88.8KB（1024 方图 WebP q84；两张同时加载 ≈181KB） | ≤220KB/张；若 G2 1040×1200 用 q80–84 控制 |
+| 五子棋图标 day/night | 12.0KB / 10.6KB（192×192 q88） | ≤22KB/张（另两图标同） |
+| 角色立绘 | — | ≤55–60KB/张（384×336 q82–86） |
+| 背景 | — | ≤150KB/张（1600×1000 q72–78） |
+| LLK 16 图案 | — | ≤14KB/张（160×160 q80–84；合计 ≤224KB） |
+| 五子棋板/子 | — | 板 ≤140KB/张；子 ≤12KB/张 |
+| 大富翁 | — | 图标 ≤14KB/张；骰子表 ≤35KB/张；token ≤14KB/张；房屋/旅馆 ≤6KB；底板 ≤100KB；地产卡 ≤40KB |
+| 首页首屏 3D 增量 | ≈192KB（hero 双图 + 当前图标） | **≤550KB** |
+| 单游戏页增量 | — | 五子棋 ≤450KB；连连看 ≤700KB；大富翁 ≤550KB |
+| 整页首屏（含字体） | ≈2.84MB（本地未压缩基线） | **≤3.4MB**；请求 ≤64；LCP 目标 ≤2.5s；超标先优化/懒加载/字体子集化另开 |
+
+- 只加载当前主题图：hero 目前两张 `<img>` 都会加载（旧同款）；如预算紧可后续用 JS/CSS 按主题切只加载一张；背景/角色/棋盘均用 CSS `html[data-theme]` 切图（不双载）。
+- 大图（背景、棋盘等）按需：非首屏/隐藏视图 `loading="lazy"` / CSS 仅可见视图触发；不在首屏预加载全部日夜。
+- 所有图 WebP `method=6`、按 2–3× 显示尺寸；单张上限硬门限，构建脚本会校验并低于阈值时降 q 重压。
+- 保留旧字体/首屏预算；若 G2 背景/棋盘使总量逼近 3.4MB，优先调整背景 q/懒加载；字体子集化另开任务，不在本次偷偷删字体。
+
+## 5. 测试项（每次集成/部署）
+
+1. **主题/自动**：`python tests/test_theme.py --port 18086`（47 项：严格自动、无按钮/无手动 API、跨阈值、刷新/无 JS）。
+2. **预览页不回归**：`python tests/test_blender_preview.py`（34 项，线上；保持 `blender-preview/` 可用）。
+3. **UI/资源/CSP/响应式**：`python tests/test_forest_ui.py --port 18086` / `--base https://wkeeli.cn/gomoku/`（150 项）；集成后新增断言：
+   - C 资产 200、Content-Type image/webp、naturalWidth>0、实际字节 ≤ 预算；
+   - hero 使用 C webp、五子棋图标 day/night 切换、角色/背景/LLK/大富翁新资源在对应主题加载；
+   - 无外链、CSP 0 违规、无 console error/失败请求、无横向溢出（375×812 / 1440×900）；
+   - 旧 SVG fallback 文件仍存在/可回退（静态检查）。
+4. **E2E**：`python tests/test_e2e.py --port 18086` / `--base https://wkeeli.cn/gomoku/`（66 项：首页/音乐/语音连接静音释放/五子棋五连悔棋比分刷新/自动主题/连连看64格提示消除/大富翁掷骰买地/375/控制台）。集成后必须全绿。
+5. **API/单元**：`python tests/test_api.py --port 18086`（130）、`python tests/test_monopoly.py`（63）。
+6. **视觉**：Desktop 1440×900 + Mobile 375（首页 + 三游戏页 × 日/夜）截图，更新 `docs/screenshots/`（或新增 `docs/screenshots/c-3d/`，保留旧 2D 截图作对比）；hero/图标/角色/棋盘/骰子近景；before/after 对比。
+7. **性能**：记录首屏资源数/传输 KB/DCL/load/LCP；对比 2D 基线（本地 49 资源/约 2.7MB；线上 DCL 0.5–1s/load 2.9–3.8s）；检查 3D 增量与请求数门限。
+8. **可访问性**：hero alt 更新；角色立绘 role=img+aria-label；图标旁文字保留；旧按钮/标签/aria 不变；焦点环/触摸目标 44px；`prefers-reduced-motion` 仍冻结动画；对比度。
+9. **回滚演练**：本地 `git checkout`/revert；dev 恢复 `backup-before-c-integration-*.tar.gz` + restart + 健康检查 + 首页 2D 确认。
+
+## 6. 执行顺序（素材到位后）
+
+1. 收到 dev2 Batch 1 → 校验原图（1024 RGBA、日/夜成对、命名、QA/透明边、bytes）→ 记录到 `assets-src/blender/out/final/c_watercolor/...`（本机 / dev2）。
+2. 运行压缩脚本生成 `web/assets/blender/...`（hero/characters/icons），按预算调 q；**暂不改线上**。
+3. 主仓库应用映射（`index.html` + `assets/blender/blender.css` + 角色/图标/hero），旧 SVG 保留；如 G2 hero 为不透明 1040×1200，则调整 `.fh-art-frame`/`.fh-art--c`（`object-fit:cover`；不再需要透明叠底渐变，可保留 `::after` 暗角/胶带）。
+4. 本地 `18086` 回归（主题 47 / UI 150 / E2E 66 / API 130 / 单元 63）→ 修至全绿。
+5. 截图（staging/本地）+ 更新 before/after；`present` 给 lead 过目；创建提交（`feat(c-style): ...`）与 tag `c-style-batch1-*`。
+6. 部署（备份当前 dev → tar `web`+`server.py` → scp → restart → health）→ 线上 E2E/UI/预览页 34 → 截图/文档 → 回报。
+7. 等 Batch 2/3 继续同样流程；每批独立可回滚；G2 Batch 1 先小范围（hero+图标+owl/bunny），其它页保持 2D 过渡（同一 C 风格在首页先行，不破坏其它页）。
+
+## 7. 回滚包与步骤
+
+- **集成前基线**：git tag `pre-c-integration-20261218` → `7bec341`；dev 备份 `/opt/gomoku/backup-before-c-integration-20261218-082854.tar.gz`（sha256 `6913a0968df26bcc6fde5b4315965d20096afa7a642151f0157a9eeb6957f815`，含 server.py + web（不含 blender-preview））。
+- **回滚到 C 集成前（2D 水彩+严格自动+预览页）**：
+  ```powershell
+  ssh dev "cd /opt/gomoku && tar xzf backup-before-c-integration-20261218-082854.tar.gz && systemctl restart gomoku && systemctl is-active gomoku && curl -sS http://127.0.0.1:8086/api/health"
+  ```
+  `/opt/gomoku/web/blender-preview/` 不在备份内（不会被覆盖）；预览链接保持可用；游戏回到 2D 版（严格自动、无按钮）。若只想撤某批 CSS：删除 `web/assets/blender/blender.css` 引用/恢复旧 `index.html` 即可回退到 2D fallback（旧 SVG 未删）。
+- **代码回滚**：`git revert <batch commit>` 或 checkout tag `pre-c-integration-20261218`；重新部署对应 tar。
+- **更早回滚**：`backup-forest-2d-before-strict-auto-20261218-074942.tar.gz`（会恢复旧手动按钮版，不推荐）；`backup-prefairytale-20261217-231819.tar.gz`（极简版）。
+- **预览页独立回滚**：`server.py.bak-before-blender-preview-20261218-082042` + 删 `web/blender-preview/`（但会失去公网样例；非必要不动）。
+
+## 8. 已知风险/决策点
+
+- **hero 形态**：G0 C fox 是透明方图，叠现有拱形渐变纸效果好（staging）；若 G2 `hero_home` 为自带背景 1040×1200，则按「不透明整图 + cover」处理，可能不再需要渐变底；两者都用同一 `.fh-art--c` 类，需实测拱形裁切不切耳朵/尾巴/书。
+- **图标可读性**：staging 证明 C gomoku 图标经「去圆底+对比+放大」在 66px/52px 可读；若 G2 新图标或 lead 认为仍不如 B，可仅五子棋用 B（`icon_gomoku` B G0 已备：192 WebP 11.7/12.3KB，或等 B 新渲染）；其余图标保持 C。
+- **Canvas 对齐**（Batch 2）：五子棋棋盘网格与落子坐标必须像素对齐，否则保留「Canvas 画网格 + Blender 板材质/外框」fallback；是硬验收项。
+- **LLK 无障碍**：隐藏 emoji 时保留 `aria-label`/title 与可聚焦按钮；E2E 仍以 `data-x/data-y` 点击与 `is-hint` 等类断言，不能影响。
+- **大富翁骰子/状态**：`data-face` 必须与 sum/日志实际点数一致；`is-rolling` 动画保留；所有逻辑不动。
+- **首屏预算**：G2 hero+背景可能让首页上涨；先按 3.4MB 总预算压图/懒加载；字体约 2MB 是最大项，如仍紧张另开字体子集化（不在本任务偷偷删字）。
+- **dev2 实例稳定性**：08:12–08:24 曾超时，08:25 后恢复；批量前确认 Running；本机/远端镜像留档。
+- **C 风格一致性**：Batch 1 只改首页 hero/图标与三游戏角色；其它页面仍是 2D 水彩，过渡期会有 C 与 2D 混搭；按批次逐步统一，最终全量后更新全部截图。

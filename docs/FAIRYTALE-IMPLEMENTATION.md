@@ -242,3 +242,14 @@ python tests/test_forest_ui.py --base https://wkeeli.cn/gomoku/
 - **验证**：`tests/test_blender_preview.py`（新增，默认测线上）**34 PASS**：免登录 200、html、标题、noindex、非 SSO、无尾斜杠 302 `/gomoku/blender-preview/`、gallery 内 64 个相对引用全部 200（PNG 61 / SVG 1 / MD 1 / JSON 1）、54 PNG + 7 sheets 可访问、桌面 1440 / 手机 375 全新 context 下 18 卡片/11 sheet 链接、展示图 18/18 懒加载成功、无横向溢出、无控制台错误/失败资源、游戏主入口 `/gomoku/` 仍为联机小游戏+严格自动主题、`/api/health` 200。另回归线上 E2E 66、UI 150、API 本地 130/单元 63 均通过。
 - **回滚**：恢复 `server.py.bak-before-blender-preview-20261218-082042` → `server.py`，`systemctl restart gomoku`，并删除 `/opt/gomoku/web/blender-preview/`；不影响游戏主文件。也可只保留预览路由不展示（删目录）。
 - **当前线上主游戏未受影响**：仍是 2D 水彩版 + 严格自动主题；Blender 素材尚未替换。
+
+### 9.5 C 主风格选定与 G0 staging（games-c-style-integration-1）
+
+- **G1 决定**：top 选定 **C 水彩手绘 3D 为主风格**（先 hero + 五子棋图标小范围验证；若图标不可读再单换 B）。
+- **G0 C staging 已完成（未上线主站）**：用 G0 C 样例在独立副本 `C:\Users\26876\Desktop\游戏平台-staging-c`（端口 18087）替换首页 hero → C 狐狸 WebP（1024×1024 q84，**91.5KB / 88.8KB**）；首页五子棋图标 → C 木牌 WebP（192×192 q88，**12.0KB / 10.6KB**）。
+  - 图标：直接放 66px 奶油圆底偏浅、不可读；采用「去圆底 + 隐藏旧 inline SVG + `contrast(1.16)/saturate(1.12)` + `::after` inset -4px 放大」后 66px/52px 可读；B 纸艺图标（192 WebP 11.7/12.3KB）已备作 fallback，**暂不启用**。
+  - 效果：before/after（左线上 2D、右 C 3D）、桌面 1440×900 与手机 375×1133 日夜截图在 [docs/blender/integration-preview/](blender/integration-preview/README.md)；公网 staging 页：<https://wkeeli.cn/gomoku/blender-preview/c-staging/>（静态图，不改游戏；预览 gallery 保持可用）。3D 增量约 **191KB**（hero 双图 + 图标；≤550KB），首页总资源约 2.84MB（<3.4MB）；严格 CSP 下无 console error/失败请求；375 无横向溢出；主题自动不受影响。
+  - **未改主仓库/线上主站**；等 dev2 G2 Batch 1（dedicated hero、owl/bunny、3 图标）到货后按 [BLENDER-INTEGRATION-MAP.md](BLENDER-INTEGRATION-MAP.md) 整合。已向 dev2 派单 Batch 1（含 `hero_home` 1040×1200、`char_owl`/`char_bunny`、`icon_gomoku/llk/monopoly` 日/夜、`out/final/c_watercolor/{ID}/` + sha256/contact sheet/timings）。
+- **已准备的集成材料**：[BLENDER-INTEGRATION-MAP.md](BLENDER-INTEGRATION-MAP.md)（资产→运行时文件/HTML/CSS/Canvas/JS 触点、回退、预算、测试项、执行顺序、风险）；G0 staging CSS/截图/说明在 `docs/blender/integration-preview/`。
+- **回滚包**：dev `/opt/gomoku/backup-before-c-integration-20261218-082854.tar.gz`（sha256 `6913a0968df26bcc6fde5b4315965d20096afa7a642151f0157a9eeb6957f815`，server.py + web，不含 blender-preview）；tag `pre-c-integration-20261218` → `7bec341`（已 push）。回滚命令见映射文档 §7。
+- **预览路由小增强**：`server.py` preview 路由支持子目录 index（`/blender-preview/c-staging/` → `.../index.html`）；备份 `server.py.bak-before-c-staging-dirindex-20261218`；原 `blender-preview/` gallery 34 项自测此前通过；c-staging 页 200、8 图加载/375 无溢出实测通过。（之后若本机到 `wkeeli.cn` 线路瞬断，重试即可；部署已完成。）

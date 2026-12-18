@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>C 水彩手绘 3D · 首页 hero + 五子棋图标 staging 预览</title>
+<style>
+:root{--paper:#FDF6E4;--card:#FFFBF0;--ink:#3A2A20;--muted:#7C6653;--berry:#B93B52;--forest:#2F6B4F;--honey:#E2A93B}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif SC","Songti SC","Microsoft YaHei",serif;line-height:1.7}
+.wrap{max-width:1120px;margin:0 auto;padding:30px 20px 70px}
+h1{font-size:30px;line-height:1.3;margin:8px 0 6px} .sub{color:var(--muted);font-size:15px;margin:0 0 14px}
+.tag{display:inline-block;background:#E8F1E5;color:var(--forest);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.note{background:var(--card);border:1.5px dashed rgba(124,102,83,.4);border-radius:14px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+h2{font-size:21px;margin:30px 0 8px;color:var(--forest)}
+figure{margin:0 0 18px} img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(124,102,83,.2);box-shadow:0 6px 18px rgba(90,60,30,.08)}
+figcaption{color:var(--muted);font-size:13.5px;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px} .grid figure{margin:0}
+.links a{color:var(--berry);font-weight:700;word-break:break-all}
+footer{margin-top:36px;border-top:1px dashed rgba(124,102,83,.35);padding-top:14px;font-size:13px;color:var(--muted)}
+@media (max-width:700px){.wrap{padding:20px 12px 50px}h1{font-size:23px}.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<span class="tag">STAGING · 未上线主站</span>
+<h1>C 水彩手绘 3D 小范围集成预览</h1>
+<p class="sub">首页 hero（C 狐狸）+ 五子棋图标（C 水彩木牌）· top 已定 C 主风格 · 基于 G0 正式样例 · 主站当前仍为 2D 水彩版（严格自动主题）</p>
+<div class="note">这是 <b>staging 截图预览</b>，不是线上新主页：本地起独立副本 <code>http://127.0.0.1:18087/</code> 截图，主仓库/线上主站未改；等 dev2 G2 Batch 1 新素材（专门 hero、猫头鹰/小兔、3 图标）到位后再整合上线。纯静态图，不触碰游戏主文件/预览 gallery。</div>
+
+<h2>1. 首页 before / after（左 2D 线上 · 右 C 3D staging）</h2>
+<figure><img src="c-g0-before-after-day.png" alt="日间：左 2D 水彩，右 C 水彩手绘 3D staging"><figcaption>日间 / 晨光：C 狐狸更大更有体积，水彩笔触 + 立体底座；五子棋图标换成 C 木牌（去掉奶油圆底并加对比/放大后可读）。</figcaption></figure>
+<figure><img src="c-g0-before-after-night.png" alt="夜间：左 2D 水彩，右 C 水彩手绘 3D staging"><figcaption>夜间 / 星月：C 夜版有月牙/萤火/书与蘑菇暖光；拱形深色水彩底；图标切 C 夜版（深靛蓝+金线）。</figcaption></figure>
+
+<h2>2. 手机 375 宽整页（C staging）</h2>
+<div class="grid">
+<figure><img src="c-g0-home-day-mobile.png" alt="手机 C staging 日间"><figcaption>手机 · 日间（375×1133）</figcaption></figure>
+<figure><img src="c-g0-home-night-mobile.png" alt="手机 C staging 夜间"><figcaption>手机 · 夜间（375×1133）</figcaption></figure>
+</div>
+
+<h2>3. 桌面 1440×900 原图</h2>
+<div class="grid">
+<figure><img src="c-g0-home-day-desktop.png" alt="桌面 C staging 日间"><figcaption>桌面 · 日间 1440×900</figcaption></figure>
+<figure><img src="c-g0-home-night-desktop.png" alt="桌面 C staging 夜间"><figcaption>桌面 · 夜间 1440×900</figcaption></figure>
+</div>
+
+<h2>4. 五子棋图标可读性：C 原始 vs B 纸艺 vs C 增强</h2>
+<figure><img src="c-g0-icon-compare.png" alt="图标对比：C 原始奶油圆底、B 纸艺、C 增强无圆底"><figcaption>第一行 C 原始直接放 66px 奶油圆底上偏浅、网格/5 连不清；第二行 B 纸艺作 fallback；第三行 C 增强（去圆底 + contrast/saturate + 放大到 74px）→ 66px/52px 可读，暂不需换 B。</figcaption></figure>
+<figure><img src="c-g0-icon-c-final.png" alt="最终五子棋图标卡片近景"><figcaption>最终卡片近景（C 增强，日间）。</figcaption></figure>
+
+<h2>5. 预算与状态</h2>
+<div class="note">
+hero：<b>91.5KB / 88.8KB</b>（1024×1024 WebP q84，≤220KB/张）；五子棋图标：<b>12.0KB / 10.6KB</b>（192×192 WebP q88，≤22KB/张）；3D 增量约 <b>191KB</b>（≤550KB）；首页总资源约 2.84MB（&lt;3.4MB）。<br>
+实测 1440×900 / 375×1133 日夜无横向溢出、无 console error、无失败请求；严格 <code>style-src 'self'</code> CSP 下工作；主题自动（无按钮、跨阈值/刷新）不受影响。<br>
+映射/清单/测试/回滚：<a href="../README-PLATFORM.md">blender-preview 评审页</a> · 仓库 <code>docs/BLENDER-INTEGRATION-MAP.md</code>。
+</div>
+<div class="links"><p>相关：<a href="../">← 返回 Blender 风格样例 gallery（3 套风格 18 张）</a> · <a href="../sheets/overview_day_night.png">三套风格总览图</a> · <a href="https://wkeeli.cn/gomoku/">线上主站（当前 2D 水彩 + 严格自动主题）</a></p></div>
+<footer>staging 预览 · 由游戏平台 lead 生成 · 仅用于效果确认，未上线主站 · 2026-12-18</footer>
+</div></body></html>

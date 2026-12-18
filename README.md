@@ -31,7 +31,7 @@
 
 > 完整的 4 页 × 日/夜 × 桌面/手机共 16 张截图在 `docs/screenshots/forest/`；旧的极简版见证截图保留在 `docs/screenshots/` 根目录。实现记录与部署/回滚说明见 [docs/FAIRYTALE-IMPLEMENTATION.md](docs/FAIRYTALE-IMPLEMENTATION.md)。
 
-> **3D 素材改造进行中**：用户已决定下一阶段全部美术改用 Blender 建模渲染；全量素材清单、尺寸/透明底/日夜/WebP 体积预算、批次与集成/回滚方案见 [docs/BLENDER-ASSET-SPEC.md](docs/BLENDER-ASSET-SPEC.md)。**G0 三套风格样例已正式交付，公网可直接看（手机可看、免登录）**：<https://wkeeli.cn/gomoku/blender-preview/>（noindex；展示图用 512 档、可点开 1024 原图；`REPORT.md`/manifest 也可在该目录下访问）。本地包见 [docs/design/blender-samples/](docs/design/blender-samples/REPORT.md)（先看 [总览图](docs/design/blender-samples/sheets/overview_day_night.png) 或打开 `index.html`；评审说明 [README-PLATFORM.md](docs/design/blender-samples/README-PLATFORM.md)）：18 张 1024 透明 PNG（+512/256 共 54 张）、18 个 .blend、3 个可复现脚本、7 张 contact sheet、gallery/REPORT/manifest。dev2 推荐 **C 水彩手绘 3D 为主、B 纸艺为图标/小尺寸备选**；等 top 选定后按 manifest 批量生产并接入。当前线上仍为本文档所述水彩 2D 版（已按反馈移除主题手动按钮，严格自动）；玩法/协议/语音/音乐不受影响。
+> **3D 素材改造进行中（top 已定 C 水彩手绘 3D 主风格）**：全量素材清单、尺寸/透明底/日夜/WebP 体积预算、批次与接入/回滚见 [docs/BLENDER-ASSET-SPEC.md](docs/BLENDER-ASSET-SPEC.md) 与 [docs/BLENDER-INTEGRATION-MAP.md](docs/BLENDER-INTEGRATION-MAP.md)。**G0 三套风格样例公网 gallery（免登录，手机可看，noindex）**：<https://wkeeli.cn/gomoku/blender-preview/>；**G0 C 样例小范围 staging（hero + 五子棋图标，未上线主站）**：<https://wkeeli.cn/gomoku/blender-preview/c-staging/>。本地包：[docs/design/blender-samples/](docs/design/blender-samples/REPORT.md)；staging 截图/说明：[docs/blender/integration-preview/](docs/blender/integration-preview/README.md)。当前线上主站仍为本文档所述水彩 2D 版（严格自动主题、无按钮）；等 dev2 G2 Batch 1 素材到位后按映射集成 C。玩法/协议/语音/音乐不受影响。
 
 ## 主题与森林小伙伴
 
@@ -120,7 +120,9 @@ tests/capture_forest_screenshots.py 16 张实现截图生成脚本
 deploy/                部署配置（systemd unit、Caddy 路由片段、部署说明）
 docs/FAIRYTALE-IMPLEMENTATION.md  水彩森林全站实现记录（改动/测试/部署/回滚/已知问题）
 docs/BLENDER-ASSET-SPEC.md        Blender 3D 素材清单与规格（样例/全量/预算/集成/回滚）
+docs/BLENDER-INTEGRATION-MAP.md   C 主风格：资产→文件/HTML/CSS/Canvas 映射、测试项、回滚包
 docs/design/blender-samples/      G0 正式样例：18 张 1024 (+512/256) PNG、7 张 contact sheet、gallery、REPORT、manifest
+docs/blender/integration-preview/ C G0 小范围 staging（hero+五子棋图标）before/after 截图与说明
 assets-src/blender/               dev2 Blender 源资产（3 个可复现脚本/BRIEF/README/REPORT/manifest；.blend 与原始 PNG 本机备份不入库）
 docs/screenshots/forest/          4 页×日/夜×桌面/手机共 16 张实现截图
 ```

@@ -202,8 +202,8 @@ def resolve_static(path: str):
     entry = STATIC_FILES.get(path)
     if entry is not None:
         return os.path.join(WEB_DIR, entry[0]), entry[1]
-    if path == "/blender-preview/":
-        path = "/blender-preview/index.html"
+    if path.startswith(PREVIEW_PREFIX) and path.endswith("/"):
+        path = path + "index.html"
     if path.startswith(PREVIEW_PREFIX):
         raw = unquote(path)
         if "\x00" in raw or "\\" in raw:
