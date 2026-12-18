@@ -208,3 +208,60 @@ staging 副本：`C:\Users\26876\Desktop\游戏平台-staging-c`（`web/` + `ser
 - **部署包**：`C:\Users\26876\Desktop\游戏平台-deploy\g2-batch1-preview-20261218-085706.tar.gz`（19.5MB；sha256 `9f895a3cf0784700cdcd56b97a1311838940fec900fa7cf7ebb2fa6f09f1a2bf`；含 `blender-preview/index.html` + `blender-preview/g2-batch1/`）。解压到 `/opt/gomoku/web`（**不要 strip-components**；包内已是 `blender-preview/...`）即可；静态即时生效，无需重启。
 - **验证（网络恢复后）**：`python tests/test_g2_preview.py`（线上 35 项）+ `python tests/test_blender_preview.py`（旧 gallery 34 项）+ 手机 375 截图；回报链接与状态。
 - **阻塞**：08:34 起本机到 `dev`/`wkeeli.cn`/dev2 全超时（curl 000、SSH 22 超时；GitHub 可通），截至 08:58 仍不可达；**线上 g2-batch1 预览尚未上传/不可用**。若 lead/top 侧有可用线路，请直接 scp 上述预览包到 `dev:/opt/gomoku/` 并 `cd /opt/gomoku/web && tar xzf /opt/gomoku/g2-batch1-preview-20261218-085706.tar.gz`；否则网络恢复后我立即部署并回报。
+
+## 11. Batch 2 接入准备（素材未到，先备好映射/改点）
+
+> 根因：阿里云账号欠费 → dev2/wkeeli 公网被封；top 交费后 dev2 恢复即按 A→B→C→D→E 产出（dev2 已写离线脚本、`docs/G2-BATCH2-BRIEF.md`）。以下为到货即执行的改点；`tests/build_blender_assets.py` 已扩展好 Batch2 全部映射（当前 `--allow-missing` 会列出 36 个待产文件，到货后直接跑即生成 WebP）。
+
+### 11.1 压缩脚本已支持的 Batch2 映射（`tests/build_blender_assets.py`）
+
+| 源（`assets-src/blender/out/final/c_watercolor/…`） | 运行时 WebP | 规格/预算 |
+|---|---|---|
+| `llk/llk_tile_01..16.png`（单套共用，顺序 01 苹果…16 蝴蝶） | `llk/tile-01..16.webp` | 160×160 RGBA q≤88，≤14KB/张 |
+| `gomoku/gomoku_board_{day,night}.png`（完整 15×15 网格） | `gomoku/board-{day,night}.webp` | 1024×1024 RGB（不透明），≤140KB |
+| `gomoku/gomoku_stone_{black,white}_{day,night}.png` | `gomoku/stone-{black,white}-{day,night}.webp` | 128×128 RGBA，≤12KB |
+| `monopoly/mono_icon_{go,jail,free,gotojail,chance,tax}.png` | `monopoly/icon-{name}.webp` | 160×160 RGBA，≤14KB |
+| `monopoly/mono_dice_{day,night}.png`（768×512，3×2 行优先 1–6） | `monopoly/dice-{day,night}.webp` | 384×256 RGBA，≤35KB |
+| `monopoly/mono_token_{black,white}.png` | `monopoly/token-{black,white}.webp` | 160×160 RGBA，≤14KB |
+| `monopoly/mono_house.png` / `mono_hotel.png` | `monopoly/house.webp` / `hotel.webp` | 64×64 RGBA，≤6KB |
+| 可选：`gomoku_board_blank_*`、`mono_board_bg_*`、`mono_property_card_*`、`avatar_raccoon.png` | `gomoku/board-blank-*`、`monopoly/board-bg-*`、`property-card-*`、`avatars/raccoon.webp` | 各自预算；缺则跳过 |
+| `characters/char_raccoon_{day,night}.png` | `characters/raccoon-{day,night}.webp` 384×336 ≤60KB | 已在脚本（当前 missing）；到货后大富翁 `buddy-art` 用 `.buddy-art--raccoon` 替换旧 SVG |
+
+### 11.2 LLK 16 图案（改点已定位）
+
+- `web/llk.js`：
+  - L532（`paintTile` 左右）`tile.textContent = EMOJIS[type - 1] || '?'` 后加 `tile.dataset.kind = String(type);`（`type` 已校验 1–16）。
+  - L542 `paintEmpty`: `tile.textContent = ''` 处加 `delete tile.dataset.kind;`。
+  - L553（消除动画旧类型）可保留 `data-kind=oldType` 直至清除动画结束；`aria-label` 已含中文图案名（如「第1行第1列，🍎图案」），保留可读；如愿意可把 emoji 换成中文名（苹果/橘子…）。
+  - 其余 64 格 DOM、点击 `data-x/data-y`、`is-hint/is-selected/is-pending/is-clearing/is-flash`、匹配/提示/胜负逻辑**一律不动**。
+- `web/assets/blender/blender.css` 追加：
+  - `.llk-tile[data-kind="1"] { --blender-tile: url("llk/tile-01.webp"); }` …16 条；
+  - `.llk-tile:not(.is-empty) { background-image: var(--blender-tile, none); background-position:center; background-size:76%; background-repeat:no-repeat; color:transparent; }`（或 `font-size:0`），并保留原 tint 背景色/柔光/选中/hint 动画；`is-empty` 恢复 emoji 隐藏与无图。
+  - 若 emoji 仍占位影响尺寸，可 `font-size:0` + `line-height:0`；焦点环/触达尺寸不变。
+- 验证：E2E 的 hint 点击/消除/进度必须仍过；`test_forest_ui.py` 增加 16 张 `llk/tile-*.webp` 200 与 tile `data-kind` 对应；手机 375 无溢出；`aria-label` 仍可读。
+
+### 11.3 五子棋棋盘/棋子（对齐硬验收）
+
+- 新资产：优先用 `gomoku/board-{day,night}.webp`（完整 15×15 网格：留白 66.56/1024、14 等距、线宽 ~2.6px、5 星位）；dev2 同时提供 `board-blank-*` 备选与 `grid.json` 校验数据。
+- 方案 A（完整板）：`web/app.js` `drawBoardBase`（L1279）优先 `ctx.drawImage(boardImg, 0, 0, size, size)` 并跳过渐变/网格/外框/星位绘制（保留 `clearRect` 与其余逻辑）；`drawStone`（L1232）用 `drawImage(stoneSprite, cx-radius, cy-radius, 2*radius, 2*radius)` 替换径向渐变（保留最后一手/幽灵预览 alpha 逻辑、sprite 失败回退旧渐变）；`redrawBoard` 在自动主题 `onChange` 已清 palette 重绘，需同步切 `boardImg`/stone theme 资源。`--board-*` 颜色保留兜底。
+- 方案 B（备选，若对齐偏差 >1px）：`board-blank-*` 作为 Canvas 底图，仍由 Canvas 画网格/星位/外框；只换盘面材质，风险最低。
+- 对齐验收：`grid.json` 理论线位置与 Canvas 当前 `pad=size*0.065`、`step=(size-pad*2)/14` 对比；用 E2E 点击 (7,7)/(8,8) 等验证命中，并截图叠加检查棋子中心在交叉点；不改变落子坐标/命中区域/悔棋/比分/SSE。
+- 资源大小：board 1024→≤140KB（RGB）；stone 128→≤12KB×4（RGBA）。棋盘 4 张图只在五子棋页按当前主题加载（CSS 背景或 Image），隐藏视图不预载全部。
+
+### 11.4 大富翁图标/骰子/棋子/房旅
+
+- 特殊格：`mono-tile--go/jail/free/gotojail/chance/tax` 已有类；`.mono-tile-icon` 文本保留可访问、视觉隐藏（`font-size:0;color:transparent`），用 `::after` 背景图（`monopoly/icon-{go,jail,free,gotojail,chance,tax}.webp`）替换；现有 `SPECIAL_ICONS`/DOM 不动。
+- 骰子：`monopoly.js` 渲染 dot 处（`FACE_DOTS`）增加 `data-face` 到 `.mono-die`；`.mono-die-dot{display:none}`；`.mono-die[data-face="1"]{background-position:0 0}` …6 面（3×2 精灵表 `dice-{day,night}.webp`，行优先）；保留 `.mono-dice`/`is-rolling`/`dice-sum`/动画与 `aria` 文本；主题切换切表。
+- token：`.mono-token--black/.mono-token--white` 背景图 `token-{black,white}.webp`（160 显示 14–18px；去掉旧圆点渐变）；保留 `is-mine`/`is-hopping`；若 14–18px 辨识不足，可把 token 背景放大/提高对比或保留圆点底色。
+- house/hotel：`.mono-house` / `.is-hotel` 背景 `house.webp`/`hotel.webp`（64px 源）；替换 CSS 方块；保留数量/颜色。
+- P1：`.mono-board` 背景 `board-bg-{day,night}.webp`（1024，低对比、不遮文字/格子）；`.mono-buy`/`.mono-detail` 可叠 `property-card-*.webp`（低对比纸卡底）；先测文字对比度/375 布局。
+- 验证：E2E 掷骰/日志/买地/轮次仍过；`test_forest_ui.py` 加新资源 200/加载/主题切换；375 无溢出；`mono-tile` 图标不遮名字/价格。
+
+### 11.5 到货后顺序
+
+1. 收 A（raccoon+avatar）→ `build_blender_assets.py --allow-missing` → 加 `.buddy-art--raccoon` 使用（CSS 已备）→ UI 测试把「浣熊过渡」断言改为 C 立绘 → 截图/回归。
+2. 收 B（16 llk 图案）→ 改 `llk.js` 两行（data-kind）+ CSS → E2E 连连看/UI/截图。
+3. 收 C（棋盘/棋子/grid.json）→ 先校验对齐 → 改 app.js 表现层（或走 blank 备选）→ 点击/五连/悔棋 E2E + 对齐检查。
+4. 收 D（大富翁）→ 改 monopoly.js 表现属性 + CSS → E2E 大富翁/UI。
+5. 收 E（背景/头像/装饰）→ CSS 覆盖 + 逐页对比度/性能检查；全量后更新 16 张截图与 README。
+6. 每批：本地全回归（主题 47 / UI / E2E 66 / API 130 / 单元 63）→ 备份/tag → commit/push → 部署（等网络）→ 线上验证；`server.py` 无需再改（新资源都在 `/assets/blender/` 白名单内；`blender.css` 已在其下）。

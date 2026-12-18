@@ -29,9 +29,35 @@ ITEMS = [
     ("icons/icon_llk_{t}.png", "icons/llk-{t}.webp", (192, 192), True, 22 * 1024, True),
     ("icons/icon_monopoly_{t}.png", "icons/monopoly-{t}.webp", (192, 192), True, 22 * 1024, True),
 ]
+# --- G2 Batch 2（A 浣熊已在上面 characters 里；下面是 LLK / 五子棋 / 大富翁）---
+for _n in range(1, 17):
+    ITEMS.append(("llk/llk_tile_%02d.png" % _n, "llk/tile-%02d.webp" % _n, (160, 160), True, 14 * 1024, True))
+ITEMS += [
+    # 五子棋棋盘：优先完整 15×15 网格版；另有 blank 备选放 optional
+    ("gomoku/gomoku_board_{t}.png", "gomoku/board-{t}.webp", (1024, 1024), False, 140 * 1024, False),
+    ("gomoku/gomoku_stone_black_{t}.png", "gomoku/stone-black-{t}.webp", (128, 128), True, 12 * 1024, True),
+    ("gomoku/gomoku_stone_white_{t}.png", "gomoku/stone-white-{t}.webp", (128, 128), True, 12 * 1024, True),
+    # 大富翁 P0
+    ("monopoly/mono_icon_go.png", "monopoly/icon-go.webp", (160, 160), True, 14 * 1024, True),
+    ("monopoly/mono_icon_jail.png", "monopoly/icon-jail.webp", (160, 160), True, 14 * 1024, True),
+    ("monopoly/mono_icon_free.png", "monopoly/icon-free.webp", (160, 160), True, 14 * 1024, True),
+    ("monopoly/mono_icon_gotojail.png", "monopoly/icon-gotojail.webp", (160, 160), True, 14 * 1024, True),
+    ("monopoly/mono_icon_chance.png", "monopoly/icon-chance.webp", (160, 160), True, 14 * 1024, True),
+    ("monopoly/mono_icon_tax.png", "monopoly/icon-tax.webp", (160, 160), True, 14 * 1024, True),
+    ("monopoly/mono_dice_{t}.png", "monopoly/dice-{t}.webp", (384, 256), True, 35 * 1024, True),
+    ("monopoly/mono_token_black.png", "monopoly/token-black.webp", (160, 160), True, 14 * 1024, True),
+    ("monopoly/mono_token_white.png", "monopoly/token-white.webp", (160, 160), True, 14 * 1024, True),
+    ("monopoly/mono_house.png", "monopoly/house.webp", (64, 64), True, 6 * 1024, True),
+    ("monopoly/mono_hotel.png", "monopoly/hotel.webp", (64, 64), True, 6 * 1024, True),
+]
 OPTIONAL_ITEMS = [
     ("characters/avatar_owl.png", "avatars/owl.webp", (192, 192), True, 20 * 1024, True),
     ("characters/avatar_bunny.png", "avatars/bunny.webp", (192, 192), True, 20 * 1024, True),
+    ("characters/avatar_raccoon.png", "avatars/raccoon.webp", (192, 192), True, 20 * 1024, True),
+    # 五子棋备选盘（Canvas 画网格方案）与大富翁 P1
+    ("gomoku/gomoku_board_blank_{t}.png", "gomoku/board-blank-{t}.webp", (1024, 1024), False, 140 * 1024, False),
+    ("monopoly/mono_board_bg_{t}.png", "monopoly/board-bg-{t}.webp", (1024, 1024), False, 100 * 1024, False),
+    ("monopoly/mono_property_card_{t}.png", "monopoly/property-card-{t}.webp", (512, 512), True, 40 * 1024, True),
 ]
 QUALITIES = [88, 86, 84, 82, 80, 78, 76, 74, 72]
 
