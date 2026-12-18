@@ -39,3 +39,6 @@ docs/design/blender-samples/g2-batch3/ui/
 docs/art-direction-v2/references/
 docs/art-direction-v2/research/
 docs/art-direction-v2/boards/
+
+# v2 raw font source (25MB VF; only OFL subsets committed under hero/src/fonts)
+assets-src/v2/fonts/

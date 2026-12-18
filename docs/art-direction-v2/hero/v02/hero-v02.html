@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>晨露绘本 v2 · hero v0.2</title>
+<style>
+@font-face{font-family:'Noto Serif SC';src:url('../src/fonts/NotoSerifSC-Bold-subset.woff2') format('woff2');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:'Noto Serif SC';src:url('../src/fonts/NotoSerifSC-SemiBold-subset.woff2') format('woff2');font-weight:600;font-style:normal;font-display:block}
+html,body{margin:0;padding:0;width:1440px;height:900px;overflow:hidden;background:#F6EEDF}
+.frame{position:relative;width:1440px;height:900px;overflow:hidden}
+.frame > svg{display:block;width:1440px;height:900px}
+.grain{position:absolute;inset:0;background:url("../src/paper-grain-v2.png") center/cover;mix-blend-mode:multiply;opacity:.20;pointer-events:none}
+.light{position:absolute;inset:0;background:radial-gradient(ellipse at 13% 10%, rgba(255,226,166,.16), transparent 44%),linear-gradient(180deg, rgba(255,250,238,.03), rgba(60,40,20,.025));pointer-events:none}
+.edge{position:absolute;inset:0;box-shadow:inset 0 0 70px rgba(48,34,18,.06);pointer-events:none}
+</style>
+<link rel="stylesheet" href="../../../../web/assets/fonts/lxgw/lxgwwenkai-regular.css">
+<link rel="stylesheet" href="../../../../web/assets/fonts/lxgw/lxgwwenkai-bold.css">
+</head><body><div class="frame">
+<svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" font-family="'LXGW WenKai', 'STSong', serif">
+<defs>
+<linearGradient id="paperL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F0DF"/><stop offset="1" stop-color="#F3E7D1"/></linearGradient>
+<linearGradient id="paperR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAF3E4"/><stop offset="1" stop-color="#F5EBD8"/></linearGradient>
+<linearGradient id="gutter" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A6448" stop-opacity="0"/><stop offset=".45" stop-color="#7A6448" stop-opacity=".075"/><stop offset=".55" stop-color="#7A6448" stop-opacity=".075"/><stop offset="1" stop-color="#7A6448" stop-opacity="0"/></linearGradient>
+<radialGradient id="sun" cx=".3" cy=".15" r=".85"><stop offset="0" stop-color="#F7D98F" stop-opacity=".55"/><stop offset=".55" stop-color="#F7E4B8" stop-opacity=".18"/><stop offset="1" stop-color="#F8F0DF" stop-opacity="0"/></radialGradient>
+<radialGradient id="vign" cx=".5" cy=".55" r=".75"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3B2E20" stop-opacity=".06"/></radialGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+<clipPath id="clipL"><rect x="0" y="0" width="662" height="900"/></clipPath>
+<clipPath id="boardClip"><polygon points="252,600 392,600 408,682 228,682"/></clipPath>
+<pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#5B4327" opacity=".035"/><circle cx="4" cy="3.5" r=".45" fill="#5B4327" opacity=".025"/></pattern>
+<radialGradient id="warmSun" cx=".13" cy=".04" r=".92"><stop offset="0" stop-color="#FFE2A6" stop-opacity=".42"/><stop offset=".42" stop-color="#F7D086" stop-opacity=".14"/><stop offset="1" stop-color="#F6EEDF" stop-opacity="0"/></radialGradient>
+<filter id="soft3" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<!-- ===== page base ===== -->
+<rect x="0" y="0" width="662" height="900" fill="url(#paperL)"/>
+<rect x="662" y="0" width="778" height="900" fill="url(#paperR)"/>
+<rect x="0" y="0" width="1440" height="900" fill="url(#vign)"/>
+<!-- ===== LEFT PAGE ILLUSTRATION ===== -->
+<g clip-path="url(#clipL)">
+<!-- light & sky wash -->
+<rect x="0" y="0" width="662" height="900" fill="url(#sun)"/>
+<!-- distant hills -->
+<path d="M-20,470 C90,410 180,405 280,438 C360,464 430,442 520,414 C580,398 635,408 680,420 L680,600 L-20,600 Z" fill="#B9CBBE" opacity=".70"/>
+<path d="M-20,505 C110,462 250,472 360,492 C470,512 580,478 680,470 L680,620 L-20,620 Z" fill="#9FB7A4" opacity=".72"/>
+<!-- quiet paper breathing area (kept intentionally empty) -->
+<path d="M560,170 C610,160 650,190 662,230 L662,392 C610,380 560,350 540,300 C530,260 535,205 560,170 Z" fill="#FCF7EC" opacity=".22"/>
+<!-- canopy -->
+<g stroke="#2E2A26" stroke-width="3" stroke-linejoin="round" stroke-opacity=".32">
+<circle cx="40" cy="70" r="96" fill="#3F5A45"/>
+<circle cx="150" cy="52" r="86" fill="#4F6B4A"/>
+<circle cx="250" cy="48" r="68" fill="#5E7A52"/>
+<circle cx="92" cy="142" r="66" fill="#4B6748"/>
+<circle cx="196" cy="110" r="54" fill="#6E8B5C"/>
+</g>
+<!-- leaf clusters highlight (no outline) -->
+<g fill="#8FA76F" opacity=".55">
+<ellipse cx="120" cy="40" rx="44" ry="16" transform="rotate(-18 120 40)"/>
+<ellipse cx="215" cy="34" rx="36" ry="13" transform="rotate(12 215 34)"/>
+<ellipse cx="64" cy="118" rx="30" ry="12" transform="rotate(-35 64 118)"/>
+</g>
+<!-- v0.2: leaf clusters (no hard outlines) -->
+<g stroke="none">
+<g fill="#4F6B4A"><ellipse cx="24" cy="52" rx="32" ry="13" transform="rotate(-28 24 52)"/><ellipse cx="86" cy="22" rx="34" ry="12" transform="rotate(-12 86 22)"/><ellipse cx="162" cy="8" rx="28" ry="11" transform="rotate(8 162 8)"/></g>
+<g fill="#5E7A52"><ellipse cx="238" cy="24" rx="34" ry="12" transform="rotate(-16 238 24)"/><ellipse cx="308" cy="46" rx="30" ry="11" transform="rotate(14 308 46)"/><ellipse cx="202" cy="70" rx="26" ry="10" transform="rotate(-26 202 70)"/></g>
+<g fill="#3F5A45"><ellipse cx="58" cy="112" rx="30" ry="11" transform="rotate(-36 58 112)"/><ellipse cx="120" cy="154" rx="26" ry="10" transform="rotate(-20 120 154)"/><ellipse cx="20" cy="156" rx="24" ry="9" transform="rotate(-44 20 156)"/></g>
+<g fill="#6E8B5C"><ellipse cx="452" cy="54" rx="26" ry="10" transform="rotate(-20 452 54)"/><ellipse cx="548" cy="36" rx="30" ry="10" transform="rotate(10 548 36)"/><ellipse cx="494" cy="104" rx="24" ry="9" transform="rotate(-14 494 104)"/></g>
+<g fill="#8FA76F" opacity=".5"><ellipse cx="100" cy="46" rx="24" ry="8" transform="rotate(-20 100 46)"/><ellipse cx="256" cy="40" rx="20" ry="7" transform="rotate(8 256 40)"/><ellipse cx="500" cy="58" rx="20" ry="7" transform="rotate(-12 500 58)"/></g>
+</g>
+<!-- oak trunk + branch -->
+<g stroke="#2E2A26" stroke-width="3.5" fill="#6B4A32" stroke-linejoin="round">
+<path d="M-10,900 L-10,220 C20,190 46,170 56,120 L88,120 C86,200 100,300 86,420 C78,520 110,700 150,900 Z"/>
+<path d="M56,118 C120,96 190,110 250,152 C300,186 352,196 410,178 L414,190 C350,214 292,202 240,168 C182,130 120,118 70,132 Z" fill="#6B4A32"/>
+<path d="M300,180 C360,150 430,120 500,112 L560,116 L560,124 L500,122 C440,132 380,160 330,188 Z" fill="#6B4A32"/>
+</g>
+<!-- canopy above right branch -->
+<g stroke="#2E2A26" stroke-width="2.5" stroke-opacity=".32">
+<circle cx="470" cy="76" r="44" fill="#4F6B4A"/><circle cx="530" cy="58" r="38" fill="#5E7A52"/><circle cx="512" cy="110" r="34" fill="#3F5A45"/>
+</g>
+<!-- sun rays -->
+<polygon points="94,10 214,10 470,440 330,500" fill="#F2C66E" opacity=".18" filter="url(#soft)"/>
+<polygon points="250,10 318,10 520,360 470,392" fill="#F5D489" opacity=".14" filter="url(#soft)"/>
+<!-- ground / meadow -->
+<path d="M-20,600 C140,530 360,540 520,560 C590,568 640,590 680,600 L680,900 L-20,900 Z" fill="#C4D0B0"/>
+<path d="M-20,650 C120,610 300,620 480,640 C560,648 630,660 680,676 L680,900 L-20,900 Z" fill="#B4C49F" opacity=".8"/>
+<!-- table shadow -->
+<ellipse cx="345" cy="708" rx="266" ry="74" fill="#38486A" opacity=".22" filter="url(#soft)"/>
+<!-- tree-stump stool behind fox (left) -->
+<g stroke="#2E2A26" stroke-width="3">
+<path d="M118,610 L136,690 C120,704 108,704 94,694 L100,628 Z" fill="#A67A52"/>
+<ellipse cx="120" cy="608" rx="38" ry="14" fill="#C99768"/>
+</g>
+<!-- fox: tail -->
+<g stroke="#2E2A26" stroke-width="3.2" stroke-linejoin="round">
+<path d="M206,600 C120,560 88,660 128,720 C160,760 230,740 262,690 C282,660 260,620 206,600 Z" fill="#C9663A"/>
+<path d="M122,716 C140,742 176,752 200,736 C176,720 152,712 122,716 Z" fill="#F4E4CE"/>
+</g>
+<!-- fox: body + vest -->
+<g stroke="#2E2A26" stroke-width="3" stroke-linejoin="round">
+<path d="M196,486 C176,540 180,620 206,654 L300,654 C322,616 316,540 292,488 Z" fill="#C9663A"/>
+<path d="M204,500 C188,546 192,604 212,640 L236,640 C228,590 228,544 240,504 Z" fill="#4F6B4A"/>
+<path d="M292,500 C304,548 302,600 288,638 L266,638 C274,590 272,540 262,504 Z" fill="#4F6B4A"/>
+<!-- knitted vest collar lines -->
+<path d="M214,512 L284,512 M216,524 L282,524" stroke="#2E2A26" stroke-width="1.2" opacity=".5" fill="none"/>
+<!-- buttons -->
+<circle cx="250" cy="560" r="5.5" fill="#E0A458"/><circle cx="250" cy="584" r="5.5" fill="#E0A458"/>
+</g>
+<!-- fox: arm reaching to place stone -->
+<g stroke="#2E2A26" stroke-width="3" stroke-linejoin="round">
+<path d="M282,514 C302,530 322,548 340,570 C330,580 312,574 298,560 C288,548 280,534 276,520 Z" fill="#C9663A"/>
+</g>
+<!-- fox: head -->
+<g stroke="#2E2A26" stroke-width="3.2" stroke-linejoin="round">
+<!-- ears -->
+<path d="M206,402 L192,330 L242,382 Z" fill="#C9663A"/>
+<path d="M214,386 L204,344 L232,376 Z" fill="#E8A98C"/>
+<path d="M262,382 L300,322 L300,396 Z" fill="#C9663A"/>
+<path d="M206,402 L192,330 L216,356 Z" fill="#5A3A2A" stroke="none"/><path d="M262,382 L300,322 L288,352 Z" fill="#5A3A2A" stroke="none"/>
+<path d="M272,378 L294,340 L291,388 Z" fill="#E8A98C"/>
+<!-- v0.2: dark ear tips (warm umber, 15–20%) -->
+<path d="M206,402 L192,330 L202,334 L222,362 Z" fill="#5A3A2A" stroke="none"/>
+<path d="M262,382 L300,322 L294,334 L280,360 Z" fill="#5A3A2A" stroke="none"/>
+<ellipse cx="250" cy="430" rx="56" ry="50" fill="#C9663A"/>
+<!-- cream muzzle + cheeks -->
+<path d="M236,448 C250,434 284,436 298,452 C296,476 274,486 254,482 C242,478 234,464 236,448 Z" fill="#F4E4CE"/>
+<ellipse cx="236" cy="452" rx="12" ry="8" fill="#E39A82" opacity=".75" stroke="none"/>
+<!-- eyes: happy arcs -->
+<path d="M236,426 C242,418 250,418 256,426" fill="none" stroke-width="3"/>
+<path d="M276,426 C282,418 290,418 296,426" fill="none" stroke-width="3"/>
+<!-- nose + mouth -->
+<ellipse cx="280" cy="444" rx="7" ry="5" fill="#2E2A26" stroke="none"/>
+<path d="M280,450 C278,458 270,458 266,454" fill="none" stroke-width="2"/>
+<!-- brows -->
+<path d="M234,410 C242,405 250,406 256,411 M276,411 C282,406 290,405 297,410" fill="none" stroke-width="1.8" opacity=".75"/>
+</g>
+<!-- v0.2: action arm replaces old raised paw (drawn in foreground below) -->
+<g transform="translate(500,630) scale(.88) translate(-500,-630) translate(-24,-34)">
+<!-- rabbit: body + floppy ears -->
+<g stroke="#2E2A26" stroke-width="3.2" stroke-linejoin="round">
+<!-- v0.2: right ear truly folded down from top third (hard silhouette, pink fold visible) -->
+<path d="M512,414 C522,370 544,334 566,316 C584,318 592,342 578,362 C570,372 560,374 552,372 C566,382 580,394 590,412 C602,438 596,466 580,478 C564,490 544,482 536,462 C528,440 524,422 520,402 Z" fill="#F6EEE3"/>
+<path d="M540,372 C552,344 566,326 576,320 C582,332 578,352 566,370 C560,378 548,378 540,372 Z" fill="#E7B7A6" stroke="none"/>
+<path d="M560,386 C574,398 586,420 584,444 C582,456 574,466 564,470 C568,452 564,430 552,410 Z" fill="#E7B7A6" stroke="none" opacity=".72"/>
+<path d="M552,372 C560,374 570,372 578,362" fill="none" stroke="#2E2A26" stroke-width="2.2" opacity=".55"/>
+<!-- front ear -->
+<path d="M470,418 C452,360 452,318 466,296 C486,310 492,366 494,412 Z" fill="#F3EADF"/>
+<path d="M472,398 C463,358 464,330 468,316 C478,330 482,368 482,400 Z" fill="#E7B7A6" stroke="none"/>
+<!-- body -->
+<path d="M452,486 C434,530 440,596 466,630 L538,630 C562,594 560,530 546,486 Z" fill="#F3EADF"/>
+<!-- head -->
+<ellipse cx="500" cy="446" rx="48" ry="44" fill="#F6EEE3"/>
+<!-- v0.2: scarf smaller — neck band + knot + short tail, cream chest exposed -->
+<path d="M462,478 C480,490 522,490 542,476 C551,481 555,489 556,498 C532,508 486,508 454,496 Z" fill="#C9523C"/>
+<path d="M540,492 C554,488 568,496 570,512 C558,519 542,516 534,505 Z" fill="#C9523C"/>
+<path d="M554,511 C567,525 573,544 571,562 L552,564 C552,545 546,528 536,518 Z" fill="#C9523C"/>
+<!-- v0.2: Tuan turns 3/4 toward Ali (face tilted toward fox) -->
+<g transform="rotate(-5 490 452) translate(-5,0)">
+<path d="M468,442 C473,435 480,435 485,442" fill="none" stroke-width="2.8"/>
+<path d="M498,442 C503,435 510,435 515,442" fill="none" stroke-width="2.8"/>
+<ellipse cx="456" cy="458" rx="8" ry="5" fill="#E7A18F" opacity=".8" stroke="none"/>
+<path d="M485,452 L489,458 L481,458 Z" fill="#C9523C" stroke="none"/>
+<path d="M485,458 C483,466 475,466 471,462 M485,458 C487,466 495,466 499,462" fill="none" stroke-width="1.8"/>
+</g>
+</g>
+<!-- rabbit arms + cup -->
+<g stroke="#2E2A26" stroke-width="2.8" stroke-linejoin="round">
+<ellipse cx="500" cy="558" rx="22" ry="18" fill="#E0A458"/>
+<ellipse cx="500" cy="547" rx="18" ry="6.5" fill="#A9774F"/>
+<path d="M522,552 C540,552 540,575 521,573" fill="none" stroke-width="4"/>
+<path d="M466,540 C470,562 486,568 492,566 L492,580 C472,584 454,570 452,552 Z" fill="#F3EADF"/>
+<path d="M534,538 C530,560 516,568 508,566 L508,580 C528,582 546,570 548,552 Z" fill="#F3EADF"/>
+</g>
+<!-- tea steam -->
+<g fill="none" stroke="#9A8A76" stroke-width="2" opacity=".65" stroke-linecap="round">
+<path d="M492,534 C484,522 500,514 492,500"/>
+<path d="M504,532 C498,520 512,510 504,496"/>
+<path d="M516,536 C510,524 524,516 516,504"/>
+</g>
+</g>
+<!-- v0.2: Ali's big tail sweeping out from behind the stump (left silhouette) -->
+<g stroke="#2E2A26" stroke-width="3.2" stroke-linejoin="round">
+<path d="M158,678 C126,674 98,690 84,716 C72,738 80,760 102,770 C120,778 142,764 152,744 C160,728 164,710 164,696 Z" fill="#D98A4A"/>
+<path d="M82,738 C86,756 100,768 118,770 C108,758 98,746 92,732 Z" fill="#F4E4CE"/>
+<path d="M96,716 C108,704 124,698 140,698" fill="none" stroke="#B85C34" stroke-width="4" opacity=".4" stroke-linecap="round"/>
+</g>
+<!-- ===== table ===== -->
+<g stroke="#2E2A26" stroke-width="3.4" stroke-linejoin="round">
+<ellipse cx="345" cy="652" rx="250" ry="100" fill="#A9774F"/>
+<ellipse cx="345" cy="644" rx="228" ry="86" fill="#B98A5E" stroke-width="2"/>
+</g>
+<g fill="none" stroke="#7E5638" stroke-width="2" opacity=".5">
+<path d="M132,646 C210,620 470,620 558,644"/>
+<path d="M126,666 C230,690 474,692 566,664"/>
+<path d="M188,606 C270,590 430,590 500,604"/>
+</g>
+<path d="M176,640 C230,604 462,602 524,638 C540,660 528,690 492,700 C420,718 282,718 208,700 C176,690 162,660 176,640 Z" fill="#F1E4CA" opacity=".38" stroke="#E0C9A2" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="5 4"/>
+<ellipse cx="360" cy="676" rx="170" ry="22" fill="#4A5470" opacity=".18" filter="url(#soft2)"/>
+<ellipse cx="380" cy="704" rx="200" ry="24" fill="#3D4F6A" opacity=".22" filter="url(#soft3)"/>
+<!-- teapot + cups (on table, behind board) -->
+<g stroke="#2E2A26" stroke-width="2.6" stroke-linejoin="round">
+<ellipse cx="358" cy="582" rx="27" ry="21" fill="#E0A458"/>
+<path d="M334,578 C318,574 314,566 314,558" fill="none" stroke-width="5"/>
+<path d="M382,576 C398,568 396,594 378,590" fill="none" stroke-width="5"/>
+<path d="M350,562 C352,554 364,554 366,562 Z" fill="#4F6B4A"/>
+<circle cx="358" cy="552" r="4" fill="#2E2A26"/>
+<rect x="300" y="598" width="26" height="20" rx="4" fill="#FBF5E8"/>
+<rect x="410" y="596" width="26" height="20" rx="4" fill="#FBF5E8"/>
+</g>
+<!-- go board -->
+<g>
+<polygon points="252,600 392,600 408,682 228,682" fill="#E8C48A" stroke="#2E2A26" stroke-width="3" stroke-linejoin="round"/>
+<g clip-path="url(#boardClip)" stroke="#2E2A26" stroke-width="1.1" opacity=".62">
+<path d="M266,612 L386,612 M263,627 L389,627 M259,643 L393,643 M255,659 L397,659 M251,674 L401,674"/>
+<path d="M272,604 L254,680 M292,604 L280,680 M312,604 L306,680 M332,604 L332,680 M352,604 L358,680 M372,604 L384,680 M388,604 L402,676"/>
+</g>
+<!-- stones: black & white -->
+<g stroke="#2E2A26" stroke-width="1.6">
+<circle cx="292" cy="624" r="8.5" fill="#2E2A26"/><circle cx="314" cy="628" r="8.5" fill="#FBF5E8"/><circle cx="334" cy="623" r="8.5" fill="#2E2A26"/>
+<circle cx="354" cy="628" r="8.5" fill="#FBF5E8"/><circle cx="374" cy="624" r="8.5" fill="#2E2A26"/>
+<circle cx="278" cy="644" r="8.5" fill="#FBF5E8"/><circle cx="300" cy="648" r="8.5" fill="#2E2A26"/>
+<circle cx="366" cy="645" r="8.5" fill="#FBF5E8"/><circle cx="386" cy="648" r="8.5" fill="#2E2A26"/><circle cx="288" cy="664" r="8.5" fill="#2E2A26"/>
+</g>
+</g>
+<!-- cards (lianliankan) -->
+<g stroke="#2E2A26" stroke-width="2.4" stroke-linejoin="round">
+<g transform="rotate(-16 440 640)"><rect x="424" y="606" width="40" height="56" rx="5" fill="#C9523C"/><circle cx="444" cy="634" r="7" fill="#FBF5E8" opacity=".85" stroke="none"/></g>
+<g transform="rotate(8 480 640)"><rect x="462" y="604" width="40" height="58" rx="5" fill="#C9523C"/><circle cx="482" cy="633" r="7" fill="#FBF5E8" opacity=".85" stroke="none"/></g>
+<g transform="rotate(-4 470 644)"><rect x="450" y="612" width="42" height="60" rx="5" fill="#FBF5E8"/><g stroke="none"><circle cx="471" cy="632" r="8" fill="#E0A458"/><circle cx="471" cy="632" r="3.4" fill="#B4472F"/><path d="M471,640 L471,660" stroke="#4F6B4A" stroke-width="2.4"/><ellipse cx="464" cy="652" rx="8" ry="4" fill="#4F6B4A" transform="rotate(28 464 652)"/></g></g>
+</g>
+<!-- tiny house + dice (monopoly) -->
+<g stroke="#2E2A26" stroke-width="2.4" stroke-linejoin="round">
+<rect x="540" y="640" width="44" height="36" rx="3" fill="#E0A458"/>
+<path d="M534,642 L562,620 L590,642 Z" fill="#B4472F"/>
+<path d="M570,626 L570,612 L580,612 L580,633" fill="#B4472F"/>
+<rect x="548" y="650" width="12" height="26" fill="#FBF5E8"/>
+<rect x="566" y="654" width="11" height="11" fill="#8FAFB5"/>
+<rect x="590" y="668" width="18" height="18" rx="3" fill="#FBF5E8" transform="rotate(12 599 677)"/>
+<circle cx="595" cy="676" r="1.8" fill="#2E2A26" stroke="none"/><circle cx="603" cy="679" r="1.8" fill="#2E2A26" stroke="none"/>
+</g>
+<!-- v0.2: Ali's action arm + paw pinching a white stone above the board -->
+<g stroke="#2E2A26" stroke-width="3" stroke-linejoin="round">
+<path d="M286,516 C300,530 312,554 326,580 C338,602 350,622 352,638 C354,650 344,658 334,654 C326,650 324,638 328,628 C330,614 318,594 302,574 C288,556 274,540 264,524 Z" fill="#D98A4A"/>
+<ellipse cx="344" cy="650" rx="14" ry="11" fill="#F4E4CE"/>
+</g>
+<circle cx="333" cy="652" r="9.5" fill="#FBF5E8" stroke="#2E2A26" stroke-width="2.4"/>
+<path d="M326,648 C328,643 333,641 339,642" fill="none" stroke="#E0A458" stroke-width="2.4" opacity=".85" stroke-linecap="round"/>
+<g fill="none" stroke="#2E2A26" stroke-width="2.4" stroke-linecap="round">
+<path d="M325,642 C332,637 341,641 341,650"/>
+<path d="M336,659 C344,663 354,657 351,647"/>
+</g>
+<circle cx="333" cy="666" r="10" fill="none" stroke="#C9523C" stroke-width="1.6" stroke-dasharray="3 3.5" opacity=".55"/>
+<!-- blue bird on branch -->
+<g stroke="#2E2A26" stroke-width="2.4" stroke-linejoin="round">
+<ellipse cx="520" cy="128" rx="20" ry="15" fill="#8FAFB5" transform="rotate(-10 520 128)"/>
+<circle cx="540" cy="116" r="11" fill="#8FAFB5"/>
+<path d="M550,114 L562,118 L550,122 Z" fill="#E0A458"/>
+<path d="M508,124 C520,120 528,132 518,140" fill="#6E8FA0"/>
+<circle cx="544" cy="114" r="1.8" fill="#2E2A26" stroke="none"/>
+<path d="M512,140 L508,150 M520,140 L518,150" stroke="#2E2A26" stroke-width="1.8"/>
+</g>
+<!-- falling leaves -->
+<g stroke="#2E2A26" stroke-width="1.6">
+<path d="M420,300 C434,286 452,292 450,306 C438,318 424,314 420,300 Z" fill="#E0A458" transform="rotate(18 435 300)"/>
+<path d="M572,360 C586,350 600,356 598,368 C588,378 576,372 572,360 Z" fill="#C9523C" transform="rotate(-22 585 365)"/>
+<path d="M464,352 C474,342 488,346 486,356 C478,366 466,362 464,352 Z" fill="#8FA76F" transform="rotate(34 475 352)"/>
+</g>
+<!-- v0.2: afternoon warm light (top-left) & cool shade (no black) -->
+<g style="mix-blend-mode:soft-light" opacity=".9">
+<ellipse cx="176" cy="360" rx="150" ry="105" fill="#FFE3A4" filter="url(#soft3)"/>
+<ellipse cx="392" cy="470" rx="170" ry="86" fill="#FFD98E" opacity=".55" filter="url(#soft3)"/>
+</g>
+<g filter="url(#soft2)">
+<ellipse cx="214" cy="404" rx="32" ry="18" fill="#FFE1A0" opacity=".42" transform="rotate(-24 214 404)"/>
+<ellipse cx="294" cy="356" rx="22" ry="12" fill="#FFE1A0" opacity=".32" transform="rotate(-30 294 356)"/>
+<ellipse cx="360" cy="596" rx="60" ry="18" fill="#FFE7B0" opacity=".48"/>
+<ellipse cx="540" cy="420" rx="24" ry="16" fill="#FFE1A0" opacity=".38"/>
+<ellipse cx="477" cy="592" rx="34" ry="12" fill="#FFE7B0" opacity=".36"/>
+<ellipse cx="262" cy="566" rx="62" ry="16" fill="#4A5478" opacity=".26"/>
+<ellipse cx="352" cy="662" rx="160" ry="22" fill="#3D4F6A" opacity=".24"/>
+<ellipse cx="128" cy="702" rx="72" ry="20" fill="#4A5478" opacity=".22"/>
+<ellipse cx="472" cy="630" rx="46" ry="14" fill="#4A5478" opacity=".25"/>
+</g>
+<rect x="0" y="0" width="662" height="900" fill="url(#warmSun)" style="mix-blend-mode:soft-light" opacity=".85"/>
+<rect x="0" y="0" width="662" height="900" fill="url(#vign)" opacity=".7"/>
+<!-- paper grain -->
+<rect x="0" y="0" width="662" height="900" fill="url(#grain)"/>
+</g>
+<!-- ===== gutter ===== -->
+<rect x="650" y="0" width="16" height="900" fill="url(#gutter)"/>
+<line x1="662" y1="0" x2="662" y2="900" stroke="#7A6448" stroke-opacity=".07"/>
+<!-- ===== RIGHT PAGE UI ===== -->
+<g>
+<!-- kicker -->
+<g fill="#6A5B4D" font-family="'LXGW WenKai', 'Microsoft YaHei', sans-serif" font-size="13" letter-spacing="3.2">
+<text x="760" y="104">ONLINE GAMES · 双人联机 · 第 01 页</text>
+</g>
+<path d="M746,100 C746,92 752,88 758,90 C760,96 754,102 746,100 Z" fill="#E0A458" stroke="#2E2A26" stroke-width="1.4"/>
+<!-- title -->
+<text x="760" y="216" font-family="'Noto Serif SC', 'STSong', serif" font-weight="700" font-size="100" fill="#2E2A26" letter-spacing="2.5">联机小游戏</text>
+<!-- subtitle -->
+<text x="760" y="268" font-family="'LXGW WenKai', 'KaiTi', serif" font-size="23" fill="#5A4E42">午后有空吗？来下一盘慢慢的小游戏。</text>
+<!-- game rows -->
+<g>
+<!-- row 1 -->
+<text x="760" y="338" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#B4472F">01</text>
+<circle cx="826" cy="332" r="28" fill="#FBF5E8" stroke="#2E2A26" stroke-width="1.4" opacity=".95"/>
+<circle cx="818" cy="332" r="9" fill="#2E2A26"/><circle cx="836" cy="334" r="9" fill="#FBF5E8" stroke="#2E2A26" stroke-width="1.6"/>
+<text x="878" y="336" font-family="'Noto Serif SC', 'STSong', serif" font-weight="700" font-size="34" fill="#2E2A26" letter-spacing="3">五子棋</text>
+<text x="878" y="362" font-family="'LXGW WenKai', 'Microsoft YaHei', sans-serif" font-size="15" fill="#5A4E42">黑先 · 五连获胜 · 支持悔棋与比分</text>
+<text x="1376" y="336" text-anchor="end" font-family="'LXGW WenKai', 'Microsoft YaHei', sans-serif" font-size="15.5" fill="#8F3A2C">邀请朋友 →</text>
+<line x1="760" y1="398" x2="1376" y2="398" stroke="#2E2A26" stroke-opacity=".18" stroke-width="1"/>
+<!-- row 2 -->
+<text x="760" y="440" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#B4472F">02</text>
+<circle cx="826" cy="434" r="28" fill="#FBF5E8" stroke="#2E2A26" stroke-width="1.4" opacity=".95"/>
+<g>
+<g transform="rotate(-30 826 438)"><rect x="800" y="420" width="17" height="26" rx="2.6" fill="#4F6B4A" stroke="#2E2A26" stroke-width="1.25"/><circle cx="808.5" cy="432" r="3" fill="#F6EEDF" opacity=".85" stroke="none"/></g>
+<g transform="rotate(30 826 438)"><rect x="835" y="420" width="17" height="26" rx="2.6" fill="#C9523C" stroke="#2E2A26" stroke-width="1.25"/><circle cx="843.5" cy="432" r="3" fill="#F6EEDF" opacity=".85" stroke="none"/></g>
+<rect x="817" y="424" width="18" height="27" rx="2.6" fill="#FBF5E8" stroke="#2E2A26" stroke-width="1.3"/>
+<circle cx="826" cy="434" r="4.2" fill="#E0A458"/><path d="M826,438 L826,447" stroke="#4F6B4A" stroke-width="2"/><ellipse cx="822" cy="443" rx="4.2" ry="2.1" fill="#4F6B4A" transform="rotate(26 822 443)"/>
+</g>
+<text x="878" y="438" font-family="'Noto Serif SC', 'STSong', serif" font-weight="700" font-size="34" fill="#2E2A26" letter-spacing="3">连连看</text>
+<text x="878" y="464" font-family="'LXGW WenKai', 'Microsoft YaHei', sans-serif" font-size="15" fill="#5A4E42">双人各一盘 · 先清空者胜</text>
+<text x="1376" y="438" text-anchor="end" font-family="'LXGW WenKai', 'Microsoft YaHei', sans-serif" font-size="15.5" fill="#8F3A2C">邀请朋友 →</text>
+<line x1="760" y1="500" x2="1376" y2="500" stroke="#2E2A26" stroke-opacity=".18" stroke-width="1"/>
+<!-- row 3 -->
+<text x="760" y="542" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#B4472F">03</text>
+<circle cx="826" cy="536" r="28" fill="#FBF5E8" stroke="#2E2A26" stroke-width="1.4" opacity=".95"/>
+<g><rect x="813" y="534" width="22" height="18" rx="2" fill="#E0A458" stroke="#2E2A26" stroke-width="1.3"/><path d="M810,535 L824,522 L838,535 Z" fill="#B4472F" stroke="#2E2A26" stroke-width="1.3"/><rect x="833" y="543" width="11" height="11" rx="2" fill="#FBF5E8" stroke="#2E2A26" stroke-width="1.2"/><circle cx="837" cy="547" r="1.3" fill="#2E2A26"/><circle cx="841" cy="551" r="1.3" fill="#2E2A26"/></g>
+<text x="878" y="540" font-family="'Noto Serif SC', 'STSong', serif" font-weight="700" font-size="34" fill="#2E2A26" letter-spacing="3">大富翁</text>
+<text x="878" y="566" font-family="'LXGW WenKai', 'Microsoft YaHei', sans-serif" font-size="15" fill="#5A4E42">掷骰买地 · 收租盖房 · 破产判负</text>
+<text x="1376" y="540" text-anchor="end" font-family="'LXGW WenKai', 'Microsoft YaHei', sans-serif" font-size="15.5" fill="#8F3A2C">邀请朋友 →</text>
+<line x1="760" y1="602" x2="1376" y2="602" stroke="#2E2A26" stroke-opacity=".18" stroke-width="1"/>
+</g>
+<!-- join by room code -->
+<text x="760" y="662" font-family="'LXGW WenKai', 'KaiTi', serif" font-size="19" fill="#5A4E42">或凭房号，来敲敲门</text>
+<rect x="760" y="680" width="304" height="52" rx="10" fill="#FBF5E8" stroke="#2E2A26" stroke-opacity=".4" stroke-width="1.3"/>
+<text x="782" y="712" font-family="'LXGW WenKai', 'KaiTi', serif" font-size="18" fill="#8A7B68">输入 6 位房号</text>
+<rect x="1080" y="680" width="150" height="52" rx="10" fill="#B8452F" stroke="#2E2A26" stroke-width="1.4"/>
+<text x="1155" y="713" text-anchor="middle" font-family="'Noto Serif SC', 'STSong', serif" font-weight="700" font-size="20" fill="#FBF5E8" letter-spacing="2">加入房间</text>
+<text x="760" y="766" font-family="'LXGW WenKai', 'Microsoft YaHei', sans-serif" font-size="14" fill="#5A4E42">创建房间后，把邀请链接寄给朋友，对局就会开始。</text>
+<!-- music bookmark -->
+<rect x="760" y="808" width="336" height="38" rx="9" fill="#2E2A26" fill-opacity=".055" stroke="#2E2A26" stroke-opacity=".22" stroke-width="1"/>
+<circle cx="784" cy="827" r="12" fill="#2E2A26"/><path d="M780,821 L792,827 L780,833 Z" fill="#FBF5E8"/>
+<text x="806" y="832" font-family="'LXGW WenKai', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#5A4E42">音乐 · 森林歌单（可静音）</text>
+<text x="1376" y="832" text-anchor="end" font-family="'LXGW WenKai', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#5A4E42">跟随本地时间自动换装 · 晨光 / 月夜</text>
+<!-- page number -->
+<text x="1362" y="882" text-anchor="end" font-family="Georgia, serif" font-size="13" letter-spacing="4" fill="#9A8A76">— 01 —</text>
+<text x="760" y="882" font-family="Georgia, serif" font-size="11.5" letter-spacing="3" fill="#7A6B59">A QUIET AFTERNOON, A SLOW GAME.</text>
+</g>
+</svg>
+<div class="grain"></div><div class="light"></div><div class="edge"></div>
+</div></body></html>
