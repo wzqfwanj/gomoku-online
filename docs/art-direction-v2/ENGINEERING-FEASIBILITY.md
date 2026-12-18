@@ -8,7 +8,7 @@
 > - `ROUTE-EVALUATION.md` — A 自绘 / B CC0 3D+Blender / C 手绘主导混合 对比 + 推荐 + 成本  
 > - `ACCEPTANCE-CRITERIA.md` — 配色/构图/角色/光影/细节/UI/技术/盲测 **Art Quality Gate**  
 > - `HERO-PILOT-PLAN.md` — 先做 1 张 hero 的试点计划（2–3 天，不部署）  
-> - 咨询参考：`references/_candidates/`（Cozy Grove / Spiritfarer / A Short Hike / Tiny Glade / 绘本等，内部参考）、`research/`、`boards/`（进行中）
+> - 咨询参考：`MOODBOARD.md`、`research/01–03`、`boards/`、`references/`（12 正式参考 + Tiny Glade；内部参考，不入公开 repo）
 
 ---
 
@@ -96,7 +96,7 @@
 
 ## 5. 怎么避免再丑（Art Quality Gate，摘要；完整见 `ACCEPTANCE-CRITERIA.md`）
 
-- **方向/参考**：咨询 moodboard 定方向（Cozy Grove/Spiritfarer/A Short Hike/Dordogne/GRIS/Ori/Tiny Glade + 黄金时代绘本 + Potter/Klassen 等）；**只参考、不抄袭/不贴图**；先写 `STYLE-BIBLE-v2.md` + `PALETTE-v2.md` + `CHARACTERS-v2.md`。
+- **方向/参考**：咨询 moodboard 定方向（**12 正式参考**：Spiritfarer / Cozy Grove / A Short Hike / Little Witch in the Woods / Dorfromantik / GRIS / Ori and the Will of the Wisps / Stardew Valley + Beatrix Potter / Oliver Jeffers / Carson Ellis / Aaron Becker；Tiny Glade 为补充观察）；**只参考、不抄袭/不贴图**；先写 `STYLE-BIBLE-v2.md` + `PALETTE-v2.md` + `CHARACTERS-v2.md`。
 - **配色/明度（采用咨询 A「晨露绘本」6 色板，以此为准）**：暖纸白 `#F6EEDF` 45–55% / 墨棕 `#2E2A26` 8–12%（线/正文）/ 苔绿 `#4F6B4A` 15–20%（主色）/ 罂粟红 `#C9523C` ≤8%（焦点：围巾、卡片背、CTA、浆果）/ 蜂蜜金 `#E0A458` ≤8%（午后光/茶壶）/ 雾蓝 `#8FAFB5` ≤10%（阴影/远山）；夜版：深墨蓝 `#22324A`、月白 `#F2E9D8`、蜂蜜金当灯光、罂粟红仍为唯一暖焦点；**不靠整体压蓝滤镜，而是重排色板**。灰度 ≥3 价值层、有暗部、60-30-10、饱和度集中；留白 ≥35% 纸面/单色静区；正文对比 ≥4.5:1；禁止额外粉紫/薄荷/天蓝等未列中间色。
 - **构图**：1 焦点 + 3 层景深（前/中/远）+ 1 个可复述的故事瞬间；主角占高 **35–45% 桌面 / 38–48% 手机**；**手机单独重排**；UI 安全区；240px/眯眼/剪影测试；每页一个主题，不是同一舞台换色。
 - **角色**：头身 2.0–2.6（A 方案阿栗≈2.5；小团 1.8–2.2）；眼宽≈头宽 9–13%，眼距 1–1.3 眼宽，瞳孔≥70%，**不露大白眼**；有额/颊/口鼻结构；4 角色同一线宽/眼位/上色；剪影 64px 可辨；4 表情/3 姿态；阿栗绝对主角；**角色设定表过审再画 hero**。
@@ -128,8 +128,8 @@
 
 - 咨询已产出（20:39–20:40）：**`research/01-references.md`**（12 个参考样本：Spiritfarer / Cozy Grove / A Short Hike / Little Witch in the Woods / Dorfromantik / GRIS / Ori / Stardew Valley / Potter / Oliver Jeffers / Carson Ellis / Aaron Becker + Tiny Glade；结论=有限色板/明度层级/形状语言/留白/材质统一）、**`research/02-asset-sources.md`**（独立素材源核对；补 KayKit CC0、Quaternius QAL、itch CC0 tag、Library of Congress、Noto Serif SC 等；已并入 `SOURCES.md §1.1`）；`boards/` 已出 3 张 moodboard（`board-A-morning-dew.png`、`board-B-lamplit-miniature.png`、`board-C-mistwood-poem.png`）+ `hero-sketch-A.png`（《橡树下的午后棋局》1600×1874 构图草图）；**咨询最终交付 `MOODBOARD.md` 已落盘（20:44）**，推荐 A 晨露绘本；两线已对齐联合推荐 = 视觉 A + 手绘为主（3D 可选预演/参考，不进成片）。**方向信号：手绘童书/治愈系（Cozy Grove、Spiritfarer 式角色+场景）+ 经典绘本**，与工程推荐 C 一致；最终以咨询 `MOODBOARD.md`/`boards/` 为准。
 - 咨询 `03-directions.md`（20:40）已定：**推荐 A「晨露绘本」**（A 自绘：手绘矢量轮廓+水彩笔触/纸纹；hero 2.5–4 人日；全站 10–14 人日；低许可风险）；B「柔光微缩」= 若坚持 3D 的备选（hero 3.5–6 人日 / 全站 16–24 人日 / 高风险）；C「雾林诗篇」= 进取备选（3D 打底+手绘叠层夜景；hero 5–8 人日 / 全站 20–30 人日 / 风险最高）。**工程侧同意联合推荐 A**（生产 A，可选 3D 预演/参考；成片手绘）；B/C 保留为备选与风险说明；已采用咨询 6 色板、`《橡树下的午后棋局》` hero 构图及 2.5–4/10–14 人日估算。
-- 咨询较早收集候选（20:33–20:38）：**Cozy Grove、Spiritfarer、A Short Hike、Dordogne?、GRIS、Ori、Stardew Valley、Tiny Glade** + **绘本参考**（Potter、Klassen、Jeffers、Ellis 等）；文件在 `docs/art-direction-v2/references/_candidates/`、`research/`、`boards/`；我在 20:33 已发对齐问题（最终 3 方向/配色/角色比例/构图/细节密度/对 A/B/C 倾向），20:45 再催一次；**最终板路径以咨询产出为准**。  
-- 我的判断与其收集方向一致：**手绘童书/治愈系（Cozy Grove、Spiritfarer 式角色+场景）**；若咨询最终更偏「极简编辑插画」或「立体绘本」，工程结论仍是 **C（手绘主导）**，只是 3D 预演比例不同；验收 rubric 可微调，但不取消盲测/硬闸。  
+- **正式 12 参考以咨询 `research/01-references.md` 为准**：Spiritfarer / Cozy Grove / A Short Hike / Little Witch in the Woods / Dorfromantik / GRIS / Ori and the Will of the Wisps / Stardew Valley + Beatrix Potter / Oliver Jeffers / Carson Ellis / Aaron Becker；**Tiny Glade 为补充观察（不计入 12）**。20:33–20:38 的早期候选（含 Dordogne?、Klassen 等）仅过程记录，**不计入正式参考**；`references/` 中早期候选文件保留但以正式名单为准。  
+- 两线一致：**视觉 A 晨露绘本 + 手绘为主落地**；B 仅当 top 坚持 3D；C 雾林诗篇为想要电影感且愿等 5–8 人日 hero 的进取备选。验收以 `ACCEPTANCE-CRITERIA.md` + 咨询 board 规则为准；盲测/硬闸不取消。  
 - 参考图（Steam/绘本/画师作品）**只作内部 moodboard，不进入 `web/`、不提交公开仓库**；`references/_candidates/`、`research/`、`boards/` 建议保持本地/内部（见 `.gitignore`）。
 
 ---

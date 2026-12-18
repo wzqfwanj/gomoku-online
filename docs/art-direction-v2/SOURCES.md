@@ -58,7 +58,7 @@
 | **UI 形状/图标原型** | **Kenney UI Pack / Fantasy UI Borders / Board Game Icons**（CC0）做原型/几何底；最终按 v2 风格重绘墨线+填色 | 现有功能 SVG（仅保留语义） | 直接把 Kenney 默认 UI 当最终视觉；emoji 当图标 |
 | **LLK 图块/棋盘/棋子/大富翁道具** | 原创绘制（同一套 16 个森林小物；统一墨线/上色/留白）；棋具可用原创木/瓷质感 | 参考 Poly Haven 木/石 PBR 打光；OGA PD/CC0 道具作造型参考 | 低模渲染小图；emoji；不同作者素材混拼 |
 | **字体/纸纹** | 保留 **LXGW WenKai**（正文/标题可主用）、纸纹 utility；可选 OFL 展示宋体（Noto Serif SC/Source Han Serif，子集） | ZCOOL KuaiLe 仅小标签或退役 | 无授权商用字体、盗版字库 |
-| **moodboard/参考** | 咨询收集的 Cozy Grove / Spiritfarer / A Short Hike / Dordogne / GRIS / Ori / Tiny Glade / 绘本参考（Steam/官网图**仅内部参考**，不上线）；公版黄金时代绘本 | OGA 的 CC-BY-SA 手绘背景作参考；itch 手绘包参考 | 把 Steam 截图/画师作品直接贴进游戏；把参考构图 1:1 复刻 |
+| **moodboard/参考** | 咨询 12 正式参考（Spiritfarer / Cozy Grove / A Short Hike / Little Witch in the Woods / Dorfromantik / GRIS / Ori / Stardew Valley + Potter / Oliver Jeffers / Carson Ellis / Aaron Becker；Tiny Glade 补充观察）（Steam/官网图**仅内部参考**，不上线）；公版黄金时代绘本 | OGA 的 CC-BY-SA 手绘背景作参考；itch 手绘包参考 | 把 Steam 截图/画师作品直接贴进游戏；把参考构图 1:1 复刻 |
 
 ---
 
@@ -95,7 +95,7 @@
 
 ### 若走推荐路线 C（手绘主导混合）
 - **成片**：100% 原创绘制/约稿（角色、hero、3 个场景、图标、LLK 图块、棋具/大富翁、UI 手绘组件）。
-- **参考/草稿**：咨询 moodboard（Cozy Grove/Spiritfarer/A Short Hike/Dordogne/GRIS/Ori/Tiny Glade + 黄金时代绘本 + Potter/Klassen 等）；公版绘本只做参考；Steam 图片仅内部参考、绝不入包。
+- **参考/草稿**：咨询 moodboard（12 正式参考：Spiritfarer / Cozy Grove / A Short Hike / Little Witch / Dorfromantik / GRIS / Ori / Stardew + Potter / Oliver Jeffers / Carson Ellis / Aaron Becker；Tiny Glade 补充；Steam/绘本图仅内部参考）；公版绘本只做参考；Steam 图片仅内部参考、绝不入包。
 - **底材/打光参考**：Poly Haven（`forest_grove` HDRI、`bark_brown_02` 树皮、`Lantern_01`/`WoodenTable_02` 道具）、ambientCG（纸/木/苔）；CC0，最终重绘/合成。
 - **3D 草稿**：Kenney Nature Kit / Quaternius Stylized Nature（可选；只做构图/透视/遮挡，不直接渲染成片）；如用 Sketchfab，仅 CC0/CC-BY + 逐件登记。
 - **字体/纸纹/功能图标**：保留 LXGW WenKai + 纸纹 utility；ZCOOL 降级；功能图标重绘（语义/ID/aria 不动）。
