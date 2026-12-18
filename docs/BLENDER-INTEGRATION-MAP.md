@@ -164,7 +164,7 @@ staging 副本：`C:\Users\26876\Desktop\游戏平台-staging-c`（`web/` + `ser
 | `characters/owl-day.webp` | char_owl_day 1024×896 → 384×336 RGBA q88 | **33.2KB** | 55KB |
 | `characters/owl-night.webp` | char_owl_night → 384×336 RGBA q88 | **35.4KB** | 55KB |
 | `characters/bunny-day.webp` | char_bunny_day → 384×336 RGBA q88 | **23.9KB** | 55KB |
-| `characters/bunny-night.webp` | char_bunny_night → 384×336 RGBA q88 | **26.6KB** | 55KB |
+| `characters/bunny-night.webp` | char_bunny_night → 384×336 RGBA q88 | **26.2KB** | 55KB |
 | `icons/gomoku-day/night.webp` | icon_gomoku_* → 192×192 RGBA q88 | **12.0 / 10.6KB** | 22KB |
 | `icons/llk-day/night.webp` | icon_llk_* → 192×192 RGBA q88 | **11.7 / 11.7KB** | 22KB |
 | `icons/monopoly-day/night.webp` | icon_monopoly_* → 192×192 RGBA q88 | **10.6 / 10.0KB** | 22KB |
