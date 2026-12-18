@@ -1,0 +1,725 @@
+{
+  "batch": "g2_batch1",
+  "style": "c_watercolor",
+  "style_name": "C 水彩手绘 3D",
+  "generated_at": "2026-12-18 08:42:07 +0800",
+  "blender": "4.5.17 LTS (/opt/blender-4.5.17/blender)",
+  "engine": "CYCLES CPU, OIDN denoise, Standard view",
+  "note": "Assembled locally 2026-12-18 08:43 after dev2 SSH dropped at ~08:40; originals/sizes/sheets/manifest verified locally. New .blend files (hero/owl/bunny/llk/monopoly) remain on dev2 /root/game-art/out/blend/ and will be synced once SSH recovers; gomoku blends copied from G0.",
+  "naming": "final: {group}/{asset}_{day|night}.png or avatar_{owl|bunny}.png; sizes: sizes/{group}/{asset}_{time}_{WxH}.png; blends: out/blend/g2_*.blend",
+  "assets": [
+    {
+      "id": "hero_home",
+      "group": "hero",
+      "time": "day",
+      "label": "首页 hero · 小狐狸阿栗",
+      "kind": "opaque",
+      "file": "hero/hero_home_day.png",
+      "width": 1040,
+      "height": 1200,
+      "mode": "RGBA",
+      "bytes": 1807262,
+      "sha256": "318345c2e24cae7074515a6e48b7fa561aea2467ac9f6eb448a11cbb9c2305b3",
+      "alpha": {
+        "transparent_frac": 0.0,
+        "opaque_frac": 1.0,
+        "bbox": [
+          0,
+          0,
+          1039,
+          1199
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "timings": {
+        "render_seconds": 3.78,
+        "post_seconds": 2.91,
+        "total_seconds": 6.69
+      },
+      "sizes": [
+        {
+          "size": "520x600",
+          "file": "sizes\\hero\\hero_home_day_520x600.png",
+          "bytes": 502205,
+          "sha256": "1197becc7f408e336e84a18d37dfefe8571f18210bee82b01553c70ce9816164"
+        },
+        {
+          "size": "260x300",
+          "file": "sizes\\hero\\hero_home_day_260x300.png",
+          "bytes": 139161,
+          "sha256": "a21e55fd5041315eb8c41f199feaed7da60bd0145db09b935a476466cbe12a90"
+        }
+      ]
+    },
+    {
+      "id": "hero_home",
+      "group": "hero",
+      "time": "night",
+      "label": "首页 hero · 小狐狸阿栗",
+      "kind": "opaque",
+      "file": "hero/hero_home_night.png",
+      "width": 1040,
+      "height": 1200,
+      "mode": "RGBA",
+      "bytes": 1675449,
+      "sha256": "461f451cdb7944bf8da251401d558065a637905410be3b7c41c693fee7bcb937",
+      "alpha": {
+        "transparent_frac": 0.0,
+        "opaque_frac": 1.0,
+        "bbox": [
+          0,
+          0,
+          1039,
+          1199
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "timings": {
+        "render_seconds": 2.95,
+        "post_seconds": 3.91,
+        "total_seconds": 6.86
+      },
+      "sizes": [
+        {
+          "size": "520x600",
+          "file": "sizes\\hero\\hero_home_night_520x600.png",
+          "bytes": 471795,
+          "sha256": "fc4dbc45f637e89e54c160160a054a22ede83b8054f8a129f4bd3ff2c720475c"
+        },
+        {
+          "size": "260x300",
+          "file": "sizes\\hero\\hero_home_night_260x300.png",
+          "bytes": 134503,
+          "sha256": "f3f7d503c19101995c9c3490831159858dd5d09fca5d0728679648d152bc173d"
+        }
+      ]
+    },
+    {
+      "id": "char_owl",
+      "group": "characters",
+      "time": "day",
+      "label": "猫头鹰博士",
+      "kind": "rgba",
+      "file": "characters/char_owl_day.png",
+      "width": 1024,
+      "height": 896,
+      "mode": "RGBA",
+      "bytes": 887915,
+      "sha256": "6435c86e8475fc97eb4d4b3c8b7d2c7ba152794d2898d5cafad4f8a05106e85b",
+      "alpha": {
+        "transparent_frac": 0.5591,
+        "opaque_frac": 0.4194,
+        "bbox": [
+          85,
+          67,
+          936,
+          828
+        ],
+        "margins_pct": {
+          "left": 8.3,
+          "right": 8.5,
+          "top": 7.5,
+          "bottom": 7.5
+        }
+      },
+      "timings": {
+        "total_seconds": 17.6
+      },
+      "sizes": [
+        {
+          "size": "512x448",
+          "file": "sizes\\characters\\char_owl_day_512x448.png",
+          "bytes": 261104,
+          "sha256": "7580b0f2d00f4511b07c853b81ca0cdc2ffe05984a49aaa03cbef1c1503a612e"
+        },
+        {
+          "size": "256x224",
+          "file": "sizes\\characters\\char_owl_day_256x224.png",
+          "bytes": 74237,
+          "sha256": "e709e9d3e673c0a3d9f0a40e1afb086b02c576f36de8131e65fc38115323283e"
+        }
+      ]
+    },
+    {
+      "id": "char_owl",
+      "group": "characters",
+      "time": "night",
+      "label": "猫头鹰博士",
+      "kind": "rgba",
+      "file": "characters/char_owl_night.png",
+      "width": 1024,
+      "height": 896,
+      "mode": "RGBA",
+      "bytes": 800039,
+      "sha256": "da7f5feddf3a4a057703bfb1fe719e332d37be200e0fcffd0c86cea3307daa47",
+      "alpha": {
+        "transparent_frac": 0.538,
+        "opaque_frac": 0.4198,
+        "bbox": [
+          85,
+          67,
+          936,
+          828
+        ],
+        "margins_pct": {
+          "left": 8.3,
+          "right": 8.5,
+          "top": 7.5,
+          "bottom": 7.5
+        }
+      },
+      "timings": {
+        "total_seconds": 22.4
+      },
+      "sizes": [
+        {
+          "size": "512x448",
+          "file": "sizes\\characters\\char_owl_night_512x448.png",
+          "bytes": 246447,
+          "sha256": "961642ada1e78886a1b06f138bd00db55089583362809ebeff48c4c36f2881b6"
+        },
+        {
+          "size": "256x224",
+          "file": "sizes\\characters\\char_owl_night_256x224.png",
+          "bytes": 73058,
+          "sha256": "ff24e73ba308e90ca6312cfb13b9591a08f5d8ee0ddd8253ab502f673fb18239"
+        }
+      ]
+    },
+    {
+      "id": "avatar_owl",
+      "group": "characters",
+      "time": "shared",
+      "label": "猫头鹰头像",
+      "kind": "rgba",
+      "file": "characters/avatar_owl.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 316656,
+      "sha256": "38e459c95a04915279306f68ed281c0fa0501b2ad313b36c6f629e2577ee6f98",
+      "alpha": {
+        "transparent_frac": 0.4112,
+        "opaque_frac": 0.5822,
+        "bbox": [
+          33,
+          36,
+          477,
+          475
+        ],
+        "margins_pct": {
+          "left": 6.4,
+          "right": 6.6,
+          "top": 7.0,
+          "bottom": 7.0
+        }
+      },
+      "timings": {
+        "total_seconds": 7.6
+      },
+      "sizes": [
+        {
+          "size": "256x256",
+          "file": "sizes\\characters\\avatar_owl_256x256.png",
+          "bytes": 96888,
+          "sha256": "7190ceb74920fa1ea9242c646732f9fc1f905a5f7f87f6131f43c1a280374f3d"
+        }
+      ]
+    },
+    {
+      "id": "char_bunny",
+      "group": "characters",
+      "time": "day",
+      "label": "小兔绵绵",
+      "kind": "rgba",
+      "file": "characters/char_bunny_day.png",
+      "width": 1024,
+      "height": 896,
+      "mode": "RGBA",
+      "bytes": 590817,
+      "sha256": "902deacd332f0d4da46cbbde43af6a9422ed83fac9fef7f87121edf493012ca5",
+      "alpha": {
+        "transparent_frac": 0.7216,
+        "opaque_frac": 0.2617,
+        "bbox": [
+          149,
+          82,
+          874,
+          815
+        ],
+        "margins_pct": {
+          "left": 14.6,
+          "right": 14.6,
+          "top": 9.2,
+          "bottom": 8.9
+        }
+      },
+      "timings": {
+        "total_seconds": 11.1
+      },
+      "sizes": [
+        {
+          "size": "512x448",
+          "file": "sizes\\characters\\char_bunny_day_512x448.png",
+          "bytes": 172520,
+          "sha256": "ee346cb108ef38a85368377143c86a1c6809e85ac71319825ae86c5cce8b853a"
+        },
+        {
+          "size": "256x224",
+          "file": "sizes\\characters\\char_bunny_day_256x224.png",
+          "bytes": 49192,
+          "sha256": "420e11de9cc0b81eedf8661dd15a65a6a57dd2d328d75e0cdf31476fa516ce65"
+        }
+      ]
+    },
+    {
+      "id": "char_bunny",
+      "group": "characters",
+      "time": "night",
+      "label": "小兔绵绵",
+      "kind": "rgba",
+      "file": "characters/char_bunny_night.png",
+      "width": 1024,
+      "height": 896,
+      "mode": "RGBA",
+      "bytes": 562485,
+      "sha256": "0fc209e4aff6e049ac2c2b7a67c3b85ebf0db45a69b933cbd5adc659d0011fe3",
+      "alpha": {
+        "transparent_frac": 0.6979,
+        "opaque_frac": 0.2687,
+        "bbox": [
+          146,
+          81,
+          874,
+          815
+        ],
+        "margins_pct": {
+          "left": 14.3,
+          "right": 14.6,
+          "top": 9.0,
+          "bottom": 8.9
+        }
+      },
+      "timings": {
+        "total_seconds": 17.0
+      },
+      "sizes": [
+        {
+          "size": "512x448",
+          "file": "sizes\\characters\\char_bunny_night_512x448.png",
+          "bytes": 171639,
+          "sha256": "2ef96a36fce2fbf6f492d4815e50161aba138f2c9b70f4818b871f0d3bb1ba8f"
+        },
+        {
+          "size": "256x224",
+          "file": "sizes\\characters\\char_bunny_night_256x224.png",
+          "bytes": 50818,
+          "sha256": "8f0587a988ab997e19e539c0b7190e74827456f37c7bcac5a8ec38efd2531230"
+        }
+      ]
+    },
+    {
+      "id": "avatar_bunny",
+      "group": "characters",
+      "time": "shared",
+      "label": "小兔头像",
+      "kind": "rgba",
+      "file": "characters/avatar_bunny.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 320603,
+      "sha256": "0a1a69997944abc77efe5a6ee0f85501b470c03d917cf09c9c5aedc2b700cbd4",
+      "alpha": {
+        "transparent_frac": 0.3245,
+        "opaque_frac": 0.6683,
+        "bbox": [
+          19,
+          19,
+          492,
+          492
+        ],
+        "margins_pct": {
+          "left": 3.7,
+          "right": 3.7,
+          "top": 3.7,
+          "bottom": 3.7
+        }
+      },
+      "timings": {
+        "total_seconds": 4.7
+      },
+      "sizes": [
+        {
+          "size": "256x256",
+          "file": "sizes\\characters\\avatar_bunny_256x256.png",
+          "bytes": 95690,
+          "sha256": "fcc1c36bde18d0fea363bef16869a5d803b9bc30be8e62e08713b3d4cd05f480"
+        }
+      ]
+    },
+    {
+      "id": "icon_gomoku",
+      "group": "icons",
+      "time": "day",
+      "label": "五子棋图标",
+      "kind": "rgba",
+      "file": "icons/icon_gomoku_day.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 1198437,
+      "sha256": "4d96a3838526fe923f850dd993a1417e08eabbd24711f42d31a5bc47bcd68da5",
+      "alpha": {
+        "transparent_frac": 0.3506,
+        "opaque_frac": 0.6385,
+        "bbox": [
+          85,
+          109,
+          943,
+          914
+        ],
+        "margins_pct": {
+          "left": 8.3,
+          "right": 7.8,
+          "top": 10.6,
+          "bottom": 10.6
+        }
+      },
+      "timings": {
+        "total_seconds": 0.0,
+        "note": "reused G0 C gomoku_icon_day (G0 17.8s)"
+      },
+      "sizes": [
+        {
+          "size": "512x512",
+          "file": "sizes\\icons\\icon_gomoku_day_512x512.png",
+          "bytes": 346162,
+          "sha256": "85da8f915ef16afab3cac9eab208526418219e4c96a98fef157901fde482c131"
+        },
+        {
+          "size": "256x256",
+          "file": "sizes\\icons\\icon_gomoku_day_256x256.png",
+          "bytes": 95189,
+          "sha256": "bb5baca70eb86de6d4029aff3782e23190b4dca7cafe400d318f5824ebf727dd"
+        }
+      ]
+    },
+    {
+      "id": "icon_gomoku",
+      "group": "icons",
+      "time": "night",
+      "label": "五子棋图标",
+      "kind": "rgba",
+      "file": "icons/icon_gomoku_night.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 1042605,
+      "sha256": "70663f44022f6cbdcd20e929965f167f5b190a4cd96d9bdd51d0147145633e98",
+      "alpha": {
+        "transparent_frac": 0.3506,
+        "opaque_frac": 0.6386,
+        "bbox": [
+          85,
+          109,
+          942,
+          914
+        ],
+        "margins_pct": {
+          "left": 8.3,
+          "right": 7.9,
+          "top": 10.6,
+          "bottom": 10.6
+        }
+      },
+      "timings": {
+        "total_seconds": 0.0,
+        "note": "reused G0 C gomoku_icon_night (G0 15.5s)"
+      },
+      "sizes": [
+        {
+          "size": "512x512",
+          "file": "sizes\\icons\\icon_gomoku_night_512x512.png",
+          "bytes": 302062,
+          "sha256": "7e11bdaa945f0452d199f30b7b5c200bd0c8ede3263c03b790cc3a6cffc5f886"
+        },
+        {
+          "size": "256x256",
+          "file": "sizes\\icons\\icon_gomoku_night_256x256.png",
+          "bytes": 86975,
+          "sha256": "dd46365ac747cca5618509d95a527cf125828ff29b1eccd82e8d9ff7dc487604"
+        }
+      ]
+    },
+    {
+      "id": "icon_llk",
+      "group": "icons",
+      "time": "day",
+      "label": "连连看图标",
+      "kind": "rgba",
+      "file": "icons/icon_llk_day.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 1232759,
+      "sha256": "050a6b3c07de032cae5c99cf371412fecffde0ee809cc25feb582abdadad97c6",
+      "alpha": {
+        "transparent_frac": 0.3642,
+        "opaque_frac": 0.6253,
+        "bbox": [
+          84,
+          115,
+          939,
+          908
+        ],
+        "margins_pct": {
+          "left": 8.2,
+          "right": 8.2,
+          "top": 11.2,
+          "bottom": 11.2
+        }
+      },
+      "timings": {
+        "total_seconds": 21.0
+      },
+      "sizes": [
+        {
+          "size": "512x512",
+          "file": "sizes\\icons\\icon_llk_day_512x512.png",
+          "bytes": 354174,
+          "sha256": "274f35b1ba6e94faa06457678a6cd409cca23e0d605482097de503aa3e17dbde"
+        },
+        {
+          "size": "256x256",
+          "file": "sizes\\icons\\icon_llk_day_256x256.png",
+          "bytes": 97090,
+          "sha256": "67e305d1ef098d34d193225a37460edf5f30ccf9262e93fc557f2147bdf40b02"
+        }
+      ]
+    },
+    {
+      "id": "icon_llk",
+      "group": "icons",
+      "time": "night",
+      "label": "连连看图标",
+      "kind": "rgba",
+      "file": "icons/icon_llk_night.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 1114895,
+      "sha256": "0ebadb4c373d13718946c8233d3671e0bb5f85a20af52cc2277bc63a037c5b14",
+      "alpha": {
+        "transparent_frac": 0.3637,
+        "opaque_frac": 0.6253,
+        "bbox": [
+          84,
+          115,
+          939,
+          908
+        ],
+        "margins_pct": {
+          "left": 8.2,
+          "right": 8.2,
+          "top": 11.2,
+          "bottom": 11.2
+        }
+      },
+      "timings": {
+        "total_seconds": 18.5
+      },
+      "sizes": [
+        {
+          "size": "512x512",
+          "file": "sizes\\icons\\icon_llk_night_512x512.png",
+          "bytes": 323357,
+          "sha256": "30e66a517e9ae49c0724f7642b901b5920b4abd169c8da4b91704ff30b81a51b"
+        },
+        {
+          "size": "256x256",
+          "file": "sizes\\icons\\icon_llk_night_256x256.png",
+          "bytes": 93061,
+          "sha256": "fff3ec69ef12777ddc18270eb977768122110a75ccc110bf93e0ce41e7d362d0"
+        }
+      ]
+    },
+    {
+      "id": "icon_monopoly",
+      "group": "icons",
+      "time": "day",
+      "label": "大富翁图标",
+      "kind": "rgba",
+      "file": "icons/icon_monopoly_day.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 1169753,
+      "sha256": "d6917f33dc72c6ae79df2655fc1105d934d278be7de050b732220317d6c0cd07",
+      "alpha": {
+        "transparent_frac": 0.3896,
+        "opaque_frac": 0.5993,
+        "bbox": [
+          96,
+          84,
+          925,
+          937
+        ],
+        "margins_pct": {
+          "left": 9.4,
+          "right": 9.6,
+          "top": 8.2,
+          "bottom": 8.4
+        }
+      },
+      "timings": {
+        "total_seconds": 20.4
+      },
+      "sizes": [
+        {
+          "size": "512x512",
+          "file": "sizes\\icons\\icon_monopoly_day_512x512.png",
+          "bytes": 336285,
+          "sha256": "dec304881890e2f820d8a149f21ba6b33eee5aec6a8478d13eb0a944749b2e2f"
+        },
+        {
+          "size": "256x256",
+          "file": "sizes\\icons\\icon_monopoly_day_256x256.png",
+          "bytes": 92765,
+          "sha256": "702e779c051189f01ea6799f35d8155b3dfb6621b6f1e48bfcf49e0a4f1630ab"
+        }
+      ]
+    },
+    {
+      "id": "icon_monopoly",
+      "group": "icons",
+      "time": "night",
+      "label": "大富翁图标",
+      "kind": "rgba",
+      "file": "icons/icon_monopoly_night.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 1037937,
+      "sha256": "31e99885b7132a2e1b943dbb15ef440e9cdf03c3c5cfc0e44347712253a0362b",
+      "alpha": {
+        "transparent_frac": 0.3888,
+        "opaque_frac": 0.5994,
+        "bbox": [
+          96,
+          79,
+          925,
+          937
+        ],
+        "margins_pct": {
+          "left": 9.4,
+          "right": 9.6,
+          "top": 7.7,
+          "bottom": 8.4
+        }
+      },
+      "timings": {
+        "total_seconds": 22.1
+      },
+      "sizes": [
+        {
+          "size": "512x512",
+          "file": "sizes\\icons\\icon_monopoly_night_512x512.png",
+          "bytes": 301000,
+          "sha256": "9863fb5ba9528be7e3752a2b990a283bdeb5315924c1518341d26a7a9f5ddc05"
+        },
+        {
+          "size": "256x256",
+          "file": "sizes\\icons\\icon_monopoly_night_256x256.png",
+          "bytes": 86080,
+          "sha256": "521c9d524d49653a6edbe73593ad0de633449fb34ad412067d84a8d529794ece"
+        }
+      ]
+    }
+  ],
+  "contact_sheets": [
+    "contact-sheet-day.png",
+    "contact-sheet-night.png"
+  ],
+  "blends_local": [
+    "g2_icon_gomoku_day.blend",
+    "g2_icon_gomoku_night.blend"
+  ],
+  "blends_pending_remote": [
+    "g2_hero_home_day.blend",
+    "g2_hero_home_night.blend",
+    "g2_char_owl_day.blend",
+    "g2_char_owl_night.blend",
+    "g2_char_bunny_day.blend",
+    "g2_char_bunny_night.blend",
+    "g2_icon_llk_day.blend",
+    "g2_icon_llk_night.blend",
+    "g2_icon_monopoly_day.blend",
+    "g2_icon_monopoly_night.blend"
+  ],
+  "totals": {
+    "assets": 14,
+    "sizes": 26,
+    "new_render_post_seconds": 175.9
+  },
+  "timings": {
+    "hero_home_day": {
+      "render_seconds": 3.78,
+      "post_seconds": 2.91,
+      "total_seconds": 6.69
+    },
+    "hero_home_night": {
+      "render_seconds": 2.95,
+      "post_seconds": 3.91,
+      "total_seconds": 6.86
+    },
+    "char_owl_day": {
+      "total_seconds": 17.6
+    },
+    "char_owl_night": {
+      "total_seconds": 22.4
+    },
+    "avatar_owl": {
+      "total_seconds": 7.6
+    },
+    "char_bunny_day": {
+      "total_seconds": 11.1
+    },
+    "char_bunny_night": {
+      "total_seconds": 17.0
+    },
+    "avatar_bunny": {
+      "total_seconds": 4.7
+    },
+    "icon_gomoku_day": {
+      "total_seconds": 0.0,
+      "note": "reused G0 C gomoku_icon_day (G0 17.8s)"
+    },
+    "icon_gomoku_night": {
+      "total_seconds": 0.0,
+      "note": "reused G0 C gomoku_icon_night (G0 15.5s)"
+    },
+    "icon_llk_day": {
+      "total_seconds": 21.0
+    },
+    "icon_llk_night": {
+      "total_seconds": 18.5
+    },
+    "icon_monopoly_day": {
+      "total_seconds": 20.4
+    },
+    "icon_monopoly_night": {
+      "total_seconds": 22.1
+    }
+  }
+}

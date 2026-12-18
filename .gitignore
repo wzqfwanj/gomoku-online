@@ -16,3 +16,8 @@ assets-src/blender/__pycache__/
 
 # Blender 样例公开展示页：部署副本（源/镜像在 docs/design/blender-samples），不重复入库
 web/blender-preview/
+
+# G2 正式样例包：contact sheets / 下采样 / 报告 / manifest 入 git；1024 原图本机+远端留档
+docs/design/blender-samples/g2-batch1/hero/
+docs/design/blender-samples/g2-batch1/characters/
+docs/design/blender-samples/g2-batch1/icons/
