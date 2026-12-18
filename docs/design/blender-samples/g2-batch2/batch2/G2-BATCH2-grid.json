@@ -1,0 +1,61 @@
+{
+ "margin_px": 66.56,
+ "spacing_px": 63.634286,
+ "line_width_px": 2.6,
+ "stars_idx_0based": [
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   12
+  ],
+  [
+   12,
+   4
+  ],
+  [
+   12,
+   12
+  ],
+  [
+   7,
+   7
+  ]
+ ],
+ "formula": "x_i = 66.56 + i * 63.6342857, i=0..14 (y same); 1024 = 2*66.56 + 14*63.6342857",
+ "stars_px": [
+  {
+   "i": 4,
+   "j": 4,
+   "x": 321.097,
+   "y": 321.097
+  },
+  {
+   "i": 4,
+   "j": 12,
+   "x": 321.097,
+   "y": 830.171
+  },
+  {
+   "i": 12,
+   "j": 4,
+   "x": 830.171,
+   "y": 321.097
+  },
+  {
+   "i": 12,
+   "j": 12,
+   "x": 830.171,
+   "y": 830.171
+  },
+  {
+   "i": 7,
+   "j": 7,
+   "x": 512.0,
+   "y": 512.0
+  }
+ ],
+ "note": "grid lines/star points drawn in venv overlay at exact pixel coords (wobble <=0.6px); blank plates also delivered for CSS Canvas grid fallback."
+}

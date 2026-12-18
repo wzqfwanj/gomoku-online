@@ -1,0 +1,1873 @@
+{
+  "batch": "g2_batch2",
+  "style": "c_watercolor",
+  "style_name": "C 水彩手绘 3D",
+  "generated_at": "2026-12-18 13:46:21 +0800",
+  "groups": [
+    "characters (raccoon)",
+    "llk 01-16",
+    "gomoku",
+    "monopoly"
+  ],
+  "assets": [
+    {
+      "id": "char_raccoon",
+      "group": "characters",
+      "time": "day",
+      "label": "浣熊掌柜阿财（含小熊伙伴）",
+      "kind": "rgba",
+      "file": "characters/char_raccoon_day.png",
+      "width": 1024,
+      "height": 896,
+      "mode": "RGBA",
+      "bytes": 913700,
+      "sha256": "74f6937bc1db9c0fd15f1c728c0208c1bb5c66fea555af9bd7cf0274931a7b0a",
+      "expected": [
+        1024,
+        896
+      ],
+      "alpha": {
+        "transparent_frac": 0.5517,
+        "bbox": [
+          106,
+          87,
+          917,
+          807
+        ],
+        "margins_pct": {
+          "left": 10.4,
+          "right": 10.4,
+          "top": 9.7,
+          "bottom": 9.8
+        }
+      },
+      "sizes": [
+        {
+          "size": "512x448",
+          "file": "sizes\\characters\\char_raccoon_day_512x448.png",
+          "bytes": 266153,
+          "sha256": "8fa14b54388e69dc875002590ea7835b25ebc857f6db7006579effb5436875fe"
+        },
+        {
+          "size": "256x224",
+          "file": "sizes\\characters\\char_raccoon_day_256x224.png",
+          "bytes": 75379,
+          "sha256": "8d9b16eb1cb0b164e3e076f2dadf49c0bfbe98af6ca9f7681fdd6cd0954efca0"
+        }
+      ]
+    },
+    {
+      "id": "char_raccoon",
+      "group": "characters",
+      "time": "night",
+      "label": "浣熊掌柜阿财（含小熊伙伴）",
+      "kind": "rgba",
+      "file": "characters/char_raccoon_night.png",
+      "width": 1024,
+      "height": 896,
+      "mode": "RGBA",
+      "bytes": 872691,
+      "sha256": "630b9fbc95c9138cac45e0b7c4910451fd562db56cd98a909f3c4c5d1744359d",
+      "expected": [
+        1024,
+        896
+      ],
+      "alpha": {
+        "transparent_frac": 0.5394,
+        "bbox": [
+          103,
+          86,
+          917,
+          806
+        ],
+        "margins_pct": {
+          "left": 10.1,
+          "right": 10.4,
+          "top": 9.6,
+          "bottom": 9.9
+        }
+      },
+      "sizes": [
+        {
+          "size": "512x448",
+          "file": "sizes\\characters\\char_raccoon_night_512x448.png",
+          "bytes": 261362,
+          "sha256": "ce64c548c6735c089ec281e5509790b9779165cd0d0b4b1665328962a4ef52ff"
+        },
+        {
+          "size": "256x224",
+          "file": "sizes\\characters\\char_raccoon_night_256x224.png",
+          "bytes": 75757,
+          "sha256": "4f65083ca63687291b054a94feeba2bd9a578590b3f9f8df647a858126c0ede8"
+        }
+      ]
+    },
+    {
+      "id": "avatar_raccoon",
+      "group": "characters",
+      "time": "shared",
+      "label": "阿财头像",
+      "kind": "rgba",
+      "file": "characters/avatar_raccoon.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 338049,
+      "sha256": "e5d3ba21f317ed5c84b687535851fbf832ad6d9edb45a2846d064c706f19a781",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.3477,
+        "bbox": [
+          24,
+          22,
+          488,
+          489
+        ],
+        "margins_pct": {
+          "left": 4.7,
+          "right": 4.5,
+          "top": 4.3,
+          "bottom": 4.3
+        }
+      },
+      "sizes": [
+        {
+          "size": "256x256",
+          "file": "sizes\\characters\\avatar_raccoon_256x256.png",
+          "bytes": 106311,
+          "sha256": "165a64251c96ead0b494c3e258d2598ca3a05f09debad1ee84392bed6ef3ef95"
+        }
+      ]
+    },
+    {
+      "id": "llk_tile_01",
+      "group": "llk",
+      "time": "shared",
+      "label": "01 苹果",
+      "kind": "rgba",
+      "file": "llk/llk_tile_01.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 239500,
+      "sha256": "5e2c209a2aef7740ab1ac460e67ac902759542201a73800377e79292b943acb1",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.5332,
+        "bbox": [
+          72,
+          58,
+          441,
+          450
+        ],
+        "margins_pct": {
+          "left": 14.1,
+          "right": 13.7,
+          "top": 11.3,
+          "bottom": 11.9
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\llk\\llk_tile_01_160x160.png",
+          "bytes": 29825,
+          "sha256": "6a5d98abc96c331936026ab28d613d73a8116a82de3d0b6db2ad1845c0976fb9"
+        }
+      ]
+    },
+    {
+      "id": "llk_tile_02",
+      "group": "llk",
+      "time": "shared",
+      "label": "02 橘子",
+      "kind": "rgba",
+      "file": "llk/llk_tile_02.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 263272,
+      "sha256": "fd9de7a7fcc94d0bc3a55bdf7029172c3d4361820c607b89d540ca439184ea02",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.5299,
+        "bbox": [
+          57,
+          57,
+          455,
+          449
+        ],
+        "margins_pct": {
+          "left": 11.1,
+          "right": 10.9,
+          "top": 11.1,
+          "bottom": 12.1
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\llk\\llk_tile_02_160x160.png",
+          "bytes": 32571,
+          "sha256": "950167ed676be2059a72a5d6d5de14369643b1efc9c6a72a8e4c55b79983af37"
+        }
+      ]
+    },
+    {
+      "id": "llk_tile_03",
+      "group": "llk",
+      "time": "shared",
+      "label": "03 柠檬",
+      "kind": "rgba",
+      "file": "llk/llk_tile_03.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 175567,
+      "sha256": "e6a135a6c15ca23fc7bea46c236aee57356d02e7374da8b92ce1d32ae63ea9e4",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.6879,
+        "bbox": [
+          82,
+          59,
+          442,
+          449
+        ],
+        "margins_pct": {
+          "left": 16.0,
+          "right": 13.5,
+          "top": 11.5,
+          "bottom": 12.1
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\llk\\llk_tile_03_160x160.png",
+          "bytes": 22147,
+          "sha256": "e51aa4ea5412462577163ae68daac6d1a4bc919b678bdd1db2e5088bf801ee92"
+        }
+      ]
+    },
+    {
+      "id": "llk_tile_04",
+      "group": "llk",
+      "time": "shared",
+      "label": "04 葡萄",
+      "kind": "rgba",
+      "file": "llk/llk_tile_04.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 251398,
+      "sha256": "635ed07611e49c7fe89d91d84fe39a54b3e3552b085201169d3fd4628abd49bc",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.6065,
+        "bbox": [
+          62,
+          57,
+          448,
+          453
+        ],
+        "margins_pct": {
+          "left": 12.1,
+          "right": 12.3,
+          "top": 11.1,
+          "bottom": 11.3
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\llk\\llk_tile_04_160x160.png",
+          "bytes": 31698,
+          "sha256": "fe723869adcdcbcb1a5cfccad1ceed8bf97ad17e51dc3a93da647eece6776a96"
+        }
+      ]
+    },
+    {
+      "id": "llk_tile_05",
+      "group": "llk",
+      "time": "shared",
+      "label": "05 西瓜",
+      "kind": "rgba",
+      "file": "llk/llk_tile_05.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 186567,
+      "sha256": "5bbec5eb3813b263f2966d3747c9fbe9e7fb6913a5c89631ada1b3ad92cca983",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.6769,
+        "bbox": [
+          57,
+          84,
+          446,
+          427
+        ],
+        "margins_pct": {
+          "left": 11.1,
+          "right": 12.7,
+          "top": 16.4,
+          "bottom": 16.4
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\llk\\llk_tile_05_160x160.png",
+          "bytes": 24007,
+          "sha256": "3a90aae4eb68cae3661d4efbbbe38e7a728b6265728fae2dc7755b445cca9914"
+        }
+      ]
+    },
+    {
+      "id": "llk_tile_06",
+      "group": "llk",
+      "time": "shared",
+      "label": "06 草莓",
+      "kind": "rgba",
+      "file": "llk/llk_tile_06.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 239784,
+      "sha256": "e0728dd454283a7001ae819a24f308633a9b46f18bc4d7af5a3f5e6e5b414eaf",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.5968,
+        "bbox": [
+          89,
+          57,
+          433,
+          450
+        ],
+        "margins_pct": {
+          "left": 17.4,
+          "right": 15.2,
+          "top": 11.1,
+          "bottom": 11.9
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\llk\\llk_tile_06_160x160.png",
+          "bytes": 29571,
+          "sha256": "4bb3e266b17463a7f6121fd6404e57f7324d1b4f8b606948a7e03d5b8a26284c"
+        }
+      ]
+    },
+    {
+      "id": "llk_tile_07",
+      "group": "llk",
+      "time": "shared",
+      "label": "07 樱桃",
+      "kind": "rgba",
+      "file": "llk/llk_tile_07.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 222782,
+      "sha256": "7af0f573191d6ac533b2d4c7d15baa504c20f9a8faf5c26a3c7cc47146742f6d",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.5916,
+        "bbox": [
+          57,
+          75,
+          454,
+          435
+        ],
+        "margins_pct": {
+          "left": 11.1,
+          "right": 11.1,
+          "top": 14.6,
+          "bottom": 14.8
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\llk\\llk_tile_07_160x160.png",
+          "bytes": 28090,
+          "sha256": "425415f588ff3d63da2306eae905045a3e0820dbeb4c606ae2aa93fabceeb8f5"
+        }
+      ]
+    },
+    {
+      "id": "llk_tile_08",
+      "group": "llk",
+      "time": "shared",
+      "label": "08 猕猴桃",
+      "kind": "rgba",
+      "file": "llk/llk_tile_08.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 237879,
+      "sha256": "b33725baf64cb5b94aece873d7dfc77b5314c10e5f7744756aa1027da977efa7",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.6,
+        "bbox": [
+          56,
+          79,
+          453,
+          433
+        ],
+        "margins_pct": {
+          "left": 10.9,
+          "right": 11.3,
+          "top": 15.4,
+          "bottom": 15.2
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\llk\\llk_tile_08_160x160.png",
+          "bytes": 30326,
+          "sha256": "55ae074dd807f5eb0200a4820a4e0f124229507007061490805e31f4041bafaf"
+        }
+      ]
+    },
+    {
+      "id": "llk_tile_09",
+      "group": "llk",
+      "time": "shared",
+      "label": "09 桃子",
+      "kind": "rgba",
+      "file": "llk/llk_tile_09.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 241885,
+      "sha256": "8d2b27352e4be041741205d24e183201b5319899d9fcd798949c05b235bc818c",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.5633,
+        "bbox": [
+          64,
+          59,
+          447,
+          453
+        ],
+        "margins_pct": {
+          "left": 12.5,
+          "right": 12.5,
+          "top": 11.5,
+          "bottom": 11.3
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\llk\\llk_tile_09_160x160.png",
+          "bytes": 30601,
+          "sha256": "9eb85636416e38b76a533c5f6d0a1008ba956ed2502e388bbcc47b761e31977b"
+        }
+      ]
+    },
+    {
+      "id": "llk_tile_10",
+      "group": "llk",
+      "time": "shared",
+      "label": "10 菠萝",
+      "kind": "rgba",
+      "file": "llk/llk_tile_10.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 211406,
+      "sha256": "dae1e67988cb1f99646518a8d97fca703bff31b794cb34dcdeffb90f7b7a5eee",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.6485,
+        "bbox": [
+          95,
+          59,
+          417,
+          452
+        ],
+        "margins_pct": {
+          "left": 18.6,
+          "right": 18.4,
+          "top": 11.5,
+          "bottom": 11.5
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\llk\\llk_tile_10_160x160.png",
+          "bytes": 26899,
+          "sha256": "1f750ba8da5e7fee1e5f1e8dd60718791844579c5d592f3889724891ff320437"
+        }
+      ]
+    },
+    {
+      "id": "llk_tile_11",
+      "group": "llk",
+      "time": "shared",
+      "label": "11 椰子",
+      "kind": "rgba",
+      "file": "llk/llk_tile_11.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 200545,
+      "sha256": "0a5299c76fc0a758de1ae541b54157b1948b6f33e2590f0a39c7c6ac7308ddd9",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.6328,
+        "bbox": [
+          61,
+          87,
+          451,
+          424
+        ],
+        "margins_pct": {
+          "left": 11.9,
+          "right": 11.7,
+          "top": 17.0,
+          "bottom": 17.0
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\llk\\llk_tile_11_160x160.png",
+          "bytes": 26238,
+          "sha256": "daaaf5a070825ba156f10b75b5911a61383a6395e2dbf40ea9dc5c00d4b1614c"
+        }
+      ]
+    },
+    {
+      "id": "llk_tile_12",
+      "group": "llk",
+      "time": "shared",
+      "label": "12 香蕉",
+      "kind": "rgba",
+      "file": "llk/llk_tile_12.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 148425,
+      "sha256": "a81e7e3ccdb417b634d130c477ace71b99798a98c9d613f1ce894150595982a3",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.7556,
+        "bbox": [
+          58,
+          76,
+          451,
+          435
+        ],
+        "margins_pct": {
+          "left": 11.3,
+          "right": 11.7,
+          "top": 14.8,
+          "bottom": 14.8
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\llk\\llk_tile_12_160x160.png",
+          "bytes": 19616,
+          "sha256": "4483b218865115315c96d7124aabfcec10db1b5c5c7d09e51bb5e94adf973382"
+        }
+      ]
+    },
+    {
+      "id": "llk_tile_13",
+      "group": "llk",
+      "time": "shared",
+      "label": "13 栗子",
+      "kind": "rgba",
+      "file": "llk/llk_tile_13.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 213357,
+      "sha256": "f3671e5efcd47ee9d562ccc3c4350d0bf0a4adb60f6fda79c9afd9ef907c516e",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.6413,
+        "bbox": [
+          58,
+          64,
+          451,
+          447
+        ],
+        "margins_pct": {
+          "left": 11.3,
+          "right": 11.7,
+          "top": 12.5,
+          "bottom": 12.5
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\llk\\llk_tile_13_160x160.png",
+          "bytes": 27516,
+          "sha256": "3efca7e6258a06168ff8fb5bb9ff79de18f39827b75ef6adb4099e38f9445064"
+        }
+      ]
+    },
+    {
+      "id": "llk_tile_14",
+      "group": "llk",
+      "time": "shared",
+      "label": "14 蘑菇",
+      "kind": "rgba",
+      "file": "llk/llk_tile_14.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 212267,
+      "sha256": "37b721588a25a950c94d649c4a49b20faa23e6acf24d6a3983e1d27ea2b2deb7",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.5989,
+        "bbox": [
+          58,
+          82,
+          452,
+          430
+        ],
+        "margins_pct": {
+          "left": 11.3,
+          "right": 11.5,
+          "top": 16.0,
+          "bottom": 15.8
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\llk\\llk_tile_14_160x160.png",
+          "bytes": 27494,
+          "sha256": "8096930e3909395af653d3c4b3386eec6130532ab588f83da9e47363ae9b2eb0"
+        }
+      ]
+    },
+    {
+      "id": "llk_tile_15",
+      "group": "llk",
+      "time": "shared",
+      "label": "15 小鱼",
+      "kind": "rgba",
+      "file": "llk/llk_tile_15.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 167580,
+      "sha256": "e08067dea135989299b6b6cd0e57e5594d2d3079e557a549dd7e75048c80efeb",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.7135,
+        "bbox": [
+          59,
+          100,
+          451,
+          412
+        ],
+        "margins_pct": {
+          "left": 11.5,
+          "right": 11.7,
+          "top": 19.5,
+          "bottom": 19.3
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\llk\\llk_tile_15_160x160.png",
+          "bytes": 22258,
+          "sha256": "a15d8e0c33a0b0a9dc5e5289acc92285310c85d53b693e8a9c4343a49cf7d3d1"
+        }
+      ]
+    },
+    {
+      "id": "llk_tile_16",
+      "group": "llk",
+      "time": "shared",
+      "label": "16 蝴蝶",
+      "kind": "rgba",
+      "file": "llk/llk_tile_16.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 226547,
+      "sha256": "894f6c7fc9f24b1e6f11103a37c3229f4d91f916380b474c311d7e576bd4d6f4",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.6308,
+        "bbox": [
+          64,
+          58,
+          447,
+          451
+        ],
+        "margins_pct": {
+          "left": 12.5,
+          "right": 12.5,
+          "top": 11.3,
+          "bottom": 11.7
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\llk\\llk_tile_16_160x160.png",
+          "bytes": 30061,
+          "sha256": "a9a2a76911b118cc7c3dd12bd1ce37d6f9050042dfc73a547f97a2d1f38b8f30"
+        }
+      ]
+    },
+    {
+      "id": "gomoku_board",
+      "group": "gomoku",
+      "time": "day",
+      "label": "五子棋棋盘（15×15 精确网格）",
+      "kind": "opaque",
+      "file": "gomoku/gomoku_board_day.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 1370495,
+      "sha256": "b125a390afd36ddabec0c29b7222c2e14195f834a366bcd8e2975172927ee808",
+      "expected": [
+        1024,
+        1024
+      ],
+      "alpha": {
+        "transparent_frac": 0.0,
+        "bbox": [
+          0,
+          0,
+          1023,
+          1023
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "sizes": [
+        {
+          "size": "512x512",
+          "file": "sizes\\gomoku\\gomoku_board_day_512x512.png",
+          "bytes": 395417,
+          "sha256": "56a1a2d23c727076434911dea1c5e037fe049eae9e19d592e6d67d5b644ffad6"
+        },
+        {
+          "size": "256x256",
+          "file": "sizes\\gomoku\\gomoku_board_day_256x256.png",
+          "bytes": 110560,
+          "sha256": "a6840aa0637c8d99eb08dff588103825dfb514f4851a3c185f46f1d6bf929770"
+        }
+      ]
+    },
+    {
+      "id": "gomoku_board_blank",
+      "group": "gomoku",
+      "time": "day",
+      "label": "五子棋空白盘（Canvas 画网格备选）",
+      "kind": "opaque",
+      "file": "gomoku/gomoku_board_blank_day.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 1359720,
+      "sha256": "9596d56237bb189031ef379e920ee807c70c59e3427ee9f32a4a8812c884a922",
+      "expected": [
+        1024,
+        1024
+      ],
+      "alpha": {
+        "transparent_frac": 0.0,
+        "bbox": [
+          0,
+          0,
+          1023,
+          1023
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "sizes": [
+        {
+          "size": "512x512",
+          "file": "sizes\\gomoku\\gomoku_board_blank_day_512x512.png",
+          "bytes": 383339,
+          "sha256": "93ca8e67a504ab9607c5516b4d4feccd81b18fcf17c23c7053e01e75d6bb6c04"
+        },
+        {
+          "size": "256x256",
+          "file": "sizes\\gomoku\\gomoku_board_blank_day_256x256.png",
+          "bytes": 103000,
+          "sha256": "71a609a3483f4d2f0e26fb9fb182b2c642b015b5e95a58533f87635971c98045"
+        }
+      ]
+    },
+    {
+      "id": "gomoku_stone_black",
+      "group": "gomoku",
+      "time": "day",
+      "label": "五子棋黑子",
+      "kind": "rgba",
+      "file": "gomoku/gomoku_stone_black_day.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 79766,
+      "sha256": "bb24cb6f6f07d5f6188d9c5bf565b4aecfdbc7345f77c31418ff59663e3a1932",
+      "expected": [
+        256,
+        256
+      ],
+      "alpha": {
+        "transparent_frac": 0.3715,
+        "bbox": [
+          14,
+          13,
+          242,
+          243
+        ],
+        "margins_pct": {
+          "left": 5.5,
+          "right": 5.1,
+          "top": 5.1,
+          "bottom": 4.7
+        }
+      },
+      "sizes": [
+        {
+          "size": "128x128",
+          "file": "sizes\\gomoku\\gomoku_stone_black_day_128x128.png",
+          "bytes": 24871,
+          "sha256": "55863922217a9c1e674e0a02e456a5dbef49f3e334e93745cf6e0e5ccbe712f1"
+        },
+        {
+          "size": "64x64",
+          "file": "sizes\\gomoku\\gomoku_stone_black_day_64x64.png",
+          "bytes": 8011,
+          "sha256": "2ed187415f59733d80c71f1be46f59ca78187d87b18774540f559aff54ac4929"
+        }
+      ]
+    },
+    {
+      "id": "gomoku_stone_white",
+      "group": "gomoku",
+      "time": "day",
+      "label": "五子棋白子",
+      "kind": "rgba",
+      "file": "gomoku/gomoku_stone_white_day.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 76959,
+      "sha256": "c5cc9459fba36ee32ea18f6973634c281f8db37c55c8782fc5c02dff731229d9",
+      "expected": [
+        256,
+        256
+      ],
+      "alpha": {
+        "transparent_frac": 0.3713,
+        "bbox": [
+          14,
+          13,
+          242,
+          243
+        ],
+        "margins_pct": {
+          "left": 5.5,
+          "right": 5.1,
+          "top": 5.1,
+          "bottom": 4.7
+        }
+      },
+      "sizes": [
+        {
+          "size": "128x128",
+          "file": "sizes\\gomoku\\gomoku_stone_white_day_128x128.png",
+          "bytes": 23794,
+          "sha256": "70d5ff99dc6f555d2fc94853c1e4d3f052b4ff6713489d8532ff768544bf3cce"
+        },
+        {
+          "size": "64x64",
+          "file": "sizes\\gomoku\\gomoku_stone_white_day_64x64.png",
+          "bytes": 7416,
+          "sha256": "2c74fcf757f72684ab4a4cd0d36740ea64bda0b912668f339884bcae6fd384c4"
+        }
+      ]
+    },
+    {
+      "id": "gomoku_board",
+      "group": "gomoku",
+      "time": "night",
+      "label": "五子棋棋盘（15×15 精确网格）",
+      "kind": "opaque",
+      "file": "gomoku/gomoku_board_night.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 1436813,
+      "sha256": "02de8637c7b4355aa638e29b3ecfe38288a247be2accc152467c5ad3d0f3fa66",
+      "expected": [
+        1024,
+        1024
+      ],
+      "alpha": {
+        "transparent_frac": 0.0,
+        "bbox": [
+          0,
+          0,
+          1023,
+          1023
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "sizes": [
+        {
+          "size": "512x512",
+          "file": "sizes\\gomoku\\gomoku_board_night_512x512.png",
+          "bytes": 410526,
+          "sha256": "e1670bbbdbb20269db96937f17c0b35ebb92bb1343b2540a14b98b87c82b9c2e"
+        },
+        {
+          "size": "256x256",
+          "file": "sizes\\gomoku\\gomoku_board_night_256x256.png",
+          "bytes": 121081,
+          "sha256": "ac3460e4eff5592561048229d3bfee24f603eb39b9812e9073a04009ac73a04a"
+        }
+      ]
+    },
+    {
+      "id": "gomoku_board_blank",
+      "group": "gomoku",
+      "time": "night",
+      "label": "五子棋空白盘（Canvas 画网格备选）",
+      "kind": "opaque",
+      "file": "gomoku/gomoku_board_blank_night.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 1412149,
+      "sha256": "46a31a3dd03df38fbad8ca0875aa73b3ec6601a2e00be272b992d4e91a995e9d",
+      "expected": [
+        1024,
+        1024
+      ],
+      "alpha": {
+        "transparent_frac": 0.0,
+        "bbox": [
+          0,
+          0,
+          1023,
+          1023
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "sizes": [
+        {
+          "size": "512x512",
+          "file": "sizes\\gomoku\\gomoku_board_blank_night_512x512.png",
+          "bytes": 391173,
+          "sha256": "14d3fc66ebdeef5472325ed464d067219b17ac8bd53ae74a27f0eff2d1ed9514"
+        },
+        {
+          "size": "256x256",
+          "file": "sizes\\gomoku\\gomoku_board_blank_night_256x256.png",
+          "bytes": 109357,
+          "sha256": "1454469fbc1be6228ad7cc4c1e28f24ba3d6c56e24e7e5e1b6943d866e1ac6ca"
+        }
+      ]
+    },
+    {
+      "id": "gomoku_stone_black",
+      "group": "gomoku",
+      "time": "night",
+      "label": "五子棋黑子",
+      "kind": "rgba",
+      "file": "gomoku/gomoku_stone_black_night.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 81176,
+      "sha256": "122ef8d38646f46f9159ba9e6ec6230ed89a8a3da6a51777924c652bb002464e",
+      "expected": [
+        256,
+        256
+      ],
+      "alpha": {
+        "transparent_frac": 0.3713,
+        "bbox": [
+          14,
+          13,
+          242,
+          243
+        ],
+        "margins_pct": {
+          "left": 5.5,
+          "right": 5.1,
+          "top": 5.1,
+          "bottom": 4.7
+        }
+      },
+      "sizes": [
+        {
+          "size": "128x128",
+          "file": "sizes\\gomoku\\gomoku_stone_black_night_128x128.png",
+          "bytes": 25512,
+          "sha256": "e65185743840ef8f7a77bb4e9c7d0e313b72b15934fa26a52eb43ad505eea2bf"
+        },
+        {
+          "size": "64x64",
+          "file": "sizes\\gomoku\\gomoku_stone_black_night_64x64.png",
+          "bytes": 8414,
+          "sha256": "0ca874fc8f63d59287fbb82a72b49db98f2c5a659d5d98d7bd9b93ced425d1e4"
+        }
+      ]
+    },
+    {
+      "id": "gomoku_stone_white",
+      "group": "gomoku",
+      "time": "night",
+      "label": "五子棋白子",
+      "kind": "rgba",
+      "file": "gomoku/gomoku_stone_white_night.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 77919,
+      "sha256": "cd52ba0b35abfdfb73cf7152667e132e502f5f8b82b76e7e547f7dd9847483fb",
+      "expected": [
+        256,
+        256
+      ],
+      "alpha": {
+        "transparent_frac": 0.3711,
+        "bbox": [
+          14,
+          13,
+          242,
+          243
+        ],
+        "margins_pct": {
+          "left": 5.5,
+          "right": 5.1,
+          "top": 5.1,
+          "bottom": 4.7
+        }
+      },
+      "sizes": [
+        {
+          "size": "128x128",
+          "file": "sizes\\gomoku\\gomoku_stone_white_night_128x128.png",
+          "bytes": 24025,
+          "sha256": "6fe7f46520aa8f9b1e9a1244a15e062082e1abf046a81ea5040a8678d622d6f6"
+        },
+        {
+          "size": "64x64",
+          "file": "sizes\\gomoku\\gomoku_stone_white_night_64x64.png",
+          "bytes": 7653,
+          "sha256": "48b819e162e5cb1b9220735ff5b71bc22269c1ea4164041928c60f91fc594fca"
+        }
+      ]
+    },
+    {
+      "id": "mono_icon_go",
+      "group": "monopoly",
+      "time": "shared",
+      "label": "大富翁徽章 · 起点",
+      "kind": "rgba",
+      "file": "monopoly/mono_icon_go.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 282075,
+      "sha256": "94d66e6769ae4ddc4521ec19344d7df8f5e42a52b72d23392c077997f9de0ec1",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.4632,
+        "bbox": [
+          63,
+          37,
+          449,
+          473
+        ],
+        "margins_pct": {
+          "left": 12.3,
+          "right": 12.1,
+          "top": 7.2,
+          "bottom": 7.4
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\monopoly\\mono_icon_go_160x160.png",
+          "bytes": 34606,
+          "sha256": "10da11b73d5a8aa2359469aeb67b328e32b4aa81dfbae184c817bf460a4265c3"
+        }
+      ]
+    },
+    {
+      "id": "mono_icon_jail",
+      "group": "monopoly",
+      "time": "shared",
+      "label": "大富翁徽章 · 监狱",
+      "kind": "rgba",
+      "file": "monopoly/mono_icon_jail.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 273663,
+      "sha256": "82bbae8f1466218384fb2b344cff2f48cbee372bd66441a737b4c5dea8f505f4",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.4863,
+        "bbox": [
+          63,
+          64,
+          449,
+          447
+        ],
+        "margins_pct": {
+          "left": 12.3,
+          "right": 12.1,
+          "top": 12.5,
+          "bottom": 12.5
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\monopoly\\mono_icon_jail_160x160.png",
+          "bytes": 33462,
+          "sha256": "4b2114950f02f47f6db9719495bafdd2bfc9b510f8fb8fe480cd76d475729301"
+        }
+      ]
+    },
+    {
+      "id": "mono_icon_free",
+      "group": "monopoly",
+      "time": "shared",
+      "label": "大富翁徽章 · 免费停车",
+      "kind": "rgba",
+      "file": "monopoly/mono_icon_free.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 259436,
+      "sha256": "5c4200de3216ec5c50714989717f39489b0a06cc2d69c4cde63fa343040dc1e7",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.5061,
+        "bbox": [
+          62,
+          70,
+          449,
+          441
+        ],
+        "margins_pct": {
+          "left": 12.1,
+          "right": 12.1,
+          "top": 13.7,
+          "bottom": 13.7
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\monopoly\\mono_icon_free_160x160.png",
+          "bytes": 32413,
+          "sha256": "f82327ddac30f25f3f96e4ab703dd08edb845f4310ce84a96755fdca9a7a0708"
+        }
+      ]
+    },
+    {
+      "id": "mono_icon_gotojail",
+      "group": "monopoly",
+      "time": "shared",
+      "label": "大富翁徽章 · 进监狱",
+      "kind": "rgba",
+      "file": "monopoly/mono_icon_gotojail.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 258352,
+      "sha256": "25ecc5d99ada4bd6b34f52fd6cffaba18e9f2213653a0692689c49d16d26bb15",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.5076,
+        "bbox": [
+          61,
+          65,
+          448,
+          447
+        ],
+        "margins_pct": {
+          "left": 11.9,
+          "right": 12.3,
+          "top": 12.7,
+          "bottom": 12.5
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\monopoly\\mono_icon_gotojail_160x160.png",
+          "bytes": 32187,
+          "sha256": "1e71b8eb44a11496adfb60fbbe9c13ed6a325f3b088c1d6da53f079cd9426dd9"
+        }
+      ]
+    },
+    {
+      "id": "mono_icon_chance",
+      "group": "monopoly",
+      "time": "shared",
+      "label": "大富翁徽章 · 机会",
+      "kind": "rgba",
+      "file": "monopoly/mono_icon_chance.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 269257,
+      "sha256": "3d93aac4b050161dfbef553cba6c72aa0d42f81c24d0652b0f2ae109687080b6",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.4856,
+        "bbox": [
+          63,
+          58,
+          449,
+          453
+        ],
+        "margins_pct": {
+          "left": 12.3,
+          "right": 12.1,
+          "top": 11.3,
+          "bottom": 11.3
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\monopoly\\mono_icon_chance_160x160.png",
+          "bytes": 33811,
+          "sha256": "43fc5e71ee871450156e3c4a54464047876d3d04376d985a64e8f79fff5db27d"
+        }
+      ]
+    },
+    {
+      "id": "mono_icon_tax",
+      "group": "monopoly",
+      "time": "shared",
+      "label": "大富翁徽章 · 税务",
+      "kind": "rgba",
+      "file": "monopoly/mono_icon_tax.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 262217,
+      "sha256": "ca2239497bcc39d645f780a2e3bb126de103389858b9118315354dff46eb1b20",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.5009,
+        "bbox": [
+          63,
+          62,
+          449,
+          451
+        ],
+        "margins_pct": {
+          "left": 12.3,
+          "right": 12.1,
+          "top": 12.1,
+          "bottom": 11.7
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\monopoly\\mono_icon_tax_160x160.png",
+          "bytes": 32693,
+          "sha256": "dc7db1726c85c9192c2516b9214df7278d27625c026929a5edb3e395c4d9854c"
+        }
+      ]
+    },
+    {
+      "id": "mono_dice",
+      "group": "monopoly",
+      "time": "day",
+      "label": "骰子六面表（3×2，1–6 点）",
+      "kind": "rgba",
+      "file": "monopoly/mono_dice_day.png",
+      "width": 768,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 433732,
+      "sha256": "759f5e4bf82533c29b8d81afdd7b7d7abc63460647e8920ebe34093f06308e56",
+      "expected": [
+        768,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.4758,
+        "bbox": [
+          34,
+          26,
+          725,
+          478
+        ],
+        "margins_pct": {
+          "left": 4.4,
+          "right": 5.5,
+          "top": 5.1,
+          "bottom": 6.4
+        }
+      },
+      "sizes": [
+        {
+          "size": "384x256",
+          "file": "sizes\\monopoly\\mono_dice_day_384x256.png",
+          "bytes": 128802,
+          "sha256": "31601c37b658db96bf2abf9288fefa413cef19f8e548d65d4360a4605e94980f"
+        }
+      ]
+    },
+    {
+      "id": "mono_dice",
+      "group": "monopoly",
+      "time": "night",
+      "label": "骰子六面表（3×2，1–6 点）",
+      "kind": "rgba",
+      "file": "monopoly/mono_dice_night.png",
+      "width": 768,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 388792,
+      "sha256": "2cc89b8a5f2e54c8f6bd365fbb2a5e64685bac0a8b9a2c3430e2c86848443115",
+      "expected": [
+        768,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.4755,
+        "bbox": [
+          33,
+          28,
+          725,
+          478
+        ],
+        "margins_pct": {
+          "left": 4.3,
+          "right": 5.5,
+          "top": 5.5,
+          "bottom": 6.4
+        }
+      },
+      "sizes": [
+        {
+          "size": "384x256",
+          "file": "sizes\\monopoly\\mono_dice_night_384x256.png",
+          "bytes": 117210,
+          "sha256": "872876b27053e57604aa65b587ae4660e6c00d20bf8a160ca440008b9a23af99"
+        }
+      ]
+    },
+    {
+      "id": "mono_token_black",
+      "group": "monopoly",
+      "time": "shared",
+      "label": "大富翁玩家棋子 · 黑方棋子",
+      "kind": "rgba",
+      "file": "monopoly/mono_token_black.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 240368,
+      "sha256": "b091135517a5d6fd9dfaac06a262499733114a1dd782e0f8d5bff89fc27e9b3c",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.4485,
+        "bbox": [
+          38,
+          47,
+          473,
+          465
+        ],
+        "margins_pct": {
+          "left": 7.4,
+          "right": 7.4,
+          "top": 9.2,
+          "bottom": 9.0
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\monopoly\\mono_token_black_160x160.png",
+          "bytes": 32470,
+          "sha256": "da19091958d8930fb78ed0b169c4a272c84157de4aa255dcff40cdbbe07e955c"
+        }
+      ]
+    },
+    {
+      "id": "mono_token_white",
+      "group": "monopoly",
+      "time": "shared",
+      "label": "大富翁玩家棋子 · 白方棋子",
+      "kind": "rgba",
+      "file": "monopoly/mono_token_white.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 208438,
+      "sha256": "63c7aa42eaf26d08a9923a2fb0543efeec9f6dee5efc194aae408821bb983086",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.4484,
+        "bbox": [
+          38,
+          47,
+          473,
+          465
+        ],
+        "margins_pct": {
+          "left": 7.4,
+          "right": 7.4,
+          "top": 9.2,
+          "bottom": 9.0
+        }
+      },
+      "sizes": [
+        {
+          "size": "160x160",
+          "file": "sizes\\monopoly\\mono_token_white_160x160.png",
+          "bytes": 28471,
+          "sha256": "5c866fa1c91968fd7ff421d79918ce7ef142750b7c2f4e3fc7add42a26392d7d"
+        }
+      ]
+    },
+    {
+      "id": "mono_house",
+      "group": "monopoly",
+      "time": "shared",
+      "label": "大富翁 小屋",
+      "kind": "rgba",
+      "file": "monopoly/mono_house.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 73819,
+      "sha256": "01d80b6f9913c8911ba74385cb97834964a5e3c00423fe28b5063cd288a71d33",
+      "expected": [
+        256,
+        256
+      ],
+      "alpha": {
+        "transparent_frac": 0.5361,
+        "bbox": [
+          19,
+          25,
+          236,
+          231
+        ],
+        "margins_pct": {
+          "left": 7.4,
+          "right": 7.4,
+          "top": 9.8,
+          "bottom": 9.4
+        }
+      },
+      "sizes": [
+        {
+          "size": "64x64",
+          "file": "sizes\\monopoly\\mono_house_64x64.png",
+          "bytes": 6737,
+          "sha256": "776f43eb764d5913cc6af08194854d247ebb9558e957cf3162205d05fdff7c31"
+        }
+      ]
+    },
+    {
+      "id": "mono_hotel",
+      "group": "monopoly",
+      "time": "shared",
+      "label": "大富翁 旅馆",
+      "kind": "rgba",
+      "file": "monopoly/mono_hotel.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 69591,
+      "sha256": "74f7a5d522f666c25d66d1daff1b3ef36b572aaf8a469930191d7090a36e23c5",
+      "expected": [
+        256,
+        256
+      ],
+      "alpha": {
+        "transparent_frac": 0.5685,
+        "bbox": [
+          19,
+          31,
+          236,
+          225
+        ],
+        "margins_pct": {
+          "left": 7.4,
+          "right": 7.4,
+          "top": 12.1,
+          "bottom": 11.7
+        }
+      },
+      "sizes": [
+        {
+          "size": "64x64",
+          "file": "sizes\\monopoly\\mono_hotel_64x64.png",
+          "bytes": 6400,
+          "sha256": "7a9c8a546954dbf7b4a7bd4db92525a0143d0e8039a6dbdaac099c51afcd54cf"
+        }
+      ]
+    },
+    {
+      "id": "mono_board_bg",
+      "group": "monopoly",
+      "time": "day",
+      "label": "大富翁空盘底",
+      "kind": "opaque",
+      "file": "monopoly/mono_board_bg_day.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 1219817,
+      "sha256": "d5040c7144bbd3dfe57602e92720e80b28d85201f4cb7fb9913d5b3aa35b49cf",
+      "expected": [
+        1024,
+        1024
+      ],
+      "alpha": {
+        "transparent_frac": 0.0,
+        "bbox": [
+          0,
+          0,
+          1023,
+          1023
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "sizes": [
+        {
+          "size": "768x768",
+          "file": "sizes\\monopoly\\mono_board_bg_day_768x768.png",
+          "bytes": 732082,
+          "sha256": "2b58ba0168abd16110324a94c0bc702450e70be3f5a1d3b2bbf52eafe7c42da9"
+        }
+      ]
+    },
+    {
+      "id": "mono_property_card",
+      "group": "monopoly",
+      "time": "day",
+      "label": "大富翁地契纸卡（无字）",
+      "kind": "opaque",
+      "file": "monopoly/mono_property_card_day.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 305664,
+      "sha256": "bdeb7cc768fcc790574de9f287024007952bcf20b23c9357f6dbb4774998cbee",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.178,
+        "bbox": [
+          23,
+          23,
+          488,
+          489
+        ],
+        "margins_pct": {
+          "left": 4.5,
+          "right": 4.5,
+          "top": 4.5,
+          "bottom": 4.3
+        }
+      },
+      "sizes": [
+        {
+          "size": "256x256",
+          "file": "sizes\\monopoly\\mono_property_card_day_256x256.png",
+          "bytes": 88106,
+          "sha256": "1a48f887cad6dd7a468cbf4f87529edf09ad8eae2ff39d6bc5386768c846bdb6"
+        }
+      ]
+    },
+    {
+      "id": "mono_board_bg",
+      "group": "monopoly",
+      "time": "night",
+      "label": "大富翁空盘底",
+      "kind": "opaque",
+      "file": "monopoly/mono_board_bg_night.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 1365180,
+      "sha256": "f344c155a48ead9f1d63fb5fae5c8369176c77a3268093c48af154714a336ad1",
+      "expected": [
+        1024,
+        1024
+      ],
+      "alpha": {
+        "transparent_frac": 0.0,
+        "bbox": [
+          0,
+          0,
+          1023,
+          1023
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "sizes": [
+        {
+          "size": "768x768",
+          "file": "sizes\\monopoly\\mono_board_bg_night_768x768.png",
+          "bytes": 816982,
+          "sha256": "796543ce99a8db95434277792ea902c0bacfb291f42844987036bd6805fbabb8"
+        }
+      ]
+    },
+    {
+      "id": "mono_property_card",
+      "group": "monopoly",
+      "time": "night",
+      "label": "大富翁地契纸卡（无字）",
+      "kind": "opaque",
+      "file": "monopoly/mono_property_card_night.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 329918,
+      "sha256": "b9f6ac0201262f4ce9e158601bcb8d5b472e5c53ae5b86ff92a10c02f9e2f3b1",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.1786,
+        "bbox": [
+          23,
+          23,
+          488,
+          489
+        ],
+        "margins_pct": {
+          "left": 4.5,
+          "right": 4.5,
+          "top": 4.5,
+          "bottom": 4.3
+        }
+      },
+      "sizes": [
+        {
+          "size": "256x256",
+          "file": "sizes\\monopoly\\mono_property_card_night_256x256.png",
+          "bytes": 97526,
+          "sha256": "e838694ea90a90532eada0bd8b3ecade811744aa0e5fb49508f2cf8e82e4e854"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "contact_sheets": [
+    "contact-sheet-gomoku.png",
+    "contact-sheet-llk.png",
+    "contact-sheet-monopoly.png",
+    "contact-sheet-raccoon.png"
+  ],
+  "timings": {
+    "char_raccoon_day": 18.5,
+    "char_raccoon_night": 26.4,
+    "avatar_raccoon": 7.2,
+    "llk_tile_01": 3.3,
+    "llk_tile_02": 3.5,
+    "llk_tile_03": 2.9,
+    "llk_tile_04": 3.8,
+    "llk_tile_05": 2.9,
+    "llk_tile_06": 3.2,
+    "llk_tile_07": 3.3,
+    "llk_tile_08": 3.8,
+    "llk_tile_09": 3.4,
+    "llk_tile_10": 3.8,
+    "llk_tile_11": 3.3,
+    "llk_tile_12": 2.5,
+    "llk_tile_13": 3.5,
+    "llk_tile_14": 4.1,
+    "llk_tile_15": 2.6,
+    "llk_tile_16": 3.5,
+    "gomoku_board_day": {
+      "render_seconds": 14.8,
+      "post_seconds": 3.43,
+      "total_seconds": 18.23
+    },
+    "gomoku_stone_black_day": {
+      "render_seconds": 1.15,
+      "post_seconds": 0.09,
+      "total_seconds": 1.24
+    },
+    "gomoku_stone_white_day": {
+      "render_seconds": 1.17,
+      "post_seconds": 0.13,
+      "total_seconds": 1.3
+    },
+    "gomoku_board_night": {
+      "render_seconds": 9.85,
+      "post_seconds": 2.99,
+      "total_seconds": 12.84
+    },
+    "gomoku_stone_black_night": {
+      "render_seconds": 1.14,
+      "post_seconds": 0.11,
+      "total_seconds": 1.25
+    },
+    "gomoku_stone_white_night": {
+      "render_seconds": 1.41,
+      "post_seconds": 0.11,
+      "total_seconds": 1.52
+    },
+    "mono_icon_go": 4.2,
+    "mono_icon_jail": 4.1,
+    "mono_icon_free": 4.9,
+    "mono_icon_gotojail": 4.6,
+    "mono_icon_chance": 4.5,
+    "mono_icon_tax": 4.5,
+    "mono_dice_day": 5.8,
+    "mono_dice_night": 6.1,
+    "mono_token_black": 3.5,
+    "mono_token_white": 3.5,
+    "mono_house": 5.2,
+    "mono_hotel": 5.0,
+    "mono_board_bg_day": 17.7,
+    "mono_board_bg_night": 16.7,
+    "mono_property_card_day": 3.8,
+    "mono_property_card_night": 3.5
+  },
+  "totals": {
+    "assets": 43,
+    "sizes": 53,
+    "new_render_post_seconds": 239.5
+  }
+}

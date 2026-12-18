@@ -123,7 +123,9 @@ TARGET_A = (-0.19, 0.0, 1.94)
 OFFSET_A = (0.045, -1.0, 0.075)
 ORTHO_A = 2.85
 DIST_A = 12.0
-SPAN_C = 0.835
+SPAN_C = 0.798
+EXPOSURE_DAY = -0.30
+EXPOSURE_NIGHT = -0.60
 
 
 def make_fr(target, offset, ortho, dist):
@@ -700,6 +702,7 @@ def build_scene(fr, res, samples, res_y=None, avatar=False):
     sc.render.resolution_percentage = 100
     sc.render.film_transparent = True
     sc.view_settings.view_transform = 'Standard'
+    sc.view_settings.exposure = EXPOSURE_NIGHT if C.NIGHT else EXPOSURE_DAY
     C.apply_camera(fr)
     build_raccoon(fr, avatar=avatar)
     bpy.context.view_layer.update()

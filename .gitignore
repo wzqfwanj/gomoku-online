@@ -21,3 +21,9 @@ web/blender-preview/
 docs/design/blender-samples/g2-batch1/hero/
 docs/design/blender-samples/g2-batch1/characters/
 docs/design/blender-samples/g2-batch1/icons/
+
+# G2 Batch2 正式样例包：contact sheets / 下采样 / 报告 / manifest / grid.json 入 git；原图留档本机+远端
+docs/design/blender-samples/g2-batch2/characters/
+docs/design/blender-samples/g2-batch2/gomoku/
+docs/design/blender-samples/g2-batch2/llk/
+docs/design/blender-samples/g2-batch2/monopoly/

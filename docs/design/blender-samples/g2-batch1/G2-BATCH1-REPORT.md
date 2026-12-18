@@ -6,7 +6,7 @@
 > 报告与清单：[G2-BATCH1-manifest.json](G2-BATCH1-manifest.json) ｜ [G2-BATCH1-manifest.sha256](G2-BATCH1-manifest.sha256) ｜ contact sheet：[contact-sheet-day.png](contact-sheet-day.png) / [contact-sheet-night.png](contact-sheet-night.png)
 
 
-> ⚠️ **本机同步说明（2026-12-18 08:40–08:45）**：dev2 SSH 于 **08:40:20 起再次超时**（ping 通、TCP 52899 不通，同前次关机形态；此前 08:25:26 开机、08:26–08:40 可用）。因超时发生在打包完成（08:38）后的全量同步中途，**10 个新 .blend（hero×2、owl×2、bunny×2、llk×2、monopoly×2）仍在 dev2 /root/game-art/out/blend/ 持久化磁盘**，未拉回本机；本机已齐：**14 张原图 + 26 张下采样 + 2 张 contact sheet + 4 个脚本 + 2 个 gomoku .blend + manifest + 本报告**（ssets-src/blender/ 与 docs/design/blender-samples/g2-batch1/）。SSH 恢复后运行 scripts/sync_g2_batch1.ps1 即可补拉 10 个 .blend（并刷新远端 manifest）；G2-BATCH1-manifest.json 已标注 lends_pending_remote。
+> ✅ **本机同步完成（2026-12-18 13:40 补拉）**：dev2 恢复（boot 13:37:44）后，已从远端 out/blend/ 补拉全部 10 个新 .blend 并校验：**12 个 g2 .blend sha256 与远端 manifest 全部一致（12/12）**；G2-BATCH1-manifest.json/.sha256 已更新为远端完整版（55 文件）。本机现齐：14 原图 + 26 下采样 + 2 contact sheet + 4 脚本 + **12 .blend** + manifest + 报告（ssets-src/blender/ 与 docs/design/blender-samples/g2-batch1/）；另 10 个新 blend 已补入 ssets-src/blender/out/blend/。
 ## 0. 结论（TL;DR）
 
 - **14 个资产已交付**：`hero_home`（日/夜，1040×1200 不透明）＋ `char_owl`、`char_bunny`（日/夜，1024×896 透明底）＋ `avatar_owl`、`avatar_bunny`（512×512 共用）＋ `icon_gomoku`（复用 G0 C 版）、`icon_llk`、`icon_monopoly`（日/夜，1024×1024 透明底）。

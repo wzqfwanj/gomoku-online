@@ -1,0 +1,142 @@
+{
+ "char_raccoon_day": {
+  "render_seconds": 17.13,
+  "post_seconds": 1.41,
+  "total_seconds": 18.54,
+  "resolution": [
+   1024,
+   896
+  ],
+  "samples": 72,
+  "engine": "CYCLES",
+  "device": "CPU",
+  "threads": 8,
+  "view_transform": "Standard",
+  "denoiser": "OPENIMAGEDENOISE",
+  "raw": "/root/game-art/work/g2_raccoon/raw_char_raccoon_day.png",
+  "output": "/root/game-art/out/final/c_watercolor/characters/char_raccoon_day.png",
+  "blend": "/root/game-art/out/blend/g2_char_raccoon_day.blend",
+  "stats": {
+   "file": "/root/game-art/out/final/c_watercolor/characters/char_raccoon_day.png",
+   "w": 1024,
+   "h": 896,
+   "mode": "RGBA",
+   "time": "day",
+   "subject": "fox",
+   "bbox": [
+    104,
+    85,
+    919,
+    809
+   ],
+   "margin_left": 0.1016,
+   "margin_right": 0.1025,
+   "margin_top": 0.0949,
+   "margin_bottom": 0.0971,
+   "alpha_cover": 0.4503,
+   "opaque_cover": 0.4286,
+   "mean_lum_inside": 0.58,
+   "p05_lum_inside": 0.277,
+   "p95_lum_inside": 0.922,
+   "mean_rgb_inside": [
+    0.672,
+    0.566,
+    0.408
+   ],
+   "raw_alpha_cover": 0.4377
+  }
+ },
+ "char_raccoon_night": {
+  "render_seconds": 24.84,
+  "post_seconds": 1.57,
+  "total_seconds": 26.42,
+  "resolution": [
+   1024,
+   896
+  ],
+  "samples": 72,
+  "engine": "CYCLES",
+  "device": "CPU",
+  "threads": 8,
+  "view_transform": "Standard",
+  "denoiser": "OPENIMAGEDENOISE",
+  "raw": "/root/game-art/work/g2_raccoon/raw_char_raccoon_night.png",
+  "output": "/root/game-art/out/final/c_watercolor/characters/char_raccoon_night.png",
+  "blend": "/root/game-art/out/blend/g2_char_raccoon_night.blend",
+  "stats": {
+   "file": "/root/game-art/out/final/c_watercolor/characters/char_raccoon_night.png",
+   "w": 1024,
+   "h": 896,
+   "mode": "RGBA",
+   "time": "night",
+   "subject": "fox",
+   "bbox": [
+    93,
+    85,
+    920,
+    808
+   ],
+   "margin_left": 0.0908,
+   "margin_right": 0.1016,
+   "margin_top": 0.0949,
+   "margin_bottom": 0.0982,
+   "alpha_cover": 0.4649,
+   "opaque_cover": 0.4282,
+   "mean_lum_inside": 0.552,
+   "p05_lum_inside": 0.234,
+   "p95_lum_inside": 0.982,
+   "mean_rgb_inside": [
+    0.609,
+    0.531,
+    0.51
+   ],
+   "raw_alpha_cover": 0.4373
+  }
+ },
+ "avatar_raccoon": {
+  "render_seconds": 5.98,
+  "post_seconds": 1.25,
+  "total_seconds": 7.23,
+  "resolution": [
+   512,
+   512
+  ],
+  "samples": 72,
+  "engine": "CYCLES",
+  "device": "CPU",
+  "threads": 8,
+  "raw": "/root/game-art/work/g2_raccoon/raw_avatar.png",
+  "post": "/root/game-art/work/g2_raccoon/avatar_post.png",
+  "output": "/root/game-art/out/final/c_watercolor/characters/avatar_raccoon.png",
+  "blend": "/root/game-art/out/blend/g2_avatar_raccoon.blend",
+  "stats": {
+   "file": "/root/game-art/work/g2_raccoon/avatar_post.png",
+   "w": 512,
+   "h": 512,
+   "mode": "RGBA",
+   "time": "day",
+   "subject": "fox",
+   "bbox": [
+    58,
+    91,
+    431,
+    512
+   ],
+   "margin_left": 0.1133,
+   "margin_right": 0.1582,
+   "margin_top": 0.1777,
+   "margin_bottom": 0.0,
+   "alpha_cover": 0.4546,
+   "opaque_cover": 0.4326,
+   "mean_lum_inside": 0.614,
+   "p05_lum_inside": 0.277,
+   "p95_lum_inside": 0.98,
+   "mean_rgb_inside": [
+    0.723,
+    0.589,
+    0.455
+   ],
+   "raw_alpha_cover": 0.441
+  }
+ }
+}

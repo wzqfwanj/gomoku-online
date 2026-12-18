@@ -1,0 +1,174 @@
+{
+ "assets": {
+  "char_raccoon_day": {
+   "file": "/root/game-art/out/final/c_watercolor/characters/char_raccoon_day.png",
+   "size": [
+    1024,
+    896
+   ],
+   "mode": "RGBA",
+   "rgba": true,
+   "alpha_min": 0.0,
+   "alpha_max": 1.0,
+   "corner_alpha": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bbox": [
+    105,
+    85,
+    919,
+    809
+   ],
+   "margin_left": 0.1025,
+   "margin_right": 0.1025,
+   "margin_top": 0.0949,
+   "margin_bottom": 0.0971,
+   "subject_width_frac": 0.7949,
+   "subject_height_frac": 0.808,
+   "subject_width_px": 814,
+   "subject_height_px": 724,
+   "transparent_frac": 0.5501,
+   "opaque_frac": 0.4286,
+   "center_x": 0.5,
+   "center_y": 0.4989,
+   "mean_lum_inside": 0.58,
+   "p05_lum_inside": 0.277,
+   "p95_lum_inside": 0.923,
+   "mean_rgb_inside": [
+    0.672,
+    0.566,
+    0.409
+   ],
+   "clipped_hi_frac": 0.0186
+  },
+  "char_raccoon_night": {
+   "file": "/root/game-art/out/final/c_watercolor/characters/char_raccoon_night.png",
+   "size": [
+    1024,
+    896
+   ],
+   "mode": "RGBA",
+   "rgba": true,
+   "alpha_min": 0.0,
+   "alpha_max": 1.0,
+   "corner_alpha": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bbox": [
+    94,
+    85,
+    920,
+    808
+   ],
+   "margin_left": 0.0918,
+   "margin_right": 0.1016,
+   "margin_top": 0.0949,
+   "margin_bottom": 0.0982,
+   "subject_width_frac": 0.8066,
+   "subject_height_frac": 0.8069,
+   "subject_width_px": 826,
+   "subject_height_px": 723,
+   "transparent_frac": 0.5359,
+   "opaque_frac": 0.4282,
+   "center_x": 0.4951,
+   "center_y": 0.4983,
+   "mean_lum_inside": 0.552,
+   "p05_lum_inside": 0.234,
+   "p95_lum_inside": 0.982,
+   "mean_rgb_inside": [
+    0.609,
+    0.531,
+    0.51
+   ],
+   "clipped_hi_frac": 0.0466
+  },
+  "avatar_raccoon": {
+   "file": "/root/game-art/out/final/c_watercolor/characters/avatar_raccoon.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "rgba": true,
+   "alpha_min": 0.0,
+   "alpha_max": 1.0,
+   "corner_alpha": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bbox": [
+    24,
+    22,
+    489,
+    491
+   ],
+   "margin_left": 0.0469,
+   "margin_right": 0.0449,
+   "margin_top": 0.043,
+   "margin_bottom": 0.041,
+   "subject_width_frac": 0.9082,
+   "subject_height_frac": 0.916,
+   "subject_width_px": 465,
+   "subject_height_px": 469,
+   "transparent_frac": 0.3476,
+   "opaque_frac": 0.6451,
+   "center_x": 0.501,
+   "center_y": 0.501,
+   "mean_lum_inside": 0.705,
+   "p05_lum_inside": 0.326,
+   "p95_lum_inside": 0.953,
+   "mean_rgb_inside": [
+    0.811,
+    0.684,
+    0.534
+   ],
+   "clipped_hi_frac": 0.0251
+  }
+ },
+ "checks": {
+  "char_raccoon_day": {
+   "size_1024x896": true,
+   "rgba": true,
+   "corners_alpha0": true,
+   "margins_LR_6_11pct": true,
+   "margins_TB_7_12pct": true,
+   "subject_height_78_88pct": true,
+   "subject_width_78_88pct": true,
+   "lighting_not_black_not_blown": true,
+   "transparent_bg": true,
+   "all_pass": true
+  },
+  "char_raccoon_night": {
+   "size_1024x896": true,
+   "rgba": true,
+   "corners_alpha0": true,
+   "margins_LR_6_11pct": true,
+   "margins_TB_7_12pct": true,
+   "subject_height_78_88pct": true,
+   "subject_width_78_88pct": true,
+   "lighting_not_black_not_blown": true,
+   "transparent_bg": true,
+   "all_pass": true
+  },
+  "avatar_raccoon": {
+   "size_512x512": true,
+   "rgba": true,
+   "corners_alpha0": true,
+   "round_badge_cover_60_70pct": true,
+   "centered": true,
+   "margins_3_8pct": true,
+   "lighting_not_black_not_blown": true,
+   "all_pass": true
+  }
+ },
+ "all_pass": true,
+ "time": "2026-12-18 13:41:53"
+}

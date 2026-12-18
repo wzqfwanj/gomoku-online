@@ -1,0 +1,282 @@
+{
+ "grid": [
+  {
+   "tag": "gomoku_board_day",
+   "size": [
+    1024,
+    1024
+   ],
+   "margin_px": 66.56,
+   "step_px": 63.634286,
+   "line_width_px": 2.6,
+   "expected_first_px": 66.56,
+   "expected_last_px": 957.44,
+   "vline_centers": [
+    66.56,
+    130.194,
+    193.829,
+    257.463,
+    321.097,
+    384.731,
+    448.366,
+    512.0,
+    575.634,
+    639.269,
+    702.903,
+    766.537,
+    830.171,
+    893.806,
+    957.44
+   ],
+   "max_abs_dev_px": 0.53,
+   "mean_abs_dev_px": 0.384,
+   "devs_v": [
+    -0.39,
+    -0.457,
+    -0.426,
+    -0.342,
+    -0.316,
+    -0.389,
+    -0.49,
+    -0.368,
+    -0.297,
+    -0.365,
+    -0.46,
+    -0.489,
+    -0.345,
+    -0.262,
+    -0.396
+   ],
+   "devs_h": [
+    -0.457,
+    -0.375,
+    -0.246,
+    -0.463,
+    -0.411,
+    -0.296,
+    -0.41,
+    -0.428,
+    -0.338,
+    -0.306,
+    -0.53,
+    -0.33,
+    -0.284,
+    -0.501,
+    -0.355
+   ]
+  },
+  {
+   "tag": "gomoku_board_night",
+   "size": [
+    1024,
+    1024
+   ],
+   "margin_px": 66.56,
+   "step_px": 63.634286,
+   "line_width_px": 2.6,
+   "expected_first_px": 66.56,
+   "expected_last_px": 957.44,
+   "vline_centers": [
+    66.56,
+    130.194,
+    193.829,
+    257.463,
+    321.097,
+    384.731,
+    448.366,
+    512.0,
+    575.634,
+    639.269,
+    702.903,
+    766.537,
+    830.171,
+    893.806,
+    957.44
+   ],
+   "max_abs_dev_px": 0.501,
+   "mean_abs_dev_px": 0.382,
+   "devs_v": [
+    -0.365,
+    -0.47,
+    -0.422,
+    -0.359,
+    -0.328,
+    -0.409,
+    -0.489,
+    -0.335,
+    -0.311,
+    -0.357,
+    -0.46,
+    -0.448,
+    -0.353,
+    -0.24,
+    -0.387
+   ],
+   "devs_h": [
+    -0.422,
+    -0.391,
+    -0.241,
+    -0.483,
+    -0.388,
+    -0.341,
+    -0.393,
+    -0.406,
+    -0.346,
+    -0.304,
+    -0.501,
+    -0.315,
+    -0.308,
+    -0.48,
+    -0.397
+   ]
+  }
+ ],
+ "stones": {
+  "gomoku_stone_black_day": {
+   "size": [
+    256,
+    256
+   ],
+   "mode": "RGBA",
+   "bbox_alpha16": [
+    14,
+    13,
+    242,
+    243
+   ],
+   "diameter_pct_x": 89.45,
+   "diameter_pct_y": 90.23,
+   "center_offset_px": [
+    0.0,
+    0.0
+   ],
+   "corner_alpha": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transparent_frac": 0.3715
+  },
+  "gomoku_stone_white_day": {
+   "size": [
+    256,
+    256
+   ],
+   "mode": "RGBA",
+   "bbox_alpha16": [
+    14,
+    13,
+    242,
+    243
+   ],
+   "diameter_pct_x": 89.45,
+   "diameter_pct_y": 90.23,
+   "center_offset_px": [
+    0.0,
+    0.0
+   ],
+   "corner_alpha": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transparent_frac": 0.3713
+  },
+  "gomoku_stone_black_night": {
+   "size": [
+    256,
+    256
+   ],
+   "mode": "RGBA",
+   "bbox_alpha16": [
+    14,
+    13,
+    242,
+    243
+   ],
+   "diameter_pct_x": 89.45,
+   "diameter_pct_y": 90.23,
+   "center_offset_px": [
+    0.0,
+    0.0
+   ],
+   "corner_alpha": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transparent_frac": 0.3713
+  },
+  "gomoku_stone_white_night": {
+   "size": [
+    256,
+    256
+   ],
+   "mode": "RGBA",
+   "bbox_alpha16": [
+    14,
+    13,
+    242,
+    243
+   ],
+   "diameter_pct_x": 89.45,
+   "diameter_pct_y": 90.23,
+   "center_offset_px": [
+    0.0,
+    0.0
+   ],
+   "corner_alpha": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "transparent_frac": 0.3711
+  }
+ },
+ "boards": {
+  "gomoku_board_day": {
+   "size": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "bytes": 1370495,
+   "sha256": "b125a390afd36ddabec0c29b7222c2e14195f834a366bcd8e2975172927ee808"
+  },
+  "gomoku_board_blank_day": {
+   "size": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "bytes": 1359720,
+   "sha256": "9596d56237bb189031ef379e920ee807c70c59e3427ee9f32a4a8812c884a922"
+  },
+  "gomoku_board_night": {
+   "size": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "alpha_min": 255,
+   "alpha_max": 255,
+   "bytes": 1436813,
+   "sha256": "02de8637c7b4355aa638e29b3ecfe38288a247be2accc152467c5ad3d0f3fa66"
+  },
+  "gomoku_board_blank_night": {
+   "size": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "bytes": 1412149,
+   "sha256": "46a31a3dd03df38fbad8ca0875aa73b3ec6601a2e00be272b992d4e91a995e9d"
+  }
+ }
+}
