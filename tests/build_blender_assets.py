@@ -58,8 +58,27 @@ OPTIONAL_ITEMS = [
     ("gomoku/gomoku_board_blank_{t}.png", "gomoku/board-blank-{t}.webp", (1024, 1024), False, 140 * 1024, False),
     ("monopoly/mono_board_bg_{t}.png", "monopoly/board-bg-{t}.webp", (1024, 1024), False, 100 * 1024, False),
     ("monopoly/mono_property_card_{t}.png", "monopoly/property-card-{t}.webp", (512, 512), True, 40 * 1024, True),
+    # --- G2 Batch3（E）：背景 / char_fox / 5 头像 / UI 装饰 ---
+    ("characters/avatar_deer.png", "avatars/deer.webp", (192, 192), True, 20 * 1024, True),
+    ("characters/avatar_squirrel.png", "avatars/squirrel.webp", (192, 192), True, 20 * 1024, True),
+    ("characters/avatar_bird.png", "avatars/bird.webp", (192, 192), True, 20 * 1024, True),
+    ("characters/avatar_fox.png", "avatars/fox.webp", (192, 192), True, 20 * 1024, True),
+    ("characters/avatar_bear.png", "avatars/bear.webp", (192, 192), True, 20 * 1024, True),
+    ("ui/ui_leaf_sprig.png", "ui/leaf-sprig.webp", (128, 128), True, 12 * 1024, True),
+    ("ui/ui_flower.png", "ui/flower.webp", (128, 128), True, 12 * 1024, True),
+    ("ui/ui_mushroom.png", "ui/mushroom.webp", (128, 128), True, 12 * 1024, True),
+    ("ui/ui_butterfly.png", "ui/butterfly.webp", (128, 128), True, 12 * 1024, True),
+    ("ui/ui_raccoon_peek.png", "ui/raccoon-peek.webp", (256, 256), True, 25 * 1024, True),
 ]
-QUALITIES = [88, 86, 84, 82, 80, 78, 76, 74, 72]
+# Batch3 背景（1600×1000 ≤150KB）可能需要更低质量；按序尝试。
+ITEMS += [
+    ("backgrounds/bg_home_{t}.png", "backgrounds/home-{t}.webp", (1600, 1000), False, 150 * 1024, False),
+    ("backgrounds/bg_gomoku_{t}.png", "backgrounds/gomoku-{t}.webp", (1600, 1000), False, 150 * 1024, False),
+    ("backgrounds/bg_llk_{t}.png", "backgrounds/llk-{t}.webp", (1600, 1000), False, 150 * 1024, False),
+    ("backgrounds/bg_monopoly_{t}.png", "backgrounds/monopoly-{t}.webp", (1600, 1000), False, 150 * 1024, False),
+    ("characters/char_fox_{t}.png", "characters/fox-{t}.webp", (384, 336), True, 55 * 1024, True),
+]
+QUALITIES = [88, 86, 84, 82, 80, 78, 76, 74, 72, 70, 68, 66, 64]
 
 
 def encode(src, dst, size, want_alpha, limit, resize):

@@ -175,11 +175,13 @@ def run_viewport(browser, base, label, viewport, mobile=False):
                 " return {iconGo:q('.mono-tile--go .mono-tile-icon[data-kind]').backgroundImage,"
                 " iconChance:q('.mono-tile--chance .mono-tile-icon[data-kind]').backgroundImage,"
                 " token:q('.mono-token--black').backgroundImage, board:q('.mono-board').backgroundImage,"
+                " buy:q('.mono-buy').backgroundImage,"
                 " dice:q('.mono-die').getPropertyValue('--blender-dice'),"
                 " tokenW:q('.mono-token--black').width, iconW:q('.mono-tile--go .mono-tile-icon[data-kind]').width};})()"
             )
             check(prefix + " 大富翁 C 图标（GO/机会）", "monopoly/icon-go.webp" in mono["iconGo"] and "monopoly/icon-chance.webp" in mono["iconChance"], str(mono["iconGo"])[:120] + " | " + str(mono["iconChance"])[:120])
             check(prefix + " 大富翁 C 棋子/盘底/骰子（日间）", "monopoly/token-black.webp" in mono["token"] and "monopoly/board-bg-day.webp" in mono["board"] and "monopoly/dice-day.webp" in mono["dice"], str(mono)[:260])
+            check(prefix + " 大富翁 property-card 已用于购买面板（日）", "monopoly/property-card-day.webp" in mono["buy"], str(mono["buy"])[:160])
         elif name == "首页":
             check(prefix + " 页脚主题说明为严格自动", "跟随本地时间自动切换" in page.locator(".fh-footnote").inner_text() and "可手动" not in page.locator(".fh-footnote").inner_text() and "回到白天" not in page.locator("body").inner_text())
             check(prefix + " 日间狐狸场景显示", page.locator(".fh-art--day").is_visible() and not page.locator(".fh-art--night").is_visible())
@@ -228,9 +230,11 @@ def run_viewport(browser, base, label, viewport, mobile=False):
             ninfo = page.evaluate(
                 "(()=>{const cs=e=>getComputedStyle(e); const q=s=>cs(document.querySelector(s));"
                 " return {raccoon:q('#view-monopoly .buddy-art').backgroundImage, board:q('.mono-board').backgroundImage,"
+                " buy:q('.mono-buy').backgroundImage,"
                 " dice:q('.mono-die').getPropertyValue('--blender-dice')};})()"
             )
             check(prefix + " 大富翁夜间切到 C 夜版（浣熊/盘底/骰子）", "characters/raccoon-night.webp" in ninfo["raccoon"] and "monopoly/board-bg-night.webp" in ninfo["board"] and "monopoly/dice-night.webp" in ninfo["dice"], str(ninfo)[:260])
+            check(prefix + " 大富翁 property-card 夜间背景", "monopoly/property-card-night.webp" in ninfo["buy"], str(ninfo["buy"])[:160])
         overflow_night = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         check(prefix + " 星夜无横向溢出", overflow_night <= 1, "%dpx" % overflow_night)
 
