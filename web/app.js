@@ -27,6 +27,47 @@
 
   var reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
+  /* C 水彩手绘 3D · 五子棋棋盘/棋子（Batch2）。加载失败或未就绪时自动回退旧 Canvas 渐变绘制。 */
+  var boardArt = {
+    board: { light: null, dark: null },
+    black: { light: null, dark: null },
+    white: { light: null, dark: null }
+  };
+
+  function loadBoardArt() {
+    if (boardArt.board.light) return;
+    var base = './assets/blender/gomoku/';
+    var defs = [
+      ['board', 'board-day.webp', 'board-night.webp'],
+      ['black', 'stone-black-day.webp', 'stone-black-night.webp'],
+      ['white', 'stone-white-day.webp', 'stone-white-night.webp']
+    ];
+    for (var i = 0; i < defs.length; i++) {
+      var key = defs[i][0];
+      var urls = [defs[i][1], defs[i][2]];
+      var themes = ['light', 'dark'];
+      for (var t = 0; t < themes.length; t++) {
+        (function (k, useTheme, url) {
+          var img = new Image();
+          img.onload = function () {
+            if (app && app.view && app.view.ready) redrawBoard();
+          };
+          img.src = base + url;
+          boardArt[k][useTheme] = img;
+        })(key, themes[t], urls[t]);
+      }
+    }
+  }
+
+  function boardArtForTheme() {
+    var t = currentTheme() === 'dark' ? 'dark' : 'light';
+    return { board: boardArt.board[t], black: boardArt.black[t], white: boardArt.white[t] };
+  }
+
+  function artReady(img) {
+    return !!(img && img.complete && img.naturalWidth > 0);
+  }
+
   function $(id) {
     return document.getElementById(id);
   }
@@ -716,6 +757,7 @@
     var isGomoku = app.game === 'gomoku';
     var isLlk = app.game === 'lianliankan';
     ui.game.hidden = !isGomoku;
+    if (isGomoku) loadBoardArt();
     ui.llk.hidden = !isLlk;
     if (ui.monopoly) ui.monopoly.hidden = app.game !== 'monopoly';
     document.body.setAttribute('data-view', app.game);
@@ -1233,6 +1275,17 @@
     options = options || {};
     var ghost = !!options.ghost;
     var alpha = typeof options.alpha === 'number' ? options.alpha : 1;
+    var art = boardArtForTheme();
+    var sprite = color === 1 ? art.black : art.white;
+    if (artReady(sprite)) {
+      // 源图 256 中棋子直径约 86–90%；按视觉直径 = 旧 Canvas 半径×2 适配，保持落点/大小一致。
+      var d = (radius * 2) / 0.88;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(sprite, cx - d / 2, cy - d / 2, d, d);
+      ctx.restore();
+      return;
+    }
     ctx.save();
     ctx.globalAlpha = alpha;
     if (!ghost) {
@@ -1291,6 +1344,12 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, size, size);
 
+    // C 水彩 3D 棋盘（G2 Batch2，含精确 15×15 网格）；未加载/失败时回退旧 Canvas 绘制
+    var art = boardArtForTheme();
+    if (artReady(art.board)) {
+      ctx.drawImage(art.board, 0, 0, size, size);
+    } else {
+
     // 底色渐变
     var bg = ctx.createLinearGradient(0, 0, size, size);
     bg.addColorStop(0, palette.boardTop);
@@ -1324,12 +1383,15 @@
     ctx.strokeRect(pad, pad, edge - pad, edge - pad);
 
     // 星位
-    var stars = [[3, 3], [3, 11], [7, 7], [11, 3], [11, 11]];
+    // 与 C 棋盘源图（G2-BATCH2-grid.json）的星位一致：4/12 路 + 中央 7 路（0-based）
+    var stars = [[4, 4], [4, 12], [7, 7], [12, 4], [12, 12]];
     ctx.fillStyle = palette.star;
     for (var s = 0; s < stars.length; s++) {
       ctx.beginPath();
       ctx.arc(pad + stars[s][0] * step, pad + stars[s][1] * step, Math.max(2, step * 0.075), 0, Math.PI * 2);
       ctx.fill();
+    }
+
     }
 
     var state = app.state;

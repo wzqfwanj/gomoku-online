@@ -931,9 +931,11 @@
       if (type === 'property') {
         refs.icon.hidden = true;
         refs.icon.textContent = '';
+        delete refs.icon.dataset.kind;
         setText(refs.name, tile && tile.name ? tile.name : '地产');
       } else {
         refs.icon.hidden = false;
+        refs.icon.dataset.kind = type;
         setText(refs.icon, SPECIAL_ICONS[type] || '?');
         setText(refs.name, tile && tile.name ? tile.name : '');
       }

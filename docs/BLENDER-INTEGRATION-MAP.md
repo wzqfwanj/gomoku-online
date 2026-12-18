@@ -303,3 +303,46 @@ staging 副本：`C:\Users\26876\Desktop\游戏平台-staging-c`（`web/` + `ser
 - **C Batch1 主站已上线**（欠费期间积压的 `games-c-style-integration-1` 部署一并完成）：C hero、三卡 C 图标、猫头鹰/小兔 C 立绘；严格自动主题/无按钮；大富翁浣熊等 Batch2；旧 2D 备份/tag 保留可回滚；玩法/协议/语音/音乐未动。
 - **G2 Batch1 预览已上线**，可发给 top：<https://wkeeli.cn/gomoku/blender-preview/g2-batch1/>（手机可看、免登录、noindex）；直链 `.../contact-sheet-day.png` / `contact-sheet-night.png`；总 gallery 入口已加。
 - 事故只影响 `/gomoku/` 静态首页，13:31 误覆盖、约 13:37 恢复主站、13:38 恢复 G2 预览；无对局/数据损失；后续任何预览部署必须走加固后的脚本，禁止再用无前缀包。
+
+
+## 13. G2 Batch2 集成记录（2026-12-18 14:00–14:10）
+
+> dev2 在欠费恢复后产出并同步：**A 浣熊+头像、B LLK 16 图案、C 五子棋盘（完整+blank）/黑白石、D 大富翁 6 图标/骰子表/双色棋子/房屋旅馆、D2(P1) 盘面底/地契卡**；报告/联系表/脚本/下采样见 `docs/design/blender-samples/g2-batch2/`（`G2-BATCH2-REPORT.md`、`batch2/contact-sheet-*.png`、`batch2/G2-BATCH2-{manifest,grid,gomoku-verify}.json`）；原图留档 `assets-src/blender/out/final/c_watercolor/`（gitignored）与 dev2。
+
+### 13.1 运行时 WebP（`tests/build_blender_assets.py`，`built 57; missing 0; failed 0`）
+- **raccoon**：`characters/raccoon-{day,night}.webp` **33.2 / 33.4KB**（384×336 RGBA，≤60KB）；`avatars/raccoon.webp` 12.9KB（备用）。
+- **LLK 16**：`llk/tile-01..16.webp` 160×160 RGBA **6.4–9.1KB**（≤14KB），01 苹果…16 蝴蝶。
+- **五子棋**：`gomoku/board-{day,night}.webp` **131.9 / 103.9KB**（1024 RGB，≤140KB，含 15×15 网格）；备选 `board-blank-{day,night}.webp` 108.4/75.9KB（未启用）；`stone-{black,white}-{day,night}.webp` 5.1–5.8KB（128 RGBA，≤12KB）。
+- **大富翁 P0**：`icon-{go,jail,free,gotojail,chance,tax}.webp` 6.9–7.5KB（160，≤14KB）；`dice-{day,night}.webp` **29.7 / 26.7KB**（384×256，≤35KB，3×2 行优先 1–6）；`token-{black,white}.webp` 7.7/6.7KB；`house.webp` 2.6KB、`hotel.webp` 2.5KB。
+- **大富翁 P1**：`board-bg-{day,night}.webp` 55.6/67.1KB（1024 RGB，≤100KB）**已接入 `.mono-board` 背景**；`property-card-{day,night}.webp` 28.1/31.0KB（512 RGBA，≤40KB）**已压好、暂未启用**（避免文字对比度风险，留待下轮细化）。
+
+### 13.2 代码/表现层改动（未动玩法/协议/语音/音乐/服务端）
+- `web/index.html`：大富翁页浣熊 `<img class="buddy-art" src="assets/forest/char-raccoon.svg">` → `<span class="buddy-art buddy-art--c buddy-art--raccoon" aria-hidden="true">`（C 立绘日/夜，旧 SVG 保留回退）。
+- `web/llk.js`：`paintTile` 设 `tile.dataset.kind = String(type)`；`paintEmpty` `delete tile.dataset.kind`；`paintClearing` 保留 `oldType` 的 data-kind 至动画结束；Emoji 文本/aria-label/消除/提示/胜负逻辑不变。
+- `web/assets/blender/blender.css`：LLK 16 条 `--blender-llk: url("llk/tile-XX.webp")`；`.llk-tile[data-kind]` 隐藏 Emoji（`font-size:0;color:transparent`）、背景图 82% contain + 原柔光/选中/hint/消除动画；`.mono-tile-icon[data-kind=...]` 6 图标背景（容器 18–32px）；骰子 `data-face` 1–6 对应 `--blender-dice` 3×2 精灵表；`.mono-token` 13–19px 图像；`.mono-house` / `.is-hotel` 图像（6–9 / 11–16px）；`.mono-board` P1 盘底（日/夜）。
+- `web/monopoly.js`：`updateTile` 对非地产特殊格写 `refs.icon.dataset.kind = type`，地产删除；现有 `data-face`、`.mono-token--black/white`、`.mono-house` 类复用；买地/租金/建房/抵押/回合逻辑未动。
+- `web/app.js`：新增 `boardArt`/`loadBoardArt()`/`boardArtForTheme()`；进入五子棋房间时懒加载棋盘/棋子日/夜（`enterRoom` 内 `if (isGomoku) loadBoardArt()`；首页不加载）；`drawBoardBase` 有完整棋盘图时 `drawImage` 铺满（否则旧 Canvas 渐变/网格/星位回退）；`drawStone` 有棋子精灵时按其 86–90% 直径适配视觉半径（否则旧径向渐变回退）；落点/命中/悔棋/五连/比分/SSE/FX 层逻辑未动；Canvas 回退星位同步为 `(4,4)(4,12)(7,7)(12,4)(12,12)` 与源图一致。
+- 对齐：`G2-BATCH2-grid.json` 留白 66.56px、步距 63.634286px（1024 基准）；Canvas `BOARD_PAD_RATIO=0.065` → pad 66.56、step=(1024−2×66.56)/14=63.634286，精确一致；dev2 校验源图线中心偏差 ≤0.53px；E2E 五连/点击/悔棋通过。
+- `tests/build_blender_assets.py`：修复可选 `{t}` 项（P1/blank）展开；现构建 57 文件。
+- `tests/test_forest_ui.py`：新增 Batch2 断言 **+52 项 → 228**（静态 webp 200/HEAD；浣熊 C 立绘；LLK 128 格全填/16 kinds/16 张加载/emoji 隐藏；五子棋棋盘+4 石加载+Canvas 像素随主题切换；大富翁图标/骰子/棋子/盘底日/夜）；`tests/capture_forest_screenshots.py` 增加 `--base` 支持线上实拍。
+
+### 13.3 部署（安全包，不重启）
+- 包：`C:\Users\26876\Desktop\游戏平台-deploy\gomoku-c-batch2-20261218-140148.tar.gz`（1.4MB，sha256 `310252f8bae2fc47301503a76ef933602ac4ee0168ab9c4afa81b9deecef160e`；69 条目**全部 `web/` 前缀**；含 new `web/index.html/app.js/llk.js/monopoly.js/assets/blender`，**不含 `server.py`/`blender-preview`**）。
+- 部署：远端校验 `bad_non_web=0` + 必需资源存在 → 备份 `backup-web-before-batch2-20261218-1401.tar.gz`（旧 Batch1 静态）→ `tar xzf` 到 `/opt/gomoku` → 校验 `web/index.html` 标题「联机小游戏」/含 raccoon class/非 gallery → 核对 `web/blender-preview/index.html` 与 `g2-batch1/index.html` sha 前后不变（`PREVIEW_UNCHANGED`）→ **不重启 gomoku**（静态即时生效）；`web/index.html` 线上 sha `3fc681a2…` 与本地一致；`gomoku.service` active、health ok、rooms 正常。
+- 回滚：`/opt/gomoku/backup-web-before-batch2-20261218-1401.tar.gz`（Batch1 C 静态）或 `/opt/gomoku/backup-before-c-integration-20261218-082854.tar.gz`（2D 全量）。
+
+### 13.4 回归与线上验证（14:00–14:10）
+| 检查 | 结果 |
+|---|---|
+| `test_forest_ui.py --base`（扩展后） | **228 PASS**（桌面/手机；含全部 Batch2 资产/日夜/像素/主题自动/CSP/375） |
+| `test_e2e.py --base` | **65 PASS + 1 外链音乐条件跳过**（18s 未缓冲，第三方网络；总 66、0 失败；五子棋五连/悔棋/连连看提示消除/大富翁掷骰买地全过） |
+| `test_g2_preview.py` | **35 PASS**（G2 预览未受影响） |
+| `test_blender_preview.py` | **34 PASS**（旧 gallery 未受影响） |
+| 本地 `test_theme.py` | **47 PASS** |
+| 线上 Batch2 资产 | raccoon/llk tile-01/board-day/stone-white-night/icon-go/dice-day/token-black/board-bg-day 等均 **200 image/webp** |
+| 首页性能（本地干净页） | 桌面 50 资源 / 2930KB / DCL 60ms；手机 49 资源 / 2871KB / DCL 60ms（首页不加载五子棋/LLK/大富翁新图；3D 增量仍在预算内） |
+| 视觉截图 | `docs/screenshots/c-3d/batch2/` 16 张（4 页×日/夜×桌面/手机，**线上实拍**：C 棋盘墨玉/月光石、LLK 16 图案、大富翁浣熊+图标/骰子/棋子/盘底 P1；无横向溢出/console error/失败请求） |
+
+### 13.5 备注
+- 浣熊页/LLK/五子棋/大富翁 P0 已全 C 化；P1 盘底已启用，地契卡与 blank 备选资源已入库待后续；三页白天/夜晚截图已更新。
+- 未做：Batch3（4 页背景、其余头像、UI 装饰/favicon）；`char_fox` 等其它头像；五子棋棋盘空白回退路径的实拍（仅数学验证 + 保留代码）。

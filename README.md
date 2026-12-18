@@ -31,7 +31,7 @@
 
 > 完整的 4 页 × 日/夜 × 桌面/手机共 16 张截图在 `docs/screenshots/forest/`；旧的极简版见证截图保留在 `docs/screenshots/` 根目录。实现记录与部署/回滚说明见 [docs/FAIRYTALE-IMPLEMENTATION.md](docs/FAIRYTALE-IMPLEMENTATION.md)。
 
-> **C 水彩手绘 3D 主风格已上线（Batch1，2026-12-18 13:38 起）**：主站 <https://wkeeli.cn/gomoku/> 现为 C hero（1040×1200 日/夜 WebP）+ 三卡 C 图标（五子棋/连连看/大富翁）+ 猫头鹰/小兔 C 立绘；大富翁浣熊与 LLK 图案/棋盘/骰子等按 Batch2 推进。**G2 Batch1 成片预览（14 资产、日/夜 contact sheets，手机可看、免登录）**：<https://wkeeli.cn/gomoku/blender-preview/g2-batch1/>；总 gallery：<https://wkeeli.cn/gomoku/blender-preview/>（含 G2 入口）；旧 2D 截图在 `docs/screenshots/forest/`，C Batch1 截图在 `docs/screenshots/c-3d/batch1/`，线上实拍在 `docs/screenshots/live-20261218/`。集成映射/预算/回滚见 [docs/BLENDER-INTEGRATION-MAP.md](docs/BLENDER-INTEGRATION-MAP.md)（§9 集成、§10 预览、§11 Batch2 预案、§12 自动发布事故与修复）；严格自动主题（无按钮/无手动入口）保持不变；玩法/协议/语音/音乐未动。
+> **C 水彩手绘 3D 主风格已上线（Batch1 + Batch2，2026-12-18 14:06 起）**：主站 <https://wkeeli.cn/gomoku/> —— 首页 C hero + 三卡 C 图标；五子棋 C 棋盘/棋子；连连看 16 个 C 图案；大富翁浣熊掌柜 C 立绘 + 6 特殊格图标/骰子表/双色棋子/房屋旅馆/盘底；严格自动主题（无按钮/无手动入口）与玩法/协议/语音/音乐未动。**G2 Batch1 成片预览（手机可看、免登录）**：<https://wkeeli.cn/gomoku/blender-preview/g2-batch1/>；总 gallery（含 G2 入口）：<https://wkeeli.cn/gomoku/blender-preview/>。截图：`docs/screenshots/c-3d/batch1/`、`docs/screenshots/c-3d/batch2/`（16 张线上实拍：4 页×日/夜×桌面/手机）、`docs/screenshots/live-20261218/`；旧 2D 在 `docs/screenshots/forest/`。集成映射/预算/回滚/事故记录： [docs/BLENDER-INTEGRATION-MAP.md](docs/BLENDER-INTEGRATION-MAP.md)（§9 Batch1、§10 预览、§11 预案、§12 自动发布事故与修复、§13 Batch2 集成）。
 
 ## 主题与森林小伙伴
 

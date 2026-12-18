@@ -529,6 +529,7 @@
   function paintTile(tile, type, x, y, interactive) {
     stopClearing(tile);
     tile.dataset.type = String(type);
+    tile.dataset.kind = String(type);
     tile.textContent = EMOJIS[type - 1] || '?';
     tile.classList.remove('is-empty', 'is-clearing');
     tile.classList.toggle('is-locked', !interactive);
@@ -539,6 +540,7 @@
   function paintEmpty(tile, x, y) {
     stopClearing(tile);
     tile.dataset.type = '0';
+    delete tile.dataset.kind;
     tile.textContent = '';
     tile.classList.add('is-empty');
     tile.classList.remove('is-clearing', 'is-locked', 'is-selected', 'is-pending');
@@ -550,6 +552,7 @@
   function paintClearing(tile, oldType, x, y) {
     stopClearing(tile);
     tile.dataset.type = '0';
+    tile.dataset.kind = String(oldType);
     tile.textContent = EMOJIS[oldType - 1] || '';
     tile.classList.remove('is-empty', 'is-locked', 'is-selected', 'is-pending');
     tile.classList.add('is-clearing');

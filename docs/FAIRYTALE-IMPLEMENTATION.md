@@ -282,3 +282,14 @@ python tests/test_forest_ui.py --base https://wkeeli.cn/gomoku/
   - 旧错误预览包隔离至 `deploy/bad/`；正确预览包 `g2-batch1-preview-fixed-20261218-135020.tar.gz`（sha `7de6597a…`，57 条目全在 `blender-preview/` 下）；部署脚本已加 tar 前缀校验、staging 提取、游戏 index 前后 sha + 标题硬校验（旧前缀包将被拒绝）。
 - **线上验证**：`test_g2_preview.py` **35 PASS**、`test_blender_preview.py` **34 PASS**、`test_forest_ui.py` **176 PASS**、`test_e2e.py` **65 PASS + 1 外链音乐条件跳过（总 66、0 失败）**；`/gomoku/g2-batch1/` 已 404 清理；线上截图 `docs/screenshots/live-20261218/`（home desktop/mobile、g2 mobile、gallery desktop）；`gomoku.service` active、health ok。
 - **回滚**：主站回 C 集成前 2D：dev `/opt/gomoku/backup-before-c-integration-20261218-082854.tar.gz`（sha `6913a096…`）或 tag `pre-c-integration-20261218`；故障 gallery index 留档 `/opt/gomoku/index.html.faulty-gallery-20261218`；主站部署前备份 `/opt/gomoku/index.html.bak-before-batch1-*`。回滚后需 `systemctl restart gomoku`。
+
+
+### 9.9 G2 Batch2 集成上线（14:00–14:10）
+
+- **上线内容**：浣熊掌柜 C 立绘替换大富翁页旧 SVG；LLK 16 图案（160px WebP，`data-kind` 1–16）替换 Emoji（文本保留供读屏）；五子棋 C 水彩棋盘（含精确 15×15 网格）+ 黑白日/夜棋子（Canvas 回退保留）；大富翁 6 个特殊格图标、3×2 骰子精灵表（日/夜）、双色棋子、房屋/旅馆、P1 盘面背景；P1 地契卡 WebP 已备未启用。
+- **资源**：Batch2 共压 43 张新 WebP（build 57 total；raccoon 33/33KB、LLK 6.4–9.1KB、board 132/104KB、stones 5–6KB、mono icons 7–8KB、dice 30/27KB、token 7–8KB、house/hotel 2.5KB、board-bg 56/67KB、property-card 28/31KB、blank 108/76KB），全部在预算内；`tests/build_blender_assets.py` 已修复 P1 可选 `{t}`。
+- **测试**：UI **228 PASS**（+52 Batch2 断言）、E2E **65 PASS + 1 外链音乐条件跳过（总 66、0 失败）**、G2 预览 **35 PASS**、gallery **34 PASS**、主题 **47 PASS**；线上资产 200；首页性能 50 资源/2930KB（桌面）、49/2871KB（手机）；无 console error/失败请求/375 溢出。
+- **部署**：`gomoku-c-batch2-20261218-140148.tar.gz`（1.4MB，sha `310252f8…`；69 条目全 `web/` 前缀、无 preview）安全解压；备份 `backup-web-before-batch2-20261218-1401.tar.gz`；不重启 gomoku；`web/index.html` 线上 sha `3fc681a2…` 与本地一致，标题「联机小游戏」；`blender-preview/index.html` 与 g2 页 sha 前后不变；`gomoku.service` active、health ok。
+- **截图**：`docs/screenshots/c-3d/batch2/`（16 张线上实拍，日/夜×桌面/手机×4 页）；此前 Batch1 截图保留 `docs/screenshots/c-3d/batch1/`；线上 G2 预览与首页另见 `docs/screenshots/live-20261218/`。
+- **回滚**：`/opt/gomoku/backup-web-before-batch2-20261218-1401.tar.gz`（回 Batch1 C 静态）；2D 全量仍为 `backup-before-c-integration-20261218-082854.tar.gz`。
+- **未做/后续**：Batch3 背景/其余头像/UI 装饰/favicon；`property-card` 视觉启用待评估；`board-blank` 备选未启用；五子棋星位/网格数据见 `docs/design/blender-samples/g2-batch2/batch2/G2-BATCH2-grid.json`。

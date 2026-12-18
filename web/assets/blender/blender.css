@@ -91,3 +91,133 @@ html[data-theme="dark"] .buddy-art--owl { background-image: url("characters/owl-
 html[data-theme="dark"] .buddy-art--bunny { background-image: url("characters/bunny-night.webp"); }
 .buddy-art--raccoon { background-image: url("characters/raccoon-day.webp"); }
 html[data-theme="dark"] .buddy-art--raccoon { background-image: url("characters/raccoon-night.webp"); }
+
+/* ============================================================================
+ * G2 Batch 2：LLK 16 图案 / 五子棋棋盘与棋子 / 大富翁元件
+ * 只覆盖表现层；旧 emoji / Canvas / CSS 绘制仍为回退（移除对应 data 属性即可）。
+ * ========================================================================== */
+
+/* ---------- 连连看 16 图案：data-kind 1..16（单套暖光共用；emoji 文本保留供读屏） ---------- */
+.llk-tile[data-kind] {
+  --blender-llk: none;
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  background-image: var(--blender-llk), radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .36), transparent 58%);
+  background-position: center 52%, center;
+  background-size: 82% 82%, auto;
+  background-repeat: no-repeat, no-repeat;
+}
+.llk-tile[data-kind="1"] { --blender-llk: url("llk/tile-01.webp"); }
+.llk-tile[data-kind="2"] { --blender-llk: url("llk/tile-02.webp"); }
+.llk-tile[data-kind="3"] { --blender-llk: url("llk/tile-03.webp"); }
+.llk-tile[data-kind="4"] { --blender-llk: url("llk/tile-04.webp"); }
+.llk-tile[data-kind="5"] { --blender-llk: url("llk/tile-05.webp"); }
+.llk-tile[data-kind="6"] { --blender-llk: url("llk/tile-06.webp"); }
+.llk-tile[data-kind="7"] { --blender-llk: url("llk/tile-07.webp"); }
+.llk-tile[data-kind="8"] { --blender-llk: url("llk/tile-08.webp"); }
+.llk-tile[data-kind="9"] { --blender-llk: url("llk/tile-09.webp"); }
+.llk-tile[data-kind="10"] { --blender-llk: url("llk/tile-10.webp"); }
+.llk-tile[data-kind="11"] { --blender-llk: url("llk/tile-11.webp"); }
+.llk-tile[data-kind="12"] { --blender-llk: url("llk/tile-12.webp"); }
+.llk-tile[data-kind="13"] { --blender-llk: url("llk/tile-13.webp"); }
+.llk-tile[data-kind="14"] { --blender-llk: url("llk/tile-14.webp"); }
+.llk-tile[data-kind="15"] { --blender-llk: url("llk/tile-15.webp"); }
+.llk-tile[data-kind="16"] { --blender-llk: url("llk/tile-16.webp"); }
+
+/* ---------- 大富翁：特殊格图标（data-kind 由 JS 写在 .mono-tile-icon 上；无文字水印） ---------- */
+.mono-tile-icon[data-kind] {
+  width: clamp(18px, 5.2vw, 28px);
+  height: clamp(18px, 5.2vw, 28px);
+  margin-top: clamp(0px, 0.5vw, 2px);
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(60, 44, 24, .18));
+}
+.mono-tile.is-corner .mono-tile-icon[data-kind] {
+  width: clamp(22px, 6.2vw, 32px);
+  height: clamp(22px, 6.2vw, 32px);
+}
+.mono-tile-icon[data-kind="go"] { background-image: url("monopoly/icon-go.webp"); }
+.mono-tile-icon[data-kind="jail"] { background-image: url("monopoly/icon-jail.webp"); }
+.mono-tile-icon[data-kind="free"] { background-image: url("monopoly/icon-free.webp"); }
+.mono-tile-icon[data-kind="gotojail"] { background-image: url("monopoly/icon-gotojail.webp"); }
+.mono-tile-icon[data-kind="chance"] { background-image: url("monopoly/icon-chance.webp"); }
+.mono-tile-icon[data-kind="tax"] { background-image: url("monopoly/icon-tax.webp"); }
+
+/* ---------- 大富翁：骰子 3×2 精灵表（行优先 1–6；data-face 已有） ---------- */
+.mono-die {
+  --blender-dice: url("monopoly/dice-day.webp");
+  padding: 0;
+  border-color: transparent;
+  background-color: transparent;
+  background-image: none;
+  background-repeat: no-repeat;
+  background-size: 300% 200%;
+  box-shadow: none;
+}
+html[data-theme="dark"] .mono-die { --blender-dice: url("monopoly/dice-night.webp"); }
+.mono-die-dot { display: none; }
+.mono-die[data-face="0"] {
+  padding: 12%;
+  border: 1px solid var(--mono-die-border);
+  background-color: var(--mono-die-bg);
+  box-shadow: 0 4px 10px -6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.mono-die[data-face="1"] { background-image: var(--blender-dice); background-position: 0% 0%; }
+.mono-die[data-face="2"] { background-image: var(--blender-dice); background-position: 50% 0%; }
+.mono-die[data-face="3"] { background-image: var(--blender-dice); background-position: 100% 0%; }
+.mono-die[data-face="4"] { background-image: var(--blender-dice); background-position: 0% 100%; }
+.mono-die[data-face="5"] { background-image: var(--blender-dice); background-position: 50% 100%; }
+.mono-die[data-face="6"] { background-image: var(--blender-dice); background-position: 100% 100%; }
+html[data-theme="dark"] .mono-die[data-face="0"] {
+  background-color: var(--mono-die-bg);
+}
+
+/* ---------- 大富翁：黑/白棋子（14–18px 可辨） ---------- */
+.mono-token {
+  width: clamp(13px, 3.3vw, 19px);
+  height: clamp(13px, 3.3vw, 19px);
+  border: 0;
+  border-radius: 0;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(20, 14, 8, .35));
+}
+.mono-token--black { background-image: url("monopoly/token-black.webp"); }
+.mono-token--white { background-image: url("monopoly/token-white.webp"); }
+.mono-token.is-mine { outline-offset: 2px; }
+
+/* ---------- 大富翁：房屋 / 旅馆（64px 源） ---------- */
+.mono-house {
+  width: clamp(6px, 1.6vw, 9px);
+  height: clamp(6px, 1.6vw, 9px);
+  border-radius: 0;
+  background: url("monopoly/house.webp") center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(30, 20, 10, .3));
+}
+.mono-house.is-hotel {
+  width: clamp(11px, 2.9vw, 16px);
+  height: clamp(8px, 2.2vw, 12px);
+  border-radius: 0;
+  background-image: url("monopoly/hotel.webp");
+}
+
+/* ---------- 大富翁 P1：盘面底（低对比纸木盘底；格子/中心仍由 DOM 绘制） ---------- */
+.mono-board {
+  background-image: url("monopoly/board-bg-day.webp");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+html[data-theme="dark"] .mono-board {
+  background-image: url("monopoly/board-bg-night.webp");
+}

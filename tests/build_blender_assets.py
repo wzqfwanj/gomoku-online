@@ -99,7 +99,11 @@ def main():
         else:
             todo.append((tmpl, otmpl, size, alpha, limit, resize, True))
     for tmpl, otmpl, size, alpha, limit, resize in OPTIONAL_ITEMS:
-        todo.append((tmpl, otmpl, size, alpha, limit, resize, False))
+        if "{t}" in tmpl:
+            for t in ("day", "night"):
+                todo.append((tmpl.format(t=t), otmpl.format(t=t), size, alpha, limit, resize, False))
+        else:
+            todo.append((tmpl, otmpl, size, alpha, limit, resize, False))
     for rel, orel, size, alpha, limit, resize, required in todo:
         if args.only and args.only not in orel:
             continue
