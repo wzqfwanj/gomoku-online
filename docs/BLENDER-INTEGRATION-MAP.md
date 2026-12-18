@@ -432,3 +432,4 @@ staging 副本：`C:\Users\26876\Desktop\游戏平台-staging-c`（`web/` + `ser
 - **截图**：`docs/screenshots/c-3d/batch1/`、`batch2/`、`batch3/`（各 16 张线上实拍）、`live-20261218/`（预览实拍）、旧 2D `forest/`。
 - **提交/回滚**：全部 commit/push；tag `c-style-batch1-20261218`、`pre-c-integration-20261218`；备份链见 §15.3；工作区干净。
 - **未做/备注**：Batch2 微调（night board mottle/mono_house/token-black 小狐）未交付，保持现状；`avatar_fox`/`avatar_bear` 备用；`char_fox` 夜版备用；无 Batch4/后续计划；dev2 实例 14:48 后已停机（Batch3 为最后一轮）。
+- **最终收尾清单（taskId `games-c-batch3-integration-2`，15:12）**：[docs/FINAL-CLOSEOUT.md](FINAL-CLOSEOUT.md) —— 线上入口/交付清单/回归结果/部署与回滚/截图文档/剩余已知弱点/100% 核对表；15:12 复核 `/gomoku/`、gallery、G2 Batch1/2/3 预览与 3 张 Batch3 sheet、核心资源全 200；service active、health ok；工作区干净。
