@@ -329,3 +329,13 @@ python tests/test_forest_ui.py --base https://wkeeli.cn/gomoku/
 - 验证：线上 playlist 200（8 首首曲 Morning）；线上 UI **316 PASS**；线上 E2E **68 PASS**（+2：首曲 Morning、音乐条显示作者·情绪·时长；含外链音频实际播放 currentTime>0）；本地 API 全部通过（+4 playlist 断言）；本地 E2E 67+1 跳过（15:25 源站慢）；theme 47；预览 35/34/57/53 保持。线上三态实播（桌面日/夜、手机）均 readyState=4/currentTime>0，暂停/下一首正常；截图 `docs/screenshots/music-playlist/`。
 - 部署：静态 `gomoku-music-curate-20261218-153922.tar.gz`（sha `74895cb8…`）+ credits/assets；备份 `backup-music-before-curate-20261218-153922.tar.gz`；未动 server.py、未重启、预览未动。
 - 已知：Incompetech 15:20–15:40 曾慢（约3–4KB/s；E2E 条件跳过），15:43 恢复实播通过；8 首合计 49.65MB 较旧大但按需单曲；根路径 MUSIC-CREDITS.md 不在 server 白名单（原状），公开副本 `/assets/MUSIC-CREDITS.md` 200；C 收尾状态不变。
+
+
+### 9.14 SFX 音效系统（2026-12-18 16:20，taskId `games-sfx-system`）
+
+- top 新需求「游戏音效呢」：新增 `web/sfx.js`（约 15KB；部署副本 `web/assets/sfx.js` 字节一致，经 `/assets/` 白名单立即上线、**未重启 gomoku**）；纯 Web Audio API 运行时合成（sine/triangle + ADSR/下滑滑音），0 音频文件、无外链/无 fetch/离线可用；38 个音色；master gain **0.28**；同音 **60ms** 节流；首次 `pointerdown`/`keydown`/`click` 才创建/恢复 AudioContext；无 AudioContext/关闭时静默 no-op 不报错。
+- 覆盖：全局按钮/卡片（click 捕获，早于业务置 disabled）/弹窗开合/轮到你了/禁用/错误；五子棋落子黑 196→132Hz、白 262→174Hz 木质“嗒”（两者音高不同）、悔棋、五连、胜/负/平；连连看选牌/取消/配对成功八音盒上行 659→988Hz/配对失败/提示/连击/清盘/胜负；大富翁掷骰（4 滚动木敲+落定）、移动落格、买地、付租、过起点、建房/旅馆、进监狱/出狱、破产/胜负（由新日志语义+状态差异映射，不改规则/文案）。详见 `docs/SOUND-DESIGN.md` 事件表。
+- 开关：音乐条内 `#sfx-toggle`（喇叭 icon +「音效」；`aria-label="关闭音效|开启音效"`、`aria-pressed="true|false"`、title；默认开；`localStorage['gomoku:sfx:enabled']`；独立于音乐静音；`data-sfx-skip`）；桌面/对局/375 手机不破版；与 BGM/语音独立并可同时。
+- 测试：新增 `tests/test_sfx.py` **66 PASS**（AudioContext stub 断言振荡器/频率/滑音/ADSR/master gain、开关持久化、无 AudioContext 不报错、真实语义事件：五子棋黑/白/悔棋/五连/胜负、LLK 提示/选牌/上行两音/失败、大富翁掷骰/移动/买地；手机 375；console 无错）；回归 UI **316 PASS**（本地+线上）、E2E **68 PASS**（本地；线上见 `FINAL-CLOSEOUT` §8）、theme 47、预览 35/34/57/53 全过；真实 AudioContext 线上点击无错误/无失败请求/375 无溢出。
+- 上线：`gomoku-sfx-20261218-161218.tar.gz`（sha `51c7da99…`，7 条目全 `web/` 前缀）+ 备份 `backup-before-sfx-20261218-161218.tar.gz`；`web/index.html` 线上 sha `9316c1a3…`；预览未动；`/assets/sfx.js` 200；`/sfx.js` 404 为当前进程白名单原状（页面引用 assets 副本；源文件 `web/sfx.js` 一致）；未改 `server.py`、未重启。
+- 截图：`docs/screenshots/sfx/`（sfx-home-day/night、sfx-music-bar-day/night、sfx-mobile-gomoku-on/off、live-home-day-sfx-on/off、live-home-mobile-sfx-on/off、live-gomoku-sfx-on 等 12+ 张）；文档：`docs/SOUND-DESIGN.md` 新建、README/`FINAL-CLOSEOUT` §8 更新。

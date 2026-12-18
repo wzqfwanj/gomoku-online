@@ -38,6 +38,13 @@
   var GROUP_NAMES = { A: '棕色组', B: '蓝色组', C: '粉色组', D: '橙色组' };
   var TYPE_LIST = ['go', 'jail', 'free', 'gotojail', 'property', 'chance', 'tax'];
   var PHASE_LIST = ['waiting', 'roll', 'buy', 'action', 'over'];
+
+  /* 音效：只调用全局 SFX 模块（纯展示；未加载/未开启/无 AudioContext 时静默 no-op） */
+  function sfx(name, opts) {
+    try {
+      if (window.GameSFX && typeof window.GameSFX.play === 'function') window.GameSFX.play(name, opts);
+    } catch (err) { /* 音效异常不影响游戏 */ }
+  }
   var SPECIAL_ICONS = { go: 'GO', jail: '牢', free: 'P', gotojail: '捕', chance: '?', tax: '$' };
   var RENT_TABLE = [1, 2, 4, 7, 10, 15];
 
@@ -834,6 +841,18 @@
     model.color = color;
     model.mode = color === 0 ? 'spectate' : 'play';
 
+    /* 胜负 / 移动落格：仅在已有上一帧时触发，避免首次加入/刷新误响 */
+    if (prev) {
+      if (state.winner && state.winner !== prev.winner) {
+        sfx(state.winner === model.color ? 'mono-win' : 'mono-lose', { delay: 0.16 });
+      }
+      var moved = prev.pos && state.pos && (prev.pos.black !== state.pos.black || prev.pos.white !== state.pos.white);
+      if (moved && !(prev.winner && !state.winner)) {
+        sfx('mono-move');
+        sfx('mono-land', { delay: 0.18 });
+      }
+    }
+
     /* 棋盘结构变化时重建格子（名字/价格/类型变化） */
     var sig = boardSignature(state);
     if (sig !== model.boardSig) {
@@ -1345,6 +1364,7 @@
 
     if (model.logFlashTimer) clearTimeout(model.logFlashTimer);
     if (newCount > 0) {
+      monoLogSfx(newEntries);
       model.logFlashTimer = setTimeout(function () {
         model.logFlashTimer = null;
         if (!dom || !dom.logBox) return;
@@ -1352,6 +1372,31 @@
         for (var k = 0; k < fresh.length; k++) fresh[k].classList.remove('is-new');
       }, 1200);
       maybeToastLog(newEntries);
+    }
+  }
+
+  /* 从服务端新日志语义映射音效（不改规则/文案；同一次状态更新内同类音效只响一次） */
+  function monoLogSfx(newEntries) {
+    if (!newEntries || !newEntries.length) return;
+    var played = {};
+    function once(name, delay) {
+      if (played[name]) return;
+      played[name] = true;
+      sfx(name, delay ? { delay: delay } : undefined);
+    }
+    for (var i = 0; i < newEntries.length; i++) {
+      var text = String(newEntries[i] || '');
+      if (/掷出 \d+ \+ \d+ = \d+/.test(text)) { once('mono-dice'); continue; }
+      if (/被送进监狱|送进监狱|连续三次双数/.test(text)) { once('mono-jail'); continue; }
+      if (/走出监狱|出狱|保释金出狱/.test(text)) { once('mono-release', 0.03); continue; }
+      if (/回到起点|经过起点|落在起点/.test(text)) { once('mono-pass-go', 0.05); }
+      if (/建造旅馆/.test(text)) { once('mono-hotel', 0.05); }
+      else if (/建造\d+ 栋房屋|建造.*房屋/.test(text)) { once('mono-build', 0.05); }
+      if (/支付.*租金/.test(text)) { once('mono-rent', 0.06); }
+      else if (/支付房屋维修费|缴纳税款/.test(text)) { once('mono-rent', 0.06); }
+      if (/破产/.test(text)) { once('mono-bankrupt', 0.10); }
+      if (text.indexOf('可购买') < 0 && text.indexOf('放弃购买') < 0 && /购买「/.test(text)) { once('mono-buy', 0.04); }
+      if (/放弃购买/.test(text)) { once('mono-pass', 0.04); }
     }
   }
 
@@ -1494,6 +1539,7 @@
     if (!dom || !dom.buyPanel) return;
     var pending = state.pending;
     if (!pending || pending.type !== 'buy' || state.phase !== 'buy') {
+      if (!dom.buyPanel.hidden) sfx('ui-close');
       dom.buyPanel.hidden = true;
       return;
     }
@@ -1510,6 +1556,7 @@
     if (dom.buyPanel.hidden) {
       dom.buyPanel.hidden = false;
       scrollIntoViewSoft(dom.buyPanel);
+      sfx('ui-pop');
     }
     setText(dom.buyName, (tile && tile.name) || '未知地产');
     setText(dom.buyPrice, money(price));
@@ -1685,12 +1732,14 @@
     model.detailTile = index;
     if (model.state) renderDetailPanel(model.state);
     scrollIntoViewSoft(dom && dom.detailPanel);
+    sfx('ui-pop');
   }
 
   function closeDetail() {
     model.detailTile = null;
     if (dom && dom.detailPanel) dom.detailPanel.hidden = true;
     if (model.state) renderBoard(model.state);
+    sfx('ui-close');
   }
 
   function onTileClick(ev) {

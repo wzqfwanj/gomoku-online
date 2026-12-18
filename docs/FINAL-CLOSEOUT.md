@@ -126,3 +126,34 @@
 - **已知/第三方**：15:20–15:40 Incompetech 曾极慢（约 3–4KB/s，HEAD 10–20s），E2E 实际出声为条件断言；15:43 恢复后三态实播通过；de 源站慢时前端 watchdog 12s 自动跳过/静默降级，不阻塞棋局。8 首合计 49.65MB 比旧 23.87MB 大（竖琴/八音盒长曲），但 `preload="none"`、仅点击单曲请求、首屏不加载 mp3；若移动流量敏感可后续再选更短曲。`MUSIC-CREDITS.md` 根路径 404（server 显式白名单只暴露特定根文件，原已如此）；公开副本在 `/assets/MUSIC-CREDITS.md` 200。
 
 **音乐更新完成；C 风格全量 100% 收尾状态不变。**
+
+
+## 8. SFX 音效系统（2026-12-18 16:20，taskId `games-sfx-system`）
+
+> top 新需求「游戏音效呢」：在既有背景音乐 + 语音聊天之外，新增一套与「水彩童话森林 / 八音盒 / 手作木质」一致的 **Web Audio API 实时合成 SFX**；**C 风格画面/主题/玩法/协议/语音/音乐/服务端** 均未动（仅展示层音效旁路 + 开关）。设计/事件表/验收/限制详见 [docs/SOUND-DESIGN.md](SOUND-DESIGN.md)。
+
+### 8.1 实现
+- `web/sfx.js`（约 15KB）：纯 Web Audio 合成（`sine`/`triangle` + ADSR / 频率滑落；木质短敲、八音盒、轻风铃、纸片轻点），**38 个音色**；`master gain 0.28`（0.2–0.35）；单音 30–340ms；同音效 **60ms 节流**；**首次 `pointerdown`/`keydown`/`click` 才创建/恢复 AudioContext**，处理 `suspended`；手势前 `play()` 静默 no-op；无 `AudioContext`/关闭/异常全部静默降级不报错；**0 音频文件、无外链、无 fetch、离线可用**。
+- `web/assets/sfx.js`：与 `web/sfx.js` **字节一致的部署副本**（`server.py` 的 `/assets/` 白名单可读 → 无需重启 gomoku；`index.html` 引用 `assets/sfx.js`，在 llk/monopoly/app 之前 defer；`/sfx.js` 根路径当前 404 为 server 显式白名单原状，源文件仍是 `web/sfx.js`，两份 `cmp` 一致）。
+- 开关：音乐条内静音按钮右侧 `#sfx-toggle`（喇叭 icon +「音效」；`aria-label="关闭音效"/"开启音效"`、`aria-pressed="true"/"false"`、title、`data-sfx-skip`）；默认开；`localStorage['gomoku:sfx:enabled']` = `'1'/'0'` 持久化；**与音乐静音（`gomoku:music:muted`）/音量/`<audio>`/语音完全独立**，可同时发声；桌面/对局页/375 不破版（`.music-btn--sfx` in `forest.css`）。
+- 挂钩（只读语义旁路；不改规则/状态机/协议/文案/id）：
+  * **全局**：`ui-click`（点击捕获，柔和按钮/卡片/页签；早于业务置 disabled）、`ui-pop`/`ui-close`（悔棋条幅/买地面板/地产详情）、`ui-turn`（轮到我了，五子棋/大富翁）、`llk-hint`/`ui-hint`（提示）、`ui-disabled`（禁用按钮 pointerdown）、`ui-error`（错误 toast）、`ui-toggle`。
+  * **五子棋**：黑子 `gomoku-stone-black`（196→132Hz 木质“嗒”）/白子 `gomoku-stone-white`（262→174Hz，音高更高）——`onServerState` moves 增量；`gomoku-undo`；`gomoku-five`（winLine≥5）；`gomoku-win`/`gomoku-lose`/`gomoku-draw`（winner 首次出现）。
+  * **连连看**：`llk-select`/`llk-deselect`；`llk-match`（**八音盒上行两音 659→988Hz**，服务器确认后）；`llk-fail`（异图案或 match API 失败）；`llk-hint`；`llk-combo`（2.2s 内连续消除）；`llk-clear`（全清 32 对）；`llk-win`/`llk-lose`。
+  * **大富翁**：`mono-dice`（4 次滚动木敲 + 落定，由新日志 `掷出 d+d=d`）；`mono-move` + `mono-land`（位置变化）；`mono-buy`（购买）；`mono-rent`（租金/维修/税）；`mono-pass-go`（过起点）；`mono-build`/`mono-hotel`（建房/旅馆）；`mono-jail`/`mono-release`（监狱/出狱）；`mono-bankrupt`；`mono-win`/`mono-lose`；`mono-pass`（放弃购买）；买地/详情弹窗 `ui-pop`/`ui-close`。
+- 测试：新增 `tests/test_sfx.py` **66 项**（AudioContext stub 记录 contexts/oscillator 频率/滑音/ADSR/gain；`GameSFX.play` 名称包装；开关持久化/独立；无 AudioContext 不报错；真实语义事件：五子棋黑/白不同音高/悔棋/连击/胜负、LLK 提示/选牌/上行两音/失败、大富翁掷骰/移动/买地；375；console 无错）——**本地 66 PASS、线上 66 PASS**。
+- 回归：**线上 UI 316 PASS**（本地 316 PASS；含 CSP/无外链/375/音乐条不遮棋盘/首页性能）；**本地 E2E 68 PASS**（含音乐实际播放与买地成功）；**线上 E2E**：16:13 一次 66 PASS + 2 条件项跳过（外链音乐慢 + 随机落点非可购）；16:22 重跑 **67 PASS + 1 条件项跳过**（仅外链音乐 18s 未缓冲，买地 PASS；第三方源站慢属已知条件项，15:43 曾 68 PASS、本地 68 PASS）；`test_theme` 47（本地）；预览 G2 Batch1 35 / gallery 34 / G2 Batch2 57 / G2 Batch3 53 全 PASS。
+- 真实 AudioContext 线上点击（无 stub）：桌面日/夜、375 手机；点 `#sfx-toggle` 开关、建房、切回——无 JS/console error、无失败请求、无横向溢出、LS 持久化正常；实拍 `docs/screenshots/sfx/live-*.png`。
+- 性能：首页 +1 个同源 JS（15KB）；线上 UI 基线 桌面 **53 资源/3130KB**、手机 **52/3071KB**（仍 <3.4MB）；无 mp3 新增，首屏不加载音频。
+
+### 8.2 部署/回滚
+- 静态包 `gomoku-sfx-20261218-161218.tar.gz`（74,856B；sha256 `51c7da99f87cf73af2b7a6cbff63d9fe40392199b5264a0a9e215f5e100c9ed4`；7 条目全 `web/` 前缀：index/app.js/llk.js/monopoly.js/forest.css/sfx.js/assets/sfx.js）。
+- 备份 `/opt/gomoku/backup-before-sfx-20261218-161218.tar.gz`（旧 6 文件）；解压校验 `PREVIEW_UNCHANGED`、`TITLE_OK`、`INDEX_SFX_OK`、`SFX_COPIES_IDENTICAL`；**未改 server.py、未重启 gomoku**；`web/index.html` 线上 sha **`9316c1a31f7e0386101c6bf137999a87e25aad2487e352c4e7240052a4c1122e`** 与本地一致；`/assets/sfx.js` 200 text/javascript；service active、health ok。
+- 回滚：解 `backup-before-sfx-20261218-161218.tar.gz` 覆盖旧 6 文件即可；或移除 index 的 sfx 引用/按钮停用（独立模块，无数据迁移）；`web/sfx.js` 源文件保留。
+- 文档/截图：`docs/SOUND-DESIGN.md`（音色/事件表/开关/许可=自制合成无版权/验收/限制）、`README` 音效条目与文件表、`FAIRYTALE-IMPLEMENTATION.md` §9.14、本文件 §8；`docs/screenshots/sfx/`（`sfx-home-day/night`、`sfx-music-bar-day/night`、`sfx-mobile-gomoku-on/off`、`live-home-day-sfx-on/off`、`live-home-mobile-sfx-on/off`、`live-gomoku-sfx-on`、`live-music-bar-sfx-on`，共 12 张）。
+- 提交：`feat(sfx): Web Audio 自制童话森林音效系统 + 音乐条音效开关（38 音色/0 素材/60ms 节流/手势解锁）；test_sfx 66 PASS；UI 316 / E2E 68（本地）`；工作区干净，已 push。
+
+### 8.3 已知限制（不阻断，详见 SOUND-DESIGN §8）
+- 首次手势前不创建 AudioContext、不响；固定 master 0.28 无独立音效音量滑块（跟随系统音量）；无 Web Audio 环境静默降级；iOS 静音键/系统音量遵循系统；大富翁部分音效由中文日志关键词驱动（改文案需同步 `monoLogSfx`）；观战公共事件会响、`ui-turn` 仅自己回合；同一状态多事件可能低音量叠响（可关开关/同类 60ms 节流）；`/sfx.js` 根路径 404（页面用 `/assets/sfx.js`，无重启）；`ui-hint` 为预留通用提示；无音频素材故无版权/许可问题，BGM CC BY 4.0/语音未变。
+
+**SFX 系统上线完成；C 风格全量 100% 收尾 + 音乐重选 + SFX 均已完成。**

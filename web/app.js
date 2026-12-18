@@ -261,11 +261,18 @@
 
   /* ============================ Toast ============================ */
 
+  function sfx(name, opts) {
+    try {
+      if (window.GameSFX && typeof window.GameSFX.play === 'function') window.GameSFX.play(name, opts);
+    } catch (err) { /* 音效异常不影响游戏 */ }
+  }
+
   function toast(message, kind) {
     if (!ui.toast) return;
     ui.toast.textContent = message;
     ui.toast.classList.toggle('toast--error', kind === 'error');
     ui.toast.classList.add('show');
+    if (kind === 'error') sfx('ui-error');
     clearTimeout(app.toastTimer);
     app.toastTimer = setTimeout(function () {
       ui.toast.classList.remove('show');
@@ -586,6 +593,12 @@
     // 语音：每次房间状态都同步一次（三款游戏通用，异常不影响游戏）
     voiceUpdateRoom(state);
 
+    // 音效：轮到我了（三款游戏通用语义；仅当 turn 从对方变为自己时轻响一次）
+    var prevTurn = previous && typeof previous.turn === 'number' ? previous.turn : 0;
+    if (state.winner === 0 && app.color && state.turn === app.color && prevTurn && prevTurn !== app.color) {
+      sfx('ui-turn', { delay: 0.08 });
+    }
+
     if (game === 'lianliankan') {
       updatePresence();
       updateLLK();
@@ -617,10 +630,28 @@
       state.moves < previous.moves
     ) {
       toast('已悔棋');
+      sfx('gomoku-undo');
     }
 
     if (previous && previous.winner !== 0 && !state.winner && (state.moves | 0) === 0) {
       toast('新一局开始，黑方先行');
+    }
+
+    // 落子：黑低 / 白高两套木质“嗒”；只在出现新落子时响（重连/重开/纯在线状态不响）
+    if (previous && lm && typeof lm.x === 'number' && typeof lm.y === 'number' &&
+        typeof previous.moves === 'number' && typeof state.moves === 'number' && state.moves > previous.moves) {
+      var moveColor = lm.color === 1 || lm.color === 2 ? lm.color : 0;
+      if (!moveColor && state.board) moveColor = state.board[lm.y * 15 + lm.x] | 0;
+      sfx(moveColor === 1 ? 'gomoku-stone-black' : 'gomoku-stone-white');
+    }
+
+    // 胜负/平局/五连：仅在 winner 状态首次出现时响
+    var prevWinner = previous && typeof previous.winner === 'number' ? previous.winner : 0;
+    if (previous && state.winner && state.winner !== prevWinner) {
+      if (Array.isArray(state.winLine) && state.winLine.length >= 5) sfx('gomoku-five');
+      if (state.winner === 3) sfx('gomoku-draw', { delay: 0.12 });
+      else if (app.color && state.winner !== app.color) sfx('gomoku-lose', { delay: 0.10 });
+      else sfx('gomoku-win', { delay: 0.18 });
     }
 
     updateStatus();
@@ -1004,14 +1035,17 @@
   function updateUndoBanner() {
     var banner = ui.undoBanner;
     if (!banner) return;
+    var wasHidden = banner.hidden;
     var state = app.state;
     var isPlayer = app.color === 1 || app.color === 2;
     var request = state && state.undoRequest;
     if (!request || !isPlayer || app.game !== 'gomoku') {
       banner.hidden = true;
+      if (!wasHidden) sfx('ui-close');
       return;
     }
     banner.hidden = false;
+    if (wasHidden) sfx('ui-pop');
     var isMine = request.color === app.color;
     if (ui.undoText) ui.undoText.textContent = isMine ? '等待对方回应…' : '对手请求悔棋';
     if (ui.undoAccept) {

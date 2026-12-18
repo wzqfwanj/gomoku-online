@@ -26,7 +26,8 @@
 <link rel="stylesheet" href="assets/fonts/lxgw/lxgwwenkai-bold.css">
 <link rel="stylesheet" href="forest.css">
 <link rel="stylesheet" href="assets/blender/blender.css">
-<script src="llk.js" defer></script>
+    <script src="assets/sfx.js" defer></script>
+    <script src="llk.js" defer></script>
 <script src="monopoly.js" defer></script>
 <script src="voice.js" defer></script>
 <script src="app.js" defer></script>
@@ -353,6 +354,15 @@
       <path d="M4 9.3h3.4L12.4 5v14l-5-4.3H4z" fill="currentColor"></path>
       <path d="M16 9.2l5 5.6M21 9.2l-5 5.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"></path>
     </svg>
+  </button>
+
+  <button id="sfx-toggle" class="music-btn music-btn--sfx" type="button" aria-label="关闭音效" aria-pressed="true" title="音效：开（点击关闭）" data-sfx-skip>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 9.3h3.4L12.4 5v14l-5-4.3H4z" fill="currentColor"></path>
+      <path class="sfx-wave" d="M15.6 8.7a4.7 4.7 0 0 1 0 6.6M18.2 6.2a8.2 8.2 0 0 1 0 11.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"></path>
+      <path class="sfx-slash" d="M15.6 9.2l5.2 5.6M20.8 9.2l-5.2 5.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"></path>
+    </svg>
+    <span class="sfx-label">音效</span>
   </button>
 
   <input id="music-volume" class="music-volume" type="range" min="0" max="100" step="1" value="50" aria-label="音量" disabled>

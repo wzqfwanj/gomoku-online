@@ -28,6 +28,13 @@
   var CLEAR_MS = 300;   /* 与 llk.css 的消除动画时长保持一致 */
   var HINT_MS = 3000;   /* 提示高亮 3 秒 */
   var FLASH_MS = 720;
+
+  /* 音效：只调用全局 SFX 模块（纯展示；未加载/未开启/无 AudioContext 时静默 no-op） */
+  function sfx(name, opts) {
+    try {
+      if (window.GameSFX && typeof window.GameSFX.play === 'function') window.GameSFX.play(name, opts);
+    } catch (err) { /* 音效异常不影响游戏 */ }
+  }
   var PENDING_MS = 6000;
   var FLASH_CLEAR_SIG = '';
 
@@ -438,6 +445,14 @@
     model.state = state;
     model.color = color;
     model.mode = color === 0 ? 'spectate' : 'play';
+    var mineKey = '';
+    var clearedBefore = 0;
+    var clearedNow = 0;
+    if (model.mode === 'play') {
+      mineKey = colorKey(model.color);
+      clearedBefore = previous && previous.cleared ? (previous.cleared[mineKey] || 0) : 0;
+      clearedNow = state.cleared ? (state.cleared[mineKey] || 0) : 0;
+    }
 
     /* 棋盘尺寸变化（换房间/重开）时重建格子 */
     if (!dom.selfTiles || dom.selfTiles.length !== state.size * state.size) {
@@ -452,6 +467,15 @@
     if (model.pending && pendingSucceeded(state)) {
       resolvePending();
       model.selected = null;
+      sfx('llk-match');
+    }
+
+    /* 连击 / 清盘：短时间内连续消除或清空全部图案（八音盒上行花式） */
+    if (model.mode === 'play' && clearedNow > clearedBefore) {
+      var sfxNow = Date.now();
+      if (model.sfxLastClearAt && sfxNow - model.sfxLastClearAt < 2200) sfx('llk-combo');
+      model.sfxLastClearAt = sfxNow;
+      if (clearedNow >= (state.size * state.size) / 2) sfx('llk-clear');
     }
 
     updateBoard('self', boardFor(state, 'self'), state.size);
@@ -472,10 +496,15 @@
     var previousWinner = previous ? previous.winner : 0;
     if (state.winner && !previousWinner) {
       bridgeToast(winnerToast(state), 'info');
+      if (previous) {
+        if (model.mode === 'play') sfx(state.winner === model.color ? 'llk-win' : 'llk-lose');
+        else sfx('llk-win');
+      }
     }
     if (!state.winner && previousWinner) {
       /* 重开：允许下一次胜利再次提示 */
       model.lastClearSig = FLASH_CLEAR_SIG;
+      model.sfxLastClearAt = 0;
     }
   }
 
@@ -838,11 +867,13 @@
     var selected = model.selected;
     if (!selected) {
       model.selected = { x: x, y: y };
+      sfx('llk-select');
       paintSelection();
       return;
     }
     if (selected.x === x && selected.y === y) {
       model.selected = null;
+      sfx('llk-deselect');
       paintSelection();
       return;
     }
@@ -850,11 +881,13 @@
     var selectedType = board[selected.y * size + selected.x] | 0;
     if (!selectedType) {
       model.selected = { x: x, y: y };
+      sfx('llk-select');
       paintSelection();
       return;
     }
     if (selectedType !== type) {
       bridgeToast('图案不同，请选两张相同的图案', 'info');
+      sfx('llk-fail');
       model.selected = { x: x, y: y };
       paintSelection();
       return;
@@ -900,6 +933,7 @@
       if (code === 'game_over' || code === 'not_player') model.selected = null;
       paintSelection();
       bridgeToast(matchErrorText(err), 'error');
+      sfx('llk-fail');
     });
   }
 
@@ -1015,6 +1049,7 @@
 
   function showHint(hint) {
     model.hint = hint;
+    sfx('llk-hint');
     clearHintTimer();
     paintHint();
     model.hintTimer = setTimeout(function () {

@@ -3463,3 +3463,31 @@ html[data-theme="dark"] .voice-widget {
   .music-eq i { animation: none !important; transform: scaleY(.45); }
   .music-title.is-scroll { animation: none !important; }
 }
+
+
+/* ============================ 音效开关（Web Audio 自制合成 SFX · 独立于音乐静音） ============================ */
+.music-btn--sfx {
+  width: auto;
+  min-width: 44px;
+  padding: 0 7px;
+  gap: 3px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  border: 1px solid rgba(93, 74, 54, .16);
+  border-radius: 12px 14px 13px 15px / 14px 12px 15px 13px;
+  background: rgba(255, 251, 240, .58);
+}
+.music-btn--sfx .sfx-label { line-height: 1; white-space: nowrap; }
+.music-btn--sfx .icon { width: 15px; height: 15px; }
+.music-btn--sfx .sfx-slash { display: none; }
+.music-btn--sfx[aria-pressed="false"] { opacity: .58; background: transparent; }
+.music-btn--sfx[aria-pressed="false"] .sfx-wave { display: none; }
+.music-btn--sfx[aria-pressed="false"] .sfx-slash { display: block; }
+.music-btn--sfx:hover:not(:disabled) { opacity: 1; }
+@media (max-width: 640px) {
+  .music-btn--sfx { min-width: 38px; padding: 0 5px; gap: 2px; font-size: 10px; }
+  .music-btn--sfx .icon { width: 14px; height: 14px; }
+}
