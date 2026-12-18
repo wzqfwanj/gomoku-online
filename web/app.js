@@ -30,6 +30,7 @@
   /* C 水彩手绘 3D · 五子棋棋盘/棋子（Batch2）。加载失败或未就绪时自动回退旧 Canvas 渐变绘制。 */
   var boardArt = {
     board: { light: null, dark: null },
+    blank: { light: null, dark: null },
     black: { light: null, dark: null },
     white: { light: null, dark: null }
   };
@@ -39,6 +40,7 @@
     var base = './assets/blender/gomoku/';
     var defs = [
       ['board', 'board-day.webp', 'board-night.webp'],
+      ['blank', 'board-blank-day.webp', 'board-blank-night.webp'],
       ['black', 'stone-black-day.webp', 'stone-black-night.webp'],
       ['white', 'stone-white-day.webp', 'stone-white-night.webp']
     ];
@@ -61,7 +63,7 @@
 
   function boardArtForTheme() {
     var t = currentTheme() === 'dark' ? 'dark' : 'light';
-    return { board: boardArt.board[t], black: boardArt.black[t], white: boardArt.white[t] };
+    return { board: boardArt.board[t], blank: boardArt.blank[t], black: boardArt.black[t], white: boardArt.white[t] };
   }
 
   function artReady(img) {
@@ -1350,6 +1352,11 @@
       ctx.drawImage(art.board, 0, 0, size, size);
     } else {
 
+    // 完整网格盘不可用时的备选：先用无网格的 blank 盘铺底，再由下方 Canvas 画网格/外框/星位
+    if (artReady(art.blank)) {
+      ctx.drawImage(art.blank, 0, 0, size, size);
+    } else {
+
     // 底色渐变
     var bg = ctx.createLinearGradient(0, 0, size, size);
     bg.addColorStop(0, palette.boardTop);
@@ -1363,6 +1370,8 @@
     vignette.addColorStop(1, palette.vignette);
     ctx.fillStyle = vignette;
     ctx.fillRect(0, 0, size, size);
+
+    }
 
     // 网格
     ctx.strokeStyle = palette.line;

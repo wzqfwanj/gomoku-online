@@ -221,3 +221,26 @@ html[data-theme="dark"] .mono-die[data-face="0"] {
 html[data-theme="dark"] .mono-board {
   background-image: url("monopoly/board-bg-night.webp");
 }
+
+/* ---------- BATCH3-CANDIDATE: P1 地契卡作为购买面板背景（试验中，视觉通过才保留） ---------- */
+.mono-buy {
+  background-image: url("monopoly/property-card-day.webp");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: 0 10px 26px -14px rgba(60, 40, 20, .35);
+}
+html[data-theme="dark"] .mono-buy {
+  background-image: url("monopoly/property-card-night.webp");
+  box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .55);
+  color: #F8EBD2;
+}
+html[data-theme="dark"] .mono-buy .mono-buy-name,
+html[data-theme="dark"] .mono-buy .mono-buy-price {
+  color: #FBF1DE;
+}
+html[data-theme="dark"] .mono-buy .mono-buy-note {
+  color: #E6D3B4;
+}
