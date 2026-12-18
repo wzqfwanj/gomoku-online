@@ -1,41 +1,43 @@
-# 美术方向 v2 重置 · 工作目录
+# 美术方向 v2 重置 · 总目录（工程 × 咨询 · 联合结论）
 
-> **taskId**：`art-direction-v2-engineering`（工程/素材源） × 咨询 moodboard（`游戏平台 / 咨询`，session-9ed65f79…）  
-> **状态（2026-12-18 20:40）**：首批工程结论已交付；咨询 moodboard 进行中（`references/_candidates/`、`boards/`）。**不动线上/未改 `web/`/未开 dev2/未开 Batch4**；只写文档与内部参考。  
-> **线上**：当前 C 3D 版保持不动（暂不回退；等 v2 方向 + 1 张 hero 过闸后整体替换）。
+> **taskId**：`art-direction-v2-engineering`（工程/素材源）× `art-direction-v2-research`（咨询 moodboard/参考）  
+> **更新时间**：2026-12-18 20:46 · **联合交付完成**：咨询 `MOODBOARD.md` + 工程 6 文档 + 3 张 moodboard + hero 构图草图（boards 本地）  
+> **状态**：**未动线上/未改 `web/`/未开 dev2/未开 Batch4/未下载/未提交第三方 raw**；线上当前 C 3D 版保持不动（暂不回退；等 v2 方向 + 1 张 hero 过闸后整体替换）。
 
-## 给 lead 的 30 秒结论
+## 给 lead 的 30 秒结论（联合推荐）
 
-- **别在 C 3D 上继续加**：问题是审美系统（低模造型+水彩滤镜+对称舞台+粉彩低对比+奶油卡片 UI），不是素材数量。  
-- **推荐 Route C · 手绘主导混合**：3D（CC0/Blender）仅做构图/透视/光影/景深/底材的预演；**成片必须手绘/重绘统一，不直接上 3D/低模/素材拼贴**；UI/图标/角色全部重做；keep 字体（WenKai）/纸纹/功能语义/SFX/音乐。  
-- **素材源**：Poly Haven / Kenney / ambientCG = CC0 底材/预演；Quaternius 逐包 CC0 vs QAL；Sketchfab 逐模型；OGA/itch 逐条（免费≠可商用）；公版绘本参考为主；**没有可直接下载的顶级角色包 → 角色/hero 原创/约稿**。  
-- **成本**：hero 1 张 **8–14h 内部（2–3 天）或约稿 1.5–2.5 人日**；最小全套 **10–15 人日/2–3 周**；**不用 dev2**。  
-- **先做 1 张 hero**：3 缩略→选 1→色稿/角色设定→成片→**≥5 人盲测 ≥4/5 选新、0 人「像素材/AI/模板/低模」**→才铺开；不过闸就停/改约稿。  
-- **等 lead 拍板**：① 批准 C？② 内部先做缩略+色稿→约稿 hero/4 角色（推荐）还是内部全套？③ hero 试点只做日间+允许新版式？④ 线上保持 C 不动到 v2 过闸？
+- **联合推荐：视觉方向 A「晨露绘本 / Morning Dew」**（咨询三案 ★；工程同意）：英式经典绘本的**铅笔/墨线 + 透明水彩 + 暖纸留白**；6 色板（暖纸白 `#F6EEDF` ~50%、墨棕 `#2E2A26` ~10%、苔绿 `#4F6B4A` ~20%、罂粟红 `#C9523C` ≤8%、蜂蜜金 `#E0A458` ≤8%、雾蓝 `#8FAFB5` ≤10%）；像一本**真的能翻开的故事书**（左页插画 46% / 右页暖纸 UI 54%，不做奶油卡片堆）。
+- **落地 = 手绘为主**：**2D 手绘/重绘是成片唯一来源**；3D（CC0/Blender）**只做可选预演/透视/光影参考，不直接上成片**；不做低模水彩滤镜/素材拼贴。  
+- **备选**：B「柔光微缩」（若 top 坚持真 3D；工程风险高：角色/统一/许可/体积/CPU）；C「雾林诗篇」（3D 底+手绘夜景；进取备选，工时最高）。
+- **素材源**：Poly Haven / Kenney / ambientCG = CC0（参考/底材/预演）；**Quaternius 按当前 QAL v1.0**（不是 CC0；旧包页或写 CC0，逐包留证，禁止再分发）；KayKit = CC0（咨询核对）；Sketchfab 逐模型 CC0/CC-BY；OGA/itch 逐条/逐包（**Tiny Swords 可商用禁再分发；Sprout Lands 免费版仅非商用**）；公版绘本/馆藏**仅 moodboard 参考为主**；**没有可直接下载的顶级角色包 → 角色/hero 原创/约稿**。
+- **现有资产**：留 **LXGW WenKai（OFL）/ Noto Serif SC 可选 / ZCOOL 降级 / 纸纹 / 功能图标语义 / DOM-id-aria / 自动主题 / SFX/音乐/语音逻辑**；**重做**：hero、4 页背景、4 主角、头像、3 游戏图标、LLK 16 图块、五子棋盘/棋子、大富翁 16 件、5 UI 装饰、奶油卡片 UI 皮肤、favicon。v2 最小集 **35–45 个精件**（不是 80+ 贴纸）。
+- **成本（采用咨询更保守估算）**：**hero 2.5–4 人日**（熟练插画师/约稿；内部 agent 下限 8–14h，质量上限受限）；**全站 A 10–14 人日**；B 16–24 人日/3–5 周；C 20–30 人日；**不用 dev2**。  
+- **先做 1 张 hero**：采用咨询草图 **《橡树下的午后棋局》/ The Afternoon Table**（阿栗 2.5 头身 + 小团白兔；9×9 局部棋盘/三张卡牌/小木屋+骰子/茶壶；留白 ≥35%）；**≥5 人盲测：≥4/5 选新、0 人「像素材/AI/模板/低模」、0 P0** → 才铺全套；不过闸就停/改约稿。**未过闸不部署、不改线上。**
+- **等 lead 拍板**：① 批准 **方向 A 晨露绘本 + 手绘为主**？② **内部先做 3 缩略/色稿/4 角色设定（3–4h）→ 约稿 hero+4 角色设定（2.5–4 人日）**（推荐）还是内部全套？是否批准约稿预算询价？③ hero 试点只做日间、按咨询 A 版式？④ 线上先保持 C 不动到 v2 过闸（同意）。
 
-## 文件索引
+> **命名对齐**：咨询 A/B/C = **视觉方向**（A 晨露绘本 / B 柔光微缩 / C 雾林诗篇）；工程 `ROUTE-EVALUATION.md` A/B/C = **生产方式**（A 自绘 2D / B CC0 3D+Blender / C 3D底+手绘叠层）。映射：咨询 A → 生产 A（+可选 3D 预演 = 手绘主导混合工法，成片 100% 手绘）；咨询 B → 生产 B；咨询 C → 生产 C。**联合推荐 = 视觉 A + 生产 A（可带可选预演）**。
 
-| 文件 | 内容 |
-|---|---|
-| **[ENGINEERING-FEASIBILITY.md](ENGINEERING-FEASIBILITY.md)** | **主报告（给 lead）**：结论/推荐/源要点/资产盘点摘要/验收/成本/决策/咨询同步 |
-| [SOURCES.md](SOURCES.md) | 素材源清单：Kenney / Quaternius / Poly Haven / Sketchfab / OpenGameArt / itch / 公版绘本·馆藏 / 现有字体；逐源许可/下载/格式/Web-Blender/风险 + 实测证据 + License Ledger 流程 |
-| [ASSET-AUDIT.md](ASSET-AUDIT.md) | 现有资产盘点（82 位图/2.51MB、旧 SVG、字体、UI 皮肤）；**留/重做**逐项；为什么当前丑的 10 个根因 |
-| [ROUTE-EVALUATION.md](ROUTE-EVALUATION.md) | A 自绘 2D / B CC0 3D+Blender / C 手绘主导混合：质量、人/机时、首屏体积、许可、可复现性、综合评分、推荐 C、约稿加速器 |
-| [ACCEPTANCE-CRITERIA.md](ACCEPTANCE-CRITERIA.md) | **Art Quality Gate**：配色/明度（hex/60-30-10）、构图/安全区、角色比例/眼睛/剪影、光影/材质、细节密度、UI/版式、技术预算、盲测/分阶段闸门、红线速查 |
-| [HERO-PILOT-PLAN.md](HERO-PILOT-PLAN.md) | **先做 1 张 hero**：3 缩略→色稿→成片→盲测；规格（2880×1800、桌面≤350KB、手机≤180KB）、步骤/成本、交付目录、STOP 条件 |
-| `references/_candidates/`（**本地/内部，gitignored**） | 咨询收集的参考候选：Cozy Grove、Spiritfarer、A Short Hike、Tiny Glade、绘本（Potter/Klassen/Jeffers/Ellis 等）；Steam 截图/扫描仅内部参考，不入公开 repo、不进游戏 |
-| `research/`、`boards/`（**本地/内部，gitignored**） | 咨询研究 JSON/联系表/moodboard（进行中）；最终 `MOODBOARD.md` 由咨询产出后在此索引 |
-| `hero/`（待批准后创建） | 1 张 hero 试点产物（缩略/母版/导出/对照/评审记录）；**过闸前不进 `web/`** |
+## 文件索引（20:46 最终）
 
-## 咨询同步
+| 文件 | 归属 | 内容 |
+|---|---|---|
+| **[MOODBOARD.md](MOODBOARD.md)** | 咨询 | **咨询交付摘要**：推荐 A 晨露绘本、三案、6 色板、hero《橡树下的午后棋局》、素材源结论、下一步 |
+| **[ENGINEERING-FEASIBILITY.md](ENGINEERING-FEASIBILITY.md)** | 工程 | **主报告（给 lead）**：联合结论/推荐/源要点/资产盘点/验收/成本/决策/咨询同步 |
+| [SOURCES.md](SOURCES.md) | 工程 | 素材源/许可/下载/格式/Web-Blender/风险 + 实测 + License Ledger + 咨询补充（KayKit/LoC/Noto Serif SC/itch CC0 tag） |
+| [ASSET-AUDIT.md](ASSET-AUDIT.md) | 工程 | 现有资产盘点（82 位图/2.51MB、旧 SVG、字体、UI 皮肤）；留/重做逐项；当前丑的 10 根因 |
+| [ROUTE-EVALUATION.md](ROUTE-EVALUATION.md) | 工程 | 生产方式 A/B/C 对比（质量/工时/首屏体积/许可/可复现性/评分）+ 命名对齐 + 联合推荐 A + 约稿加速器 |
+| [ACCEPTANCE-CRITERIA.md](ACCEPTANCE-CRITERIA.md) | 工程 | **Art Quality Gate**：A 6 色板/明度、构图/安全区、角色比例/眼睛/剪影、光影/材质、细节密度、UI/版式、技术预算、盲测/闸门、红线 |
+| [HERO-PILOT-PLAN.md](HERO-PILOT-PLAN.md) | 工程 | **1 张 hero 试点**（《橡树下的午后棋局》）：3 缩略→色稿→成片→盲测；规格/步骤/成本/交付目录/STOP 条件 |
+| 咨询 `research/01-references.md`、`02-asset-sources.md`、`03-directions.md`（**内部，gitignored**） | 咨询 | 12 参考分析；独立素材源核对；三案 + 推荐 A + hero 草图说明 |
+| 咨询 `references/`、`boards/`（**内部，gitignored，本地查看**） | 咨询 | 参考图（Steam/绘本/画师；版权归原作者，仅内部）；**`board-A-morning-dew.png|html`、`board-B-lamplit-miniature.png|html`、`board-C-mistwood-poem.png|html`、`hero-sketch-A.png|html`**（1600px 整页渲染/构图草图）；**不入公开 repo、不进游戏** |
+| `hero/`（待批准后创建） | 工程/美术 | 1 张 hero 试点产物（缩略/母版/导出/对照/评审）；**过闸前不进 `web/`** |
 
-- 已对齐：咨询做参考研究/moodboard；我做素材源 & 工程可行性；20:33、20:40 两次同步（方向/交付/公开 repo 不可放参考图/最终板路径）。
-- 咨询当前候选（文件名推断）：`cozy-grove`、`spiritfarer`、`tiny-glade`、`books/{potter-*, klassen-*, jeffers-*, ellis-*}`、`research/_steam-{a-short-hike,cozy-grove,dorfromantik,gris,little-witch,ori-wotw,spiritfarer,stardew-valley,tiny-glade}.json` → **方向信号：手绘童书/治愈系（Cozy Grove/Spiritfarer 式角色+场景）+ 经典绘本**，与工程推荐 C 一致；最终以咨询 `MOODBOARD.md`/`boards/` 为准。
-- 参考图/Steam 截图/绘本扫描**不入公开 repo**：`.gitignore` 已忽略 `references/`、`research/`、`boards/`；只提交文字 md。  
-- 若咨询最终方向改为极简编辑插画/立体绘本：工程结论仍为 **C 手绘主导**，仅调整 3D 预演比例/验收阈值；盲测与 hero 闸门不取消。
+## 咨询同步（20:46）
+- 咨询 `MOODBOARD.md`、`research/01–03`、3 张 moodboard PNG/HTML、`hero-sketch-A` **已全部交付**（`boards/` 20:43 渲染完成；`MOODBOARD.md` 20:44）。  
+- 两线已对齐：**联合推荐 = 视觉方向 A「晨露绘本」+ 手绘为主落地（3D 可选预演/参考，不进成片）**；采用咨询 6 色板、hero 构图《橡树下的午后棋局》、成本估算（hero 2.5–4 人日 / 全站 A 10–14 人日）；B/C 保留为备选并如实标注工程风险。  
+- **公开 repo 纪律**：参考图/Steam 截图/绘本扫描/boards 仅本地内部；`.gitignore` 已忽略 `references/`、`research/`、`boards/`；入库仅文字 md（`MOODBOARD.md` + 工程 6 文档 + README）。`hero-sketches/boards` 等本地给 lead 看；如需把某张原创图公开入库，另议（须确认不含第三方版权图）。
 
 ## 本轮不做什么（硬约束）
-
 - ❌ 不开 Batch4、不往 C 3D 加图/滤镜/贴纸、不部署任何 C 新图。  
 - ❌ 不动线上（`web/`/`server.py`/Caddy/预览），不重启 gomoku。  
 - ❌ 不开 dev2、不下载/购买/批量抓取素材；不把第三方 raw/Steam 截图/绘本扫描入 git 或进游戏。  
