@@ -150,16 +150,26 @@ def run_viewport(browser, base, label, viewport, mobile=False):
         # 所有图片元素已加载（含日夜两张狐狸场景）
         imgs = page.evaluate("[...document.images].map(i => [i.getAttribute('src'), i.complete, i.naturalWidth])")
         check(prefix + " 图片全部加载", len(imgs) > 0 and all(row[1] and row[2] > 0 for row in imgs), str(imgs))
-        # 角色/伙伴资源请求成功
+        # C 水彩手绘 3D（G2 Batch 1）：hero / 三卡图标 / 猫头鹰 / 小兔
         if name == "五子棋":
-            check(prefix + " 猫头鹰场景请求成功", any("char-owl.svg" in u for u in requests))
+            bg = page.evaluate("getComputedStyle(document.querySelector('#view-game .buddy-art')).backgroundImage")
+            check(prefix + " 猫头鹰 C 立绘生效（owl-day.webp）", "characters/owl-day.webp" in bg, bg[:140])
         elif name == "连连看":
-            check(prefix + " 小兔场景请求成功", any("char-bunny.svg" in u for u in requests))
+            bg = page.evaluate("getComputedStyle(document.querySelector('#view-llk .buddy-art')).backgroundImage")
+            check(prefix + " 小兔 C 立绘生效（bunny-day.webp）", "characters/bunny-day.webp" in bg, bg[:140])
         elif name == "大富翁":
-            check(prefix + " 浣熊掌柜场景请求成功", any("char-raccoon.svg" in u for u in requests))
+            info = page.evaluate("(()=>{const e=document.querySelector('#view-monopoly .buddy-art'); return {tag:e.tagName, bg:getComputedStyle(e).backgroundImage, src:e.getAttribute('src')||''}})()")
+            check(prefix + " 大富翁主角资源就绪（浣熊 C 待后续批次，当前 SVG 过渡）", "raccoon-day.webp" in info["bg"] or "char-raccoon.svg" in info["src"], str(info)[:180])
         elif name == "首页":
             check(prefix + " 页脚主题说明为严格自动", "跟随本地时间自动切换" in page.locator(".fh-footnote").inner_text() and "可手动" not in page.locator(".fh-footnote").inner_text() and "回到白天" not in page.locator("body").inner_text())
             check(prefix + " 日间狐狸场景显示", page.locator(".fh-art--day").is_visible() and not page.locator(".fh-art--night").is_visible())
+            hero = page.evaluate(
+                "(()=>{const d=document.querySelector('.fh-art--day'), n=document.querySelector('.fh-art--night');"
+                " return {d:d.currentSrc||d.src, dw:d.naturalWidth, n:n.currentSrc||n.src, nw:n.naturalWidth,"
+                " icons:['gomoku','llk','monopoly'].map(k=>getComputedStyle(document.querySelector('.fh-card--'+k+' .fh-icon--c'),'::after').backgroundImage)};})()"
+            )
+            check(prefix + " hero 使用 C 3D WebP（1040×1200）", "hero-home-day.webp" in hero["d"] and hero["dw"] == 1040 and "hero-home-night.webp" in hero["n"] and hero["nw"] == 1040, str(hero)[:220])
+            check(prefix + " 首页三卡图标使用 C 3D WebP（日间）", all("-day.webp" in c for c in hero["icons"]), str(hero["icons"])[:200])
             # 焦点可见性：Tab 到首页第一个可操作控件
             page.keyboard.press("Tab")
             focus = page.evaluate("(() => { const e = document.activeElement, s = getComputedStyle(e); return { tag: e.tagName, id: e.id, cls: e.className, text: (e.innerText || '').slice(0, 24), shadow: s.boxShadow, outline: s.outlineStyle }; })()")
@@ -178,6 +188,18 @@ def run_viewport(browser, base, label, viewport, mobile=False):
         check(prefix + " 跨日落自动切到星夜", page.evaluate("[document.documentElement.dataset.theme, document.documentElement.dataset.themeMode]") == ["dark", "auto"], str(page.evaluate("document.documentElement.dataset.theme")))
         if name == "首页":
             check(prefix + " 夜间狐狸场景显示", page.locator(".fh-art--night").is_visible() and not page.locator(".fh-art--day").is_visible())
+            night = page.evaluate(
+                "(()=>{const d=document.querySelector('.fh-art--night');"
+                " return {src:d.currentSrc||d.src, w:d.naturalWidth,"
+                " icons:['gomoku','llk','monopoly'].map(k=>getComputedStyle(document.querySelector('.fh-card--'+k+' .fh-icon--c'),'::after').backgroundImage)};})()"
+            )
+            check(prefix + " 夜间 hero 与三卡图标切到 C 夜版", "hero-home-night.webp" in night["src"] and night["w"] == 1040 and all("-night.webp" in c for c in night["icons"]), str(night)[:220])
+        elif name == "五子棋":
+            bgn = page.evaluate("getComputedStyle(document.querySelector('#view-game .buddy-art')).backgroundImage")
+            check(prefix + " 猫头鹰立绘随主题切到 C 夜版", "characters/owl-night.webp" in bgn, bgn[:140])
+        elif name == "连连看":
+            bgn = page.evaluate("getComputedStyle(document.querySelector('#view-llk .buddy-art')).backgroundImage")
+            check(prefix + " 小兔立绘随主题切到 C 夜版", "characters/bunny-night.webp" in bgn, bgn[:140])
         overflow_night = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         check(prefix + " 星夜无横向溢出", overflow_night <= 1, "%dpx" % overflow_night)
 
@@ -247,6 +269,14 @@ def main():
         ("/assets/forest/char-owl.svg", "image/svg+xml"),
         ("/assets/forest/paper-grain.svg", "image/svg+xml"),
         ("/assets/fonts/LICENSES.md", "text/markdown"),
+        ("/assets/blender/blender.css", "text/css"),
+        ("/assets/blender/hero-home-day.webp", "image/webp"),
+        ("/assets/blender/hero-home-night.webp", "image/webp"),
+        ("/assets/blender/icons/gomoku-day.webp", "image/webp"),
+        ("/assets/blender/icons/llk-day.webp", "image/webp"),
+        ("/assets/blender/icons/monopoly-night.webp", "image/webp"),
+        ("/assets/blender/characters/owl-night.webp", "image/webp"),
+        ("/assets/blender/characters/bunny-day.webp", "image/webp"),
     ]
     for path, ctype in asset_cases:
         status, got, _ = fetch_url(base, "GET", path)

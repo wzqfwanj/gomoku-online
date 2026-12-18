@@ -31,7 +31,7 @@
 
 > 完整的 4 页 × 日/夜 × 桌面/手机共 16 张截图在 `docs/screenshots/forest/`；旧的极简版见证截图保留在 `docs/screenshots/` 根目录。实现记录与部署/回滚说明见 [docs/FAIRYTALE-IMPLEMENTATION.md](docs/FAIRYTALE-IMPLEMENTATION.md)。
 
-> **3D 素材改造进行中（top 已定 C 水彩手绘 3D 主风格）**：全量素材清单、尺寸/透明底/日夜/WebP 体积预算、批次与接入/回滚见 [docs/BLENDER-ASSET-SPEC.md](docs/BLENDER-ASSET-SPEC.md) 与 [docs/BLENDER-INTEGRATION-MAP.md](docs/BLENDER-INTEGRATION-MAP.md)。**G0 三套风格样例公网 gallery（免登录，手机可看，noindex）**：<https://wkeeli.cn/gomoku/blender-preview/>；**G0 C 样例小范围 staging（hero + 五子棋图标，未上线主站）**：<https://wkeeli.cn/gomoku/blender-preview/c-staging/>。本地包：[docs/design/blender-samples/](docs/design/blender-samples/REPORT.md)；staging 截图/说明：[docs/blender/integration-preview/](docs/blender/integration-preview/README.md)。当前线上主站仍为本文档所述水彩 2D 版（严格自动主题、无按钮）；等 dev2 G2 Batch 1 素材到位后按映射集成 C。玩法/协议/语音/音乐不受影响。
+> **3D 素材改造进行中（top 已定 C 水彩手绘 3D 主风格）**：全量素材清单/预算/接入/回滚见 [docs/BLENDER-ASSET-SPEC.md](docs/BLENDER-ASSET-SPEC.md) 与 [docs/BLENDER-INTEGRATION-MAP.md](docs/BLENDER-INTEGRATION-MAP.md)。**G0 三套风格样例公网 gallery（免登录，手机可看，noindex）**：<https://wkeeli.cn/gomoku/blender-preview/>；**G0 C staging**：<https://wkeeli.cn/gomoku/blender-preview/c-staging/>。**G2 Batch 1 已集成到主仓库（本地回归通过）**：C hero（1040×1200 日夜）、三卡 C 图标（五子棋/连连看/大富翁）、猫头鹰/小兔 C 立绘（大富翁浣熊待下批），截图见 [docs/screenshots/c-3d/batch1/](docs/screenshots/c-3d/batch1/home-day-desktop.png)；集成前 2D 基线截图仍在 `docs/screenshots/forest/`；详细记录见 [FAIRYTALE-IMPLEMENTATION.md](FAIRYTALE-IMPLEMENTATION.md) §9.6。部署状态以该节为准（若到 dev/wkeeli 线路瞬断，恢复后部署；公网预览页不受影响）。玩法/协议/语音/音乐不受影响。
 
 ## 主题与森林小伙伴
 

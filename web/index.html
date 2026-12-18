@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="assets/fonts/lxgw/lxgwwenkai-regular.css">
 <link rel="stylesheet" href="assets/fonts/lxgw/lxgwwenkai-bold.css">
 <link rel="stylesheet" href="forest.css">
+<link rel="stylesheet" href="assets/blender/blender.css">
 <script src="llk.js" defer></script>
 <script src="monopoly.js" defer></script>
 <script src="voice.js" defer></script>
@@ -89,8 +90,8 @@
         <div class="fh-art-frame">
           <span class="fh-tape fh-tape--1" aria-hidden="true"></span>
           <span class="fh-tape fh-tape--2" aria-hidden="true"></span>
-          <img class="fh-art fh-art--day" src="assets/forest/scene-fox-day.svg" width="520" height="600" alt="水彩小森林：小狐狸阿栗在蘑菇与野花旁，安静地读一本故事书" draggable="false">
-          <img class="fh-art fh-art--night" src="assets/forest/scene-fox-night.svg" width="520" height="600" alt="" draggable="false" aria-hidden="true">
+          <img class="fh-art fh-art--day fh-art--c" src="assets/blender/hero-home-day.webp" width="1040" height="1200" alt="水彩手绘 3D 森林：小狐狸阿栗在蘑菇与野花旁，安静地读一本故事书" draggable="false">
+          <img class="fh-art fh-art--night fh-art--c" src="assets/blender/hero-home-night.webp" width="1040" height="1200" alt="" draggable="false" aria-hidden="true">
         </div>
         <p class="fh-art-caption">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-8 4-13 9-15-1 8-4 12-9 15ZM12 21c0-6-3-10-8-12 1 6 3 10 8 12ZM12 21v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -121,7 +122,7 @@
 
         <section class="fh-list" aria-label="选择游戏">
           <article class="fh-card fh-card--gomoku">
-            <span class="fh-icon" aria-hidden="true">
+            <span class="fh-icon fh-icon--c" aria-hidden="true">
               <svg viewBox="0 0 64 64">
                 <rect x="10" y="10" width="44" height="44" rx="10" fill="#F3E3C4" stroke="#AD8659" stroke-width="1.8"/>
                 <g stroke="#B99465" stroke-width="1.1" opacity=".65"><path d="M21 17v30M31 17v30M41 17v30M51 17v30M17 21h30M17 31h30M17 41h30M17 51h30"/></g>
@@ -142,7 +143,7 @@
           </article>
 
           <article class="fh-card fh-card--llk">
-            <span class="fh-icon" aria-hidden="true">
+            <span class="fh-icon fh-icon--c" aria-hidden="true">
               <svg viewBox="0 0 64 64">
                 <rect x="9" y="10" width="19" height="19" rx="5.5" fill="#EFE0E2" stroke="#B9747E" stroke-width="1.6"/>
                 <path d="M18.5 14c-3 2.6-3.4 6.6 0 10 3.4-3.4 3-7.4 0-10Z" fill="#C9828B"/>
@@ -165,7 +166,7 @@
           </article>
 
           <article class="fh-card fh-card--monopoly">
-            <span class="fh-icon" aria-hidden="true">
+            <span class="fh-icon fh-icon--c" aria-hidden="true">
               <svg viewBox="0 0 64 64">
                 <ellipse cx="22" cy="49" rx="16" ry="5" fill="#E5D8BC"/>
                 <path d="M10 47V31l9-7 9 7v16Z" fill="#FFF8EA" stroke="#9E7A50" stroke-width="1.7" stroke-linejoin="round"/>
@@ -227,7 +228,7 @@
         <p id="presence" class="presence" aria-live="off"></p>
       </div>
       <div class="game-buddy" aria-hidden="true">
-        <img class="buddy-art" src="assets/forest/char-owl.svg" width="220" height="180" alt="">
+        <span class="buddy-art buddy-art--c buddy-art--owl" aria-hidden="true"></span>
         <p class="buddy-line"><strong>猫头鹰博士</strong><span>落子前，先数三颗星</span></p>
       </div>
     </header>
@@ -268,7 +269,7 @@
         <p id="llk-presence" class="presence" aria-live="off"></p>
       </div>
       <div class="game-buddy" aria-hidden="true">
-        <img class="buddy-art" src="assets/forest/char-bunny.svg" width="220" height="180" alt="">
+        <span class="buddy-art buddy-art--c buddy-art--bunny" aria-hidden="true"></span>
         <p class="buddy-line"><strong>小兔绵绵</strong><span>慢慢找，每一对都会遇见</span></p>
       </div>
     </header>

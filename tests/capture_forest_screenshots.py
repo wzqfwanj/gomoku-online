@@ -19,10 +19,13 @@ from playwright.sync_api import sync_playwright
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8086)
+    parser.add_argument("--out", default="", help="输出目录（默认 docs/screenshots/forest；C 3D 可用 docs/screenshots/c-3d/batch1）")
     args = parser.parse_args()
     base = "http://127.0.0.1:%d/" % args.port
     repo = pathlib.Path(__file__).resolve().parent.parent
-    out = repo / "docs" / "screenshots" / "forest"
+    out = pathlib.Path(args.out) if args.out else (repo / "docs" / "screenshots" / "forest")
+    if not out.is_absolute():
+        out = repo / out
     out.mkdir(parents=True, exist_ok=True)
 
     def join_url(room):

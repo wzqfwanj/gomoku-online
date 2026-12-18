@@ -5,6 +5,8 @@
 > 公网 staging 页：<https://wkeeli.cn/gomoku/blender-preview/c-staging/>（静态图，不触碰游戏；预览 gallery 原链接保持可用）。  
 > 映射/清单/测试/回滚：[BLENDER-INTEGRATION-MAP.md](../BLENDER-INTEGRATION-MAP.md)。
 
+> **更新（2026-12-18 08:40）**：dev2 G2 Batch 1 已到货并集成到主仓库（C hero 1040×1200 日夜、三卡 C 图标、猫头鹰/小兔 C 立绘；大富翁浣熊待下批）。Batch1 完整截图见 [docs/screenshots/c-3d/batch1/](../../screenshots/c-3d/batch1/home-day-desktop.png)，实测/回归/部署状态见 [BLENDER-INTEGRATION-MAP.md §9](../BLENDER-INTEGRATION-MAP.md) 与 [FAIRYTALE-IMPLEMENTATION.md §9.6](../../FAIRYTALE-IMPLEMENTATION.md)。本页下方 G0 staging 保留作早期 G0 记录。
+
 ## 先看这几张
 
 | 对比（左=现线上 2D SVG；右=C 3D staging） | 日 | 夜 |

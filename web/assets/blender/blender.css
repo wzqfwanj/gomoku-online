@@ -1,0 +1,93 @@
+/* ============================================================================
+ * C 水彩手绘 3D 皮肤层（Batch 1：首页 hero + 三卡图标 + 猫头鹰/小兔）
+ * 素材：dev2 Blender 4.5 LTS / Cycles CPU 渲染（C 水彩手绘 3D）；WebP 由
+ *       tests/build_blender_assets.py 压缩，自托管于 web/assets/blender/。
+ * 加载顺序：forest.css 之后；仅表现层覆盖，不改玩法/协议/语音/音乐。
+ * 回退：旧 web/assets/forest/*.svg 仍保留；恢复本文件引用/移除对应类即可回退 2D。
+ * ========================================================================== */
+
+/* ---------- 首页 hero：G2 1040×1200 自带场景；与 520/600 拱形同比例，cover 无裁切 ---------- */
+.fh-art--c {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* ---------- 首页三卡图标：C 水彩木牌/点心底座；去掉奶油圆底 + 轻微对比/放大 ---------- */
+.fh-card--gomoku .fh-icon--c,
+.fh-card--llk .fh-icon--c,
+.fh-card--monopoly .fh-icon--c {
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  filter: contrast(1.14) saturate(1.1) drop-shadow(0 3px 4px rgba(80, 64, 40, .18));
+  transition: transform .18s ease;
+}
+
+.fh-card--gomoku .fh-icon--c::before,
+.fh-card--llk .fh-icon--c::before,
+.fh-card--monopoly .fh-icon--c::before {
+  display: none;
+}
+
+.fh-card--gomoku .fh-icon--c > svg,
+.fh-card--llk .fh-icon--c > svg,
+.fh-card--monopoly .fh-icon--c > svg {
+  display: none;
+}
+
+.fh-card--gomoku .fh-icon--c::after,
+.fh-card--llk .fh-icon--c::after,
+.fh-card--monopoly .fh-icon--c::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+}
+
+.fh-card--gomoku .fh-icon--c::after { background-image: url("icons/gomoku-day.webp"); }
+.fh-card--llk .fh-icon--c::after { background-image: url("icons/llk-day.webp"); }
+.fh-card--monopoly .fh-icon--c::after { background-image: url("icons/monopoly-day.webp"); }
+
+html[data-theme="dark"] .fh-card--gomoku .fh-icon--c,
+html[data-theme="dark"] .fh-card--llk .fh-icon--c,
+html[data-theme="dark"] .fh-card--monopoly .fh-icon--c {
+  filter: contrast(1.08) saturate(1.05) drop-shadow(0 4px 5px rgba(2, 8, 12, .45));
+}
+
+html[data-theme="dark"] .fh-card--gomoku .fh-icon--c::after { background-image: url("icons/gomoku-night.webp"); }
+html[data-theme="dark"] .fh-card--llk .fh-icon--c::after { background-image: url("icons/llk-night.webp"); }
+html[data-theme="dark"] .fh-card--monopoly .fh-icon--c::after { background-image: url("icons/monopoly-night.webp"); }
+
+.fh-card--gomoku:hover .fh-icon--c,
+.fh-card--llk:hover .fh-icon--c,
+.fh-card--monopoly:hover .fh-icon--c {
+  transform: rotate(-3deg) scale(1.04);
+}
+
+/* ---------- 对局头部主角：C 水彩立绘（透明底，按主题切图；旧 SVG 文件保留可回退） ---------- */
+.buddy-art--c {
+  display: block;
+  height: auto;
+  aspect-ratio: 1024 / 896;
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: drop-shadow(0 6px 7px rgba(80, 64, 40, .16));
+}
+
+html[data-theme="dark"] .buddy-art--c {
+  filter: drop-shadow(0 6px 8px rgba(2, 10, 8, .5));
+}
+
+.buddy-art--owl { background-image: url("characters/owl-day.webp"); }
+html[data-theme="dark"] .buddy-art--owl { background-image: url("characters/owl-night.webp"); }
+.buddy-art--bunny { background-image: url("characters/bunny-day.webp"); }
+html[data-theme="dark"] .buddy-art--bunny { background-image: url("characters/bunny-night.webp"); }
+.buddy-art--raccoon { background-image: url("characters/raccoon-day.webp"); }
+html[data-theme="dark"] .buddy-art--raccoon { background-image: url("characters/raccoon-night.webp"); }

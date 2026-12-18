@@ -150,3 +150,53 @@ staging 副本：`C:\Users\26876\Desktop\游戏平台-staging-c`（`web/` + `ser
 - **首屏预算**：G2 hero+背景可能让首页上涨；先按 3.4MB 总预算压图/懒加载；字体约 2MB 是最大项，如仍紧张另开字体子集化（不在本任务偷偷删字）。
 - **dev2 实例稳定性**：08:12–08:24 曾超时，08:25 后恢复；批量前确认 Running；本机/远端镜像留档。
 - **C 风格一致性**：Batch 1 只改首页 hero/图标与三游戏角色；其它页面仍是 2D 水彩，过渡期会有 C 与 2D 混搭；按批次逐步统一，最终全量后更新全部截图。
+
+## 9. Batch 1 实际集成记录（2026-12-18 08:40）
+
+> dev2 已交付：`hero_home` 日/夜（1040×1200）、`char_owl` 日/夜、`char_bunny` 日/夜、`avatar_owl/bunny`、`icon_gomoku/llk/monopoly` 日/夜。`char_raccoon` 尚未交付（大富翁页暂用旧 `char-raccoon.svg` 过渡；等下一批到货替换）。原始 PNG 在 `assets-src/blender/out/final/c_watercolor/`（本机，gitignored；dev2 `/root/game-art/out/final/c_watercolor/` 同款）。
+
+### 9.1 运行时 WebP（`tests/build_blender_assets.py` 生成，实测）
+
+| 文件 | 来源 → 尺寸/模式/质量 | 实测 | 上限 |
+|---|---|---|---|
+| `hero-home-day.webp` | hero_home_day 1040×1200 → 1040×1200 RGB q88（alpha 全 255） | **132.0KB** | 220KB |
+| `hero-home-night.webp` | hero_home_night 1040×1200 → 1040×1200 RGB q88 | **98.1KB** | 220KB |
+| `characters/owl-day.webp` | char_owl_day 1024×896 → 384×336 RGBA q88 | **33.2KB** | 55KB |
+| `characters/owl-night.webp` | char_owl_night → 384×336 RGBA q88 | **35.4KB** | 55KB |
+| `characters/bunny-day.webp` | char_bunny_day → 384×336 RGBA q88 | **23.9KB** | 55KB |
+| `characters/bunny-night.webp` | char_bunny_night → 384×336 RGBA q88 | **26.6KB** | 55KB |
+| `icons/gomoku-day/night.webp` | icon_gomoku_* → 192×192 RGBA q88 | **12.0 / 10.6KB** | 22KB |
+| `icons/llk-day/night.webp` | icon_llk_* → 192×192 RGBA q88 | **11.7 / 11.7KB** | 22KB |
+| `icons/monopoly-day/night.webp` | icon_monopoly_* → 192×192 RGBA q88 | **10.6 / 10.0KB** | 22KB |
+| `avatars/owl.webp` / `bunny.webp` | avatar_owl/bunny 512→192 RGBA q88（已备，暂未引用） | 11.9 / 11.2KB | 20KB |
+
+### 9.2 主仓库改动（本批）
+
+- 新增 `web/assets/blender/`：上述 14 个 WebP + `blender.css` + `avatars/`（2 个备用）。
+- `web/index.html`：
+  - `forest.css` 之后引入 `assets/blender/blender.css`；
+  - hero 两张 `<img>` → `hero-home-{day,night}.webp`（1040×1200，`fh-art--c`；alt 更新为 C 3D 场景；旧 `scene-fox-*.svg` 文件仍保留可回退）；
+  - 三卡 `.fh-icon` 加 `fh-icon--c`（旧 inline SVG 仍在 DOM，仅 CSS 隐藏 → 可回退）；
+  - 猫头鹰/小兔的 `<img class="buddy-art">` → `<span class="buddy-art buddy-art--c buddy-art--owl|--bunny" aria-hidden="true">`（CSS 背景按日夜切换；旧 `char-owl/bunny.svg` 保留；大富翁浣熊仍是旧 `<img>`，本批未动）。
+- 新增 `web/assets/blender/blender.css`：hero `object-fit:cover`（1040/1200 与拱形 520/600 同比例，无裁切）；三卡图标去奶油圆底 + `contrast(1.14)/saturate(1.1)` + `::after inset -4px` + 日夜图切换 + hover；角色 C 立绘 `aspect-ratio:1024/896` + `background contain` + 日夜 url + 投影。旧 `forest.css` 未改。
+- `tests/build_blender_assets.py`：可复现压缩脚本（自动 q 调至预算内；本批全部 q88 即达标）。
+- `tests/test_forest_ui.py`：新增 C 资产静态检查（webp/css 200+HEAD）、hero 1040×1200 与日/夜切换、三卡图标 C 日/夜计算样式、猫头鹰/小兔 C 立绘日/夜计算样式、浣熊过渡断言；**150 → 176 项**。
+- `tests/capture_forest_screenshots.py` 加 `--out` 参数；Batch1 截图输出 `docs/screenshots/c-3d/batch1/`（4 页×日/夜×桌面/手机，16 张）；旧 2D 截图保留在 `docs/screenshots/forest/`。
+
+### 9.3 Batch 1 本地回归结果
+
+| 套件 | 结果 |
+|---|---|
+| 主题 | **47 PASS**（严格自动/无按钮/跨阈值/刷新/无 JS） |
+| 森林 UI/资源/CSP | **176 PASS**（含上述 C 资产/日夜/角色/预算断言） |
+| E2E | **66 PASS**（音乐/语音/五子棋/连连看/大富翁/375/控制台） |
+| API | **130 PASS** |
+| 大富翁单元 | **63 PASS** |
+| 首页性能（本地干净页面，不带 Clock） | 桌面：51 资源 / **2928KB** / DCL 52ms / load 203ms；手机：50 资源 / **2869KB** / DCL 59ms / load 209ms。2D 基线约 2698KB → 增量约 **+230KB**（≤550KB），总 <3.4MB。 |
+| 视觉效果 | `docs/screenshots/c-3d/batch1/`：C hero 自带场景（日暖阳/夜月亮萤火）、三卡 C 图标（木牌/果盘/小店）66/52px 清晰；猫头鹰/小兔立绘 C 化；大富翁页浣熊暂 2D 过渡。无横向溢出、无 console error/失败请求、CSP 0 违规。 |
+
+### 9.4 本批部署 / 状态
+
+- 桌面/手机页面：`http://127.0.0.1:18086/` 本地已集成并回归通过；主仓库待 commit/tag `c-style-batch1-20261218`。
+- **线上部署**：等待本机到 `dev`/`wkeeli.cn` 线路恢复（08:34 起本机到 180.76.180.249:22 / 8.133.209.25:443 及 dev2→wkeeli 均超时；GitHub/dev2 可通）；部署步骤：备份已在 `backup-before-c-integration-20261218-082854.tar.gz` → 打包 `web`+`server.py` → scp dev → 解压 → `systemctl restart gomoku` → 线上 E2E/UI/预览 34 → 更新状态。**若网络持续不通，需由可访问 dev/aliyun 的会话协助执行部署包**；本地已验证完毕。
+- 公网 `blender-preview/` 与 c-staging 静态页不受影响；Batch1 新截图待线路上线后同步到公网 staging 页（或另发）。
