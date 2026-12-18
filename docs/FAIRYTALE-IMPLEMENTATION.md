@@ -302,3 +302,9 @@ python tests/test_forest_ui.py --base https://wkeeli.cn/gomoku/
 - **安全部署**：`g2-batch2-preview-20261218-141705.tar.gz`（7.97MB，sha `459d452e…`，63 条目全 `blender-preview/` 前缀）；远端 staging 解压、只拷 preview、校验 `web/index.html` 与 `g2-batch1/index.html` sha 前后不变、无根路径误落；**未重启 gomoku**；主站未动。
 - **验证**：`test_g2_batch2_preview.py` **57 PASS**（56 引用全 200；桌面/手机 47/47 图；无溢出/无 console error/失败资源/外链请求；旧 gallery 34、Batch1 35、游戏首页 200、根路径 g2-batch2 404）；`test_blender_preview.py` **34 PASS**（更新 72 引用/67 PNG）；`test_g2_preview.py` **35 PASS**。线上实拍 `docs/screenshots/live-20261218/g2-batch2-{mobile,desktop,mobile-cards}.png`、`gallery-desktop.png`。
 - **保留/未启用（已写入文档）**：`property-card`（地契卡）已压好/预览展示但主站暂未启用；`board-blank` 备选已压好/预览展示但主站未启用；`char_fox` 头像及其余头像（deer/squirrel/bird/bear）、4 页背景、UI 装饰/favicon **留待 Batch3**（等 top 充灵豆后再开）。`avatar_raccoon` 已压 12.9KB 备用。
+
+### 9.11 收尾复核与 Batch3 候选（14:14–14:23）
+
+- **G2 Batch2 预览复核**：`https://wkeeli.cn/gomoku/blender-preview/g2-batch2/` 带尾斜杠 **200**（HEAD/`?v=1422` 亦 200；43 卡/4 sheets，标题正确）；4 张 sheet 200 image/png；gallery 200（Batch1/Batch2 入口）；g2-batch1 200；主站 200。**无尾斜杠 `.../g2-batch2` 目前 404**（server.py 仅对 `/blender-preview/` 根补斜杠，子目录未做）；链接请带 `/`；无斜杠 302 可列入下次维护窗口（避免在线房间时重启 gomoku）。
+- **dev2 实例**：source 14:14 确认已 StopDesktop **Stopped**（13:37–14:14 ≈37min，source 确认 ≈¥6；按 28.98/h 估算 ¥17.4，以账单为准）；**Batch3 暂不启动**，dev2 待命、不开机；等 top 充值/发话。
+- **Batch3 候选**：4 页背景、5 头像（deer/squirrel/bird/fox/bear）、`char_fox` 立绘、favicon/UI 装饰；以及 Batch2 保留/微调项：`mono_property_card` 视觉启用、`gomoku_board_blank` 回退实拍、night board 云纹降档、`mono_house` 简化、`token-black` 小狐狸。默认不动现有上线版；获批后按 E1→E4 推进。

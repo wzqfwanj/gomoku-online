@@ -371,3 +371,14 @@ staging 副本：`C:\Users\26876\Desktop\游戏平台-staging-c`（`web/` + `ser
   - `test_blender_preview.py`（更新计数：72 引用 / 67 PNG）**34 PASS**；`test_g2_preview.py` **35 PASS**；游戏主文件未动（UI 228 仍适用）。
   - 线上实拍：`docs/screenshots/live-20261218/g2-batch2-{mobile,desktop,mobile-cards}.png` 与更新后的 `gallery-desktop.png`（375 无溢出、无错误）。
 - **回滚/影响**：本次只新增 `web/blender-preview/g2-batch2/` 并更新 `web/blender-preview/index.html`；主站/游戏/旧预览文件未改；如需撤回，恢复 `web/blender-preview/index.html` 为上一版并删 `g2-batch2/` 即可（有 deploy/bad 及备份可查）；预览无服务重启、无数据影响。
+
+### 14.1 复核与访问注意（14:22–14:23）
+
+- **带尾斜杠** `https://wkeeli.cn/gomoku/blender-preview/g2-batch2/` → **200 text/html**（HEAD 亦 200；`?v=1422` 200；标题「G2 Batch2 · C 水彩手绘 3D 全量成片」，43 卡 / 4 sheets）；4 张 sheet 均 200 image/png；总 gallery 200 含 Batch1/Batch2 入口；g2-batch1 200；主站 200。
+- **不带尾斜杠** `.../blender-preview/g2-batch2` → **404**：现有 `server.py` 只对 `/blender-preview/` 根做补斜杠 302，未对子目录做；请始终使用带 `/` 的链接（如需无斜杠 302，可在下次维护窗口改 server.py preview 子目录重定向并重启 gomoku，避免在有在线房间时重启）。
+- source 曾报 404，疑似探测时机早于 14:17 部署或少了尾斜杠；14:22 起已复核 200，页面/gallery 入口正常。
+
+### 14.2 dev2 实例与 Batch3 候选（source 14:14 确认）
+
+- **实例已 StopDesktop 关机（Stopped）**：13:37–14:14 约 37min（source 确认 ≈¥6；dev2 按 28.98/h 估算 ¥17.4，实际以阿里云账单为准）；Batch3 暂不启动、dev2 保持待命、**不开机/不渲染**，等 top 充值/发话。
+- **Batch3 候选清单**（待 top 批准后按优先级）：E1 4 页背景（1600×1000 日/夜）→ E2 头像 deer/squirrel/bird/fox/bear → E3 `char_fox` 立绘 → E4 favicon/UI 小装饰；另含 Batch2 保留/微调项：`mono_property_card` 视觉启用（压好未启用）、`gomoku_board_blank` 回退实拍（备选未启用）、night board 云纹降一档、`mono_house` 简化、`token-black` 改小狐狸。**默认均不动现有上线版**。
