@@ -382,3 +382,53 @@ staging 副本：`C:\Users\26876\Desktop\游戏平台-staging-c`（`web/` + `ser
 
 - **实例已 StopDesktop 关机（Stopped）**：13:37–14:14 约 37min（source 确认 ≈¥6；dev2 按 28.98/h 估算 ¥17.4，实际以阿里云账单为准）；Batch3 暂不启动、dev2 保持待命、**不开机/不渲染**，等 top 充值/发话。
 - **Batch3 候选清单**（待 top 批准后按优先级）：E1 4 页背景（1600×1000 日/夜）→ E2 头像 deer/squirrel/bird/fox/bear → E3 `char_fox` 立绘 → E4 favicon/UI 小装饰；另含 Batch2 保留/微调项：`mono_property_card` 视觉启用（压好未启用）、`gomoku_board_blank` 回退实拍（备选未启用）、night board 云纹降一档、`mono_house` 简化、`token-black` 改小狐狸。**默认均不动现有上线版**。
+
+
+## 15. G2 Batch3（E）集成与全量收尾（2026-12-18 14:35–15:05）
+
+### 15.1 交付与构建（dev2 21 资产；137/137 sha；235.7s；实例 14:33–14:47 后停机）
+- **E1 背景 8**：`backgrounds/bg_{home,gomoku,llk,monopoly}_{day,night}.png` 1600×1000 不透明；WebP（1600×1000 RGB）：home 131.7/69.0、gomoku 131.1/68.8、llk 131.5/125.0、monopoly 136.6/123.8KB（全部 ≤150KB）。
+- **E2 头像 5**：`characters/avatar_{fox,deer,squirrel,bird,bear}.png` 512 → `avatars/*.webp` 192：fox 12.4、deer 12.3、squirrel 12.7、bird 12.3、bear 12.3KB（≤20KB）。
+- **E3 char_fox**：`characters/char_fox_{day,night}.png` 1024×896 → `characters/fox-{day,night}.webp` 384×336 **31.7 / 30.9KB**（≤55KB）。
+- **E4 favicon + UI 5**：`favicon/favicon_fox.png` 512 RGB → `web/assets/blender/favicon/`：`favicon-32.png` 1.0KB、`favicon-180.png` 23.5KB（PNG 合计 **24.5KB ≤30KB**）、`favicon-192.webp` 10.0KB、`favicon-512.webp` 31.0KB（`tests/build_favicon.py`，160 色量化/优化）。UI：`ui_deco_title` 10.8KB(256)、`ui_loading_mushroom` 8.6KB(192)、`ui_music_note` 7.0KB(128)、`ui_panel_paper` 29.6KB(512×384)、`ui_voice_mic` 10.0KB(160)。
+- `tests/build_blender_assets.py` 现构建 **77 文件 / missing 0 / failed 0**（Batch1+Batch2+Batch3；Batch3 UI 实际命名 5 个与早期计划 leaf/flower/... 不同，已按实际映射）；`G2-BATCH3` 报告/联系表/manifest/下采样/脚本已入仓（原图/38 下采样/74 blends 本机+远端留档）。
+
+### 15.2 集成改动（只动表现层；玩法/协议/语音/音乐/服务端未动）
+- **背景**：`blender.css` 末尾按 `body[data-view="home|gomoku|lianliankan|monopoly"] .forest-wash` 日/夜 8 条规则；`mix-blend-mode:normal; opacity .86(day)/.9(night); cover`；保留 paper grain/fiber 叠层；**只匹配当前页当前主题**（UI 测试逐页断言仅 home+当前页背景请求，不载其它页；首页 3D 增量 408KB ≤550KB）。无 JS（无 data-view）仍回退旧 `wash-day.svg` → 主题测试 47 全过。
+- **标题装饰**：隐藏旧 `.forest-branch` SVG；`.forest-bg::after` 用 `ui/deco-title.webp`（仅 `body[data-view="home"]` 显示，避免与三对局页背景灯笼/果树重叠）；无 JS 不显示。
+- **头像**：`index.html` `.fh-deer` `<img>` → `assets/blender/avatars/deer.webp`（42px 原尺寸）；`blender.css` 覆盖 `.music-bar::before` → `avatars/squirrel.webp`、`.voice-widget::before` → `avatars/bird.webp`；`avatar_fox` 备用（分享/标题/空态），`avatar_bear` 备用（大富翁细节/空态，未强塞）；旧 `char-*.svg` 保留。
+- **char_fox**：构建 `fox-{day,night}.webp`；`index.html` 增加 `og:title/description/image`（`characters/fox-day.webp` 为分享图）；不替换 Batch1 C hero（hero 自带场景更完整）；夜版备用。
+- **favicon**：`index.html` 改为 `favicon-32.png` + `favicon-192.webp` + `apple-touch-icon 180` + `alternate favicon.svg`（旧 svg 保留）；`web/favicon.svg` 未删；favicon 文件均在 `/assets/blender/favicon/` 同源白名单内。
+- **UI 装饰**：`ui_music_note` → `.music-title` 左侧 17px 音符；`ui_voice_mic` → `.voice-btn--main::before` 26px 图标（隐藏原 join/leave SVG；文字/aria/状态/静音按钮 SVG 保留，语音逻辑未动）；`ui_deco_title` → 首页月牙；`ui_loading_mushroom` → `.llk-root:empty::before` / `.monopoly-root:empty::before` 72px 背景（原文案保留）；`ui_panel_paper` → 大富翁 `.mono-detail` 日间纸牌面板（夜间保持深色卡保证文字对比；隐藏原 rose 细框避免双框）。全部装饰 aria-hidden/不新增焦点；E2E 语音/音乐/对局全过。
+- **Batch3 候选落地**：`property-card` **已启用**为大富翁购买面板背景（日/夜对比调优：夜间标题/价格/备注改暖白文字；日间纸牌可读；UI/截图/E2E 通过）；`board-blank` **回退已启用**（`app.js` `boardArt.blank` 预载；完整网格盘失败时用 blank 盘 + Canvas 网格/外框/星位；`tests/test_board_fallback.py` 7 PASS，含线上拦截注入）；**微调未交付**（night board 云纹 / mono_house / token-black 小狐），按要求默认保持 Batch2 版不变。
+- **测试更新**：`tests/test_forest_ui.py` **232 → 316**（+84 Batch3 断言：背景日/夜/仅当前页请求、首页装饰/头像/音符/favicon、语音话筒+小鸟、monopoly 面板/纸牌、静态 Batch3 资源 24 项等）；`tests/build_favicon.py` 新增；`tests/test_g2_batch3_preview.py` 新增 53；`tests/test_blender_preview.py` 计数更新为 76 引用/70 PNG。
+- **保留/使用说明**：`char_fox`（OG 分享+备用）、`avatar_fox`（备用）、`avatar_bear`（备用）；`property-card`/`board-blank` 已启用；`ui` 5 件全部启用；旧 SVG/旧 wash/旧 favicon 保留回退。
+
+### 15.3 部署（主站，安全包，不重启）
+- 包：`C:\Users\26876\Desktop\游戏平台-deploy\gomoku-c-batch3-20261218-145248.tar.gz`（2.6MB；sha256 `4974b16407aaca36238fc22d577905bac61e8f9278e9cef5b9e8febdaef5edd8`；96 条目**全部 `web/` 前缀**、无 preview/server.py）。
+- 远端：校验 tar → 备份 `backup-web-before-batch3-20261218-145248.tar.gz`（Batch2 静态）→ 解压到 `/opt/gomoku` → 校验标题「联机小游戏」/非 gallery/背景/favicon 存在 → 核对 `blender-preview/index.html`、`g2-batch1/index.html`、`g2-batch2/index.html` sha 前后不变（`PREVIEW_UNCHANGED`）→ **未重启 gomoku**；`web/index.html` 线上 sha `e689ceeb…` 与本地一致；`gomoku.service` active、`/api/health` ok（rooms 正常）。
+- 回滚：`/opt/gomoku/backup-web-before-batch3-20261218-145248.tar.gz`（回 Batch2 C 静态）；再往前 `backup-web-before-batch2-20261218-1401.tar.gz`（Batch1 C）；`backup-before-c-integration-20261218-082854.tar.gz`（2D 全量）。
+
+### 15.4 回归与线上验证（14:52–15:04）
+| 检查 | 结果 |
+|---|---|
+| 线上 `test_forest_ui.py --base` | **316 PASS**（桌面+手机；C 背景仅当前页/主题、头像/装饰/favicon/语音话筒、property-card/blank fallback、主题自动/CSP/375 全过） |
+| 线上 `test_e2e.py --base` | **66 PASS**（五子棋五连/悔棋/刷新、连连看提示配对进度、大富翁掷骰买地轮次、移动端、无 console error；本次音乐也缓冲成功） |
+| `test_theme.py`（本地） | **47 PASS**（无 JS 仍 wash-day.svg；自动主题/无按钮/跨阈值/刷新） |
+| `test_board_fallback.py`（线上） | **7 PASS**（拦截 board-day/night → blank 加载 + Canvas 网格；无其它错误） |
+| 预览 | `test_g2_preview` **35**、`test_blender_preview` **34**（76/70 计数）、`test_g2_batch2_preview` **57**、`test_g2_batch3_preview` **53** 全 PASS；`/gomoku/g2-batch3/` 404 无根路径误落 |
+| 线上 Batch3 资源 | home/monopoly-night 背景、deer、fox、deco-title、favicon-32/180 均 200；`/gomoku/` 200「联机小游戏」、favicon/og 引用存在 |
+| 首页性能（线上 UI 实测） | 桌面：52 资源 / **3106KB** / DCL 646ms / load 3477ms；手机：52 资源 / **3049KB** / DCL 2095ms / load 3181ms；均 <3.4MB；2D 基线 2698KB → 3D 增量桌面 **+408KB ≤550KB**；仅加载 1 张当前页当前主题背景 |
+| 线上实拍 | `docs/screenshots/c-3d/batch3/` 16 张（4 页×日/夜×桌面/手机）；`docs/screenshots/live-20261218/g2-batch3-{mobile,desktop,mobile-cards}.png`、更新 `gallery-desktop.png`；无溢出/无 console error/失败请求 |
+
+### 15.5 G2 Batch3 预览（发布）
+- **链接**：<https://wkeeli.cn/gomoku/blender-preview/g2-batch3/>（200、手机可看、免登录、noindex）；3 张 sheet 直链 `.../g2-batch3/batch3/contact-sheet-{backgrounds,characters,ui}.png`；总 gallery 首页新增 **NEW · G2 Batch3「C 风格全量收官」**入口（Batch1/Batch2 入口保留）。
+- 内容：3 sheets + 21 张缩略卡（背景 400→点开 800、头像 256、立绘 512、UI 128、favicon 256/64/192）；报告/manifest/sha256.txt；公开目录 **9.88MB / 38 文件**，不含 1600/1024 原图；`test_g2_batch3_preview.py` **53 PASS**（42 相对引用全 200：34 PNG + 4 HTML + JSON/md/txt/svg；桌面 1440/手机 375：3 sheets + 21 卡 = 24/24 图、无溢出/无 console error/失败资源/外链请求；旧 gallery/Batch1/Batch2/游戏首页不受影响；根路径 404）。
+- 安全部署：`g2-batch3-preview-20261218-150103.tar.gz`（9.83MB；sha256 `939cb39daf520ecc1690a308ea2e77f3f503e7aa1ab2faaa716a5a24af8ee358`；48 条目全 `blender-preview/` 前缀）；远端 staging 解压 → 只拷 preview → 校验 game index、g2-batch1、g2-batch2 sha 前后不变（`GAME_INDEX_UNCHANGED` / `PREV_PREVIEWS_UNCHANGED`）→ 无根路径误落 → 未重启；旧 gallery 备份 `/opt/gomoku/blender-preview-index.bak-before-g2b3-20261218-150103`。
+
+### 15.6 全量收尾宣告（C 风格 Batch1–3 = 100%）
+- **主站 C 全量**：hero 场景 + 三卡图标 + 三游戏主角（猫头鹰/小兔/浣熊）C 立绘 + LLK 16 图案 + 五子棋 C 棋盘/棋子（含 blank 回退）+ 大富翁 6 图标/骰子表/双色棋子/房屋旅馆/盘底/购买面板地契卡 + 四页日/夜背景 + 标题月牙/音符/语音话筒/加载蘑菇/日间纸牌面板 + 5 头像（deer/squirrel/bird 上线，fox/bear 备用）+ char_fox（OG 分享/备用）+ C favicon；**严格自动主题（无按钮/无手动入口）**保留；**玩法/协议/语音/音乐/服务端未动**。
+- **预览**：G0 gallery、G0 c-staging、G2 Batch1/Batch2/Batch3 全部在线；总 gallery 含三批入口。
+- **截图**：`docs/screenshots/c-3d/batch1/`、`batch2/`、`batch3/`（各 16 张线上实拍）、`live-20261218/`（预览实拍）、旧 2D `forest/`。
+- **提交/回滚**：全部 commit/push；tag `c-style-batch1-20261218`、`pre-c-integration-20261218`；备份链见 §15.3；工作区干净。
+- **未做/备注**：Batch2 微调（night board mottle/mono_house/token-black 小狐）未交付，保持现状；`avatar_fox`/`avatar_bear` 备用；`char_fox` 夜版备用；无 Batch4/后续计划；dev2 实例 14:48 后已停机（Batch3 为最后一轮）。

@@ -308,3 +308,14 @@ python tests/test_forest_ui.py --base https://wkeeli.cn/gomoku/
 - **G2 Batch2 预览复核**：`https://wkeeli.cn/gomoku/blender-preview/g2-batch2/` 带尾斜杠 **200**（HEAD/`?v=1422` 亦 200；43 卡/4 sheets，标题正确）；4 张 sheet 200 image/png；gallery 200（Batch1/Batch2 入口）；g2-batch1 200；主站 200。**无尾斜杠 `.../g2-batch2` 目前 404**（server.py 仅对 `/blender-preview/` 根补斜杠，子目录未做）；链接请带 `/`；无斜杠 302 可列入下次维护窗口（避免在线房间时重启 gomoku）。
 - **dev2 实例**：source 14:14 确认已 StopDesktop **Stopped**（13:37–14:14 ≈37min，source 确认 ≈¥6；按 28.98/h 估算 ¥17.4，以账单为准）；**Batch3 暂不启动**，dev2 待命、不开机；等 top 充值/发话。
 - **Batch3 候选**：4 页背景、5 头像（deer/squirrel/bird/fox/bear）、`char_fox` 立绘、favicon/UI 装饰；以及 Batch2 保留/微调项：`mono_property_card` 视觉启用、`gomoku_board_blank` 回退实拍、night board 云纹降档、`mono_house` 简化、`token-black` 小狐狸。默认不动现有上线版；获批后按 E1→E4 推进。
+
+
+### 9.12 G2 Batch3（E）全量收尾（14:35–15:05）
+
+- **交付/构建**：dev2 21 资产（E1 背景 8：1600×1000 → WebP 69–137KB；E2 头像 5：12–13KB；E3 char_fox 日/夜 31.7/30.9KB；E4 favicon + UI 5）→ build **77 文件/0 missing**；favicon 32/180 PNG 合计 24.5KB + 192/512 WebP；`tests/build_favicon.py` 新增；原图/下采样/blends/报告/联系表已入仓（原图/Blends 本机+远端留档）。
+- **上线**：四页背景（`body[data-view]` 日/夜，仅载当前页/主题；3D 增量 +408KB ≤550KB；无 JS 仍旧 wash）；C 头像（deer 页脚、squirrel 音乐条、bird 语音浮窗；fox/bear 备用）；`char_fox` OG 分享+备用；C favicon（32/180/192/512）；UI 5 件全部启用（首页月牙、音符、语音话筒、加载蘑菇、日间纸牌面板）；`property-card` 已用于购买面板（夜对比调优）；`board-blank` 回退已启用并注入测试；Batch2 微调未交付保持现状。
+- **测试**：线上 UI **316 PASS**、E2E **66 PASS**（音乐也成功）、theme 47（本地）、board-fallback 7（线上）、G2 Batch1 35、gallery 34（76/70）、G2 Batch2 57、G2 Batch3 53 全 PASS；首页性能线上桌面 52 资源/3106KB、手机 52/3049KB，均 <3.4MB；`web/index.html` sha `e689ceeb…` 与本地一致；预览未动；未重启 gomoku。
+- **部署**：主站 `gomoku-c-batch3-20261218-145248.tar.gz`（sha `4974b164…`，96 条目全 `web/` 前缀）；备份 `backup-web-before-batch3-20261218-145248.tar.gz`；预览 `g2-batch3-preview-20261218-150103.tar.gz`（sha `939cb39d…`，48 条目全前缀）。
+- **预览**：<https://wkeeli.cn/gomoku/blender-preview/g2-batch3/>（3 sheets + 21 卡；gallery 新增 Batch3 入口，Batch1/2 保留）；实拍 `docs/screenshots/live-20261218/g2-batch3-*.png`。
+- **截图**：`docs/screenshots/c-3d/batch3/` 16 张线上实拍（4 页×日/夜×桌面/手机）；`live-20261218/` 预览实拍。
+- **收尾**：C 风格 Batch1–3 **100%** 上线；严格自动主题保留；玩法/协议/语音/音乐/服务端未动；文档/README/截图/回滚/提交全部同步；Batch3 为最后一轮，dev2 实例已停机（14:48 后）。

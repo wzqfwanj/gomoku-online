@@ -64,11 +64,11 @@ OPTIONAL_ITEMS = [
     ("characters/avatar_bird.png", "avatars/bird.webp", (192, 192), True, 20 * 1024, True),
     ("characters/avatar_fox.png", "avatars/fox.webp", (192, 192), True, 20 * 1024, True),
     ("characters/avatar_bear.png", "avatars/bear.webp", (192, 192), True, 20 * 1024, True),
-    ("ui/ui_leaf_sprig.png", "ui/leaf-sprig.webp", (128, 128), True, 12 * 1024, True),
-    ("ui/ui_flower.png", "ui/flower.webp", (128, 128), True, 12 * 1024, True),
-    ("ui/ui_mushroom.png", "ui/mushroom.webp", (128, 128), True, 12 * 1024, True),
-    ("ui/ui_butterfly.png", "ui/butterfly.webp", (128, 128), True, 12 * 1024, True),
-    ("ui/ui_raccoon_peek.png", "ui/raccoon-peek.webp", (256, 256), True, 25 * 1024, True),
+    ("ui/ui_deco_title.png", "ui/deco-title.webp", (256, 256), True, 24 * 1024, True),
+    ("ui/ui_loading_mushroom.png", "ui/loading-mushroom.webp", (192, 192), True, 16 * 1024, True),
+    ("ui/ui_music_note.png", "ui/music-note.webp", (128, 128), True, 12 * 1024, True),
+    ("ui/ui_panel_paper.png", "ui/panel-paper.webp", (512, 384), True, 40 * 1024, True),
+    ("ui/ui_voice_mic.png", "ui/voice-mic.webp", (160, 160), True, 14 * 1024, True),
 ]
 # Batch3 背景（1600×1000 ≤150KB）可能需要更低质量；按序尝试。
 ITEMS += [

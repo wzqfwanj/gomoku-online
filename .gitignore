@@ -27,3 +27,9 @@ docs/design/blender-samples/g2-batch2/characters/
 docs/design/blender-samples/g2-batch2/gomoku/
 docs/design/blender-samples/g2-batch2/llk/
 docs/design/blender-samples/g2-batch2/monopoly/
+
+# G2 Batch3 正式样例包：contact sheets / 下采样 / 报告 / manifest 入 git；原图与 blends 留档本机+远端
+docs/design/blender-samples/g2-batch3/backgrounds/
+docs/design/blender-samples/g2-batch3/characters/
+docs/design/blender-samples/g2-batch3/favicon/
+docs/design/blender-samples/g2-batch3/ui/

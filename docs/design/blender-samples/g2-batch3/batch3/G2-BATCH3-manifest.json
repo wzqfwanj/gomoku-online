@@ -1,0 +1,1262 @@
+{
+  "batch": "g2_batch3",
+  "style": "c_watercolor",
+  "style_name": "C 水彩手绘 3D",
+  "generated_at": "2026-12-18 14:47:26 +0800",
+  "groups": [
+    "backgrounds",
+    "characters",
+    "ui",
+    "favicon"
+  ],
+  "assets": [
+    {
+      "id": "bg_home",
+      "group": "backgrounds",
+      "time": "day",
+      "label": "首页环境 bg_home · 日间",
+      "kind": "opaque",
+      "file": "backgrounds/bg_home_day.png",
+      "width": 1600,
+      "height": 1000,
+      "mode": "RGBA",
+      "bytes": 2340046,
+      "sha256": "71a5a5f08d9f67473e93c75f4317c91c8cd89d300743ad7a549fd8adce6490d8",
+      "expected": [
+        1600,
+        1000
+      ],
+      "alpha": {
+        "transparent_frac": 0.0,
+        "bbox": [
+          0,
+          0,
+          1599,
+          999
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\backgrounds\\bg_home_day_400x250.png",
+          "size": "400x250",
+          "bytes": 150086,
+          "sha256": "fdf10f0a90af11984240e26761dcfcaaeb853826decc3810121714c4c919006a"
+        },
+        {
+          "file": "sizes\\backgrounds\\bg_home_day_800x500.png",
+          "size": "800x500",
+          "bytes": 580090,
+          "sha256": "9afdd0cad6fcfd4e86aed10623c3ed4980b7e65563e51eb636c89d8b8319eaa4"
+        }
+      ]
+    },
+    {
+      "id": "bg_home",
+      "group": "backgrounds",
+      "time": "night",
+      "label": "首页环境 bg_home · 夜间",
+      "kind": "opaque",
+      "file": "backgrounds/bg_home_night.png",
+      "width": 1600,
+      "height": 1000,
+      "mode": "RGBA",
+      "bytes": 1844911,
+      "sha256": "731b5c3c102c2d067604f6a34edeaaf43fcb7da222e32e2bb3807601a064dac2",
+      "expected": [
+        1600,
+        1000
+      ],
+      "alpha": {
+        "transparent_frac": 0.0,
+        "bbox": [
+          0,
+          0,
+          1599,
+          999
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\backgrounds\\bg_home_night_400x250.png",
+          "size": "400x250",
+          "bytes": 135424,
+          "sha256": "30d0a3d766c04157b4f6c86eee9fc8891ee6f8c0eba0b09a0e2ef9699c1c3dcf"
+        },
+        {
+          "file": "sizes\\backgrounds\\bg_home_night_800x500.png",
+          "size": "800x500",
+          "bytes": 500997,
+          "sha256": "9b96277caab570da5a3328963ed874e86e4dec079723ffc9180790907498f27c"
+        }
+      ]
+    },
+    {
+      "id": "bg_gomoku",
+      "group": "backgrounds",
+      "time": "day",
+      "label": "五子棋页 bg_gomoku · 日间",
+      "kind": "opaque",
+      "file": "backgrounds/bg_gomoku_day.png",
+      "width": 1600,
+      "height": 1000,
+      "mode": "RGBA",
+      "bytes": 2339583,
+      "sha256": "ac2857cbfe1cbf2fe3747410bbc2e967b870c93afa53860e86b43c342cb3ad45",
+      "expected": [
+        1600,
+        1000
+      ],
+      "alpha": {
+        "transparent_frac": 0.0,
+        "bbox": [
+          0,
+          0,
+          1599,
+          999
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\backgrounds\\bg_gomoku_day_400x250.png",
+          "size": "400x250",
+          "bytes": 149458,
+          "sha256": "1a98d3dfd61fbf34a74b4d06a550661597da0bbcc044896435968dc7282cc914"
+        },
+        {
+          "file": "sizes\\backgrounds\\bg_gomoku_day_800x500.png",
+          "size": "800x500",
+          "bytes": 580158,
+          "sha256": "7400f5253d09cbd0b50f2708cd6577b427f02e38775279f8b17a8e1cbb8191fa"
+        }
+      ]
+    },
+    {
+      "id": "bg_gomoku",
+      "group": "backgrounds",
+      "time": "night",
+      "label": "五子棋页 bg_gomoku · 夜间",
+      "kind": "opaque",
+      "file": "backgrounds/bg_gomoku_night.png",
+      "width": 1600,
+      "height": 1000,
+      "mode": "RGBA",
+      "bytes": 1849136,
+      "sha256": "05e50675720d8dc3b06787ce4d5b9ef0ea684598ceeb74937e1ec5ab3ad320fe",
+      "expected": [
+        1600,
+        1000
+      ],
+      "alpha": {
+        "transparent_frac": 0.0,
+        "bbox": [
+          0,
+          0,
+          1599,
+          999
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\backgrounds\\bg_gomoku_night_400x250.png",
+          "size": "400x250",
+          "bytes": 135835,
+          "sha256": "019bcdb2da28c06cef4627767fe7b841da6692c9a4fa705c493c7dc9a500a48a"
+        },
+        {
+          "file": "sizes\\backgrounds\\bg_gomoku_night_800x500.png",
+          "size": "800x500",
+          "bytes": 502368,
+          "sha256": "465c18a70eea0b6f6e883473045bbdffec56284781909b7c0b4e44c7c9364249"
+        }
+      ]
+    },
+    {
+      "id": "bg_llk",
+      "group": "backgrounds",
+      "time": "day",
+      "label": "连连看页 bg_llk · 日间",
+      "kind": "opaque",
+      "file": "backgrounds/bg_llk_day.png",
+      "width": 1600,
+      "height": 1000,
+      "mode": "RGBA",
+      "bytes": 2133326,
+      "sha256": "2e3a8e63152d8d8e16a41c59b44ee69abb8bdb8b655557e5ab2b530cd10fed41",
+      "expected": [
+        1600,
+        1000
+      ],
+      "alpha": {
+        "transparent_frac": 0.0,
+        "bbox": [
+          0,
+          0,
+          1599,
+          999
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\backgrounds\\bg_llk_day_400x250.png",
+          "size": "400x250",
+          "bytes": 170048,
+          "sha256": "47bfe61cca84f7ad58ab8560fc39106ce558d6e3de1ad4943318073e8f6c6eb4"
+        },
+        {
+          "file": "sizes\\backgrounds\\bg_llk_day_800x500.png",
+          "size": "800x500",
+          "bytes": 628559,
+          "sha256": "435602363b87870f8edfe19d5e664365db96f003462afd1e87c0843a0d0d1a81"
+        }
+      ]
+    },
+    {
+      "id": "bg_llk",
+      "group": "backgrounds",
+      "time": "night",
+      "label": "连连看页 bg_llk · 夜间",
+      "kind": "opaque",
+      "file": "backgrounds/bg_llk_night.png",
+      "width": 1600,
+      "height": 1000,
+      "mode": "RGBA",
+      "bytes": 2044551,
+      "sha256": "9342e43e9d535a626e3fd112fd194d00d9ed17de8f8ad5a44f14b0a83b0f6672",
+      "expected": [
+        1600,
+        1000
+      ],
+      "alpha": {
+        "transparent_frac": 0.0,
+        "bbox": [
+          0,
+          0,
+          1599,
+          999
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\backgrounds\\bg_llk_night_400x250.png",
+          "size": "400x250",
+          "bytes": 160272,
+          "sha256": "7819a3d07e0ee21ee0c6d20330a29f2fb451cc413813b42e5805d4293fbc6892"
+        },
+        {
+          "file": "sizes\\backgrounds\\bg_llk_night_800x500.png",
+          "size": "800x500",
+          "bytes": 586515,
+          "sha256": "bb61d3cd32678ea507d3acd79a22e5021e246411debf2fc3a5c2e849b3e75905"
+        }
+      ]
+    },
+    {
+      "id": "bg_monopoly",
+      "group": "backgrounds",
+      "time": "day",
+      "label": "大富翁页 bg_monopoly · 日间",
+      "kind": "opaque",
+      "file": "backgrounds/bg_monopoly_day.png",
+      "width": 1600,
+      "height": 1000,
+      "mode": "RGBA",
+      "bytes": 2117551,
+      "sha256": "34785b1a3ed9de364793a884686de7010d228c80b9c6380f8aa5f84560b070bd",
+      "expected": [
+        1600,
+        1000
+      ],
+      "alpha": {
+        "transparent_frac": 0.0,
+        "bbox": [
+          0,
+          0,
+          1599,
+          999
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\backgrounds\\bg_monopoly_day_400x250.png",
+          "size": "400x250",
+          "bytes": 173868,
+          "sha256": "c792ebda1bf80288c785d9cb58884310a3ee1b10195fb95ed24c28541b87b81e"
+        },
+        {
+          "file": "sizes\\backgrounds\\bg_monopoly_day_800x500.png",
+          "size": "800x500",
+          "bytes": 634680,
+          "sha256": "dfd1615d592b16a4e7300c5a056e367351aa62a4d9c808f87e6daadfe689fcbe"
+        }
+      ]
+    },
+    {
+      "id": "bg_monopoly",
+      "group": "backgrounds",
+      "time": "night",
+      "label": "大富翁页 bg_monopoly · 夜间",
+      "kind": "opaque",
+      "file": "backgrounds/bg_monopoly_night.png",
+      "width": 1600,
+      "height": 1000,
+      "mode": "RGBA",
+      "bytes": 2031207,
+      "sha256": "752bf41e16b66278414096cb011dbb9bdc21cd41cf15ecbeb69c7083bbbbd850",
+      "expected": [
+        1600,
+        1000
+      ],
+      "alpha": {
+        "transparent_frac": 0.0,
+        "bbox": [
+          0,
+          0,
+          1599,
+          999
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\backgrounds\\bg_monopoly_night_400x250.png",
+          "size": "400x250",
+          "bytes": 164635,
+          "sha256": "b0da717106bf080701c1882cd245ce6e03a4f2f69f3f7ac3b920e3afe36915e7"
+        },
+        {
+          "file": "sizes\\backgrounds\\bg_monopoly_night_800x500.png",
+          "size": "800x500",
+          "bytes": 594614,
+          "sha256": "1a73909edcbf8c03833f41fbbe1f67b36c33999910344f3d5690585b694501a5"
+        }
+      ]
+    },
+    {
+      "id": "avatar_fox",
+      "group": "characters",
+      "time": "shared",
+      "label": "小狐狸阿栗 · 头像",
+      "kind": "rgba",
+      "file": "characters/avatar_fox.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 328780,
+      "sha256": "a86a5ca3f5e1c7f6eba280d9a5a4d030f31698cec94cd8001327f1d5136941b2",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.3477,
+        "bbox": [
+          24,
+          22,
+          488,
+          489
+        ],
+        "margins_pct": {
+          "left": 4.7,
+          "right": 4.5,
+          "top": 4.3,
+          "bottom": 4.3
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\characters\\avatar_fox_256.png",
+          "size": "256x256",
+          "bytes": 102975,
+          "sha256": "f8fb0775588a14a8fb1dc848f183fc15e50075271bb57446cbe3169fd0f0f001"
+        }
+      ]
+    },
+    {
+      "id": "avatar_deer",
+      "group": "characters",
+      "time": "shared",
+      "label": "小鹿点点 · 头像",
+      "kind": "rgba",
+      "file": "characters/avatar_deer.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 322354,
+      "sha256": "74c0f6665acae28fc141532e4f98ff517c0e02b549f67b3107a5ffce79df4a3d",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.3477,
+        "bbox": [
+          24,
+          22,
+          488,
+          489
+        ],
+        "margins_pct": {
+          "left": 4.7,
+          "right": 4.5,
+          "top": 4.3,
+          "bottom": 4.3
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\characters\\avatar_deer_256.png",
+          "size": "256x256",
+          "bytes": 102273,
+          "sha256": "3b4a8c51414e14ea0a26bc515f6cd626ec915104440bc9162f28cea2f83b5eed"
+        }
+      ]
+    },
+    {
+      "id": "avatar_squirrel",
+      "group": "characters",
+      "time": "shared",
+      "label": "松鼠栗栗 · 头像",
+      "kind": "rgba",
+      "file": "characters/avatar_squirrel.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 337532,
+      "sha256": "7a56f9f2a78d09e1e6dd6dbbc1a628f1fd05b9f821a2088825e38660f5441b4c",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.3477,
+        "bbox": [
+          24,
+          22,
+          488,
+          489
+        ],
+        "margins_pct": {
+          "left": 4.7,
+          "right": 4.5,
+          "top": 4.3,
+          "bottom": 4.3
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\characters\\avatar_squirrel_256.png",
+          "size": "256x256",
+          "bytes": 105167,
+          "sha256": "bd8dfe4faa89e76b259856a79f5045c14a31ad58f5e379c8f8288dc8de3d96d7"
+        }
+      ]
+    },
+    {
+      "id": "avatar_bird",
+      "group": "characters",
+      "time": "shared",
+      "label": "小鸟啾啾 · 头像",
+      "kind": "rgba",
+      "file": "characters/avatar_bird.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 332172,
+      "sha256": "00bf880b28ee9e6e27cdab1fcc27efe365b9cbb5db61202c7c6824808c6aca5f",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.3477,
+        "bbox": [
+          24,
+          22,
+          488,
+          489
+        ],
+        "margins_pct": {
+          "left": 4.7,
+          "right": 4.5,
+          "top": 4.3,
+          "bottom": 4.3
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\characters\\avatar_bird_256.png",
+          "size": "256x256",
+          "bytes": 103236,
+          "sha256": "0ed73f214f58b0c593b01310e15d436999627afeb06f2828af1d22a33b6749c9"
+        }
+      ]
+    },
+    {
+      "id": "avatar_bear",
+      "group": "characters",
+      "time": "shared",
+      "label": "小熊伙伴 · 头像",
+      "kind": "rgba",
+      "file": "characters/avatar_bear.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 324583,
+      "sha256": "2c636aa628287ec15edf481af02eab6238a5dcb27f9ca4c1ed324e511192cea2",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.3477,
+        "bbox": [
+          24,
+          22,
+          488,
+          489
+        ],
+        "margins_pct": {
+          "left": 4.7,
+          "right": 4.5,
+          "top": 4.3,
+          "bottom": 4.3
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\characters\\avatar_bear_256.png",
+          "size": "256x256",
+          "bytes": 101972,
+          "sha256": "c14c376dbda66b92bbdc391ba5b5349bae9caa8f94811e59b272d3c2395590f8"
+        }
+      ]
+    },
+    {
+      "id": "char_fox",
+      "group": "characters",
+      "time": "day",
+      "label": "小狐狸阿栗 立绘 · 日间",
+      "kind": "rgba",
+      "file": "characters/char_fox_day.png",
+      "width": 1024,
+      "height": 896,
+      "mode": "RGBA",
+      "bytes": 885099,
+      "sha256": "53a56b28f093a51364b7bf41d509eeaae16a41a7baaf906ec135b75ed3dc9609",
+      "expected": [
+        1024,
+        896
+      ],
+      "alpha": {
+        "transparent_frac": 0.5397,
+        "bbox": [
+          82,
+          79,
+          941,
+          819
+        ],
+        "margins_pct": {
+          "left": 8.0,
+          "right": 8.0,
+          "top": 8.8,
+          "bottom": 8.5
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\characters\\char_fox_day_256x224.png",
+          "size": "256x224",
+          "bytes": 72601,
+          "sha256": "334ee175d1d3dd4bdd5ababfa860831b814967e696e112b0f3874fc485a28e66"
+        },
+        {
+          "file": "sizes\\characters\\char_fox_day_512x448.png",
+          "size": "512x448",
+          "bytes": 257706,
+          "sha256": "590918dbe3a2d37f7f7bac702197bc10d87ef32c9548e120594fdbfe16fb0302"
+        }
+      ]
+    },
+    {
+      "id": "char_fox",
+      "group": "characters",
+      "time": "night",
+      "label": "小狐狸阿栗 立绘 · 夜间",
+      "kind": "rgba",
+      "file": "characters/char_fox_night.png",
+      "width": 1024,
+      "height": 896,
+      "mode": "RGBA",
+      "bytes": 798374,
+      "sha256": "526be82aec600f3c138a0b7f7827b599688df010d6e44c37e4b24df94a89d6b2",
+      "expected": [
+        1024,
+        896
+      ],
+      "alpha": {
+        "transparent_frac": 0.5407,
+        "bbox": [
+          83,
+          79,
+          940,
+          819
+        ],
+        "margins_pct": {
+          "left": 8.1,
+          "right": 8.1,
+          "top": 8.8,
+          "bottom": 8.5
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\characters\\char_fox_night_256x224.png",
+          "size": "256x224",
+          "bytes": 70158,
+          "sha256": "12bc0abe2fca079dde8a4b3c302aedb714f8f020fa9118236cb5d273969152ea"
+        },
+        {
+          "file": "sizes\\characters\\char_fox_night_512x448.png",
+          "size": "512x448",
+          "bytes": 239976,
+          "sha256": "53461390877de5dac64e899102c20e056ee4fc604dcbf82c191442ecc80705b1"
+        }
+      ]
+    },
+    {
+      "id": "favicon_fox",
+      "group": "favicon",
+      "time": "shared",
+      "label": "站点 favicon · 阿栗圆徽",
+      "kind": "opaque",
+      "file": "favicon/favicon_fox.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 409779,
+      "sha256": "259f1e7bd227e11a8723a0771f4d02cddcd45ad2abe99143f28d9268a9edd7e4",
+      "expected": [
+        512,
+        512
+      ],
+      "alpha": {
+        "transparent_frac": 0.0,
+        "bbox": [
+          0,
+          0,
+          511,
+          511
+        ],
+        "margins_pct": {
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\favicon\\favicon_fox_192.png",
+          "size": "192x192",
+          "bytes": 80282,
+          "sha256": "f26b24c80c5806aa0804fe9d00ced7040c9d4ee93b899874cd989e6bb2e141e2"
+        },
+        {
+          "file": "sizes\\favicon\\favicon_fox_256.png",
+          "size": "256x256",
+          "bytes": 137050,
+          "sha256": "35ba886a1212757fd8dbc462b9d1101eac0241cf59518a3977cc8c8000291165"
+        },
+        {
+          "file": "sizes\\favicon\\favicon_fox_64.png",
+          "size": "64x64",
+          "bytes": 10395,
+          "sha256": "884a74063a89c6d9a392a52412f6fe21684f35589105c62091eb50a6bc279a8a"
+        }
+      ]
+    },
+    {
+      "id": "ui_music_note",
+      "group": "ui",
+      "time": "shared",
+      "label": "音乐条 · 音符",
+      "kind": "rgba",
+      "file": "ui/ui_music_note.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 146674,
+      "sha256": "3ac6fbaf8cfde918c2a1161dd9cf6717a5b621c860aaad7a292026eb92c87f7b",
+      "alpha": {
+        "transparent_frac": 0.79,
+        "bbox": [
+          50,
+          77,
+          460,
+          435
+        ],
+        "margins_pct": {
+          "left": 9.8,
+          "right": 10.0,
+          "top": 15.0,
+          "bottom": 14.8
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\ui\\ui_music_note_128.png",
+          "size": "128x128",
+          "bytes": 15377,
+          "sha256": "c850a8c3856306c89f25892834420cf2cd8415ce38a9a53d9a9ef6e3b175f4b0"
+        },
+        {
+          "file": "sizes\\ui\\ui_music_note_64.png",
+          "size": "64x64",
+          "bytes": 5469,
+          "sha256": "e68f333df5a060d3047d2e5cfc5f0c08d11031add986ca4e4eab03c800d4ff17"
+        }
+      ]
+    },
+    {
+      "id": "ui_voice_mic",
+      "group": "ui",
+      "time": "shared",
+      "label": "语音浮窗 · 话筒",
+      "kind": "rgba",
+      "file": "ui/ui_voice_mic.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 173083,
+      "sha256": "ddb27ea034eaeaf6cd31976a768b28aec9f6a5927268622be3befc2fe4264b36",
+      "alpha": {
+        "transparent_frac": 0.7347,
+        "bbox": [
+          52,
+          73,
+          462,
+          440
+        ],
+        "margins_pct": {
+          "left": 10.2,
+          "right": 9.6,
+          "top": 14.3,
+          "bottom": 13.9
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\ui\\ui_voice_mic_128.png",
+          "size": "128x128",
+          "bytes": 17629,
+          "sha256": "c354748881c7ef6ceeac17b0e9f5c136d62c86880f72bdb2996e5111821decf7"
+        },
+        {
+          "file": "sizes\\ui\\ui_voice_mic_64.png",
+          "size": "64x64",
+          "bytes": 6184,
+          "sha256": "d3ae9089cf7cb73c9119167f3bb781f12e6d784a230147445f83c419b0b27364"
+        }
+      ]
+    },
+    {
+      "id": "ui_deco_title",
+      "group": "ui",
+      "time": "shared",
+      "label": "标题小装饰 · 月牙叶枝",
+      "kind": "rgba",
+      "file": "ui/ui_deco_title.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 88628,
+      "sha256": "1b9592c2d64ba0e32c97a3cd9d0b7d362dac0caafd84e317ce8cbdc449ba879f",
+      "alpha": {
+        "transparent_frac": 0.8792,
+        "bbox": [
+          52,
+          133,
+          461,
+          377
+        ],
+        "margins_pct": {
+          "left": 10.2,
+          "right": 9.8,
+          "top": 26.0,
+          "bottom": 26.2
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\ui\\ui_deco_title_128.png",
+          "size": "128x128",
+          "bytes": 9163,
+          "sha256": "58ca3d4133ca6cf22db596f29438e0d36226c13a2d3f876964ece82c4ef337cb"
+        },
+        {
+          "file": "sizes\\ui\\ui_deco_title_64.png",
+          "size": "64x64",
+          "bytes": 3444,
+          "sha256": "84f27dd0d48d115037e7f28a9dd20dc9a6909144a196a7baafa6deeebcc402da"
+        }
+      ]
+    },
+    {
+      "id": "ui_panel_paper",
+      "group": "ui",
+      "time": "shared",
+      "label": "空白纸牌 / 面板底",
+      "kind": "rgba",
+      "file": "ui/ui_panel_paper.png",
+      "width": 512,
+      "height": 384,
+      "mode": "RGBA",
+      "bytes": 219709,
+      "sha256": "88c3a18a64d69ea4d280c0038b6a502c8ff54560533471da2d3ede505bd3b451",
+      "alpha": {
+        "transparent_frac": 0.428,
+        "bbox": [
+          50,
+          50,
+          459,
+          332
+        ],
+        "margins_pct": {
+          "left": 9.8,
+          "right": 10.2,
+          "top": 13.0,
+          "bottom": 13.3
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\ui\\ui_panel_paper_128.png",
+          "size": "128x96",
+          "bytes": 17143,
+          "sha256": "755cebe0ddf671f6ed54e83bf5a21addb617de9ed945e802227ed5eafeb38248"
+        },
+        {
+          "file": "sizes\\ui\\ui_panel_paper_64.png",
+          "size": "64x48",
+          "bytes": 5105,
+          "sha256": "a8db4a39364e4302360e08288f3506c5f20b6deab7b71839eab8dd07d013ef61"
+        }
+      ]
+    },
+    {
+      "id": "ui_loading_mushroom",
+      "group": "ui",
+      "time": "shared",
+      "label": "加载 · 小蘑菇",
+      "kind": "rgba",
+      "file": "ui/ui_loading_mushroom.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 138258,
+      "sha256": "dac20a559279bbe4496e86ca2b3b31a21ae2547d60a4d2a5cd4313bb4a80a6fb",
+      "alpha": {
+        "transparent_frac": 0.7452,
+        "bbox": [
+          49,
+          93,
+          459,
+          418
+        ],
+        "margins_pct": {
+          "left": 9.6,
+          "right": 10.2,
+          "top": 18.2,
+          "bottom": 18.2
+        }
+      },
+      "sizes": [
+        {
+          "file": "sizes\\ui\\ui_loading_mushroom_128.png",
+          "size": "128x128",
+          "bytes": 13901,
+          "sha256": "038021e75666c01bd3ed2591d560b64314067b9f0670c11f457feb6e191c3e5a"
+        },
+        {
+          "file": "sizes\\ui\\ui_loading_mushroom_64.png",
+          "size": "64x64",
+          "bytes": 4792,
+          "sha256": "745ba24d6d93634b299a21bb1fdb9ff203b1860a6d0587766b022a52d66870f8"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "contact_sheets": [
+    "contact-sheet-backgrounds.png",
+    "contact-sheet-characters.png",
+    "contact-sheet-ui.png"
+  ],
+  "timings": {
+    "bg_home_day": {
+      "render_seconds": 2.93,
+      "post_seconds": 4.66,
+      "total_seconds": 7.59
+    },
+    "bg_home_night": {
+      "render_seconds": 1.93,
+      "post_seconds": 6.13,
+      "total_seconds": 8.06
+    },
+    "bg_gomoku_day": {
+      "render_seconds": 1.85,
+      "post_seconds": 4.7,
+      "total_seconds": 6.55
+    },
+    "bg_gomoku_night": {
+      "render_seconds": 2.05,
+      "post_seconds": 5.98,
+      "total_seconds": 8.03
+    },
+    "bg_llk_day": {
+      "render_seconds": 23.33,
+      "post_seconds": 5.06,
+      "total_seconds": 28.4
+    },
+    "bg_llk_night": {
+      "render_seconds": 22.33,
+      "post_seconds": 5.71,
+      "total_seconds": 28.06
+    },
+    "bg_monopoly_day": {
+      "render_seconds": 28.69,
+      "post_seconds": 5.23,
+      "total_seconds": 33.92
+    },
+    "bg_monopoly_night": {
+      "render_seconds": 28.04,
+      "post_seconds": 5.78,
+      "total_seconds": 33.84
+    },
+    "avatar_fox": {
+      "name": "fox",
+      "mode": "final",
+      "resolution": [
+        512,
+        512
+      ],
+      "samples": 64,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 8,
+      "view_transform": "Standard",
+      "exposure": -0.3,
+      "denoiser": "OPENIMAGEDENOISE",
+      "build_seconds": 0.22,
+      "render_seconds": 3.43,
+      "post_seconds": 0.52,
+      "compose_seconds": 0.58,
+      "total_seconds": 4.74,
+      "raw": "/root/game-art/work/g2_b3_av/raw/raw_avatar_fox.png",
+      "post": "/root/game-art/work/g2_b3_av/raw/post_avatar_fox.png",
+      "output": "/root/game-art/out/final/c_watercolor/characters/avatar_fox.png",
+      "blend": "/root/game-art/out/blend/g2_avatar_fox.blend",
+      "stats": {
+        "file": "/root/game-art/work/g2_b3_av/raw/post_avatar_fox.png",
+        "w": 512,
+        "h": 512,
+        "mode": "RGBA",
+        "time": "day",
+        "subject": "fox",
+        "bbox": [
+          74,
+          83,
+          424,
+          511
+        ],
+        "margin_left": 0.1445,
+        "margin_right": 0.1719,
+        "margin_top": 0.1621,
+        "margin_bottom": 0.002,
+        "alpha_cover": 0.4043,
+        "opaque_cover": 0.3813,
+        "mean_lum_inside": 0.645,
+        "p05_lum_inside": 0.343,
+        "p95_lum_inside": 0.984,
+        "mean_rgb_inside": [
+          0.841,
+          0.592,
+          0.408
+        ],
+        "raw_alpha_cover": 0.3911
+      }
+    },
+    "avatar_deer": {
+      "name": "deer",
+      "mode": "final",
+      "resolution": [
+        512,
+        512
+      ],
+      "samples": 64,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 8,
+      "view_transform": "Standard",
+      "exposure": -0.3,
+      "denoiser": "OPENIMAGEDENOISE",
+      "build_seconds": 0.22,
+      "render_seconds": 3.81,
+      "post_seconds": 0.62,
+      "compose_seconds": 0.62,
+      "total_seconds": 5.26,
+      "raw": "/root/game-art/work/g2_b3_av/raw/raw_avatar_deer.png",
+      "post": "/root/game-art/work/g2_b3_av/raw/post_avatar_deer.png",
+      "output": "/root/game-art/out/final/c_watercolor/characters/avatar_deer.png",
+      "blend": "/root/game-art/out/blend/g2_avatar_deer.blend",
+      "stats": {
+        "file": "/root/game-art/work/g2_b3_av/raw/post_avatar_deer.png",
+        "w": 512,
+        "h": 512,
+        "mode": "RGBA",
+        "time": "day",
+        "subject": "fox",
+        "bbox": [
+          74,
+          72,
+          437,
+          504
+        ],
+        "margin_left": 0.1445,
+        "margin_right": 0.1465,
+        "margin_top": 0.1406,
+        "margin_bottom": 0.0156,
+        "alpha_cover": 0.366,
+        "opaque_cover": 0.3365,
+        "mean_lum_inside": 0.653,
+        "p05_lum_inside": 0.385,
+        "p95_lum_inside": 0.971,
+        "mean_rgb_inside": [
+          0.784,
+          0.63,
+          0.428
+        ],
+        "raw_alpha_cover": 0.3488
+      }
+    },
+    "avatar_squirrel": {
+      "name": "squirrel",
+      "mode": "final",
+      "resolution": [
+        512,
+        512
+      ],
+      "samples": 64,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 8,
+      "view_transform": "Standard",
+      "exposure": -0.3,
+      "denoiser": "OPENIMAGEDENOISE",
+      "build_seconds": 0.16,
+      "render_seconds": 4.39,
+      "post_seconds": 0.58,
+      "compose_seconds": 0.6,
+      "total_seconds": 5.72,
+      "raw": "/root/game-art/work/g2_b3_av/raw/raw_avatar_squirrel.png",
+      "post": "/root/game-art/work/g2_b3_av/raw/post_avatar_squirrel.png",
+      "output": "/root/game-art/out/final/c_watercolor/characters/avatar_squirrel.png",
+      "blend": "/root/game-art/out/blend/g2_avatar_squirrel.blend",
+      "stats": {
+        "file": "/root/game-art/work/g2_b3_av/raw/post_avatar_squirrel.png",
+        "w": 512,
+        "h": 512,
+        "mode": "RGBA",
+        "time": "day",
+        "subject": "fox",
+        "bbox": [
+          61,
+          86,
+          482,
+          506
+        ],
+        "margin_left": 0.1191,
+        "margin_right": 0.0586,
+        "margin_top": 0.168,
+        "margin_bottom": 0.0117,
+        "alpha_cover": 0.4823,
+        "opaque_cover": 0.4522,
+        "mean_lum_inside": 0.592,
+        "p05_lum_inside": 0.351,
+        "p95_lum_inside": 0.945,
+        "mean_rgb_inside": [
+          0.79,
+          0.542,
+          0.329
+        ],
+        "raw_alpha_cover": 0.4652
+      }
+    },
+    "avatar_bird": {
+      "name": "bird",
+      "mode": "final",
+      "resolution": [
+        512,
+        512
+      ],
+      "samples": 64,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 8,
+      "view_transform": "Standard",
+      "exposure": -0.3,
+      "denoiser": "OPENIMAGEDENOISE",
+      "build_seconds": 0.15,
+      "render_seconds": 3.48,
+      "post_seconds": 0.49,
+      "compose_seconds": 0.59,
+      "total_seconds": 4.71,
+      "raw": "/root/game-art/work/g2_b3_av/raw/raw_avatar_bird.png",
+      "post": "/root/game-art/work/g2_b3_av/raw/post_avatar_bird.png",
+      "output": "/root/game-art/out/final/c_watercolor/characters/avatar_bird.png",
+      "blend": "/root/game-art/out/blend/g2_avatar_bird.blend",
+      "stats": {
+        "file": "/root/game-art/work/g2_b3_av/raw/post_avatar_bird.png",
+        "w": 512,
+        "h": 512,
+        "mode": "RGBA",
+        "time": "day",
+        "subject": "fox",
+        "bbox": [
+          61,
+          71,
+          429,
+          504
+        ],
+        "margin_left": 0.1191,
+        "margin_right": 0.1621,
+        "margin_top": 0.1387,
+        "margin_bottom": 0.0156,
+        "alpha_cover": 0.425,
+        "opaque_cover": 0.3951,
+        "mean_lum_inside": 0.683,
+        "p05_lum_inside": 0.41,
+        "p95_lum_inside": 0.868,
+        "mean_rgb_inside": [
+          0.846,
+          0.668,
+          0.329
+        ],
+        "raw_alpha_cover": 0.4071
+      }
+    },
+    "avatar_bear": {
+      "name": "bear",
+      "mode": "final",
+      "resolution": [
+        512,
+        512
+      ],
+      "samples": 64,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 8,
+      "view_transform": "Standard",
+      "exposure": -0.3,
+      "denoiser": "OPENIMAGEDENOISE",
+      "build_seconds": 0.14,
+      "render_seconds": 3.89,
+      "post_seconds": 0.6,
+      "compose_seconds": 0.72,
+      "total_seconds": 5.35,
+      "raw": "/root/game-art/work/g2_b3_av/raw/raw_avatar_bear.png",
+      "post": "/root/game-art/work/g2_b3_av/raw/post_avatar_bear.png",
+      "output": "/root/game-art/out/final/c_watercolor/characters/avatar_bear.png",
+      "blend": "/root/game-art/out/blend/g2_avatar_bear.blend",
+      "stats": {
+        "file": "/root/game-art/work/g2_b3_av/raw/post_avatar_bear.png",
+        "w": 512,
+        "h": 512,
+        "mode": "RGBA",
+        "time": "day",
+        "subject": "fox",
+        "bbox": [
+          81,
+          88,
+          422,
+          512
+        ],
+        "margin_left": 0.1582,
+        "margin_right": 0.1758,
+        "margin_top": 0.1719,
+        "margin_bottom": 0.0,
+        "alpha_cover": 0.3934,
+        "opaque_cover": 0.368,
+        "mean_lum_inside": 0.635,
+        "p05_lum_inside": 0.408,
+        "p95_lum_inside": 0.937,
+        "mean_rgb_inside": [
+          0.806,
+          0.599,
+          0.37
+        ],
+        "raw_alpha_cover": 0.3785
+      }
+    },
+    "char_fox_day": 14.7,
+    "char_fox_night": 21.1,
+    "favicon": 6.8,
+    "ui_music_note": 2.2,
+    "ui_voice_mic": 2.6,
+    "ui_deco_title": 2.0,
+    "ui_panel_paper": 3.3,
+    "ui_loading_mushroom": 2.8
+  },
+  "totals": {
+    "assets": 21,
+    "sizes": 38,
+    "new_render_post_seconds": 235.7
+  }
+}

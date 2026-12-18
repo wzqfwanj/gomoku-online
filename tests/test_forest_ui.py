@@ -126,6 +126,7 @@ def run_viewport(browser, base, label, viewport, mobile=False):
         # 用 Playwright Clock 固定在北京时间 2026-03-20 17:56:30（日落 17:58 前，自动晨光）；
         # 页面检查完后把时间推过日落，验证“无需点击/刷新，自动切到星夜”。
         page.clock.install(time=datetime.datetime(2026, 3, 20, 17, 56, 30, tzinfo=datetime.timezone(datetime.timedelta(hours=8))))
+        req0 = len(requests)
         page.goto(base, wait_until="networkidle")
         page.evaluate("document.fonts.ready")
         page.wait_for_timeout(450)
@@ -157,6 +158,16 @@ def run_viewport(browser, base, label, viewport, mobile=False):
             art_req = sorted(set(u.split("assets/blender/gomoku/")[-1] for u in requests if "assets/blender/gomoku/" in u))
             check(prefix + " C 棋盘/棋子资源已加载（board + 黑白石 日/夜）", all(x in art_req for x in ["board-day.webp", "board-night.webp", "stone-black-day.webp", "stone-white-day.webp", "stone-black-night.webp", "stone-white-night.webp"]), str(art_req))
             px_day = page.evaluate("(()=>{const c=document.getElementById('board'); const d=c.getContext('2d').getImageData(8,8,1,1).data; return [d[0],d[1],d[2]];})()")
+            try:
+                page.wait_for_selector("#voice-widget", state="attached", timeout=3500)
+            except Exception:
+                pass
+            voice = page.evaluate("(()=>{const m=document.querySelector('.voice-btn--main'), b=document.querySelector('.voice-widget'); const gs=(el,p)=>el?getComputedStyle(el,p).backgroundImage:''; return {mic:gs(m,'::before'), bird:gs(b,'::before'), label:m?((m.getAttribute('aria-label')||m.textContent||'').trim()):''};})()")
+            check(prefix + " 语音浮窗 C 话筒 + 小鸟头像（文字/状态保留）", "ui/voice-mic.webp" in voice["mic"] and "avatars/bird.webp" in voice["bird"] and ("加入语音" in voice["label"] or "退出语音" in voice["label"]), str(voice)[:240])
+            gbg = page.evaluate("getComputedStyle(document.querySelector('.forest-wash')).backgroundImage")
+            check(prefix + " 五子棋 C 背景 gomoku-day.webp", "backgrounds/gomoku-day.webp" in gbg, gbg[:140])
+            gbgs = [u for u in requests[req0:] if "backgrounds/" in u]
+            check(prefix + " 对局页背景仅 home+gomoku（不载 llk/monopoly）", any("gomoku-day.webp" in u for u in gbgs) and not any(any(x in u for x in ("llk-", "monopoly-")) for u in gbgs), str(gbgs))
         elif name == "连连看":
             bg = page.evaluate("getComputedStyle(document.querySelector('#view-llk .buddy-art')).backgroundImage")
             check(prefix + " 小兔 C 立绘生效（bunny-day.webp）", "characters/bunny-day.webp" in bg, bg[:140])
@@ -167,6 +178,10 @@ def run_viewport(browser, base, label, viewport, mobile=False):
             tile_req = sorted(set(u.split("assets/blender/llk/")[-1] for u in requests if "assets/blender/llk/" in u))
             check(prefix + " 连连看 C 图案生效（双方 128 格全填 / 16 种 data-kind / webp 背景）", tiles["total"] == 128 and tiles["kinds"] == 128 and tiles["unique"] == 16 and "llk/tile-" in tiles["bg"] and ".webp" in tiles["bg"] and tiles["fs"] == "0px", str(tiles)[:220])
             check(prefix + " 16 张 LLK 图案均已加载", len(tile_req) == 16 and all(x.startswith("tile-") and x.endswith(".webp") for x in tile_req), str(tile_req))
+            lbg = page.evaluate("getComputedStyle(document.querySelector('.forest-wash')).backgroundImage")
+            check(prefix + " 连连看 C 背景 llk-day.webp", "backgrounds/llk-day.webp" in lbg, lbg[:140])
+            lbgs = [u for u in requests[req0:] if "backgrounds/" in u]
+            check(prefix + " 连连看背景仅 home+llk（不载 gomoku/monopoly）", any("llk-day.webp" in u for u in lbgs) and not any(any(x in u for x in ("gomoku-", "monopoly-")) for u in lbgs), str(lbgs))
         elif name == "大富翁":
             info = page.evaluate("(()=>{const e=document.querySelector('#view-monopoly .buddy-art'); return {tag:e.tagName, bg:getComputedStyle(e).backgroundImage, src:e.getAttribute('src')||''}})()")
             check(prefix + " 浣熊掌柜 C 立绘生效（raccoon-day.webp）", info["tag"] == "SPAN" and "characters/raccoon-day.webp" in info["bg"], str(info)[:180])
@@ -182,6 +197,11 @@ def run_viewport(browser, base, label, viewport, mobile=False):
             check(prefix + " 大富翁 C 图标（GO/机会）", "monopoly/icon-go.webp" in mono["iconGo"] and "monopoly/icon-chance.webp" in mono["iconChance"], str(mono["iconGo"])[:120] + " | " + str(mono["iconChance"])[:120])
             check(prefix + " 大富翁 C 棋子/盘底/骰子（日间）", "monopoly/token-black.webp" in mono["token"] and "monopoly/board-bg-day.webp" in mono["board"] and "monopoly/dice-day.webp" in mono["dice"], str(mono)[:260])
             check(prefix + " 大富翁 property-card 已用于购买面板（日）", "monopoly/property-card-day.webp" in mono["buy"], str(mono["buy"])[:160])
+            mbg = page.evaluate("(()=>{const g=s=>getComputedStyle(document.querySelector(s)); return {wash:g('.forest-wash').backgroundImage, detail:g('.mono-detail').backgroundImage};})()")
+            check(prefix + " 大富翁 C 背景 monopoly-day.webp", "backgrounds/monopoly-day.webp" in mbg["wash"], mbg["wash"][:140])
+            check(prefix + " 日间地产详情使用 panel-paper.webp", "ui/panel-paper.webp" in mbg["detail"], mbg["detail"][:140])
+            mbgs = [u for u in requests[req0:] if "backgrounds/" in u]
+            check(prefix + " 大富翁背景仅 home+monopoly（不载 gomoku/llk）", any("monopoly-day.webp" in u for u in mbgs) and not any(any(x in u for x in ("gomoku-", "llk-")) for u in mbgs), str(mbgs))
         elif name == "首页":
             check(prefix + " 页脚主题说明为严格自动", "跟随本地时间自动切换" in page.locator(".fh-footnote").inner_text() and "可手动" not in page.locator(".fh-footnote").inner_text() and "回到白天" not in page.locator("body").inner_text())
             check(prefix + " 日间狐狸场景显示", page.locator(".fh-art--day").is_visible() and not page.locator(".fh-art--night").is_visible())
@@ -192,6 +212,12 @@ def run_viewport(browser, base, label, viewport, mobile=False):
             )
             check(prefix + " hero 使用 C 3D WebP（1040×1200）", "hero-home-day.webp" in hero["d"] and hero["dw"] == 1040 and "hero-home-night.webp" in hero["n"] and hero["nw"] == 1040, str(hero)[:220])
             check(prefix + " 首页三卡图标使用 C 3D WebP（日间）", all("-day.webp" in c for c in hero["icons"]), str(hero["icons"])[:200])
+            hb = page.evaluate("(()=>{const g=(s,p)=>getComputedStyle(document.querySelector(s),p); return {wash:g('.forest-wash').backgroundImage, deco:g('.forest-bg','::after').backgroundImage, branch:g('.forest-branch').display, deer:document.querySelector('.fh-deer').currentSrc||document.querySelector('.fh-deer').src, deerW:document.querySelector('.fh-deer').naturalWidth, note:g('.music-title').backgroundImage, squirrel:g('.music-bar','::before').backgroundImage, icons:[...document.querySelectorAll('link[rel*=icon]')].map(l=>l.getAttribute('href'))};})()")
+            check(prefix + " 首页 C 背景 home-day.webp", "backgrounds/home-day.webp" in hb["wash"], hb["wash"][:120])
+            check(prefix + " 首页仅加载 home 背景（不载 gomoku/llk/monopoly）", any("backgrounds/home-day.webp" in u for u in requests[req0:] if "backgrounds/" in u) and not any(any(x in u for x in ("gomoku-", "llk-", "monopoly-")) for u in requests[req0:] if "backgrounds/" in u), str([u for u in requests[req0:] if "backgrounds/" in u]))
+            check(prefix + " 标题月牙装饰 C（deco-title.webp；旧 branch 隐藏）", "ui/deco-title.webp" in hb["deco"] and hb["branch"] == "none", str(hb["deco"])[:140] + " branch=" + str(hb["branch"]))
+            check(prefix + " 小鹿 C 头像（deer.webp）+ 音乐 C 音符/松鼠", "avatars/deer.webp" in hb["deer"] and hb["deerW"] > 0 and "ui/music-note.webp" in hb["note"] and "avatars/squirrel.webp" in hb["squirrel"], str(hb)[:340])
+            check(prefix + " C favicon 引用（32 PNG / 192 WebP / 180 touch）", any("favicon-32.png" in (f or "") for f in hb["icons"]) and any("favicon-192.webp" in (f or "") for f in hb["icons"]) and any("favicon-180.png" in (f or "") for f in hb["icons"]), str(hb["icons"]))
             # 焦点可见性：Tab 到首页第一个可操作控件
             page.keyboard.press("Tab")
             focus = page.evaluate("(() => { const e = document.activeElement, s = getComputedStyle(e); return { tag: e.tagName, id: e.id, cls: e.className, text: (e.innerText || '').slice(0, 24), shadow: s.boxShadow, outline: s.outlineStyle }; })()")
@@ -216,16 +242,23 @@ def run_viewport(browser, base, label, viewport, mobile=False):
                 " icons:['gomoku','llk','monopoly'].map(k=>getComputedStyle(document.querySelector('.fh-card--'+k+' .fh-icon--c'),'::after').backgroundImage)};})()"
             )
             check(prefix + " 夜间 hero 与三卡图标切到 C 夜版", "hero-home-night.webp" in night["src"] and night["w"] == 1040 and all("-night.webp" in c for c in night["icons"]), str(night)[:220])
+            nb = page.evaluate("getComputedStyle(document.querySelector('.forest-wash')).backgroundImage")
+            check(prefix + " 首页夜间背景切到 home-night.webp", "backgrounds/home-night.webp" in nb, nb[:140])
+            check(prefix + " 夜间仍只加载 home 背景", not any(any(x in u for x in ("gomoku-", "llk-", "monopoly-")) for u in requests[req0:] if "backgrounds/" in u), str([u for u in requests[req0:] if "backgrounds/" in u]))
         elif name == "五子棋":
             bgn = page.evaluate("getComputedStyle(document.querySelector('#view-game .buddy-art')).backgroundImage")
             check(prefix + " 猫头鹰立绘随主题切到 C 夜版", "characters/owl-night.webp" in bgn, bgn[:140])
             px_night = page.evaluate("(()=>{const c=document.getElementById('board'); const d=c.getContext('2d').getImageData(8,8,1,1).data; return [d[0],d[1],d[2]];})()")
             check(prefix + " 棋盘随主题切到 C 夜版（Canvas 像素变化）", px_night != px_day, "day=%s night=%s" % (px_day, px_night))
+            gnb = page.evaluate("getComputedStyle(document.querySelector('.forest-wash')).backgroundImage")
+            check(prefix + " 五子棋夜间背景切到 gomoku-night.webp", "backgrounds/gomoku-night.webp" in gnb, gnb[:140])
         elif name == "连连看":
             bgn = page.evaluate("getComputedStyle(document.querySelector('#view-llk .buddy-art')).backgroundImage")
             check(prefix + " 小兔立绘随主题切到 C 夜版", "characters/bunny-night.webp" in bgn, bgn[:140])
             nbg = page.evaluate("(()=>{const e=document.querySelector('#view-llk .llk-tile[data-kind]'); return e ? getComputedStyle(e).backgroundImage : '';})()")
             check(prefix + " 夜间 LLK 图案仍为 C WebP", "llk/tile-" in nbg and ".webp" in nbg, nbg[:140])
+            lnb = page.evaluate("getComputedStyle(document.querySelector('.forest-wash')).backgroundImage")
+            check(prefix + " 连连看夜间背景切到 llk-night.webp", "backgrounds/llk-night.webp" in lnb, lnb[:140])
         elif name == "大富翁":
             ninfo = page.evaluate(
                 "(()=>{const cs=e=>getComputedStyle(e); const q=s=>cs(document.querySelector(s));"
@@ -235,6 +268,8 @@ def run_viewport(browser, base, label, viewport, mobile=False):
             )
             check(prefix + " 大富翁夜间切到 C 夜版（浣熊/盘底/骰子）", "characters/raccoon-night.webp" in ninfo["raccoon"] and "monopoly/board-bg-night.webp" in ninfo["board"] and "monopoly/dice-night.webp" in ninfo["dice"], str(ninfo)[:260])
             check(prefix + " 大富翁 property-card 夜间背景", "monopoly/property-card-night.webp" in ninfo["buy"], str(ninfo["buy"])[:160])
+            mnb = page.evaluate("getComputedStyle(document.querySelector('.forest-wash')).backgroundImage")
+            check(prefix + " 大富翁夜间背景切到 monopoly-night.webp", "backgrounds/monopoly-night.webp" in mnb, mnb[:140])
         overflow_night = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         check(prefix + " 星夜无横向溢出", overflow_night <= 1, "%dpx" % overflow_night)
 
@@ -330,6 +365,30 @@ def main():
         ("/assets/blender/monopoly/hotel.webp", "image/webp"),
         ("/assets/blender/monopoly/board-bg-day.webp", "image/webp"),
         ("/assets/blender/monopoly/property-card-day.webp", "image/webp"),
+        ("/assets/blender/backgrounds/home-day.webp", "image/webp"),
+        ("/assets/blender/backgrounds/home-night.webp", "image/webp"),
+        ("/assets/blender/backgrounds/gomoku-day.webp", "image/webp"),
+        ("/assets/blender/backgrounds/gomoku-night.webp", "image/webp"),
+        ("/assets/blender/backgrounds/llk-day.webp", "image/webp"),
+        ("/assets/blender/backgrounds/llk-night.webp", "image/webp"),
+        ("/assets/blender/backgrounds/monopoly-day.webp", "image/webp"),
+        ("/assets/blender/backgrounds/monopoly-night.webp", "image/webp"),
+        ("/assets/blender/characters/fox-day.webp", "image/webp"),
+        ("/assets/blender/characters/fox-night.webp", "image/webp"),
+        ("/assets/blender/avatars/deer.webp", "image/webp"),
+        ("/assets/blender/avatars/squirrel.webp", "image/webp"),
+        ("/assets/blender/avatars/bird.webp", "image/webp"),
+        ("/assets/blender/avatars/fox.webp", "image/webp"),
+        ("/assets/blender/avatars/bear.webp", "image/webp"),
+        ("/assets/blender/ui/deco-title.webp", "image/webp"),
+        ("/assets/blender/ui/loading-mushroom.webp", "image/webp"),
+        ("/assets/blender/ui/music-note.webp", "image/webp"),
+        ("/assets/blender/ui/panel-paper.webp", "image/webp"),
+        ("/assets/blender/ui/voice-mic.webp", "image/webp"),
+        ("/assets/blender/favicon/favicon-32.png", "image/png"),
+        ("/assets/blender/favicon/favicon-180.png", "image/png"),
+        ("/assets/blender/favicon/favicon-192.webp", "image/webp"),
+        ("/assets/blender/favicon/favicon-512.webp", "image/webp"),
     ]
     for path, ctype in asset_cases:
         status, got, _ = fetch_url(base, "GET", path)

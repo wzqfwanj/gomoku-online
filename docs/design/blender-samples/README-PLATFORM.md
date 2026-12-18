@@ -51,3 +51,6 @@
 
 
 > **G2 Batch2 全量成片预览已上线（2026-12-18 14:17）**：<https://wkeeli.cn/gomoku/blender-preview/g2-batch2/>（手机可看、免登录、noindex；4 张 contact sheet：浣熊/头像、LLK 16、五子棋棋盘/备选/黑白石、大富翁 P0+P1；43 张缩略卡 512/256/160/128 档；原图 1024 在 `docs/design/blender-samples/g2-batch2/` 留档）。总 gallery 首页已加入口（Batch1 入口保留）。**保留项**：`mono_property_card`（地契卡）已压好/预览展示但主站暂未启用；`gomoku_board_blank` 备选已压好/预览展示但主站未启用；`char_fox` 头像及 deer/squirrel/bird/bear、4 页背景、UI 装饰/favicon **留待 Batch3**。验证见 [FAIRYTALE-IMPLEMENTATION.md](../../FAIRYTALE-IMPLEMENTATION.md) §9.10、[BLENDER-INTEGRATION-MAP.md](../../BLENDER-INTEGRATION-MAP.md) §14。
+
+
+> **G2 Batch3（E）全量收官预览已上线（2026-12-18 15:01）**：<https://wkeeli.cn/gomoku/blender-preview/g2-batch3/>（3 contact sheet：四页背景/头像+char_fox/UI+favicon；21 张缩略卡；手机可看、免登录、noindex）。总 gallery 首页已加入口（Batch1/Batch2 保留）。主站已全量上线 Batch3：四页 C 背景、C 头像、标题月牙、音符、语音话筒、加载蘑菇、日间纸牌面板、C favicon；`property-card` 与 `board-blank` 回退已启用。验证/收尾见 [FAIRYTALE-IMPLEMENTATION.md](../../FAIRYTALE-IMPLEMENTATION.md) §9.12、[BLENDER-INTEGRATION-MAP.md](../../BLENDER-INTEGRATION-MAP.md) §15。

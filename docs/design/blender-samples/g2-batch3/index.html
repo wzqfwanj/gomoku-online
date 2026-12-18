@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>G2 Batch3 · C 风格全量收官（4 页背景 / 5 头像 / char_fox / favicon·UI）</title>
+<style>
+:root{--paper:#FDF6E4;--card:#FFFBF0;--ink:#3A2A20;--muted:#7C6653;--berry:#B93B52;--forest:#2F6B4F;--honey:#E2A93B;--night:#221C3E;--nightink:#F8EBD2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 18px 70px}
+.tag{display:inline-block;background:#E8F1E5;color:var(--forest);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;letter-spacing:.04em}
+h1{font-size:30px;line-height:1.3;margin:8px 0 6px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+.note{background:var(--card);border:1.5px dashed rgba(124,102,83,.4);border-radius:14px;padding:12px 16px;margin:14px 0 20px;font-size:14.5px}
+.section-title{font-size:21px;color:var(--forest);margin:28px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.section-title small{font-size:13px;color:var(--muted);font-weight:400}
+.sheet{display:block;margin:0 0 16px}
+.sheet img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(124,102,83,.2);box-shadow:0 6px 18px rgba(90,60,30,.08)}
+.sheet-cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13.5px;margin-top:5px}
+a{color:var(--berry);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.grid.av{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.grid.ui{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{margin:0;border-radius:16px;padding:10px 10px 9px;border:1.5px solid rgba(124,102,83,.22);box-shadow:0 4px 14px rgba(60,40,20,.07);background:var(--card)}
+.card.night{background:var(--night);color:var(--nightink);border-color:rgba(248,235,210,.18)}
+.card img{display:block;width:100%;height:auto;border-radius:10px;background:transparent}
+.card figcaption{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:baseline;margin-top:6px;font-size:13px}
+.card figcaption b{font-size:14px}
+.card .sizes{margin-left:auto;font-size:12px;opacity:.85;font-weight:400}
+.card.night a{color:#F3C56B}
+.card a{color:inherit}
+.card .sub2{font-size:11.5px;color:var(--muted);display:block;width:100%;font-weight:400}
+.card.night .sub2{color:#C5B49E}
+.badge{display:inline-block;font-size:11px;border-radius:999px;padding:0 7px;background:rgba(47,107,79,.12);color:var(--forest);font-weight:700;margin-left:2px}
+.badge.warn{background:rgba(226,169,59,.22);color:#8a5a12}
+.badge.night{background:rgba(248,235,210,.14);color:#F3C56B}
+.card.night .badge{background:rgba(248,235,210,.14);color:#F3C56B}
+.av .card{text-align:center}
+.av .card img{max-width:132px;margin:0 auto}
+.av .card figcaption{justify-content:center}
+.ui .card img{max-width:96px;margin:0 auto}
+.ui .card figcaption{justify-content:center}
+.fav img{max-width:150px !important}
+.links{background:var(--card);border-radius:14px;border:1.5px solid rgba(124,102,83,.22);padding:12px 16px;margin:20px 0;font-size:14px}
+footer{margin-top:32px;border-top:1px dashed rgba(124,102,83,.35);padding-top:14px;font-size:13px;color:var(--muted)}
+@media (max-width:640px){.wrap{padding:18px 12px 50px}h1{font-size:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid.av{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid.ui{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:8px 8px 7px;border-radius:13px}.card figcaption{font-size:12px;gap:2px 6px}.card figcaption b{font-size:13px}.card .sizes{font-size:11px}.hint{display:none}}
+@media (max-width:390px){.grid{gap:8px}.card{padding:7px}.card figcaption b{font-size:12.5px}}
+</style></head><body><div class="wrap" id="top">
+<span class="tag">G2 · BATCH 3 · E 批 · C 风格全量收官</span>
+<h1>G2 Batch3 · C 风格全量收官</h1>
+<p class="sub">E1 四页日/夜背景 · E2 五头像（fox/deer/squirrel/bird/bear）· E3 小狐狸阿栗立绘 · E4 favicon + 5 个 UI 小装饰 · dev2 Cycles CPU · 2026-12-18 14:33–14:50</p>
+<div class="note">这是 <b>G2 Batch3（E 批，21 资产）</b> 的移动端预览：3 张 contact sheet + 21 张缩略卡（背景 400/800 档、头像 256、立绘 512、UI 128/64 检视），点击可看同档大图；1600 原图与 blends 在仓库 <code>docs/design/blender-samples/g2-batch3/</code> 留档。<br>主站已上线 <b>C Batch1 + Batch2 + Batch3</b>：四页背景（只载当前页/当前主题）、C 头像（小鹿页脚/松鼠音乐条/小鸟语音浮窗）、标题月牙、音符、语音话筒、加载小蘑菇、日间纸牌面板、C favicon、OG 分享图；严格自动主题与玩法/协议/语音/音乐逻辑未动。<br><span class="hint">Batch3 为最后一轮（E1–E4 全做）；Batch2 候选：property-card 已用于购买面板、board-blank 回退已启用；night board 云纹/mono_house/token-black 小狐微调未出，默认保持上线版。</span></div>
+
+<h2 class="section-title">一、成片总览 · 3 张 contact sheet <small>手机可滚；点开看原始 sheet</small></h2>
+<a class="sheet" href="batch3/contact-sheet-backgrounds.png" target="_blank"><img src="batch3/contact-sheet-backgrounds.png" alt="Batch3 四页背景 contact sheet" loading="eager"></a>
+<div class="sheet-cap"><span>🌄 E1 · 四页背景（home / gomoku / llk / monopoly × 日/夜；1600×1000 不透明）</span><span><a href="batch3/contact-sheet-backgrounds.png">打开原 sheet ↗</a></span></div>
+<a class="sheet" href="batch3/contact-sheet-characters.png" target="_blank"><img src="batch3/contact-sheet-characters.png" alt="Batch3 头像与 char_fox contact sheet" loading="lazy"></a>
+<div class="sheet-cap"><span>🦊 E2 五头像 + E3 char_fox 立绘（256/92/56px 检视）</span><span><a href="batch3/contact-sheet-characters.png">打开原 sheet ↗</a></span></div>
+<a class="sheet" href="batch3/contact-sheet-ui.png" target="_blank"><img src="batch3/contact-sheet-ui.png" alt="Batch3 UI 小装饰与 favicon contact sheet" loading="lazy"></a>
+<div class="sheet-cap"><span>✨ E4 UI 5 件 + favicon（64px 奶油底/夜景双底检视）</span><span><a href="batch3/contact-sheet-ui.png">打开原 sheet ↗</a></span></div>
+
+<h2 class="section-title">二、E1 · 四页日/夜背景 <small>1600×1000 → 800×500 为点开大图、400×250 为卡片；仅当前页/当前主题加载 1 张</small></h2>
+<div class="grid">
+<figure class="card"><a href="sizes/backgrounds/bg_home_day_800x500.png" target="_blank"><img src="sizes/backgrounds/bg_home_day_400x250.png" alt="首页背景 日间" loading="lazy"></a><figcaption><b>bg_home · 日</b><span class="badge">已上线</span><span class="sizes">400/800</span><span class="sub2">奶油天空+暖阳+两侧树/草坡/红伞蘑菇/白花/蝴蝶；中央低对比</span></figcaption></figure>
+<figure class="card night"><a href="sizes/backgrounds/bg_home_night_800x500.png" target="_blank"><img src="sizes/backgrounds/bg_home_night_400x250.png" alt="首页背景 夜间" loading="lazy"></a><figcaption><b>bg_home · 夜</b><span class="badge night">已上线</span><span class="sizes">400/800</span><span class="sub2">靛蓝夜空+月牙/星+萤火；首页标题月牙装饰叠右上</span></figcaption></figure>
+<figure class="card"><a href="sizes/backgrounds/bg_gomoku_day_800x500.png" target="_blank"><img src="sizes/backgrounds/bg_gomoku_day_400x250.png" alt="五子棋背景 日间" loading="lazy"></a><figcaption><b>bg_gomoku · 日</b><span class="badge">已上线</span><span class="sizes">400/800</span><span class="sub2">苔绿林间+左右纸灯笼（暖光）；中间留空让棋盘突出</span></figcaption></figure>
+<figure class="card night"><a href="sizes/backgrounds/bg_gomoku_night_800x500.png" target="_blank"><img src="sizes/backgrounds/bg_gomoku_night_400x250.png" alt="五子棋背景 夜间" loading="lazy"></a><figcaption><b>bg_gomoku · 夜</b><span class="badge night">已上线</span><span class="sizes">400/800</span><span class="sub2">月夜靛蓝+暖灯笼/萤火；棋盘与信息卡保持清晰</span></figcaption></figure>
+<figure class="card"><a href="sizes/backgrounds/bg_llk_day_800x500.png" target="_blank"><img src="sizes/backgrounds/bg_llk_day_400x250.png" alt="连连看背景 日间" loading="lazy"></a><figcaption><b>bg_llk · 日</b><span class="badge">已上线</span><span class="sizes">400/800</span><span class="sub2">花园/果实小径（树挂橙红果、雏菊/紫花/蘑菇/小水洼/蝴蝶）</span></figcaption></figure>
+<figure class="card night"><a href="sizes/backgrounds/bg_llk_night_800x500.png" target="_blank"><img src="sizes/backgrounds/bg_llk_night_400x250.png" alt="连连看背景 夜间" loading="lazy"></a><figcaption><b>bg_llk · 夜</b><span class="badge night">已上线</span><span class="sizes">400/800</span><span class="sub2">靛蓝+圆月+萤火；中央大片淡奶油/暗色留白使棋盘 64 格清晰</span></figcaption></figure>
+<figure class="card"><a href="sizes/backgrounds/bg_monopoly_day_800x500.png" target="_blank"><img src="sizes/backgrounds/bg_monopoly_day_400x250.png" alt="大富翁背景 日间" loading="lazy"></a><figcaption><b>bg_monopoly · 日</b><span class="badge">已上线</span><span class="sizes">400/800</span><span class="sub2">左侧红顶木屋+右侧集市摊（金币/果罐/纸灯）；中央留空</span></figcaption></figure>
+<figure class="card night"><a href="sizes/backgrounds/bg_monopoly_night_800x500.png" target="_blank"><img src="sizes/backgrounds/bg_monopoly_night_400x250.png" alt="大富翁背景 夜间" loading="lazy"></a><figcaption><b>bg_monopoly · 夜</b><span class="badge night">已上线</span><span class="sizes">400/800</span><span class="sub2">暖窗/摊灯+星空月；盘面/买地面板/日志保持可读</span></figcaption></figure>
+</div>
+
+<h2 class="section-title">三、E2 · 五个头像 <small>512 奶油圆徽+蜂蜜珠点金环 · 共用暖光；256 缩略</small></h2>
+<div class="grid av">
+<figure class="card"><a href="sizes/characters/avatar_fox_256.png" target="_blank"><img src="sizes/characters/avatar_fox_256.png" alt="小狐狸阿栗头像" loading="lazy"></a><figcaption><b>avatar_fox</b><span class="badge warn">备用</span><span class="sizes">256/512</span><span class="sub2">分享/标题/空态备用；favicon 基于此造型另绘</span></figcaption></figure>
+<figure class="card"><a href="sizes/characters/avatar_deer_256.png" target="_blank"><img src="sizes/characters/avatar_deer_256.png" alt="小鹿点点头像" loading="lazy"></a><figcaption><b>avatar_deer</b><span class="badge">已上线</span><span class="sizes">256/512</span><span class="sub2">首页页脚主题提醒（替换 char-deer.svg；42px）</span></figcaption></figure>
+<figure class="card"><a href="sizes/characters/avatar_squirrel_256.png" target="_blank"><img src="sizes/characters/avatar_squirrel_256.png" alt="松鼠栗栗头像" loading="lazy"></a><figcaption><b>avatar_squirrel</b><span class="badge">已上线</span><span class="sizes">256/512</span><span class="sub2">音乐条左上角（替换 char-squirrel.svg）</span></figcaption></figure>
+<figure class="card"><a href="sizes/characters/avatar_bird_256.png" target="_blank"><img src="sizes/characters/avatar_bird_256.png" alt="小鸟啾啾头像" loading="lazy"></a><figcaption><b>avatar_bird</b><span class="badge">已上线</span><span class="sizes">256/512</span><span class="sub2">语音浮窗右上角（替换 char-bird.svg）；功能按钮另用 UI 话筒</span></figcaption></figure>
+<figure class="card"><a href="sizes/characters/avatar_bear_256.png" target="_blank"><img src="sizes/characters/avatar_bear_256.png" alt="小熊伙伴头像" loading="lazy"></a><figcaption><b>avatar_bear</b><span class="badge warn">备用</span><span class="sizes">256/512</span><span class="sub2">阿财小跟班；大富翁细节/空态备用（未强行塞入）</span></figcaption></figure>
+</div>
+
+<h2 class="section-title">四、E3 · 小狐狸阿栗立绘（char_fox） <small>1024×896 透明日/夜 → 512 缩略；与 hero 同源</small></h2>
+<div class="grid">
+<figure class="card"><a href="sizes/characters/char_fox_day_512x448.png" target="_blank"><img src="sizes/characters/char_fox_day_512x448.png" alt="小狐狸阿栗立绘 日间" loading="lazy"></a><figcaption><b>char_fox · 日</b><span class="badge warn">OG/备用</span><span class="sizes">512</span><span class="sub2">橘陶捧书+2 蘑菇+4 白花+2 蝴蝶；已作 og:image 分享图（不替换 hero 场景）</span></figcaption></figure>
+<figure class="card night"><a href="sizes/characters/char_fox_night_512x448.png" target="_blank"><img src="sizes/characters/char_fox_night_512x448.png" alt="小狐狸阿栗立绘 夜间" loading="lazy"></a><figcaption><b>char_fox · 夜</b><span class="badge warn">备用</span><span class="sizes">512</span><span class="sub2">冷蓝月光+月牙/星+萤火+书页暖光；空态/分享备用</span></figcaption></figure>
+</div>
+
+<h2 class="section-title">五、E4 · favicon + UI 小装饰 <small>全部已上线（按实际交付 5 个 UI 命名映射）</small></h2>
+<div class="grid ui">
+<figure class="card fav"><a href="sizes/favicon/favicon_fox_256.png" target="_blank"><img src="sizes/favicon/favicon_fox_256.png" alt="C favicon 狐狸" loading="lazy"></a><figcaption><b>favicon_fox</b><span class="badge">已上线</span><span class="sizes">256 / 512</span><span class="sub2">站点图标：已转 32 PNG + 180 apple-touch + 192/512 WebP（PNG 合计 24.5KB ≤30KB）；旧 favicon.svg 保留为 alternate。小图：<a href="sizes/favicon/favicon_fox_64.png">64</a> / <a href="sizes/favicon/favicon_fox_192.png">192</a></span></figcaption></figure>
+<figure class="card"><a href="sizes/ui/ui_deco_title_128.png" target="_blank"><img src="sizes/ui/ui_deco_title_128.png" alt="月牙叶枝标题装饰" loading="lazy"></a><figcaption><b>ui_deco_title</b><span class="badge">已上线</span><span class="sizes">128/256</span><span class="sub2">首页标题小装饰·月牙叶枝蝴蝶（替换 top-right 枝条 SVG；仅首页显示）</span></figcaption></figure>
+<figure class="card"><a href="sizes/ui/ui_music_note_128.png" target="_blank"><img src="sizes/ui/ui_music_note_128.png" alt="音乐条音符" loading="lazy"></a><figcaption><b>ui_music_note</b><span class="badge">已上线</span><span class="sizes">128/64</span><span class="sub2">音乐条·音符（标题左侧 17px；音乐/暂停/音量功能 SVG 未动）</span></figcaption></figure>
+<figure class="card"><a href="sizes/ui/ui_voice_mic_128.png" target="_blank"><img src="sizes/ui/ui_voice_mic_128.png" alt="语音浮窗话筒" loading="lazy"></a><figcaption><b>ui_voice_mic</b><span class="badge">已上线</span><span class="sizes">128/160</span><span class="sub2">语音浮窗·话筒（主按钮 26px；文字/aria/状态/静音按钮 SVG 保留）</span></figcaption></figure>
+<figure class="card"><a href="sizes/ui/ui_loading_mushroom_128.png" target="_blank"><img src="sizes/ui/ui_loading_mushroom_128.png" alt="加载小蘑菇" loading="lazy"></a><figcaption><b>ui_loading_mushroom</b><span class="badge">已上线</span><span class="sizes">128/64</span><span class="sub2">加载·小蘑菇（LLK/大富翁空容器加载态 72px；原文案保留）</span></figcaption></figure>
+<figure class="card"><a href="sizes/ui/ui_panel_paper_128.png" target="_blank"><img src="sizes/ui/ui_panel_paper_128.png" alt="纸牌面板底" loading="lazy"></a><figcaption><b>ui_panel_paper</b><span class="badge">已上线</span><span class="sizes">128/96</span><span class="sub2">空白纸牌/面板底（大富翁地产详情面板，仅日间；夜间保持深色卡保证对比）</span></figcaption></figure>
+</div>
+
+<div class="links"><b>报告与数据</b>：<a href="G2-BATCH3-REPORT.md">G2-BATCH3-REPORT.md</a> · <a href="batch3/G2-BATCH3-manifest.json">G2-BATCH3-manifest.json</a> · <a href="batch3/G2-BATCH3-manifest.sha256.txt">sha256</a>（137/137 校验通过）<br>
+<small>说明：本页卡片为缩略/检视档（背景 400→点开 800、头像 256、立绘 512、UI 128），1600×1000 原图与 blends 在仓库留档；主站背景 WebP 为 1600×1000（≤150KB/张），首屏只载当前页当前主题 1 张。<br>
+当前主站：<a href="https://wkeeli.cn/gomoku/">联机小游戏（C Batch1+Batch2+Batch3 已全量上线，严格自动主题）</a> · 返回 <a href="../">G0 gallery</a> · <a href="../g2-batch1/">G2 Batch1</a> · <a href="../g2-batch2/">G2 Batch2</a> · <a href="../c-staging/">G0 C staging</a></small></div>
+<footer>G2 Batch3 成片预览 · dev2 渲染 / 游戏平台 lead 发布 · 2026-12-18 · 仅样例预览，不改游戏代码 · noindex · 21 资产 / 3 contact sheet（E1–E4，C 风格全量收官）</footer>
+</div></body></html>

@@ -244,3 +244,107 @@ html[data-theme="dark"] .mono-buy .mono-buy-price {
 html[data-theme="dark"] .mono-buy .mono-buy-note {
   color: #E6D3B4;
 }
+
+/* ============================================================================
+ * G2 Batch3（E）：四页场景背景 / 头像（deer/squirrel/bird/fox/bear）/ char_fox /
+ * favicon / UI 小装饰。只覆盖表现层；旧 SVG wash、char-*.svg 仍是回退。
+ * 背景只匹配当前 body[data-view] 与当前主题 → 首屏不加载其它页背景。
+ * ========================================================================== */
+
+/* ---------- E1 四页日/夜背景（1600×1000；低对比、纸纹叠层保留） ---------- */
+body[data-view="home"] .forest-wash { background-image: url("backgrounds/home-day.webp"); }
+body[data-view="gomoku"] .forest-wash { background-image: url("backgrounds/gomoku-day.webp"); }
+body[data-view="lianliankan"] .forest-wash { background-image: url("backgrounds/llk-day.webp"); }
+body[data-view="monopoly"] .forest-wash { background-image: url("backgrounds/monopoly-day.webp"); }
+body[data-view] .forest-wash {
+  mix-blend-mode: normal;
+  opacity: .86;
+  background-position: center center;
+  background-size: cover;
+}
+html[data-theme="dark"] body[data-view="home"] .forest-wash { background-image: url("backgrounds/home-night.webp"); }
+html[data-theme="dark"] body[data-view="gomoku"] .forest-wash { background-image: url("backgrounds/gomoku-night.webp"); }
+html[data-theme="dark"] body[data-view="lianliankan"] .forest-wash { background-image: url("backgrounds/llk-night.webp"); }
+html[data-theme="dark"] body[data-view="monopoly"] .forest-wash { background-image: url("backgrounds/monopoly-night.webp"); }
+html[data-theme="dark"] body[data-view] .forest-wash { opacity: .9; }
+
+/* ---------- E4 标题小装饰：月牙叶枝（替换旧 top-right 枝条 SVG；旧 SVG 保留在 DOM 可回退） ---------- */
+.forest-branch { display: none; }
+.forest-bg::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  display: none;
+  width: min(280px, 24vw);
+  aspect-ratio: 1 / 1;
+  background: url("ui/deco-title.webp") center / contain no-repeat;
+  filter: drop-shadow(0 4px 6px rgba(80, 64, 40, .14));
+  opacity: .92;
+  pointer-events: none;
+}
+body[data-view="home"] .forest-bg::after { display: block; }
+html[data-theme="dark"] .forest-bg::after { filter: drop-shadow(0 4px 7px rgba(2, 8, 12, .45)); opacity: .88; }
+
+/* ---------- E2 头像：小鹿点点（页脚主题提醒） ---------- */
+.fh-deer {
+  border-radius: 50%;
+  filter: drop-shadow(0 3px 4px rgba(80, 64, 40, .18));
+}
+html[data-theme="dark"] .fh-deer { filter: drop-shadow(0 3px 5px rgba(2, 8, 12, .5)); }
+
+/* ---------- E2 头像：松鼠栗栗（音乐条左上角，替换旧 char-squirrel.svg） ---------- */
+.music-bar::before {
+  background-image: url("avatars/squirrel.webp");
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+/* ---------- E2 头像：小鸟啾啾（语音浮窗右上角，替换旧 char-bird.svg） ---------- */
+.voice-widget::before {
+  background-image: url("avatars/bird.webp");
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+/* ---------- E4 音乐条·音符（标题左侧小音符；不占额外布局） ---------- */
+.music-title {
+  padding-left: 21px;
+  background: url("ui/music-note.webp") left center / 17px 17px no-repeat;
+}
+
+/* ---------- E4 语音浮窗·话筒（主按钮图标；保留文字/状态/焦点环；静音按钮仍用原 SVG 状态） ---------- */
+.voice-btn--main .voice-ico { display: none; }
+.voice-btn--main::before {
+  content: "";
+  flex: none;
+  width: 26px;
+  height: 26px;
+  background: url("ui/voice-mic.webp") center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(20, 30, 20, .25));
+  pointer-events: none;
+}
+.voice-widget.is-active .voice-btn--main::before { filter: drop-shadow(0 2px 3px rgba(20, 30, 20, .35)); }
+
+/* ---------- E4 加载·小蘑菇（LLK / 大富翁空容器加载态） ---------- */
+.llk-root:empty::before {
+  padding: 92px 16px 26px;
+  background: url("ui/loading-mushroom.webp") center 10px / 72px 72px no-repeat;
+}
+.monopoly-root:empty::before {
+  padding: 92px 16px 26px;
+  background: url("ui/loading-mushroom.webp") center 10px / 72px 72px no-repeat;
+}
+
+/* ---------- E4 空白纸牌/面板底：大富翁地产详情面板（仅日间；夜间保持深色卡保证文字对比） ---------- */
+html:not([data-theme="dark"]) .mono-detail {
+  background-color: transparent;
+  background-image: url("ui/panel-paper.webp");
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border-color: transparent;
+}
+html:not([data-theme="dark"]) .mono-detail::before { display: none; }

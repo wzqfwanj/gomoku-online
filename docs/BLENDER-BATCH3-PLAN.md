@@ -1,7 +1,7 @@
 # Batch3（E）集成预案 · 背景 / 头像 / char_fox / favicon·UI 装饰
 
 > taskId：`games-c-batch3-integration`（来源 `session-0dc8c30d-12c8-4b35-94b6-f9066c5b50f7`）  
-> 状态：**素材到货前预备（2026-12-18 14:35）**；dev2 已重开 Running，按 E1→E2→E3→E4 出片；到货后按本预案执行、实测后补「实际结果」。  
+> 状态：**已完成并全量上线（2026-12-18 15:05）**；本文件为到货前预案（保留作记录），实际交付/集成/部署/测试/收尾以 `docs/BLENDER-INTEGRATION-MAP.md` §15 与 `docs/FAIRYTALE-IMPLEMENTATION.md` §9.12 为准。实际 UI 命名与预案差异：交付 `ui_deco_title/ui_loading_mushroom/ui_music_note/ui_panel_paper/ui_voice_mic`（预案中的 leaf_sprig/flower/mushroom/butterfly/raccoon_peek 未渲染，已按实际映射）。  
 > 相关：`docs/BLENDER-ASSET-SPEC.md` §2.1/§2.2/§2.7、`docs/BLENDER-INTEGRATION-MAP.md` §11/§13.6/§14.2、`docs/FAIRYTALE-IMPLEMENTATION.md` §9.11。
 
 ## 0. 到货清单（预期命名；以 dev2 manifest 为准，到货后核对）
