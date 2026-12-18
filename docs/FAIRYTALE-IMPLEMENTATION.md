@@ -319,3 +319,13 @@ python tests/test_forest_ui.py --base https://wkeeli.cn/gomoku/
 - **预览**：<https://wkeeli.cn/gomoku/blender-preview/g2-batch3/>（3 sheets + 21 卡；gallery 新增 Batch3 入口，Batch1/2 保留）；实拍 `docs/screenshots/live-20261218/g2-batch3-*.png`。
 - **截图**：`docs/screenshots/c-3d/batch3/` 16 张线上实拍（4 页×日/夜×桌面/手机）；`live-20261218/` 预览实拍。
 - **收尾**：C 风格 Batch1–3 **100%** 上线；严格自动主题保留；玩法/协议/语音/音乐/服务端未动；文档/README/截图/回滚/提交全部同步；Batch3 为最后一轮，dev2 实例已停机（14:48 后）。
+
+
+### 9.13 音乐播放列表森林童话版（2026-12-18 15:43，taskId `games-music-playlist-curate`）
+
+- top 新需求：旧 7 首偏 upbeat/Pop/Electronica/Rock 不搭 → 用 Incompetech `pieces.json`（1,443 首）按 feel/genre/编制重选 **8 首纯器乐**：Morning / The Forest and the Trees（保留）/ Windswept / Enchanted Journey / Melodie Victoria / Water Lily / Midnight Tale / Heartwarming（保留）；BPM 60–89，竖琴/钢琴/八音盒/木吉他/长笛/轻弦乐/鲁特琴，无 vocals/强节奏/电子/摇滚；22:24 / 49.65MB，首曲 3.07MB、`preload=none` 不预加载。
+- 核对：`pieces.json` 200（881,512B）+ `genre.json` 200（855B，24 流派）；8 首真实 title/filename/length/instruments/genre/bpm/feel 精确匹配；**HEAD 全部 200**，Content-Length 与 `sizeBytes` 一致；Morning Range 206 + ID3v2；CC BY 4.0/署名/来源不变；详 `web/MUSIC-CREDITS.md` 与公开副本 <https://wkeeli.cn/gomoku/assets/MUSIC-CREDITS.md>。
+- 展示：仅 `app.js` 展示层新增保留 `length`、播放时第二行 `Kevin MacLeod · <mood> · <length>`、title 属性含 mood/length、attemptPlay 后即时刷新；**播放/切歌/音量/静音/看门狗/音效/按钮/HTML/语音/服务端未改**；`web/playlist.json` 新单（字段结构不变 + vibe/fit），`web/MUSIC-CREDITS.md` 重写。
+- 验证：线上 playlist 200（8 首首曲 Morning）；线上 UI **316 PASS**；线上 E2E **68 PASS**（+2：首曲 Morning、音乐条显示作者·情绪·时长；含外链音频实际播放 currentTime>0）；本地 API 全部通过（+4 playlist 断言）；本地 E2E 67+1 跳过（15:25 源站慢）；theme 47；预览 35/34/57/53 保持。线上三态实播（桌面日/夜、手机）均 readyState=4/currentTime>0，暂停/下一首正常；截图 `docs/screenshots/music-playlist/`。
+- 部署：静态 `gomoku-music-curate-20261218-153922.tar.gz`（sha `74895cb8…`）+ credits/assets；备份 `backup-music-before-curate-20261218-153922.tar.gz`；未动 server.py、未重启、预览未动。
+- 已知：Incompetech 15:20–15:40 曾慢（约3–4KB/s；E2E 条件跳过），15:43 恢复实播通过；8 首合计 49.65MB 较旧大但按需单曲；根路径 MUSIC-CREDITS.md 不在 server 白名单（原状），公开副本 `/assets/MUSIC-CREDITS.md` 200；C 收尾状态不变。

@@ -1792,7 +1792,8 @@
       url: track.url.trim(),
       license: String(track.license || 'CC BY 4.0'),
       licenseUrl: String(track.licenseUrl || track.source || 'https://incompetech.com/music/royalty-free/'),
-      mood: String(track.mood || '')
+      mood: String(track.mood || ''),
+      length: String(track.length || '')
     };
   }
 
@@ -1860,7 +1861,10 @@
     var m = app.music;
     var track = currentTrack();
     if (!m.ready || !track || !ui.musicArtist) return;
-    if (m.playing) ui.musicArtist.textContent = track.artist || 'Kevin MacLeod';
+    if (m.playing) {
+      // 只做展示：作者 · 情绪 · 时长（来自 playlist.json；不改变播放/切歌/音量等逻辑）
+      ui.musicArtist.textContent = [track.artist || 'Kevin MacLeod', track.mood || '', track.length || ''].filter(Boolean).join(' · ');
+    }
     else if (m.intent) ui.musicArtist.textContent = '点击继续播放';
     else ui.musicArtist.textContent = '点击播放';
   }
@@ -1889,7 +1893,7 @@
   function updateTrackLabels(track) {
     if (ui.musicTitle) {
       ui.musicTitle.textContent = track.title;
-      ui.musicTitle.title = track.title + (track.artist ? ' · ' + track.artist : '');
+      ui.musicTitle.title = [track.title, track.artist, track.mood, track.length].filter(Boolean).join(' · ');
     }
     updateCredit(track);
     refreshMarquee();
@@ -2041,6 +2045,8 @@
         handlePlayRejection(err, attemptId);
       });
     }
+    // 展示层：点击后立即把第二行切到 作者 · 情绪 · 时长（缓冲期间也显示；播放/切歌/音量逻辑不变）
+    updateMusicPlayingUI();
   }
 
   function pauseMusic() {

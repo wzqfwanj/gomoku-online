@@ -9,7 +9,7 @@
 - 在线地址：<https://wkeeli.cn/gomoku/>
 - 通用功能：创建 / 加入房间（6 位房号）、邀请链接、观战、再来一局、断线重连、**严格跟随本地现实时间的日/夜主题**（晨光 / 星夜，自动切换，无手动开关）
 - **语音聊天**：每局两位玩家都可点「加入语音」实时通话（WebRTC + TURN 穿透），支持静音、挂断、连接状态；观战者不可用，离开房间自动挂断
-- 音乐：可选的免费版权背景音乐（外链 [Incompetech](https://incompetech.com) · Kevin MacLeod · CC BY 4.0），默认关闭、点按钮播放；曲目清单见 `web/playlist.json`，署名见 `web/MUSIC-CREDITS.md`
+- 音乐：可选的免费版权背景音乐（外链 [Incompetech](https://incompetech.com) · Kevin MacLeod · CC BY 4.0），默认关闭、点按钮播放；**森林童话/手账向 8 首**（Morning / The Forest and the Trees / Windswept / Enchanted Journey / Melodie Victoria / Water Lily / Midnight Tale / Heartwarming；竖琴/钢琴/八音盒/木吉他/轻弦乐，BPM 60–89）；曲目清单见 `web/playlist.json`，选曲说明/署名/实测见 [web/MUSIC-CREDITS.md](web/MUSIC-CREDITS.md)（公开副本 <https://wkeeli.cn/gomoku/assets/MUSIC-CREDITS.md>）。
 - 视觉：**C 水彩森系 · 柔化版 v2** 全套皮肤——奶油纸、水彩晕染、苔绿/干玫瑰/蜂蜜色，手绘 wobble 边、水彩洇边与柔和暖影；桌面/手机统一，棋盘/棋子/计分/弹窗/按钮/头像/语音浮窗/音乐条全部融入风格
 - 森林小伙伴（纯装饰，不加玩法）：首页=小狐狸阿栗；五子棋=猫头鹰博士（裁判/智者）；连连看=小兔绵绵；大富翁=浣熊掌柜阿财；语音浮窗=小鸟啾啾；音乐条=松鼠栗栗；页脚提醒=小鹿点点
 - 字体：标题/按钮 **ZCOOL KuaiLe（站酷快乐体）**，正文 **LXGW WenKai（霞鹜文楷）**；全部本地自托管（OFL-1.1），无外链 CDN

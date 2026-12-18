@@ -114,10 +114,13 @@ def main():
         check("默认不拉取 mp3", not music_requests, str(music_requests[:2]))
         first_title = page_a.locator("#music-title").inner_text().strip()
         check("曲名已展示", first_title not in ("", "背景音乐"), first_title)
+        check("首曲为森林晨光 Morning", first_title == "Morning", first_title)
         page_a.locator("#music-play").click()
         page_a.wait_for_timeout(1200)
         paused = page_a.evaluate("document.getElementById('music-audio').paused")
         check("点击后进入播放态", paused is False, "paused=%s" % paused)
+        m_artist = page_a.locator("#music-artist").inner_text().strip()
+        check("音乐条随曲目显示 作者·情绪·时长", "Kevin MacLeod" in m_artist and "calm" in m_artist and "2:33" in m_artist, m_artist)
         # 外链音频的真实出声依赖第三方网络，仅在其可达时做加强断言
         data_ready = False
         deadline = time.time() + 18

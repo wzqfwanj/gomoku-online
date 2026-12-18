@@ -496,6 +496,25 @@ def misc_flow():
     tracks = playlist.get("tracks") if isinstance(playlist, dict) else None
     check("播放列表 200 且合法", status == 200 and isinstance(tracks, list) and len(tracks) >= 5,
           "status=%s tracks=%s" % (status, len(tracks) if isinstance(tracks, list) else tracks))
+    expected_titles = ["Morning", "The Forest and the Trees", "Windswept", "Enchanted Journey",
+                       "Melodie Victoria", "Water Lily", "Midnight Tale", "Heartwarming"]
+    check("播放列表为 8 首森林童话新曲目（顺序一致）", isinstance(tracks, list) and [t.get("title") for t in tracks] == expected_titles,
+          str([t.get("title") for t in (tracks or [])]))
+    required = ("title", "artist", "url", "license", "licenseUrl", "source", "mood", "genre", "length", "sizeBytes", "sizeMB")
+    check("每首字段完整/许可一致/外链 incompetech",
+          isinstance(tracks, list) and all(all(k in t for k in required) and t.get("artist") == "Kevin MacLeod" and t.get("license") == "CC BY 4.0"
+                                           and t.get("licenseUrl") == "https://creativecommons.org/licenses/by/4.0/"
+                                           and t.get("source") == "Incompetech"
+                                           and t.get("url", "").startswith("https://incompetech.com/music/royalty-free/mp3-royaltyfree/")
+                                           for t in tracks),
+          str([(t.get("title"), t.get("artist"), t.get("license")) for t in (tracks or [])[:3]]))
+    check("情绪/风格为舒缓童话向、无电子/摇滚/强节奏",
+          isinstance(tracks, list) and all(t.get("mood") in ("calm", "peaceful", "relaxing", "dreamy", "whimsical", "warm")
+                                           and t.get("genre") in ("Contemporary", "Soundtrack")
+                                           and isinstance(t.get("sizeBytes"), int) and t["sizeBytes"] > 1000000
+                                           and isinstance(t.get("length"), str) and ":" in t["length"]
+                                           for t in tracks),
+          str([(t.get("title"), t.get("mood"), t.get("genre"), t.get("length"), t.get("sizeBytes")) for t in (tracks or [])]))
 
     print("[14] 不支持 chunked 请求")
     conn = http.client.HTTPConnection(HOST, PORT, timeout=5)

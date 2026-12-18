@@ -89,3 +89,40 @@
 - [x] dev2 已 Stopped；Batch3 为最后一轮，无 Batch4
 
 **游戏平台 C 水彩手绘 3D：100% 收尾完成。**
+
+
+## 7. 音乐播放列表更新（2026-12-18 15:43，taskId `games-music-playlist-curate`）
+
+> 收尾后 top 新需求：原 7 首偏 upbeat/Pop/Electronica/Rock（Happy Alley、Move Forward、Neon Laser Horizon、Surf Shimmy、Open Those Bright Eyes 等）与森林童话/水彩手账氛围不搭 → 重选为 **8 首森林童话向纯器乐**。**C 画面/主题/玩法/协议/语音/服务端均未动**；只改播放清单、展示文案与文档。
+
+### 7.1 新曲目单（保留 2 首旧曲 + 6 首新选；共 22:24 / 49.65MB）
+| # | 曲目 | 来源流派 | 时长 | BPM | 编制/情绪 | 体积 | 定位 |
+|---|---|---|---|---|---|---|---|
+| 1 | **Morning** | Contemporary | 2:33 | 60 | Classical Guitar, Harp, Flutes / Bright, Calming, Relaxed | 3.07MB | 森林晨光开场（保留首曲最轻，3.07MB） |
+| 2 | **The Forest and the Trees** | Contemporary | 1:34 | 89 | Clarinet, Trombones, Glockenspiel, Flute / Bright, Relaxed | 3.77MB | 保留；木管+轻铜管，源站 nature/quietude |
+| 3 | **Windswept** | Contemporary | 3:28 | 79 | Guitar, Strings / Calming, Relaxed | 8.34MB | 草坡微风（木吉他+弦乐） |
+| 4 | **Enchanted Journey** | Contemporary | 4:30 | 62 | Harp solo / Bright, Calming, Mystical, Uplifting | 10.78MB | 竖琴幻想旅程 |
+| 5 | **Melodie Victoria** | Soundtrack | 4:01 | 89 | Music Box / Bright, Calming, Mystical | 9.64MB | 八音盒小童话 |
+| 6 | **Water Lily** | Soundtrack | 2:24 | 62 | Piano, Basses, Cellos / Relaxed, Calming | 4.61MB | 睡莲池小憩 |
+| 7 | **Midnight Tale** | Soundtrack | 2:42 | 73 | Guitar, Lute / Calming, Relaxed | 6.47MB | 炉边夜话（暮色故事） |
+| 8 | **Heartwarming** | Contemporary | 1:12 | 82 | Piano / Bouncy, Bright, Uplifting | 2.97MB | 保留；暖光钢琴收尾 |
+
+- 全为纯器乐（无 voice/vocal/choir）；无鼓组/合成器/电吉他/电子/摇滚/强节奏；BPM 60–89；`genre` 仅 Contemporary / Soundtrack；筛选自 `pieces.json` 1,443 首（+ `genre.json` 24 流派映射）；详见 `web/MUSIC-CREDITS.md` §2–3。
+- **真实数据核对**：`pieces.json` 200/881,512 字节；8 首 `title/filename/length/instruments/genre/bpm/feel` 精确匹配；**HEAD 全部 200**、Content-Length 与 `sizeBytes` 一致（3,068,475 / 3,772,033 / 8,335,980 / 10,784,428 / 9,642,235 / 4,612,305 / 6,466,790 / 2,971,312）；`Morning` Range 0-2047 → 206 + `49 44 33 02`（ID3v2），另 4 首 64KB Range 206；CC BY 4.0/署名/来源未变。
+- 移除旧曲：Happy Alley（Pop/Bouncy）、Move Forward（Electronica）、Neon Laser Horizon（Grooving 160 BPM）、Surf Shimmy（Rock 170 BPM）、Open Those Bright Eyes（Bouncy Bright）；保留 Forest & Heartwarming。
+
+### 7.2 代码/展示/文档改动（不改 music 逻辑/按钮/音效）
+- `web/playlist.json`：8 首新单（字段结构不变，新增可选 `vibe`/`fit`；`sizeBytes` 为 HEAD 实际值，`sizeMB` 十进制两位）。
+- `web/app.js`：仅展示层——`normalizeTrack` 额外保留 `length`；`updateMusicStatusLabel` 播放时第二行 `Kevin MacLeod · <mood> · <length>`；`updateTrackLabels` title 属性含 mood/length；`attemptPlay` 后立即刷新标签。**播放/暂停/下一首/音量/静音/看门狗/自动跳过/音效/按钮 id/aria/HTML 均未改**。
+- `web/MUSIC-CREDITS.md` 全量重写（选曲方法/最终曲目/逐曲署名/HEAD 实测/风险/改动范围）；公开副本 `web/assets/MUSIC-CREDITS.md` → **https://wkeeli.cn/gomoku/assets/MUSIC-CREDITS.md**（200 text/markdown；根路径 `.md` 不在 server 白名单，故放 `/assets/`）。
+- 测试：`tests/test_api.py` +4 项（8 首顺序/字段许可/情绪风格时长大小/保留 ≥5）；`tests/test_e2e.py` +2 项（首曲 Morning、音乐条显示作者·情绪·时长）；全部通过。
+- 文档：`README.md` 音乐条目、本文件、`docs/FAIRYTALE-IMPLEMENTATION.md` §9.13、`docs/DESIGN-FAIRYTALE.md` §现音乐说明、`web/MUSIC-CREDITS.md`。
+
+### 7.3 验证（15:39–15:44）
+- **线上 playlist.json 200**（`?v=1539`）：8 首，首曲 `Morning`，mood 序列 calm, peaceful, relaxing, dreamy, whimsical, calm, warm, warm；**公开 credits 200 text/markdown**（11,656 字符）。
+- **线上 UI 316 PASS**；**线上 E2E 68 PASS**（含「外链音频实际播放（currentTime > 0）」与「首曲 Morning / 音乐条显示 Kevin MacLeod · calm · 2:33」；本次源站恢复，未触发第三方跳过）；本地 API 全部通过（含新 4 项）；本地 E2E 67+1 跳过（15:25 源站慢，条件跳过）；theme 47；预览 G2 Batch1 35 / gallery 34 / G2 Batch2 57 / G2 Batch3 53 保持通过。
+- **实际出声三态验证（线上 Playwright，15:42–15:43）**：桌面日间、桌面夜间（Clock 21:30）、手机 375 均点击播放成功：`readyState=4 / currentTime≈0.45–0.70s / paused=false`，title `Morning`，第二行 `Kevin MacLeod · calm · 2:33`；点下一首 title `The Forest and the Trees`；暂停 `paused=true`；无 console error。截图：`docs/screenshots/music-playlist/`（home-{desktop,night,mobile}-{idle,playing}.png + music-bar-{desktop,night,mobile}-{playing,next}.png）。
+- **部署**：静态包 `gomoku-music-curate-20261218-153922.tar.gz`（sha256 `74895cb830b04acf494dfaf473fde53fed2a635d3d1e543f62c9db35acfcaabc`；`web/playlist.json`、`web/app.js`、`web/MUSIC-CREDITS.md`）+ credits/assets 副本；远端备份 `backup-music-before-curate-20261218-153922.tar.gz`；`GAME_INDEX_UNCHANGED` / `PREVIEW_UNCHANGED`；**未动 server.py、未重启 gomoku**；首页性能未变：桌面 52 资源/3108KB、手机 51/3050KB（mp3 不预加载，点击后才单曲请求）。
+- **已知/第三方**：15:20–15:40 Incompetech 曾极慢（约 3–4KB/s，HEAD 10–20s），E2E 实际出声为条件断言；15:43 恢复后三态实播通过；de 源站慢时前端 watchdog 12s 自动跳过/静默降级，不阻塞棋局。8 首合计 49.65MB 比旧 23.87MB 大（竖琴/八音盒长曲），但 `preload="none"`、仅点击单曲请求、首屏不加载 mp3；若移动流量敏感可后续再选更短曲。`MUSIC-CREDITS.md` 根路径 404（server 显式白名单只暴露特定根文件，原已如此）；公开副本在 `/assets/MUSIC-CREDITS.md` 200。
+
+**音乐更新完成；C 风格全量 100% 收尾状态不变。**

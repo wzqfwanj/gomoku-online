@@ -480,7 +480,7 @@ SVG `feTurbulence` 生成的水彩晕染（四角四组）、**内联 SVG 纸纤
 2. **字体**：`web/assets/fonts/` 下保存 woff2/woff 等文件与对应授权原文；A 与 C 柔化版使用的 ZCOOL 需保留 OFL；LXGW 注意保留字体名；Noto Serif SC 附 OFL。若做子集/改名，记录来源、修改方式与更名后的字体名。
 3. **图标/插画**：本项目三套视觉稿的装饰均为原创 SVG（可随项目使用）。如后续引入 Kenney（CC0，建议仍记录来源）、Game-icons.net（CC BY 3.0，必须署名作者）、OpenGameArt/itch.io 素材，则建立 `CREDITS.md`：作品名、作者、来源 URL、许可证、修改说明、获取日期；CC-BY 署名需出现在仓库文档（及必要时页面 About/设置页）。
 4. **不提交来源不明的素材**：下载包中的样例图/付费内容/未授权字体不得混入；不使用 AI 生成或网络抓取且无法确认授权的图片。
-5. **音乐**：现有 Kevin MacLeod / incompetech 的 CC BY 4.0 归属与 `web/MUSIC-CREDITS.md` 保持不变；视觉改版不改音频文件与播放逻辑。
+5. **音乐**：Kevin MacLeod / incompetech 的 CC BY 4.0 归属与 `web/MUSIC-CREDITS.md` 保持不变；视觉改版不改音频文件与播放逻辑。（2026-12-18 追加：top 要求按森林童话重选曲目——仍为 Kevin MacLeod / incompetech / CC BY 4.0，8 首纯器乐，详见 `web/MUSIC-CREDITS.md`；播放逻辑/按钮/音效仍未改。）
 6. **许可证兼容**：本项目代码为 MIT（见 `LICENSE`）；OFL 字体与 CC-BY/CC0 美术可与 MIT 代码同仓分发，但不能改变其自身许可；所有第三方许可文本随仓库分发。本文不构成法律意见，商业发布前如对改编/署名有疑问请咨询专业人士。
 7. **截图/视觉稿不包含第三方受版权保护素材**：本次 3 版视觉稿中所有插画/图标均自制；唯一随附的字体文件 ZCOOL KuaiLe 按 OFL 分发并附授权文本。
 
