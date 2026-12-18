@@ -77,3 +77,11 @@ ssh dev "cd /opt/gomoku && tar xzf backup-before-c-integration-20261218-082854.t
 - **备用手动命令**：`powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy_g2_preview.ps1`；`... -CheckOnly` 仅探测。Batch1 主站：`... -File scripts/deploy_batch1_main.ps1`（建议预览发布后/确认后执行）。
 - **恢复验证清单**：G2 预览 `https://wkeeli.cn/gomoku/blender-preview/g2-batch1/` 200、手机 375 无溢出、图片全 200；旧 gallery 34；主站 `/gomoku/` 200；若部署 Batch1 主站则 E2E 66 / UI 176；`/lst/`、hub 由对应会话确认。
 - **12:05 更新**：首轮 180min 守候（09:05:26–12:05:28）到期，`last http=000`，**wkeeli 仍未恢复，未发布**；12:06 已重启低频率守候 job `pwsh-729ab969a36140e2`（每 60s 探一次、最长 360min，日志继续追加 `auto-publish-g2.log`）。dev2 仍不可达（09:21–09:25、12:05 复核 TCP 52899 超时）；Batch2 仍待 top 缴清欠费+拉起实例。新增同步 `assets-src/blender/blender/style_c_g2_raccoon.py`（dev2 离线脚本，已入仓）；其余 Batch2 脚本在 dev2 `docs/g2-batch2/`，恢复后同步。
+
+
+## 7. 恢复与事故（13:31 后）
+
+- **欠费缴清后公网恢复**：13:31:06 守候探到 `/gomoku/` 200。
+- **13:31 自动发布事故**：旧预览包缺 `blender-preview/` 前缀，被守候脚本解压到 `/opt/gomoku/web`，覆盖了游戏 `web/index.html` 并把 g2 预览落到 `/gomoku/g2-batch1/`；守候因 404 重试了 2 次。**已立即停掉守候并修复**（13:34–13:50）：恢复 C Batch1 主站、重打带前缀预览包并安全 stage 部署、清理误落地目录、加固脚本（tar 结构校验/staging/游戏 index sha+标题保护/失败上限）。详见 [BLENDER-INTEGRATION-MAP.md §12](BLENDER-INTEGRATION-MAP.md) 与 [FAIRYTALE-IMPLEMENTATION.md §9.8](FAIRYTALE-IMPLEMENTATION.md)。
+- **当前（13:50）**：`/gomoku/` 200「联机小游戏」（C Batch1）、`/gomoku/blender-preview/` 200（旧 gallery + G2 入口）、`/gomoku/blender-preview/g2-batch1/` 200；线上 G2 35 / gallery 34 / UI 176 / E2E 65+1skip 全过；无对局/数据损失。`deploy/bad/` 保留旧错误包；旧 gallery/首页备份保留。
+- 本次事故与阿里云欠费是两起独立事件：欠费（08:34–13:31）为外部账号问题；13:31 误覆盖为我方预览包路径/脚本保护缺失，已修复并加固。

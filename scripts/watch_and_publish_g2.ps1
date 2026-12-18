@@ -27,6 +27,12 @@ while ((Get-Date) -lt $deadline) {
     $probeUrl = "$Base/"
     $code = ("$(& curl.exe -sS -m 8 -o NUL -w '%{http_code}' $probeUrl 2>$null)").Trim()
     if ($code -eq "200") {
+        $g2Probe = "$Base/blender-preview/g2-batch1/"
+        $g2code = ("$(& curl.exe -sS -m 8 -o NUL -w '%{http_code}' $g2Probe 2>$null)").Trim()
+        if ($g2code -eq "200") {
+            Log "ALREADY_PUBLISHED G2 preview already 200: $g2Probe"
+            exit 0
+        }
         Log "RECOVERED /gomoku/ HTTP 200 -> deploying G2 preview"
         & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "deploy_g2_preview.ps1") -Remote $Remote -Base $Base *>> $LogFile
         $rc = $LASTEXITCODE
@@ -36,8 +42,12 @@ while ((Get-Date) -lt $deadline) {
             exit 0
         }
         $failCount++
-        Log "deploy attempt failed (#$failCount); retry in 60s"
-        Start-Sleep -Seconds 60
+        if ($failCount -ge 3) {
+            Log "deploy failed $failCount times; STOP (no further retries; inspect log and deploy_g2_preview.ps1)"
+            exit 1
+        }
+        Log "deploy attempt failed (#$failCount); retry in 90s"
+        Start-Sleep -Seconds 90
     } else {
         Start-Sleep -Seconds $IntervalSec
     }

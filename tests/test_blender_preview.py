@@ -70,7 +70,7 @@ def main():
     print("[2] gallery 内全部相对引用")
     refs = sorted(set(re.findall(r'(?:href|src)="([^"]+)"', html)))
     refs = [r for r in refs if not r.startswith(("http://", "https://", "#", "mailto:"))]
-    check("引用数量 64（54 PNG 去重后 61? 以实际 64 为准）", len(refs) == 64, str(len(refs)))
+    check("引用数量 67（G0 64 + G2 入口 3：g2-batch1/ 页 + 日/夜 contact sheet）", len(refs) == 67, str(len(refs)))
     bad = []
     ctypes = {}
     for ref in refs:
@@ -80,7 +80,7 @@ def main():
         if st != 200 or not data:
             bad.append((ref, st))
     check("全部相对引用 200 且有内容", not bad, str(bad[:5]))
-    check("图片资源 MIME 为 image/png（61）", ctypes.get("image/png") == 61, str(ctypes))
+    check("图片资源 MIME 为 image/png（63 = G0 61 + G2 2 张 contact sheet）", ctypes.get("image/png") == 63, str(ctypes))
     check("SVG favicon 1 / markdown 1 / json 1", ctypes.get("image/svg+xml") == 1 and ctypes.get("text/markdown") == 1 and ctypes.get("application/json") == 1, str(ctypes))
     for ref in ["png/c_watercolor/c_watercolor_gomoku_icon_night_1024.png", "png/b_paper/b_paper_fox_day_256.png", "sheets/overview_day_night.png", "REPORT.md", "manifest.json"]:
         st, ct, _, data = fetch(base + ref)
@@ -104,10 +104,15 @@ def main():
             # 逐张滚动触发懒加载
             for i in range(page.locator("figure.card img").count()):
                 page.locator("figure.card img").nth(i).scroll_into_view_if_needed()
-                page.wait_for_timeout(120)
-            page.wait_for_timeout(1200)
-            stats = page.eval_on_selector_all("figure.card img", "els => els.map(i => [i.complete, i.naturalWidth])")
-            loaded = sum(1 for c, w in stats if c and w > 0)
+                page.wait_for_timeout(150)
+            # 手机网络下 512 图可能稍慢：轮询等待至多 ~10s，避免固定 1.2s 造成的误报
+            loaded = 0
+            for _ in range(20):
+                stats = page.eval_on_selector_all("figure.card img", "els => els.map(i => [i.complete, i.naturalWidth])")
+                loaded = sum(1 for c, w in stats if c and w > 0)
+                if loaded == 18:
+                    break
+                page.wait_for_timeout(500)
             check(label + " 展示图懒加载全部成功（18/18）", loaded == 18, "%d/18" % loaded)
             ov = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
             check(label + " 无横向溢出", ov <= 1, "%dpx" % ov)

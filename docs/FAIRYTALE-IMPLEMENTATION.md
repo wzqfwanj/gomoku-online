@@ -272,3 +272,13 @@ python tests/test_forest_ui.py --base https://wkeeli.cn/gomoku/
 - **本地验证（`tests/test_g2_preview.py --base http://127.0.0.1:18086/blender-preview/g2-batch1/`）**：**35 PASS** — 200 text/html、标题/noindex/非 SSO/无外链 CDN、父 gallery 入口存在、2 张 contact sheet 200、40 个相对引用全部 200（34 PNG + 2 HTML + favicon + md/json/txt）、hero/characters/icons/512·256 下采样/REPORT/manifest 关键资源 200、桌面 1440/手机 375 均 14 卡+2 sheet、16/16 图加载、无横向溢出、无 console error/失败资源、旧 gallery/游戏首页仍正常。
 - **部署包（待网络恢复执行）**：`C:\Users\26876\Desktop\游戏平台-deploy\g2-batch1-preview-20261218-085706.tar.gz`（19.5MB；sha256 `9f895a3cf0784700cdcd56b97a1311838940fec900fa7cf7ebb2fa6f09f1a2bf`；含 `blender-preview/index.html` + `blender-preview/g2-batch1/`）。部署：scp 到 `dev:/opt/gomoku/` → `cd /opt/gomoku/web && tar xzf /opt/gomoku/g2-batch1-preview-20261218-085706.tar.gz --no-same-owner`（**注意解压目录 `-C web` 且包内路径已含 `blender-preview/`，不要 strip-components**）→ 无需重启（静态文件即时生效）→ 线上跑 `tests/test_g2_preview.py` + `tests/test_blender_preview.py`。**不要**用 Batch1 主站部署包解压方式覆盖；预览包只动 `web/blender-preview/`。
 - **状态（08:58）**：本地页面/测试/部署包已就绪并已 commit/push；**因 08:34 起本机到 `dev`/`wkeeli.cn`/dev2 线路仍全部超时（curl 000、SSH 22 超时；GitHub 可通），尚未能上传到 dev，线上 `g2-batch1/` 链接暂不可用**；网络恢复或由可访问 dev 的会话执行上述部署包后即生效。公网 gallery 旧首页/c-staging 仍为上一版（此前已上线），不受影响。
+
+
+### 9.8 上线与 13:31 自动发布事故修复（13:50 最终）
+
+- **上线**：欠费恢复后，13:31 守候自动发布；因旧预览包缺 `blender-preview/` 前缀误覆盖 `/opt/gomoku/web/index.html`（详情/修复/加固见 `docs/BLENDER-INTEGRATION-MAP.md` §12）。13:34 起停掉守候并修复，现 **C Batch1 主站**与 **G2 Batch1 预览**均已上线：
+  - 主站：<https://wkeeli.cn/gomoku/> —— 标题「联机小游戏」；C hero（1040×1200 日/夜 WebP）+ 三卡 C 图标（五子棋/连连看/大富翁）+ 猫头鹰/小兔 C 立绘；大富翁浣熊暂留旧 SVG（待 Batch2）；严格自动主题/无按钮；`web/index.html` 与仓库一致。
+  - 预览：<https://wkeeli.cn/gomoku/blender-preview/g2-batch1/>（免登录/手机/noindex；两张 contact sheet 直链；总 gallery 首页已加入口）；旧 gallery 保留且 34 项自测通过。
+  - 旧错误预览包隔离至 `deploy/bad/`；正确预览包 `g2-batch1-preview-fixed-20261218-135020.tar.gz`（sha `7de6597a…`，57 条目全在 `blender-preview/` 下）；部署脚本已加 tar 前缀校验、staging 提取、游戏 index 前后 sha + 标题硬校验（旧前缀包将被拒绝）。
+- **线上验证**：`test_g2_preview.py` **35 PASS**、`test_blender_preview.py` **34 PASS**、`test_forest_ui.py` **176 PASS**、`test_e2e.py` **65 PASS + 1 外链音乐条件跳过（总 66、0 失败）**；`/gomoku/g2-batch1/` 已 404 清理；线上截图 `docs/screenshots/live-20261218/`（home desktop/mobile、g2 mobile、gallery desktop）；`gomoku.service` active、health ok。
+- **回滚**：主站回 C 集成前 2D：dev `/opt/gomoku/backup-before-c-integration-20261218-082854.tar.gz`（sha `6913a096…`）或 tag `pre-c-integration-20261218`；故障 gallery index 留档 `/opt/gomoku/index.html.faulty-gallery-20261218`；主站部署前备份 `/opt/gomoku/index.html.bak-before-batch1-*`。回滚后需 `systemctl restart gomoku`。

@@ -1,5 +1,7 @@
 # C 水彩手绘 3D · 集成接入映射与实施清单（BLENDER-INTEGRATION-MAP）
 
+> **2026-12-18 13:50 最新状态**：**Batch1 主站与 G2 Batch1 预览均已上线**（`https://wkeeli.cn/gomoku/`、`https://wkeeli.cn/gomoku/blender-preview/g2-batch1/`）。此前 08:34–13:31 的欠费断网记录为历史；13:31 自动发布曾误覆盖首页，已于 13:38 修复并加固脚本，详见 **§12** 与 FAIRYTALE §9.8。
+
 > 任务：`games-c-style-integration-1`（来源会话 `session-0dc8c30d-12c8-4b35-94b6-f9066c5b50f7`）；前置：`games-blender-art-1/2`、`publish-blender-samples-link-1`  
 > **G1 已定：C 水彩手绘 3D 为主风格**（top；可先 hero + 五子棋图标小范围验证；若小图标可读性不行再单换 B）。  
 > 全量规格：[BLENDER-ASSET-SPEC.md](BLENDER-ASSET-SPEC.md) · G0 正式样例：[design/blender-samples/](design/blender-samples/README-PLATFORM.md) · 公网 gallery：<https://wkeeli.cn/gomoku/blender-preview/>  
@@ -265,3 +267,39 @@ staging 副本：`C:\Users\26876\Desktop\游戏平台-staging-c`（`web/` + `ser
 4. 收 D（大富翁）→ 改 monopoly.js 表现属性 + CSS → E2E 大富翁/UI。
 5. 收 E（背景/头像/装饰）→ CSS 覆盖 + 逐页对比度/性能检查；全量后更新 16 张截图与 README。
 6. 每批：本地全回归（主题 47 / UI / E2E 66 / API 130 / 单元 63）→ 备份/tag → commit/push → 部署（等网络）→ 线上验证；`server.py` 无需再改（新资源都在 `/assets/blender/` 白名单内；`blender.css` 已在其下）。
+
+
+## 12. 13:31 自动发布误覆盖游戏首页事故与修复（fix-g2-preview-deploy-1）
+
+### 12.1 事故
+
+- 12:06 重启的守候在 **13:31:06** 探测到 wkeeli 恢复 200，自动执行 `deploy_g2_preview.ps1`。当时部署包 `g2-batch1-preview-20261218-085706.tar.gz` 是在本地 `web/blender-preview/` 目录内直接打的，tar 条目为 `index.html` + `g2-batch1/...`，**缺少 `blender-preview/` 前缀**；脚本直接 `tar xzf` 到 `/opt/gomoku/web`。
+- 后果：`/opt/gomoku/web/index.html` 被 gallery 首页覆盖（`/gomoku/` 标题变成「Blender 材质样例」）；g2 预览落到 `/gomoku/g2-batch1/`，目标 `/gomoku/blender-preview/g2-batch1/` 404；`web/blender-preview/index.html` 仍是旧 gallery（无 G2 入口）；watcher 因公网 404 在 13:31:51 / 13:32:52 / 13:33:38 重试同一错误解压（重复覆盖）。
+- 根因：**打包路径错误 + 部署脚本缺少 tar 结构/游戏首页保护**；非 wkeeli 欠费残留、非游戏代码/服务配置问题。
+
+### 12.2 修复（13:34–13:50）
+
+1. **停止循环**：立即终止守候 job `pwsh-729ab969a36140e2`，检查并确认无残留 `watch_and_publish_g2|deploy_g2_preview` 进程；守候不再重启（预览已上线）。
+2. **恢复/升级主站**：把 `gomoku-c-batch1-20261218-084645.tar.gz`（sha `45f250bf…`；`server.py`+`web/` C Batch1，不含 preview）部署到 dev → `py_compile` → `systemctl restart gomoku` → active、`/api/health` ok；`web/index.html` 恢复为「联机小游戏」的 C 集成版（C hero、三卡 C 图标、猫头鹰/小兔；大富翁浣熊仍 2D 过渡），与仓库 `web/index.html` 一致；故障 gallery index 留档 `/opt/gomoku/index.html.faulty-gallery-20261218`。部署前 `rooms=0`，无对局数据损失。
+3. **重打正确预览包**：按 `blender-preview/index.html` + `blender-preview/g2-batch1/...` 打包（`g2-batch1-preview-fixed-20261218-133508.tar.gz`，57 条目全部 `blender-preview/` 前缀；13:50 更新页面文案为 `...-135020.tar.gz`，sha `7de6597af23335007760cb3baa43d112cd7b21b0698c40a4571a6ed0de8ffbf0`）；旧错误包移入 `deploy/bad/` 隔离，避免再次被自动选中。
+4. **安全部署**：上传 → 远端再次校验 tar 结构 → 解压到 `/opt/gomoku/web/.preview-stage-*` → 只把 `blender-preview/index.html` 与 `blender-preview/g2-batch1/` 拷入 `web/blender-preview/` → 对比 `web/index.html` 前后 sha256 不变 → 删除 stage 与误落地的 `web/g2-batch1` → 校验标题「联机小游戏」。
+5. **脚本加固**：
+   - `scripts/deploy_g2_preview.ps1`：本地/远端强制 tar 全部在 `blender-preview/` 下且含 `blender-preview/index.html`、`blender-preview/g2-batch1/index.html`；旧格式直接拒绝；staging 提取、仅拷 preview；`web/index.html` 前后 sha + 标题硬校验；公网 game/g2 双 200 后才跑测试。
+   - `scripts/deploy_batch1_main.ps1`：tar 结构校验（`server.py`+`web/`、无 preview）、备份 index/preview-index、解压后标题校验失败自动恢复备份、再重启。
+   - `scripts/watch_and_publish_g2.ps1`：先探目标 URL（已 200 直接退出）、失败最多 3 次后停止；不再无限重试。
+   - 两个脚本 `-CheckOnly` 已实测 READY（走正确包）；当前无守候/部署进程运行。
+
+### 12.3 修复后线上验证（13:37–13:50）
+
+- `https://wkeeli.cn/gomoku/` **200**，标题「联机小游戏」，含 `hero-home-day.webp`、非 gallery；`web/index.html` 线上 sha `6dfe6874…` 与修复后一致。
+- `https://wkeeli.cn/gomoku/blender-preview/` **200**，旧 gallery 保留 + G2 入口（`g2-batch1/`）。
+- `https://wkeeli.cn/gomoku/blender-preview/g2-batch1/` **200**；日/夜 contact sheet 均 **200 image/png**；旧误落 `/gomoku/g2-batch1/` → **404**（已清理）。
+- 线上测试：**`test_g2_preview.py` 35 PASS**；**`test_blender_preview.py` 34 PASS**；**`test_forest_ui.py` 176 PASS**；**`test_e2e.py` 65 PASS + 1 条件跳过**（外链音乐 18s 未缓冲，第三方网络；总 66 项、0 失败）；无 console error/失败请求。
+- 线上截图：`docs/screenshots/live-20261218/`（`home-desktop.png`、`home-mobile.png`、`g2-mobile.png`、`gallery-desktop.png`）；375/1440 无横向溢出、无错误。
+- 后台服务：`gomoku.service` active、`/api/health` `{"ok":true,"rooms":0}`。
+
+### 12.4 当前状态
+
+- **C Batch1 主站已上线**（欠费期间积压的 `games-c-style-integration-1` 部署一并完成）：C hero、三卡 C 图标、猫头鹰/小兔 C 立绘；严格自动主题/无按钮；大富翁浣熊等 Batch2；旧 2D 备份/tag 保留可回滚；玩法/协议/语音/音乐未动。
+- **G2 Batch1 预览已上线**，可发给 top：<https://wkeeli.cn/gomoku/blender-preview/g2-batch1/>（手机可看、免登录、noindex）；直链 `.../contact-sheet-day.png` / `contact-sheet-night.png`；总 gallery 入口已加。
+- 事故只影响 `/gomoku/` 静态首页，13:31 误覆盖、约 13:37 恢复主站、13:38 恢复 G2 预览；无对局/数据损失；后续任何预览部署必须走加固后的脚本，禁止再用无前缀包。
