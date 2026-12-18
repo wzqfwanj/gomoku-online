@@ -346,3 +346,9 @@ staging 副本：`C:\Users\26876\Desktop\游戏平台-staging-c`（`web/` + `ser
 ### 13.5 备注
 - 浣熊页/LLK/五子棋/大富翁 P0 已全 C 化；P1 盘底已启用，地契卡与 blank 备选资源已入库待后续；三页白天/夜晚截图已更新。
 - 未做：Batch3（4 页背景、其余头像、UI 装饰/favicon）；`char_fox` 等其它头像；五子棋棋盘空白回退路径的实拍（仅数学验证 + 保留代码）。
+
+### 13.6 dev2 最终交付计数（13:47 打包 / 13:49 同步）
+- **43 资产** = 浣熊 3 + LLK 16 + 五子棋 8 + 大富翁 P0 12 + P1 4；**53 下采样**；**41 个 Batch2 `.blend`**（+Batch1 12 = 53）；4 张 contact sheet；manifest/sha **154/154 校验通过**；`G2-BATCH2-grid.json`/`gomoku-verify.json`；6 个脚本；报告 `G2-BATCH2-REPORT.md`（含 P1 §7）。
+- 纯 CPU 渲染+后处理 **239.5s（4.0min）**（A 52.1 + B 53.4 + C 36.4 + D1 55.9 + P1 41.6）；窗口 13:37:44 开机→13:49 ≈12min，GPU 0%。
+- 报告列出的弱项（不阻断，可后补）：浣熊夜偏亮/内耳偏金；LLK 苹果/橘/柠檬高光块偏大、西瓜偏扁、桃似苹果；五子棋日盘斑块略明显；token 黑白均为兔脸徽；mono_house 32px 细节略密。本机 175 文件 34.9MB 镜像与 `assets-src/blender/out/final/` 源资产均已留档；Batch2 全部已压 WebP 并上线。
+- Batch3（E）未开始，等 top/lead 确认余额与开工；dev2 实例 13:37:44 起 Running，若不再继续需由含 token 会话 `linggou.ps1 status/stop`（本会话无 token，已转告 source）。
