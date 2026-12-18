@@ -200,3 +200,11 @@ staging 副本：`C:\Users\26876\Desktop\游戏平台-staging-c`（`web/` + `ser
 - 桌面/手机页面：`http://127.0.0.1:18086/` 本地已集成并回归通过；主仓库待 commit/tag `c-style-batch1-20261218`。
 - **线上部署**：等待本机到 `dev`/`wkeeli.cn` 线路恢复（08:34 起本机到 180.76.180.249:22 / 8.133.209.25:443 及 dev2→wkeeli 均超时；GitHub/dev2 可通）；部署步骤：备份已在 `backup-before-c-integration-20261218-082854.tar.gz` → 打包 `web`+`server.py` → scp dev → 解压 → `systemctl restart gomoku` → 线上 E2E/UI/预览 34 → 更新状态。**若网络持续不通，需由可访问 dev/aliyun 的会话协助执行部署包**；本地已验证完毕。
 - 公网 `blender-preview/` 与 c-staging 静态页不受影响；Batch1 新截图待线路上线后同步到公网 staging 页（或另发）。
+
+## 10. G2 Batch1 公网预览发布（publish-g2-batch1-preview）
+
+- **目标 URL**：<https://wkeeli.cn/gomoku/blender-preview/g2-batch1/>（免登录、手机可看、noindex）；联系表直链 `/blender-preview/g2-batch1/contact-sheet-day.png` 与 `contact-sheet-night.png`；`/blender-preview/` 首页已加绿色 G2 Batch1 入口。
+- **本地准备**：`docs/design/blender-samples/g2-batch1/` 新增移动优先 `index.html`（2 contact sheets + 14 张资产卡 256/520 缩略 + 1024 链接 + REPORT/manifest；`G2-BATCH1-manifest.sha256.txt` 以便白名单 `.txt`）；同步至 `web/blender-preview/g2-batch1/`（本地部署副本，gitignored）；`web/blender-preview/index.html` 已恢复并加入口。新增 `tests/test_g2_preview.py`（默认测线上，可 `--base`），本地 **35 PASS**（200/42 引用全 200/16 图全加载/375 无溢出/无 console error/父 gallery 与游戏首页不受影响）。
+- **部署包**：`C:\Users\26876\Desktop\游戏平台-deploy\g2-batch1-preview-20261218-085706.tar.gz`（19.5MB；sha256 `9f895a3cf0784700cdcd56b97a1311838940fec900fa7cf7ebb2fa6f09f1a2bf`；含 `blender-preview/index.html` + `blender-preview/g2-batch1/`）。解压到 `/opt/gomoku/web`（**不要 strip-components**；包内已是 `blender-preview/...`）即可；静态即时生效，无需重启。
+- **验证（网络恢复后）**：`python tests/test_g2_preview.py`（线上 35 项）+ `python tests/test_blender_preview.py`（旧 gallery 34 项）+ 手机 375 截图；回报链接与状态。
+- **阻塞**：08:34 起本机到 `dev`/`wkeeli.cn`/dev2 全超时（curl 000、SSH 22 超时；GitHub 可通），截至 08:58 仍不可达；**线上 g2-batch1 预览尚未上传/不可用**。若 lead/top 侧有可用线路，请直接 scp 上述预览包到 `dev:/opt/gomoku/` 并 `cd /opt/gomoku/web && tar xzf /opt/gomoku/g2-batch1-preview-20261218-085706.tar.gz`；否则网络恢复后我立即部署并回报。

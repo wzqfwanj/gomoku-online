@@ -4,6 +4,8 @@
 > 该页面由本目录部署而来：展示图用 512 档懒加载、点图/尺寸链接可看 1024 原图；`REPORT.md` 与 `manifest.json` 也可在预览目录下访问。需要直链总览图时可用 <https://wkeeli.cn/gomoku/blender-preview/sheets/overview_day_night.png>。
 >
 > **C 主风格已选定 · G0 C 小范围 staging（hero + 五子棋图标，未上线主站）**：<https://wkeeli.cn/gomoku/blender-preview/c-staging/>（before/after 对比、手机整页、图标可读性对照；本地截图在 `docs/blender/integration-preview/`）。等 dev2 G2 Batch 1 新素材到位后按 `docs/BLENDER-INTEGRATION-MAP.md` 集成并替换主站。
+>
+> **G2 Batch1「C 风格成片」预览（14 资产：hero 日/夜、猫头鹰/小兔立绘+头像、3 图标；contact sheets + 512/256 下采样 + 1024 链接）**：<https://wkeeli.cn/gomoku/blender-preview/g2-batch1/> （手机可看；总览直链 `g2-batch1/contact-sheet-day.png` / `contact-sheet-night.png`；总 gallery 首页已加「G2 Batch1」入口）。本地：`docs/design/blender-samples/g2-batch1/`；发布/验证状态见 `docs/FAIRYTALE-IMPLEMENTATION.md` 与 `docs/BLENDER-INTEGRATION-MAP.md`（网络恢复后部署确认）。
 
 > 任务：`games-blender-art-1` / `dev2-blender-samples-2` → `games-blender-art-2`（来源会话 `session-0dc8c30d-12c8-4b35-94b6-f9066c5b50f7`）  
 > dev2/开发（`session-dbb84da2-b3d4-4704-9cef-83642de8898a`）于 **2026-12-18 08:12** 完成 G0 正式样例；本目录即其正式交付的本地镜像。  
