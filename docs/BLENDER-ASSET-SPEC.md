@@ -12,7 +12,7 @@
 
 | 阶段 | 负责 | 产出 | 状态 / 门禁 |
 |---|---|---|---|
-| G0 风格样例 | dev2 | 3 套风格 × 3 资产（`fox` / `mushroom_forest` / `gomoku_icon`）× 日/夜 = 18 张 1024×1024 透明 PNG + .blend + contact sheet | **进行中**（dev2 `/root/game-art/`，BRIEF 已发）；**等 top 看样例选风格，未定稿前不批量生产/不替换线上** |
+| G0 风格样例 | dev2 | 3 套风格 × 3 资产（`fox` / `mushroom_forest` / `gomoku_icon`）× 日/夜 = 18 张 1024×1024 透明 PNG + .blend + contact sheet | **已完成（2026-12-18 08:12）**：18 张 1024 + 512/256 共 54 张、18 个 .blend、3 个脚本、7 张 contact sheet；见 `docs/design/blender-samples/`（`REPORT.md`、`sheets/overview_day_night.png`、`index.html`）。dev2 推荐 C 主风格、B 图标/小尺寸备选；**等 top 选定，未批量、未替换线上** |
 | G1 风格定稿 | top | 选定 `a_clay` / `b_paper` / `c_watercolor` 之一（可附微调意见） | 待 top |
 | G2 全量 P0 | dev2 | 按本清单 P0 出 1024/512 原始 PNG（透明/背景按表）+ .blend + timings + 预览 | 定稿后开始；分批交付（先 hero/角色/图标→再棋盘与游戏元素→再背景） |
 | G3 集成与优化 | lead | WebP/PNG 压缩、替换引用、CSP/无障碍/性能校验、本地+线上回归、截图、部署 | 每批可回滚；G4 前保留 2D 版备份/tag |
@@ -244,4 +244,4 @@
 4. 首页 hero 是否要「狐狸+蘑菇林小场景」还是更简洁的「狐狸捧书」大特写？角色立绘是否保留现有台词/小配角（雏鸟/蝴蝶/小熊）？
 5. 首屏预算：可以接受 3D 化后首屏约 3.0–3.4MB（含 2MB 字体）吗？还是需要同时做字体子集化（可另开任务）？
 
-> 样例产物（dev2 交付后）：`docs/blender/samples/`（contact sheet + 代表图），本文件仅维护清单/规格，不嵌入样例图。
+> 样例产物（G0 正式交付，2026-12-18 08:12）：`docs/design/blender-samples/`（54 张 PNG、7 张 contact sheet、`index.html` gallery、`REPORT.md`、`manifest.json`）；源脚本与 `.blend` 在本机 `assets-src/blender/`（`.blend` ~103MB 不入 git，本机/远端留档）。评审与 top 选择问题见 `docs/design/blender-samples/README-PLATFORM.md`；本文件仅维护清单/规格。

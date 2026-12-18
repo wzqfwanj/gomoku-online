@@ -1,0 +1,624 @@
+{
+  "generated_at": "2026-12-18 08:07:53 +0800",
+  "task": "dev2-blender-samples-1",
+  "blender": "4.5.17 LTS (/opt/blender-4.5.17/blender)",
+  "engine": "CYCLES CPU, OIDN denoise, film_transparent, 1024x1024 RGBA",
+  "styles": {
+    "a_clay": {
+      "letter": "A",
+      "name": "手作黏土 / 毛毡玩具风",
+      "desc": "Clay & felt toy · 柔光棚拍、SSS/绒感、缝线与指纹等手作线索"
+    },
+    "b_paper": {
+      "letter": "B",
+      "name": "低多边形绘本 / 纸艺风",
+      "desc": "Low-poly papercraft · 折面纸艺、层叠纸片、干净色块"
+    },
+    "c_watercolor": {
+      "letter": "C",
+      "name": "水彩手绘 3D 渲染",
+      "desc": "Watercolor 3D · 水彩晕染 + 纸纹 + 手绘 wobble，最贴原 C 柔化风"
+    }
+  },
+  "subjects": {
+    "fox": "小狐狸阿栗",
+    "mushroom_forest": "蘑菇林小场景",
+    "gomoku_icon": "五子棋图标"
+  },
+  "times": {
+    "day": "日间 · 晨光暖调",
+    "night": "夜间 · 月光与萤火"
+  },
+  "naming": "{style}_{subject}_{time}_{size}.png",
+  "images": [
+    {
+      "style": "a_clay",
+      "subject": "fox",
+      "time": "day",
+      "key": "a_clay_fox_day",
+      "raw": "/root/game-art/out/raw/a_clay/a_clay_fox_day.png",
+      "png": {
+        "1024": "/root/game-art/out/png/a_clay/a_clay_fox_day_1024.png",
+        "512": "/root/game-art/out/png/a_clay/a_clay_fox_day_512.png",
+        "256": "/root/game-art/out/png/a_clay/a_clay_fox_day_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.5981,
+        "opaque_frac": 0.3957,
+        "bbox": [
+          91,
+          86,
+          932,
+          937
+        ],
+        "margins_pct": {
+          "left": 8.9,
+          "right": 8.9,
+          "top": 8.4,
+          "bottom": 8.4
+        }
+      },
+      "render_seconds": 28.03,
+      "bytes_1024": 686455
+    },
+    {
+      "style": "a_clay",
+      "subject": "fox",
+      "time": "night",
+      "key": "a_clay_fox_night",
+      "raw": "/root/game-art/out/raw/a_clay/a_clay_fox_night.png",
+      "png": {
+        "1024": "/root/game-art/out/png/a_clay/a_clay_fox_night_1024.png",
+        "512": "/root/game-art/out/png/a_clay/a_clay_fox_night_512.png",
+        "256": "/root/game-art/out/png/a_clay/a_clay_fox_night_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.5415,
+        "opaque_frac": 0.4068,
+        "bbox": [
+          82,
+          86,
+          932,
+          937
+        ],
+        "margins_pct": {
+          "left": 8.0,
+          "right": 8.9,
+          "top": 8.4,
+          "bottom": 8.4
+        }
+      },
+      "render_seconds": 40.02,
+      "bytes_1024": 822101
+    },
+    {
+      "style": "a_clay",
+      "subject": "mushroom_forest",
+      "time": "day",
+      "key": "a_clay_mushroom_forest_day",
+      "raw": "/root/game-art/out/raw/a_clay/a_clay_mushroom_forest_day.png",
+      "png": {
+        "1024": "/root/game-art/out/png/a_clay/a_clay_mushroom_forest_day_1024.png",
+        "512": "/root/game-art/out/png/a_clay/a_clay_mushroom_forest_day_512.png",
+        "256": "/root/game-art/out/png/a_clay/a_clay_mushroom_forest_day_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.618,
+        "opaque_frac": 0.3749,
+        "bbox": [
+          87,
+          122,
+          936,
+          901
+        ],
+        "margins_pct": {
+          "left": 8.5,
+          "right": 8.5,
+          "top": 11.9,
+          "bottom": 11.9
+        }
+      },
+      "render_seconds": 49.97,
+      "bytes_1024": 681175
+    },
+    {
+      "style": "a_clay",
+      "subject": "mushroom_forest",
+      "time": "night",
+      "key": "a_clay_mushroom_forest_night",
+      "raw": "/root/game-art/out/raw/a_clay/a_clay_mushroom_forest_night.png",
+      "png": {
+        "1024": "/root/game-art/out/png/a_clay/a_clay_mushroom_forest_night_1024.png",
+        "512": "/root/game-art/out/png/a_clay/a_clay_mushroom_forest_night_512.png",
+        "256": "/root/game-art/out/png/a_clay/a_clay_mushroom_forest_night_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.5956,
+        "opaque_frac": 0.3762,
+        "bbox": [
+          87,
+          122,
+          936,
+          901
+        ],
+        "margins_pct": {
+          "left": 8.5,
+          "right": 8.5,
+          "top": 11.9,
+          "bottom": 11.9
+        }
+      },
+      "render_seconds": 55.59,
+      "bytes_1024": 750036
+    },
+    {
+      "style": "a_clay",
+      "subject": "gomoku_icon",
+      "time": "day",
+      "key": "a_clay_gomoku_icon_day",
+      "raw": "/root/game-art/out/raw/a_clay/a_clay_gomoku_icon_day.png",
+      "png": {
+        "1024": "/root/game-art/out/png/a_clay/a_clay_gomoku_icon_day_1024.png",
+        "512": "/root/game-art/out/png/a_clay/a_clay_gomoku_icon_day_512.png",
+        "256": "/root/game-art/out/png/a_clay/a_clay_gomoku_icon_day_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.4092,
+        "opaque_frac": 0.5862,
+        "bbox": [
+          97,
+          86,
+          926,
+          937
+        ],
+        "margins_pct": {
+          "left": 9.5,
+          "right": 9.5,
+          "top": 8.4,
+          "bottom": 8.4
+        }
+      },
+      "render_seconds": 81.28,
+      "bytes_1024": 866325
+    },
+    {
+      "style": "a_clay",
+      "subject": "gomoku_icon",
+      "time": "night",
+      "key": "a_clay_gomoku_icon_night",
+      "raw": "/root/game-art/out/raw/a_clay/a_clay_gomoku_icon_night.png",
+      "png": {
+        "1024": "/root/game-art/out/png/a_clay/a_clay_gomoku_icon_night_1024.png",
+        "512": "/root/game-art/out/png/a_clay/a_clay_gomoku_icon_night_512.png",
+        "256": "/root/game-art/out/png/a_clay/a_clay_gomoku_icon_night_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.4085,
+        "opaque_frac": 0.586,
+        "bbox": [
+          97,
+          86,
+          926,
+          937
+        ],
+        "margins_pct": {
+          "left": 9.5,
+          "right": 9.5,
+          "top": 8.4,
+          "bottom": 8.4
+        }
+      },
+      "render_seconds": 29.33,
+      "bytes_1024": 933970
+    },
+    {
+      "style": "b_paper",
+      "subject": "fox",
+      "time": "day",
+      "key": "b_paper_fox_day",
+      "raw": "/root/game-art/out/raw/b_paper/b_paper_fox_day.png",
+      "png": {
+        "1024": "/root/game-art/out/png/b_paper/b_paper_fox_day_1024.png",
+        "512": "/root/game-art/out/png/b_paper/b_paper_fox_day_512.png",
+        "256": "/root/game-art/out/png/b_paper/b_paper_fox_day_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.6209,
+        "opaque_frac": 0.3711,
+        "bbox": [
+          90,
+          82,
+          933,
+          942
+        ],
+        "margins_pct": {
+          "left": 8.8,
+          "right": 8.8,
+          "top": 8.0,
+          "bottom": 7.9
+        }
+      },
+      "render_seconds": 17.14,
+      "bytes_1024": 631933
+    },
+    {
+      "style": "b_paper",
+      "subject": "fox",
+      "time": "night",
+      "key": "b_paper_fox_night",
+      "raw": "/root/game-art/out/raw/b_paper/b_paper_fox_night.png",
+      "png": {
+        "1024": "/root/game-art/out/png/b_paper/b_paper_fox_night_1024.png",
+        "512": "/root/game-art/out/png/b_paper/b_paper_fox_night_512.png",
+        "256": "/root/game-art/out/png/b_paper/b_paper_fox_night_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.6125,
+        "opaque_frac": 0.3726,
+        "bbox": [
+          90,
+          82,
+          933,
+          942
+        ],
+        "margins_pct": {
+          "left": 8.8,
+          "right": 8.8,
+          "top": 8.0,
+          "bottom": 7.9
+        }
+      },
+      "render_seconds": 20.82,
+      "bytes_1024": 661184
+    },
+    {
+      "style": "b_paper",
+      "subject": "mushroom_forest",
+      "time": "day",
+      "key": "b_paper_mushroom_forest_day",
+      "raw": "/root/game-art/out/raw/b_paper/b_paper_mushroom_forest_day.png",
+      "png": {
+        "1024": "/root/game-art/out/png/b_paper/b_paper_mushroom_forest_day_1024.png",
+        "512": "/root/game-art/out/png/b_paper/b_paper_mushroom_forest_day_512.png",
+        "256": "/root/game-art/out/png/b_paper/b_paper_mushroom_forest_day_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.5851,
+        "opaque_frac": 0.4061,
+        "bbox": [
+          81,
+          91,
+          942,
+          933
+        ],
+        "margins_pct": {
+          "left": 7.9,
+          "right": 7.9,
+          "top": 8.9,
+          "bottom": 8.8
+        }
+      },
+      "render_seconds": 20.35,
+      "bytes_1024": 689841
+    },
+    {
+      "style": "b_paper",
+      "subject": "mushroom_forest",
+      "time": "night",
+      "key": "b_paper_mushroom_forest_night",
+      "raw": "/root/game-art/out/raw/b_paper/b_paper_mushroom_forest_night.png",
+      "png": {
+        "1024": "/root/game-art/out/png/b_paper/b_paper_mushroom_forest_night_1024.png",
+        "512": "/root/game-art/out/png/b_paper/b_paper_mushroom_forest_night_512.png",
+        "256": "/root/game-art/out/png/b_paper/b_paper_mushroom_forest_night_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.583,
+        "opaque_frac": 0.4017,
+        "bbox": [
+          81,
+          91,
+          942,
+          933
+        ],
+        "margins_pct": {
+          "left": 7.9,
+          "right": 7.9,
+          "top": 8.9,
+          "bottom": 8.8
+        }
+      },
+      "render_seconds": 30.24,
+      "bytes_1024": 714417
+    },
+    {
+      "style": "b_paper",
+      "subject": "gomoku_icon",
+      "time": "day",
+      "key": "b_paper_gomoku_icon_day",
+      "raw": "/root/game-art/out/raw/b_paper/b_paper_gomoku_icon_day.png",
+      "png": {
+        "1024": "/root/game-art/out/png/b_paper/b_paper_gomoku_icon_day_1024.png",
+        "512": "/root/game-art/out/png/b_paper/b_paper_gomoku_icon_day_512.png",
+        "256": "/root/game-art/out/png/b_paper/b_paper_gomoku_icon_day_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.3953,
+        "opaque_frac": 0.5996,
+        "bbox": [
+          96,
+          81,
+          927,
+          943
+        ],
+        "margins_pct": {
+          "left": 9.4,
+          "right": 9.4,
+          "top": 7.9,
+          "bottom": 7.8
+        }
+      },
+      "render_seconds": 28.35,
+      "bytes_1024": 801180
+    },
+    {
+      "style": "b_paper",
+      "subject": "gomoku_icon",
+      "time": "night",
+      "key": "b_paper_gomoku_icon_night",
+      "raw": "/root/game-art/out/raw/b_paper/b_paper_gomoku_icon_night.png",
+      "png": {
+        "1024": "/root/game-art/out/png/b_paper/b_paper_gomoku_icon_night_1024.png",
+        "512": "/root/game-art/out/png/b_paper/b_paper_gomoku_icon_night_512.png",
+        "256": "/root/game-art/out/png/b_paper/b_paper_gomoku_icon_night_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.3953,
+        "opaque_frac": 0.5996,
+        "bbox": [
+          96,
+          81,
+          927,
+          943
+        ],
+        "margins_pct": {
+          "left": 9.4,
+          "right": 9.4,
+          "top": 7.9,
+          "bottom": 7.8
+        }
+      },
+      "render_seconds": 29.0,
+      "bytes_1024": 819021
+    },
+    {
+      "style": "c_watercolor",
+      "subject": "fox",
+      "time": "day",
+      "key": "c_watercolor_fox_day",
+      "raw": "/root/game-art/out/raw/c_watercolor/c_watercolor_fox_day.png",
+      "png": {
+        "1024": "/root/game-art/out/png/c_watercolor/c_watercolor_fox_day_1024.png",
+        "512": "/root/game-art/out/png/c_watercolor/c_watercolor_fox_day_512.png",
+        "256": "/root/game-art/out/png/c_watercolor/c_watercolor_fox_day_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.678,
+        "opaque_frac": 0.3056,
+        "bbox": [
+          84,
+          98,
+          940,
+          916
+        ],
+        "margins_pct": {
+          "left": 8.2,
+          "right": 8.1,
+          "top": 9.6,
+          "bottom": 10.4
+        }
+      },
+      "render_seconds": 11.4,
+      "bytes_1024": 717031
+    },
+    {
+      "style": "c_watercolor",
+      "subject": "fox",
+      "time": "night",
+      "key": "c_watercolor_fox_night",
+      "raw": "/root/game-art/out/raw/c_watercolor/c_watercolor_fox_night.png",
+      "png": {
+        "1024": "/root/game-art/out/png/c_watercolor/c_watercolor_fox_night_1024.png",
+        "512": "/root/game-art/out/png/c_watercolor/c_watercolor_fox_night_512.png",
+        "256": "/root/game-art/out/png/c_watercolor/c_watercolor_fox_night_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.6701,
+        "opaque_frac": 0.2992,
+        "bbox": [
+          84,
+          100,
+          939,
+          923
+        ],
+        "margins_pct": {
+          "left": 8.2,
+          "right": 8.2,
+          "top": 9.8,
+          "bottom": 9.8
+        }
+      },
+      "render_seconds": 14.4,
+      "bytes_1024": 696292
+    },
+    {
+      "style": "c_watercolor",
+      "subject": "mushroom_forest",
+      "time": "day",
+      "key": "c_watercolor_mushroom_forest_day",
+      "raw": "/root/game-art/out/raw/c_watercolor/c_watercolor_mushroom_forest_day.png",
+      "png": {
+        "1024": "/root/game-art/out/png/c_watercolor/c_watercolor_mushroom_forest_day_1024.png",
+        "512": "/root/game-art/out/png/c_watercolor/c_watercolor_mushroom_forest_day_512.png",
+        "256": "/root/game-art/out/png/c_watercolor/c_watercolor_mushroom_forest_day_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.6298,
+        "opaque_frac": 0.3505,
+        "bbox": [
+          89,
+          87,
+          934,
+          932
+        ],
+        "margins_pct": {
+          "left": 8.7,
+          "right": 8.7,
+          "top": 8.5,
+          "bottom": 8.9
+        }
+      },
+      "render_seconds": 12.7,
+      "bytes_1024": 847471
+    },
+    {
+      "style": "c_watercolor",
+      "subject": "mushroom_forest",
+      "time": "night",
+      "key": "c_watercolor_mushroom_forest_night",
+      "raw": "/root/game-art/out/raw/c_watercolor/c_watercolor_mushroom_forest_night.png",
+      "png": {
+        "1024": "/root/game-art/out/png/c_watercolor/c_watercolor_mushroom_forest_night_1024.png",
+        "512": "/root/game-art/out/png/c_watercolor/c_watercolor_mushroom_forest_night_512.png",
+        "256": "/root/game-art/out/png/c_watercolor/c_watercolor_mushroom_forest_night_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.6135,
+        "opaque_frac": 0.3483,
+        "bbox": [
+          88,
+          91,
+          933,
+          948
+        ],
+        "margins_pct": {
+          "left": 8.6,
+          "right": 8.8,
+          "top": 8.9,
+          "bottom": 7.3
+        }
+      },
+      "render_seconds": 16.8,
+      "bytes_1024": 818349
+    },
+    {
+      "style": "c_watercolor",
+      "subject": "gomoku_icon",
+      "time": "day",
+      "key": "c_watercolor_gomoku_icon_day",
+      "raw": "/root/game-art/out/raw/c_watercolor/c_watercolor_gomoku_icon_day.png",
+      "png": {
+        "1024": "/root/game-art/out/png/c_watercolor/c_watercolor_gomoku_icon_day_1024.png",
+        "512": "/root/game-art/out/png/c_watercolor/c_watercolor_gomoku_icon_day_512.png",
+        "256": "/root/game-art/out/png/c_watercolor/c_watercolor_gomoku_icon_day_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.3506,
+        "opaque_frac": 0.6385,
+        "bbox": [
+          85,
+          109,
+          943,
+          914
+        ],
+        "margins_pct": {
+          "left": 8.3,
+          "right": 7.8,
+          "top": 10.6,
+          "bottom": 10.6
+        }
+      },
+      "render_seconds": 17.8,
+      "bytes_1024": 1198437
+    },
+    {
+      "style": "c_watercolor",
+      "subject": "gomoku_icon",
+      "time": "night",
+      "key": "c_watercolor_gomoku_icon_night",
+      "raw": "/root/game-art/out/raw/c_watercolor/c_watercolor_gomoku_icon_night.png",
+      "png": {
+        "1024": "/root/game-art/out/png/c_watercolor/c_watercolor_gomoku_icon_night_1024.png",
+        "512": "/root/game-art/out/png/c_watercolor/c_watercolor_gomoku_icon_night_512.png",
+        "256": "/root/game-art/out/png/c_watercolor/c_watercolor_gomoku_icon_night_256.png"
+      },
+      "width": 1024,
+      "height": 1024,
+      "alpha": {
+        "transparent_frac": 0.3506,
+        "opaque_frac": 0.6386,
+        "bbox": [
+          85,
+          109,
+          942,
+          914
+        ],
+        "margins_pct": {
+          "left": 8.3,
+          "right": 7.9,
+          "top": 10.6,
+          "bottom": 10.6
+        }
+      },
+      "render_seconds": 15.5,
+      "bytes_1024": 1042605
+    }
+  ],
+  "sheets": [
+    "/root/game-art/out/sheets/a_clay_sheet.png",
+    "/root/game-art/out/sheets/b_paper_sheet.png",
+    "/root/game-art/out/sheets/c_watercolor_sheet.png",
+    "/root/game-art/out/sheets/compare_fox.png",
+    "/root/game-art/out/sheets/compare_mushroom_forest.png",
+    "/root/game-art/out/sheets/compare_gomoku_icon.png",
+    "/root/game-art/out/sheets/overview_day_night.png"
+  ],
+  "totals": {
+    "images": 18,
+    "render_seconds_sum": 518.7
+  }
+}

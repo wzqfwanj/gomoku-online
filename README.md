@@ -31,7 +31,7 @@
 
 > 完整的 4 页 × 日/夜 × 桌面/手机共 16 张截图在 `docs/screenshots/forest/`；旧的极简版见证截图保留在 `docs/screenshots/` 根目录。实现记录与部署/回滚说明见 [docs/FAIRYTALE-IMPLEMENTATION.md](docs/FAIRYTALE-IMPLEMENTATION.md)。
 
-> **3D 素材改造进行中**：用户已决定下一阶段全部美术改用 Blender 建模渲染；全量素材清单、尺寸/透明底/日夜/WebP 体积预算、批次与集成/回滚方案见 [docs/BLENDER-ASSET-SPEC.md](docs/BLENDER-ASSET-SPEC.md)；3 套风格样例预览与对比联系表见 [docs/blender/samples/](docs/blender/samples/README.md)（A 黏土/毛毡、B 纸艺绘本、C 水彩 3D，等 top 选定）。当前线上仍为本文档所述水彩 2D 版（已按反馈移除主题手动按钮，严格自动）；玩法/协议/语音/音乐不受影响。
+> **3D 素材改造进行中**：用户已决定下一阶段全部美术改用 Blender 建模渲染；全量素材清单、尺寸/透明底/日夜/WebP 体积预算、批次与集成/回滚方案见 [docs/BLENDER-ASSET-SPEC.md](docs/BLENDER-ASSET-SPEC.md)。**G0 三套风格样例已正式交付**：18 张 1024 透明 PNG（+512/256 共 54 张）、18 个 .blend、3 个可复现脚本、7 张 contact sheet、gallery/REPORT/manifest，见 [docs/design/blender-samples/](docs/design/blender-samples/REPORT.md)（先看 [总览图](docs/design/blender-samples/sheets/overview_day_night.png) 或打开 `index.html`；评审说明 [README-PLATFORM.md](docs/design/blender-samples/README-PLATFORM.md)）。dev2 推荐 **C 水彩手绘 3D 为主、B 纸艺为图标/小尺寸备选**；等 top 选定后按 manifest 批量生产并接入。当前线上仍为本文档所述水彩 2D 版（已按反馈移除主题手动按钮，严格自动）；玩法/协议/语音/音乐不受影响。
 
 ## 主题与森林小伙伴
 
@@ -120,6 +120,8 @@ tests/capture_forest_screenshots.py 16 张实现截图生成脚本
 deploy/                部署配置（systemd unit、Caddy 路由片段、部署说明）
 docs/FAIRYTALE-IMPLEMENTATION.md  水彩森林全站实现记录（改动/测试/部署/回滚/已知问题）
 docs/BLENDER-ASSET-SPEC.md        Blender 3D 素材清单与规格（样例/全量/预算/集成/回滚）
+docs/design/blender-samples/      G0 正式样例：18 张 1024 (+512/256) PNG、7 张 contact sheet、gallery、REPORT、manifest
+assets-src/blender/               dev2 Blender 源资产（3 个可复现脚本/BRIEF/README/REPORT/manifest；.blend 与原始 PNG 本机备份不入库）
 docs/screenshots/forest/          4 页×日/夜×桌面/手机共 16 张实现截图
 ```
 

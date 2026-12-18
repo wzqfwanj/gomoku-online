@@ -5,3 +5,10 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+
+# Blender 3D 源资产：脚本/BRIEF/README/REPORT/manifest 入库；体积大的 .blend 与原始 PNG 只做本机/远端留档
+assets-src/blender/out/blend/
+assets-src/blender/out/png/
+assets-src/blender/out/sheets/
+assets-src/blender/out/preview/
+assets-src/blender/__pycache__/

@@ -9,8 +9,8 @@
 
 - **已上线**：C 水彩森系 · 柔化版 v2 全站 4 页（首页/五子棋/连连看/大富翁），自托管字体 ZCOOL KuaiLe + LXGW WenKai；玩法/规则/协议/WebRTC/SSE/语音/音乐逻辑未改；Caddy 未改。
 - **已按用户反馈修正主题（本轮）**：**移除右上角主题切换按钮、所有手动切换/覆盖 UI、`?theme=` 入口与手动 API**；主题严格按本地现实时间自动（北纬约 30° 日出/日落近似，约 06:00–18:00 晨光、其余星夜）；跨过日出/日落自动换装；刷新/重新打开保持自动；不写 localStorage；旧 `gomoku:theme` 与 `?theme=day|night` 均被忽略；无 JS 固定优雅日间。**已重新部署并线上验证通过**。
-- **Blender 3D 素材改造进行中**：dev2 的 3 套风格样例预览（手作黏土/毛毡、低多边形纸艺、水彩 3D，各 fox / mushroom_forest / gomoku_icon × 日/夜共 18 张）已全部拉回并制作对比联系表 `docs/blender/samples/contact-sheet-3styles.png`；完整素材清单+规格已写入 [BLENDER-ASSET-SPEC.md](BLENDER-ASSET-SPEC.md) 并同步到 dev2 `/root/game-art/PLATFORM-MANIFEST.md`。**等 top 看样例选风格后再批量生产/替换**；当前线上仍为 2D 水彩版（本记录第 1–8 节），Blender 阶段见第 9 节。
-- 最新代码提交：`23fa168`（严格自动主题 + Blender 清单 + 新截图；已 push）；文档/截图如有后续微调见 `git log`。
+- **Blender 3D 素材改造进行中（G0 正式样例已完成）**：dev2 于 **2026-12-18 08:12** 交付 3 套风格 × 3 资产 × 日/夜 = 18 张 1024 透明底 PNG（+512/256 共 54 张）、18 个 `.blend`、3 个可复现脚本、7 张 contact sheet、gallery/REPORT/manifest；本地官方包在 `docs/design/blender-samples/`（先看 `sheets/overview_day_night.png` 或 `index.html`；评审说明 `README-PLATFORM.md`），源资产在 `assets-src/blender/`（`.blend`/原始 PNG 本机留档不入库）。dev2 推荐 **C 水彩手绘 3D 主风格、B 纸艺图标/小尺寸备选**。完整素材清单+规格在 [BLENDER-ASSET-SPEC.md](BLENDER-ASSET-SPEC.md)，已同步 dev2 `/root/game-art/PLATFORM-MANIFEST.md`。**等 top 看正式样例选风格后再批量生产/替换**；当前线上仍为 2D 水彩版（本记录第 1–8 节），Blender 阶段见第 9 节。dev2 实例 08:12 起再次超时，续用远端需在带 token 的会话 `linggou.ps1 status/start`；本地产物已齐全。
+- 最新代码提交：`23fa168`（严格自动主题 + Blender 清单 + 新截图）；`415d6bb`/`bd6b295` 文档与早期预览；G0 正式样例包随后提交；均已 push，详见 `git log`。
 
 ## 1. 本轮主题修正（严格自动，无手动入口）
 
@@ -62,7 +62,8 @@
 | `tests/capture_forest_screenshots.py` | 16 张截图生成脚本（Clock 驱动日夜；不含任何 URL 主题参数） |
 | `docs/screenshots/forest/*.png` | 4 页 × 日/夜 × 桌面/手机 16 张（已按严格自动主题重拍，无按钮） |
 | `docs/BLENDER-ASSET-SPEC.md` | Blender 3D 全量素材清单+规格+预算+批次+集成/回滚+给 top 的样例评审问题 |
-| `docs/blender/samples/` | 从 dev2 拉回的 3 套风格预览（a_clay 6 张、b_paper 6 张、c_watercolor 6 张；各 3 资产 × 日/夜）+ 对比联系表与单风格大图（详见第 9 节） |
+| `docs/design/blender-samples/` | **G0 正式样例包（dev2，2026-12-18 08:12）**：18 张 1024 + 512/256 共 54 张透明 PNG、7 张 contact sheet、`index.html` gallery、`REPORT.md`、`manifest.json`、`README-PLATFORM.md`（给 top 的选择页） |
+| `assets-src/blender/` | dev2 Blender 源资产：3 个可复现脚本、BRIEF/README、`out/REPORT.md`、`out/manifest.json`、`out/sheets/`；`.blend`（约 103MB）与原始 PNG（约 19MB）本机/远端留档不入 git（已 gitignore） |
 | `docs/FAIRYTALE-IMPLEMENTATION.md` | 本文件 |
 
 ### 修改
@@ -207,21 +208,26 @@ python tests/test_forest_ui.py --base https://wkeeli.cn/gomoku/
   - 阅读 dev2 `~/game-art/BRIEF.md`（3 套样例：`a_clay`/`b_paper`/`c_watercolor` × `fox`/`mushroom_forest`/`gomoku_icon` × 日/夜，1024 透明 PNG + .blend；Cycles CPU）。
   - 写全量清单/规格 [BLENDER-ASSET-SPEC.md](BLENDER-ASSET-SPEC.md)，覆盖：hero/4 页日夜背景、7 位角色立绘+头像、3 游戏图标、LLK 16 图案、五子棋盘+黑白棋子、大富翁 6 特殊格图标+骰子 6 面精灵+黑白棋子+房屋/旅馆+地产卡/机会卡/底板、音乐/语音/装饰/弹窗/favicon、P0/P1/P2 批次、Web 尺寸/体积上限、首屏预算、集成技术路线（Canvas 绘制替换/对齐、LLK data-kind、骰子 sprite、只加载当前主题图、无内联/无 data:/CSP）、验收清单、回滚与风险。
   - 已发消息给 dev2/开发（taskId `games-blender-art-1`）确认样例 ETA/预览目录、要求先样例后全量、按 manifest 命名与预算；manifest 已同步到 dev2 `/root/game-art/PLATFORM-MANIFEST.md`。
-- 已从 dev2 拉回 3 套完整预览到 `docs/blender/samples/`：`a_clay` 6 张、`b_paper` 6 张、`c_watercolor` 6 张（各 fox / mushroom_forest / gomoku_icon × 日/夜）；已合成 `contact-sheet-3styles.png` 与三张单风格大图；详见 9.2 与 `docs/blender/samples/README.md`。
+- G0 正式样例已完成并镜像到本机：dev2 于 08:12 交付 18 张 1024 透明底 PNG + 512/256 两档（共 54 张）、18 个 `.blend`、3 个脚本、7 张 contact sheet、gallery/REPORT/manifest。官方预览包在 `docs/design/blender-samples/`（`REPORT.md`、`sheets/overview_day_night.png`、`index.html`），源资产在 `assets-src/blender/`；已给 top 准备评审页 `docs/design/blender-samples/README-PLATFORM.md`。早期 `docs/blender/samples/` 448 预览已由正式包取代并移出工作树（历史保留在 git）。
 
-### 9.2 三套样例现状（截至 2026-12-18 08:00 左右）
+### 9.2 G0 正式样例（2026-12-18 08:12 交付，已镜像本机）
 
-| 风格 | 目录 | 当前可用 | 观感速记（供 top 选择参考，不替 top 决定） |
-|---|---|---|---|
-| A 手作黏土/毛毡玩具 `a_clay` | `docs/blender/samples/a_clay/` | fox 日/夜、mushroom_forest 日/夜、gomoku_icon 日/夜（预览 448×448；dev2 还在正式 1024 输出/打包） | 粉嫩马卡龙色黏土/软胶玩具感；圆润治愈、低攻击性；狐狸偏粉橘/奶油；蘑菇林像黏土摆件；五子棋图标厚实有童趣。可能偏甜/偏浅，需留意与现有奶油纸+苔绿品牌色的对比度。 |
-| B 低多边形纸艺绘本 `b_paper` | `docs/blender/samples/b_paper/` | fox 日/夜、mushroom_forest 日/夜、gomoku_icon 日/夜（1024 RGBA 预览） | 折纸/低多边形，色块干净、立体层次强；狐狸橘色很正、书/蘑菇/花细节丰富；蘑菇林有纸艺小屋/小树，夜版氛围好；五子棋图标像立体纸艺棋盘（网格/棋子/胶带/叶枝），可读性与装饰性都不错。最「立体童书」。 |
-| C 水彩手绘 3D `c_watercolor` | `docs/blender/samples/c_watercolor/` | fox、mushroom_forest、gomoku_icon × 日/夜 6 张（448×448 预览；正式输出/打包待 dev2） | 水彩晕染+纸纹 3D，最接近现线上 C 水彩色系；狐狸柔软有手绘笔触；蘑菇林像水彩立体小景（日间暖阳、夜间月亮/萤火）；五子棋图标是手绘木牌（日暖木/夜靛蓝）；若 top 想延续当前水彩气质又去「AI 扁平味」，C 是最平滑迁移、与现有 CSS/品牌色最贴。 |
+- **交付**：3 风格 × 3 资产（`fox` / `mushroom_forest` / `gomoku_icon`）× 日/夜 = **18 张 1024×1024 透明底 RGBA PNG** + 512/256 两档（共 54 张）+ 18 `.blend` + 3 个可复现脚本；全部 **Cycles CPU**，18 张纯渲染 518.7s（A 284.2 / B 145.9 / C 88.6；三路并行墙钟约 8 分钟，GPU 0%）。日/夜同机位/同姿态，主体留边 7.3–11.9%，无文字水印（QA 见 `REPORT.md` §6）。
+- **存放**：正式预览/图包本机 `docs/design/blender-samples/`（`png/{style}/*_{1024,512,256}.png`、`sheets/` 7 张 contact sheet、`index.html` gallery、`REPORT.md`、`manifest.json`）；源资产 `assets-src/blender/`（`blender/style_*.py`、`out/blend/` 18 个、`out/png/`、`out/sheets/`、`out/REPORT.md`、`out/manifest.json`、`BRIEF.md`、`README.md`、`package.py`）。远端 `/root/game-art/out/` 同款。
+- **先看**：`docs/design/blender-samples/sheets/overview_day_night.png`（一张总览）或打开 `docs/design/blender-samples/index.html`；单风格 `sheets/{a_clay,b_paper,c_watercolor}_sheet.png`；按资产横评 `sheets/compare_{fox,mushroom_forest,gomoku_icon}.png`。
 
-> 说明：以上是从 dev2 工作目录拉回的**预览**，不是最终交付；正式 1024 PNG/.blend/contact sheet 以 dev2 `/root/game-art/out/` 打包为准（截至本记录写入时 out 仍为空，dev2 还在做正式输出/打包/迭代）。样例仅供 top 选风格；**未替换任何线上素材**。
+| 风格 | 观感/强项 | dev2 建议（REPORT §4） |
+|---|---|---|
+| **A 手作黏土/毛毡玩具** `a_clay` | 粉嫩马卡龙黏土/软胶摆件，圆润治愈；狐狸偏粉橘奶油，夜=冷蓝+萤火/月牙；偏甜偏浅，需留意和奶油纸/苔绿对比度 | 吉祥物/周边/活动限定 |
+| **B 低多边形纸艺绘本** `b_paper` | 折面纸艺+层叠纸片，立体童书感最强；橘狐/蘑菇屋/纸艺棋盘细节丰富，夜版深靛+金线+萤火对比强；**256px 图标最清晰**，品牌色保留最好 | 图标/小尺寸素材、全站 UI 素材库/批量扩展备选 |
+| **C 水彩手绘 3D** `c_watercolor` | 水彩洗色/颜料沉积+纸纹+3D 体积，**最接近现线上 C 柔化版**；狐狸柔软有笔触、蘑菇林像水彩立体小景、棋盘像手绘木牌（日暖木/夜靛蓝+月光/萤火）；渲染最快（14.8s/张），256px 五子棋可读 | **推荐主风格**（hero/场景/全站）；若小图标模糊可仅图标混用 B |
+
+> dev2 落地建议：先用 C 版替换首页 hero（fox）与五子棋页（gomoku icon）小范围 A/B 验证；若 256px 小图标纹理影响可读性，仅图标改用 B 版；其余角色沿用同款 1024 正交+透明底+日/夜脚本扩展。**样例仅供 top 选风格；未替换任何线上素材；当前线上仍为 2D 水彩版。**
+> 实例状态：dev2 SSH 07:40–08:11:29 可用，**08:12:11 起再次超时**（ping 通、TCP 52899 不通）；本机产物已全部落盘，不受影响；批量生产/续用远端需在带 token 的会话 `linggou.ps1 status/start`（本会话无 `LG_API_KEY`，未操作控制台）。
 
 ### 9.3 后续步骤（G1→G4）
 
-1. **top 选风格**（见 [BLENDER-ASSET-SPEC.md §7](BLENDER-ASSET-SPEC.md) 的 5 个问题）→ 我同步给 dev2；如对狐狸颜色/夜版亮度/构图有微调意见，先重渲关键样例确认。
+1. **top 选风格**（见 `docs/design/blender-samples/README-PLATFORM.md` 与 [BLENDER-ASSET-SPEC.md §7](BLENDER-ASSET-SPEC.md)）→ 我同步给 dev2；如对狐狸颜色/夜版亮度/构图有微调意见，先重渲关键样例确认；若 dev2 实例仍超时，需先在带 token 的会话 `linggou.ps1 status/start` 拉起再批量。
 2. **Batch 1–3 全量**（dev2 按 manifest 出 PNG+blend+contact sheet；我逐批验收透明边/清晰度/日夜一致/体积）。
 3. **集成**（只动表现层）：WebP 压缩、hero/背景/角色 CSS 背景主题切换、LLK `data-kind` 图案、五子棋棋盘/棋子 sprite（Canvas 对齐与 fallback）、大富翁骰子/特殊图标/token/材质；保留所有文案/id/焦点/aria；CSP 0 违规；无外链。
 4. **回归**：主题 47、UI 150（更新为新资源断言/预算）、E2E 66、API 130、大富翁单元 63；新增 4 页×日/夜×桌面/手机新截图；性能对比；本地→备份/tag→部署→线上 E2E/UI→文档→回报。
