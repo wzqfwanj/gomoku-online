@@ -1,0 +1,114 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1440px;height:900px;overflow:hidden;background:#EDE8DC}
+.frame{position:relative;width:1440px;height:900px;filter:grayscale(1) contrast(1.05)}
+svg{display:block;width:1440px;height:900px}
+.grain{position:absolute;inset:0;background:url("../src/paper-grain-v2.png") center/cover;mix-blend-mode:multiply;opacity:.3}
+.tag{position:absolute;left:22px;top:20px;z-index:5;background:rgba(32,30,27,.86);color:#F7F4EC;font:700 15px/1.4 Georgia,'SimSun',serif;padding:7px 13px;border-radius:3px;letter-spacing:1px}
+.tag small{display:block;font:400 10.5px/1.5 Georgia,serif;letter-spacing:1.2px;opacity:.8}
+</style></head><body><div class="frame"><svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg"><rect width="1440" height="900" fill="#F3EFE4"/>
+<g clip-path="url(#clipB)">
+<defs><clipPath id="clipB"><rect x="0" y="0" width="662" height="900"/></clipPath>
+<linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF8F0"/><stop offset=".55" stop-color="#EDE8DA"/><stop offset="1" stop-color="#D9D4C5"/></linearGradient>
+<radialGradient id="sunB" cx=".52" cy=".3" r=".55"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset=".4" stop-color="#F4EFE2" stop-opacity=".5"/><stop offset="1" stop-color="#F3EFE4" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="0" y="0" width="662" height="900" fill="url(#skyB)"/>
+<rect x="0" y="0" width="662" height="900" fill="url(#sunB)"/>
+<!-- window arch -->
+<path d="M96,560 L96,250 C96,110 230,60 330,60 C430,60 564,110 564,250 L564,560 Z" fill="#FBF9F2" stroke="#2B2824" stroke-width="5"/>
+<!-- outside hills/trees -->
+<g clip-path="url(#archClip)"><clipPath id="archClip"><path d="M101,556 L101,250 C101,115 232,65 330,65 C428,65 559,115 559,250 L559,556 Z"/></clipPath>
+<path d="M80,470 C170,410 250,395 340,425 C430,455 500,420 580,395 L580,560 L80,560 Z" fill="#B9B5A8"/>
+<path d="M80,500 C200,455 320,460 430,480 C500,493 550,480 580,470 L580,560 L80,560 Z" fill="#8D8A7F"/>
+<g fill="#6E6C64"><circle cx="160" cy="395" r="46"/><circle cx="220" cy="370" r="38"/><circle cx="490" cy="360" r="44"/><circle cx="545" cy="392" r="36"/></g>
+<g fill="#5E5C55"><rect x="198" y="405" width="12" height="80"/><rect x="520" y="400" width="11" height="80"/></g>
+<circle cx="400" cy="210" r="58" fill="#FFFFFF" opacity=".65"/>
+<g fill="#8B877D" opacity=".55"><path d="M100,520 L560,520 L560,560 L100,560 Z"/></g>
+<!-- window mullions -->
+<g stroke="#2B2824" stroke-width="6"><line x1="330" y1="66" x2="330" y2="556"/><line x1="102" y1="300" x2="558" y2="300"/><line x1="102" y1="430" x2="558" y2="430"/></g>
+</g>
+<!-- light shaft -->
+<polygon points="330,70 560,250 620,520 420,560" fill="#FFFFFF" opacity=".38" filter="url(#softB)"/>
+<defs><filter id="softB"><feGaussianBlur stdDeviation="16"/></filter></defs>
+<!-- heavy curtains foreground -->
+<path d="M-20,0 L110,0 C90,150 70,380 110,620 C70,700 50,810 40,920 L-20,920 Z" fill="#3A3834" stroke="#24221F" stroke-width="4"/>
+<path d="M-20,900 L80,900 C140,760 170,690 200,650 L200,920 Z" fill="#4A4741" stroke="#24221F" stroke-width="4"/>
+<path d="M0,80 C50,130 60,260 40,380" stroke="#77736A" stroke-width="3" fill="none" opacity=".6"/>
+<!-- window seat + desk -->
+<path d="M70,560 L600,560 L640,700 L40,700 Z" fill="#8D8A7F" stroke="#2B2824" stroke-width="4"/>
+<path d="M40,700 L640,700 L670,880 L0,880 Z" fill="#B9B5A8" stroke="#2B2824" stroke-width="4"/>
+<path d="M40,700 L640,700 L640,722 L40,722 Z" fill="#D6D1C2" opacity=".8"/>
+<!-- fox at window seat: body + head + ears + tail -->
+<g stroke="#2B2824" stroke-width="4" stroke-linejoin="round">
+<path d="M150,700 C140,640 160,600 210,590 C270,575 320,600 330,660 L330,700 Z" fill="#8E8A7E"/>
+<path d="M250,700 C300,690 360,700 410,720 C380,750 300,750 250,730 Z" fill="#77736A"/>
+<ellipse cx="236" cy="520" rx="74" ry="66" fill="#ACA89A"/>
+<path d="M176,490 L156,392 L226,446 Z" fill="#ACA89A"/><path d="M296,490 L316,392 L248,446 Z" fill="#ACA89A"/>
+<path d="M166,494 L158,426 L202,458 Z" fill="#5E5C55"/><path d="M306,494 L314,426 L274,458 Z" fill="#5E5C55"/>
+<ellipse cx="236" cy="562" rx="54" ry="36" fill="#F3EFE4"/>
+<path d="M222,556 C226,548 236,548 240,556" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="206" cy="520" r="5" fill="#2B2824" stroke="none"/><circle cx="266" cy="520" r="5" fill="#2B2824" stroke="none"/>
+<path d="M194,508 C202,502 212,502 218,508 M254,508 C262,502 272,502 278,508" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M236,560 C232,568 228,572 222,575 M236,560 C240,568 244,572 250,575" stroke-width="2.4" fill="none"/>
+</g>
+<!-- fox journal & quill on desk -->
+<g stroke="#2B2824" stroke-width="3"><path d="M138,642 L238,630 L254,668 L154,684 Z" fill="#F2EEE1"/><path d="M148,652 L244,640 M150,662 L238,650" stroke-width="2" opacity=".6"/><path d="M232,642 C248,615 268,610 286,600" stroke="#2B2824" fill="none"/><path d="M270,604 L296,594 L284,617 Z" fill="#5E5C55"/></g>
+<!-- rabbit standing right of desk, holding tea tray -->
+<g stroke="#2B2824" stroke-width="4" stroke-linejoin="round">
+<path d="M410,700 C400,625 420,575 468,560 C520,545 562,570 572,630 L574,700 Z" fill="#F3EFE4"/>
+<ellipse cx="492" cy="514" rx="60" ry="56" fill="#FBF9F2"/>
+<path d="M456,472 C446,400 448,366 466,354 C486,352 490,396 487,462 Z" fill="#FBF9F2"/>
+<path d="M502,462 C504,400 512,360 532,356 C550,360 542,410 524,474 Z" fill="#FBF9F2" transform="rotate(18 516 430)"/>
+<path d="M462,468 C456,418 460,386 466,372 C474,376 476,410 475,458 Z" fill="#C9C3B3" stroke="none"/>
+<path d="M514,456 C520,410 530,380 536,368 C544,376 534,420 522,462 Z" fill="#C9C3B3" stroke="none" transform="rotate(18 520 420)"/>
+<circle cx="468" cy="512" r="5" fill="#2B2824" stroke="none"/><circle cx="516" cy="512" r="5" fill="#2B2824" stroke="none"/>
+<path d="M456,500 C464,494 474,494 482,500 M504,500 C512,494 522,494 530,500" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M488,524 C484,530 480,534 476,536 M488,524 C492,530 496,534 500,536" stroke-width="2.2" fill="none"/>
+<path d="M430,580 C470,566 520,570 562,590 L560,630 C520,612 472,608 432,620 Z" fill="#6E6B63"/>
+<path d="M470,574 L480,606 M510,572 L518,610" stroke-width="2" opacity=".6"/>
+<path d="M560,610 C595,596 635,605 652,640 C620,655 586,648 560,632 Z" fill="#F3EFE4"/>
+</g>
+<g stroke="#2B2824" stroke-width="2.6"><ellipse cx="492" cy="646" rx="62" ry="12" fill="#D6D1C2"/><path d="M456,620 C450,596 466,580 492,580 C520,580 536,598 530,622 C520,642 462,642 456,620 Z" fill="#D6D1C2"/><path d="M500,598 C520,590 544,596 560,610" stroke-width="2" fill="none"/></g>
+<!-- owl & raccoon peeking from right foreground -->
+<g stroke="#2B2824" stroke-width="3.5"><path d="M560,900 C560,760 600,690 660,690 L680,690 L680,900 Z" fill="#5E5C55"/><ellipse cx="620" cy="670" rx="44" ry="42" fill="#77736A"/><circle cx="602" cy="660" r="16" fill="#F3EFE4"/><circle cx="642" cy="660" r="16" fill="#F3EFE4"/><circle cx="602" cy="662" r="6" fill="#2B2824" stroke="none"/><circle cx="642" cy="662" r="6" fill="#2B2824" stroke="none"/><path d="M618,672 L626,668 L630,678 Z" fill="#D6D1C2"/></g>
+<!-- foreground leaves bottom -->
+<g fill="#4A4741" stroke="#24221F" stroke-width="3"><path d="M0,900 L0,760 C60,770 120,820 160,900 Z"/><path d="M520,900 C570,840 640,810 680,820 L680,900 Z"/></g>
+</g>
+<g>
+<rect x="662" y="0" width="778" height="900" fill="#F3EFE4"/>
+<path d="M662,0 L662,900" stroke="#2B2824" stroke-opacity=".07" stroke-width="1"/>
+<g fill="#6B6862" font-family="Microsoft YaHei, sans-serif" font-size="13" letter-spacing="3.2"><text x="760" y="104">ONLINE GAMES · 双人联机 · 第 01 页 · 方案 B</text></g>
+<text x="754" y="214" font-family="STSong, SimSun, serif" font-weight="700" font-size="108" fill="#2B2824" letter-spacing="5">联机小游戏</text>
+<text x="760" y="268" font-family="KaiTi, STKaiti, serif" font-size="24" fill="#6B6862">午后有空吗？来下一盘慢慢的小游戏。</text>
+<g>
+<text x="760" y="338" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#2F2D29">01</text>
+<circle cx="826" cy="332" r="28" fill="#F8F5EC" stroke="#2B2824" stroke-width="1.4" opacity=".95"/><circle cx="818" cy="332" r="9" fill="#2B2824"/><circle cx="836" cy="334" r="9" fill="#F8F5EC" stroke="#2B2824" stroke-width="1.6"/>
+<text x="878" y="336" font-family="STSong, SimSun, serif" font-weight="700" font-size="34" fill="#2B2824" letter-spacing="3">五子棋</text>
+<text x="878" y="362" font-family="Microsoft YaHei, sans-serif" font-size="14.5" fill="#6B6862">黑先 · 五连获胜 · 支持悔棋与比分</text>
+<text x="1376" y="336" text-anchor="end" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#34312D">邀请朋友 →</text>
+<line x1="760" y1="398" x2="1376" y2="398" stroke="#2B2824" stroke-opacity=".18"/>
+<text x="760" y="440" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#2F2D29">02</text>
+<circle cx="826" cy="434" r="28" fill="#F8F5EC" stroke="#2B2824" stroke-width="1.4"/><g><rect x="811" y="421" width="15" height="22" rx="2" fill="#3C3934" transform="rotate(-14 818 432)"/><rect x="826" y="420" width="15" height="22" rx="2" fill="#8E8B80" transform="rotate(14 833 431)"/><rect x="819" y="424" width="16" height="22" rx="2" fill="#F0ECE0" stroke="#2B2824" stroke-width="1.2"/></g>
+<text x="878" y="438" font-family="STSong, SimSun, serif" font-weight="700" font-size="34" fill="#2B2824" letter-spacing="3">连连看</text>
+<text x="878" y="464" font-family="Microsoft YaHei, sans-serif" font-size="14.5" fill="#6B6862">双人各一盘 · 先清空者胜</text>
+<text x="1376" y="438" text-anchor="end" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#34312D">邀请朋友 →</text>
+<line x1="760" y1="500" x2="1376" y2="500" stroke="#2B2824" stroke-opacity=".18"/>
+<text x="760" y="542" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#2F2D29">03</text>
+<circle cx="826" cy="536" r="28" fill="#F8F5EC" stroke="#2B2824" stroke-width="1.4"/><g><rect x="813" y="534" width="22" height="18" rx="2" fill="#D8D4C8" stroke="#2B2824" stroke-width="1.3"/><path d="M810,535 L824,522 L838,535 Z" fill="#4A4640" stroke="#2B2824" stroke-width="1.3"/><rect x="833" y="543" width="11" height="10" rx="1" fill="#F8F5EC" stroke="#2B2824" stroke-width="1.1"/><circle cx="819" cy="543" r="1.3" fill="#2B2824"/><circle cx="826" cy="543" r="1.3" fill="#2B2824"/><circle cx="819" cy="548" r="1.3" fill="#2B2824"/><circle cx="826" cy="548" r="1.3" fill="#2B2824"/></g>
+<text x="878" y="540" font-family="STSong, SimSun, serif" font-weight="700" font-size="34" fill="#2B2824" letter-spacing="3">大富翁</text>
+<text x="878" y="566" font-family="Microsoft YaHei, sans-serif" font-size="14.5" fill="#6B6862">掷骰买地 · 收租盖房 · 破产判负</text>
+<text x="1376" y="540" text-anchor="end" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#34312D">邀请朋友 →</text>
+<line x1="760" y1="602" x2="1376" y2="602" stroke="#2B2824" stroke-opacity=".18"/>
+</g>
+<text x="760" y="662" font-family="KaiTi, STKaiti, serif" font-size="20" fill="#6B6862">或凭房号，来敲敲门</text>
+<rect x="760" y="680" width="304" height="52" rx="10" fill="#F8F5EC" stroke="#2B2824" stroke-opacity=".35" stroke-width="1.3"/>
+<text x="782" y="712" font-family="KaiTi, STKaiti, serif" font-size="19" fill="#9B978D">输入 6 位房号</text>
+<rect x="1080" y="680" width="150" height="52" rx="10" fill="#34312D" stroke="#2B2824" stroke-width="1.4"/>
+<text x="1155" y="713" text-anchor="middle" font-family="STSong, SimSun, serif" font-weight="700" font-size="20" fill="#F8F5EC" letter-spacing="2">加入房间</text>
+<text x="760" y="766" font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#8B877D">创建房间后，把邀请链接寄给朋友，对局就会开始。</text>
+<rect x="760" y="808" width="336" height="38" rx="9" fill="#2B2824" fill-opacity=".07" stroke="#2B2824" stroke-opacity=".22"/>
+<circle cx="784" cy="827" r="12" fill="#2B2824"/><path d="M780,821 L792,827 L780,833 Z" fill="#F8F5EC"/>
+<text x="806" y="832" font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#6B6862">音乐 · 森林歌单（可静音）</text>
+<text x="1376" y="832" text-anchor="end" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#8B877D">跟随本地时间自动换装 · 晨光 / 月夜</text>
+<text x="1362" y="882" text-anchor="end" font-family="Georgia, serif" font-size="13" letter-spacing="4" fill="#9B978D">— 01 —</text>
+<text x="760" y="882" font-family="Georgia, serif" font-size="11" letter-spacing="3" fill="#9B978D">A QUIET AFTERNOON, A SLOW GAME.</text>
+</g></svg><div class="grain"></div><div class="tag">B · 窗边晨光 · 故事时间<small>STORY TIME AT THE WINDOW · 46% / 54%</small></div></div></body></html>

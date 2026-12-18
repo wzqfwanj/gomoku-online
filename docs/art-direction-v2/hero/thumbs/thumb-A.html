@@ -1,0 +1,300 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1440px;height:900px;overflow:hidden;background:#EDE8DC}
+.frame{position:relative;width:1440px;height:900px;filter:grayscale(1) contrast(1.05) brightness(1.02)}
+.frame > svg{display:block;width:1440px;height:900px}
+.grain{position:absolute;inset:0;background:url("../src/paper-grain-v2.png") center/cover;mix-blend-mode:multiply;opacity:.35}
+.tag{position:absolute;left:22px;top:20px;z-index:5;background:rgba(32,30,27,.86);color:#F7F4EC;font:700 15px/1.4 Georgia,'SimSun',serif;padding:7px 13px;border-radius:3px;letter-spacing:1px}
+.tag small{display:block;font:400 10.5px/1.5 Georgia,serif;letter-spacing:1.2px;opacity:.8}
+</style></head><body><div class="frame"><div class="tag">A · 橡树下的午后棋局<small>THE AFTERNOON TABLE · 46% / 54%</small></div><svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" font-family="SimSun, STSong, serif">
+    <defs>
+      <linearGradient id="paperL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F0DF"/><stop offset="1" stop-color="#F3E7D1"/></linearGradient>
+      <linearGradient id="paperR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAF3E4"/><stop offset="1" stop-color="#F5EBD8"/></linearGradient>
+      <linearGradient id="gutter" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A6448" stop-opacity="0"/><stop offset=".45" stop-color="#7A6448" stop-opacity=".16"/><stop offset=".55" stop-color="#7A6448" stop-opacity=".16"/><stop offset="1" stop-color="#7A6448" stop-opacity="0"/></linearGradient>
+      <radialGradient id="sun" cx=".3" cy=".15" r=".85"><stop offset="0" stop-color="#F7D98F" stop-opacity=".55"/><stop offset=".55" stop-color="#F7E4B8" stop-opacity=".18"/><stop offset="1" stop-color="#F8F0DF" stop-opacity="0"/></radialGradient>
+      <radialGradient id="vign" cx=".5" cy=".55" r=".75"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3B2E20" stop-opacity=".14"/></radialGradient>
+      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+      <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+      <clipPath id="clipL"><rect x="0" y="0" width="662" height="900"/></clipPath>
+      <clipPath id="boardClip"><polygon points="252,600 392,600 408,682 228,682"/></clipPath>
+      <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#5B4327" opacity=".07"/><circle cx="4" cy="3.5" r=".45" fill="#5B4327" opacity=".05"/></pattern>
+    </defs>
+
+    <!-- ===== page base ===== -->
+    <rect x="0" y="0" width="662" height="900" fill="url(#paperL)"/>
+    <rect x="662" y="0" width="778" height="900" fill="url(#paperR)"/>
+    <rect x="0" y="0" width="1440" height="900" fill="url(#vign)"/>
+
+    <!-- ===== LEFT PAGE ILLUSTRATION ===== -->
+    <g clip-path="url(#clipL)">
+      <!-- light & sky wash -->
+      <rect x="0" y="0" width="662" height="900" fill="url(#sun)"/>
+      <!-- distant hills -->
+      <path d="M-20,470 C90,410 180,405 280,438 C360,464 430,442 520,414 C580,398 635,408 680,420 L680,600 L-20,600 Z" fill="#B9CBBE" opacity=".70"/>
+      <path d="M-20,505 C110,462 250,472 360,492 C470,512 580,478 680,470 L680,620 L-20,620 Z" fill="#9FB7A4" opacity=".72"/>
+      <!-- quiet paper breathing area (kept intentionally empty) -->
+      <path d="M560,170 C610,160 650,190 662,230 L662,392 C610,380 560,350 540,300 C530,260 535,205 560,170 Z" fill="#FCF7EC" opacity=".85"/>
+      <!-- canopy -->
+      <g stroke="#2E2A26" stroke-width="3" stroke-linejoin="round">
+        <circle cx="40" cy="70" r="96" fill="#3F5A45"/>
+        <circle cx="150" cy="52" r="86" fill="#4F6B4A"/>
+        <circle cx="250" cy="48" r="68" fill="#5E7A52"/>
+        <circle cx="92" cy="142" r="66" fill="#4B6748"/>
+        <circle cx="196" cy="110" r="54" fill="#6E8B5C"/>
+      </g>
+      <!-- leaf clusters highlight (no outline) -->
+      <g fill="#8FA76F" opacity=".55">
+        <ellipse cx="120" cy="40" rx="44" ry="16" transform="rotate(-18 120 40)"/>
+        <ellipse cx="215" cy="34" rx="36" ry="13" transform="rotate(12 215 34)"/>
+        <ellipse cx="64" cy="118" rx="30" ry="12" transform="rotate(-35 64 118)"/>
+      </g>
+      <!-- oak trunk + branch -->
+      <g stroke="#2E2A26" stroke-width="3.5" fill="#6B4A32" stroke-linejoin="round">
+        <path d="M-10,900 L-10,220 C20,190 46,170 56,120 L88,120 C86,200 100,300 86,420 C78,520 110,700 150,900 Z"/>
+        <path d="M56,118 C120,96 190,110 250,152 C300,186 352,196 410,178 L414,190 C350,214 292,202 240,168 C182,130 120,118 70,132 Z" fill="#6B4A32"/>
+        <path d="M300,180 C360,150 430,120 500,112 L560,116 L560,124 L500,122 C440,132 380,160 330,188 Z" fill="#6B4A32"/>
+      </g>
+      <!-- canopy above right branch -->
+      <g stroke="#2E2A26" stroke-width="2.5">
+        <circle cx="470" cy="76" r="44" fill="#4F6B4A"/><circle cx="530" cy="58" r="38" fill="#5E7A52"/><circle cx="512" cy="110" r="34" fill="#3F5A45"/>
+      </g>
+      <!-- sun rays -->
+      <polygon points="94,10 214,10 470,440 330,500" fill="#F2C66E" opacity=".18" filter="url(#soft)"/>
+      <polygon points="250,10 318,10 520,360 470,392" fill="#F5D489" opacity=".14" filter="url(#soft)"/>
+
+      <!-- ground / meadow -->
+      <path d="M-20,600 C140,530 360,540 520,560 C590,568 640,590 680,600 L680,900 L-20,900 Z" fill="#C9D3B4"/>
+      <path d="M-20,650 C120,610 300,620 480,640 C560,648 630,660 680,676 L680,900 L-20,900 Z" fill="#B4C49F" opacity=".8"/>
+
+      <!-- table shadow -->
+      <ellipse cx="345" cy="706" rx="292" ry="78" fill="#3A4636" opacity=".16" filter="url(#soft)"/>
+      <!-- tree-stump stool behind fox (left) -->
+      <g stroke="#2E2A26" stroke-width="3">
+        <path d="M118,610 L136,690 C120,704 108,704 94,694 L100,628 Z" fill="#A67A52"/>
+        <ellipse cx="120" cy="608" rx="38" ry="14" fill="#C99768"/>
+      </g>
+
+      <!-- fox: tail -->
+      <g stroke="#2E2A26" stroke-width="3.2" stroke-linejoin="round">
+        <path d="M206,600 C120,560 88,660 128,720 C160,760 230,740 262,690 C282,660 260,620 206,600 Z" fill="#C9663A"/>
+        <path d="M122,716 C140,742 176,752 200,736 C176,720 152,712 122,716 Z" fill="#F4E4CE"/>
+      </g>
+      <!-- fox: body + vest -->
+      <g stroke="#2E2A26" stroke-width="3" stroke-linejoin="round">
+        <path d="M196,486 C176,540 180,620 206,654 L300,654 C322,616 316,540 292,488 Z" fill="#C9663A"/>
+        <path d="M204,500 C188,546 192,604 212,640 L236,640 C228,590 228,544 240,504 Z" fill="#4F6B4A"/>
+        <path d="M292,500 C304,548 302,600 288,638 L266,638 C274,590 272,540 262,504 Z" fill="#4F6B4A"/>
+        <!-- knitted vest collar lines -->
+        <path d="M214,512 L284,512 M216,524 L282,524" stroke="#2E2A26" stroke-width="1.2" opacity=".5" fill="none"/>
+        <!-- buttons -->
+        <circle cx="250" cy="560" r="4" fill="#E0A458"/><circle cx="250" cy="584" r="4" fill="#E0A458"/>
+      </g>
+      <!-- fox: arm reaching to place stone -->
+      <g stroke="#2E2A26" stroke-width="3" stroke-linejoin="round">
+        <path d="M278,512 C308,530 330,552 356,556 C372,560 382,548 374,534 C362,522 330,500 300,494 Z" fill="#C9663A"/>
+        <circle cx="367" cy="546" r="14" fill="#F4E4CE"/>
+      </g>
+      <!-- fox: head -->
+      <g stroke="#2E2A26" stroke-width="3.2" stroke-linejoin="round">
+        <!-- ears -->
+        <path d="M206,402 L192,330 L242,382 Z" fill="#C9663A"/>
+        <path d="M214,386 L204,344 L232,376 Z" fill="#E8A98C"/>
+        <path d="M262,382 L300,322 L300,396 Z" fill="#C9663A"/>
+        <path d="M272,378 L294,340 L291,388 Z" fill="#E8A98C"/>
+        <ellipse cx="250" cy="430" rx="56" ry="50" fill="#C9663A"/>
+        <!-- cream muzzle + cheeks -->
+        <path d="M236,448 C250,434 284,436 298,452 C296,476 274,486 254,482 C242,478 234,464 236,448 Z" fill="#F4E4CE"/>
+        <ellipse cx="236" cy="452" rx="12" ry="8" fill="#E39A82" opacity=".75" stroke="none"/>
+        <!-- eyes: happy arcs -->
+        <path d="M236,426 C242,418 250,418 256,426" fill="none" stroke-width="3"/>
+        <path d="M276,426 C282,418 290,418 296,426" fill="none" stroke-width="3"/>
+        <!-- nose + mouth -->
+        <ellipse cx="280" cy="444" rx="7" ry="5" fill="#2E2A26" stroke="none"/>
+        <path d="M280,450 C278,458 270,458 266,454" fill="none" stroke-width="2"/>
+        <!-- brows -->
+        <path d="M234,410 C242,405 250,406 256,411 M276,411 C282,406 290,405 297,410" fill="none" stroke-width="1.8" opacity=".75"/>
+      </g>
+      <!-- white stone in paw -->
+      <circle cx="376" cy="544" r="11" fill="#FBF5E8" stroke="#2E2A26" stroke-width="2.4"/>
+
+      <!-- rabbit: body + floppy ears -->
+      <g stroke="#2E2A26" stroke-width="3.2" stroke-linejoin="round">
+        <!-- back ear (floppy) -->
+        <path d="M520,420 C558,392 590,402 582,436 C576,462 548,470 528,452 Z" fill="#F3EADF"/>
+        <path d="M536,430 C558,414 574,418 572,436 C568,450 552,452 540,442 Z" fill="#E7B7A6" stroke="none"/>
+        <!-- front ear -->
+        <path d="M470,418 C452,360 452,318 466,296 C486,310 492,366 494,412 Z" fill="#F3EADF"/>
+        <path d="M472,398 C463,358 464,330 468,316 C478,330 482,368 482,400 Z" fill="#E7B7A6" stroke="none"/>
+        <!-- body -->
+        <path d="M452,486 C434,530 440,596 466,630 L538,630 C562,594 560,530 546,486 Z" fill="#F3EADF"/>
+        <!-- head -->
+        <ellipse cx="500" cy="446" rx="48" ry="44" fill="#F6EEE3"/>
+        <!-- poppy red scarf -->
+        <path d="M456,484 C478,502 526,502 548,482 C556,494 560,506 560,518 C534,530 486,530 448,514 Z" fill="#C9523C"/>
+        <path d="M534,520 C556,536 566,560 570,584 L550,590 C544,562 534,544 518,528 Z" fill="#C9523C"/>
+        <!-- eyes -->
+        <path d="M478,442 C483,435 490,435 495,442" fill="none" stroke-width="2.8"/>
+        <path d="M512,442 C517,435 524,435 529,442" fill="none" stroke-width="2.8"/>
+        <!-- blush -->
+        <ellipse cx="470" cy="458" rx="8" ry="5" fill="#E7A18F" opacity=".8" stroke="none"/>
+        <!-- nose + mouth -->
+        <path d="M500,452 L504,458 L496,458 Z" fill="#C9523C" stroke="none"/>
+        <path d="M500,458 C498,466 490,466 486,462 M500,458 C502,466 510,466 514,462" fill="none" stroke-width="1.8"/>
+      </g>
+      <!-- rabbit arms + cup -->
+      <g stroke="#2E2A26" stroke-width="2.8" stroke-linejoin="round">
+        <ellipse cx="500" cy="560" rx="24" ry="19" fill="#E0A458"/>
+        <path d="M524,554 C540,554 540,576 522,574" fill="none" stroke-width="4"/>
+        <path d="M466,540 C470,562 486,568 492,566 L492,580 C472,584 454,570 452,552 Z" fill="#F3EADF"/>
+        <path d="M534,538 C530,560 516,568 508,566 L508,580 C528,582 546,570 548,552 Z" fill="#F3EADF"/>
+      </g>
+      <!-- tea steam -->
+      <g fill="none" stroke="#9A8A76" stroke-width="2" opacity=".65" stroke-linecap="round">
+        <path d="M492,534 C484,522 500,514 492,500"/>
+        <path d="M504,532 C498,520 512,510 504,496"/>
+        <path d="M516,536 C510,524 524,516 516,504"/>
+      </g>
+
+      <!-- ===== table ===== -->
+      <g stroke="#2E2A26" stroke-width="3.4" stroke-linejoin="round">
+        <ellipse cx="345" cy="646" rx="272" ry="108" fill="#C98F5F"/>
+        <ellipse cx="345" cy="638" rx="250" ry="93" fill="#D9A26F" stroke-width="2"/>
+      </g>
+      <g fill="none" stroke="#A96B43" stroke-width="2" opacity=".55">
+        <path d="M120,636 C210,606 470,606 570,636"/>
+        <path d="M112,660 C230,688 480,690 586,658"/>
+        <path d="M182,594 C270,578 430,578 512,592"/>
+      </g>
+
+      <!-- teapot + cups (on table, behind board) -->
+      <g stroke="#2E2A26" stroke-width="2.6" stroke-linejoin="round">
+        <ellipse cx="358" cy="582" rx="27" ry="21" fill="#E0A458"/>
+        <path d="M334,578 C318,574 314,566 314,558" fill="none" stroke-width="5"/>
+        <path d="M382,576 C398,568 396,594 378,590" fill="none" stroke-width="5"/>
+        <path d="M350,562 C352,554 364,554 366,562 Z" fill="#4F6B4A"/>
+        <circle cx="358" cy="552" r="4" fill="#2E2A26"/>
+        <rect x="300" y="598" width="26" height="20" rx="4" fill="#FBF5E8"/>
+        <rect x="410" y="596" width="26" height="20" rx="4" fill="#FBF5E8"/>
+      </g>
+
+      <!-- go board -->
+      <g>
+        <polygon points="252,600 392,600 408,682 228,682" fill="#E8C48A" stroke="#2E2A26" stroke-width="3" stroke-linejoin="round"/>
+        <g clip-path="url(#boardClip)" stroke="#2E2A26" stroke-width="1.1" opacity=".62">
+          <path d="M266,612 L386,612 M263,627 L389,627 M259,643 L393,643 M255,659 L397,659 M251,674 L401,674"/>
+          <path d="M272,604 L254,680 M292,604 L280,680 M312,604 L306,680 M332,604 L332,680 M352,604 L358,680 M372,604 L384,680 M388,604 L402,676"/>
+        </g>
+        <!-- stones: black & white -->
+        <g stroke="#2E2A26" stroke-width="1.6">
+          <circle cx="292" cy="624" r="8.5" fill="#2E2A26"/><circle cx="314" cy="628" r="8.5" fill="#FBF5E8"/><circle cx="334" cy="623" r="8.5" fill="#2E2A26"/>
+          <circle cx="354" cy="628" r="8.5" fill="#FBF5E8"/><circle cx="374" cy="624" r="8.5" fill="#2E2A26"/>
+          <circle cx="278" cy="644" r="8.5" fill="#FBF5E8"/><circle cx="300" cy="648" r="8.5" fill="#2E2A26"/><circle cx="322" cy="644" r="8.5" fill="#FBF5E8"/><circle cx="344" cy="648" r="8.5" fill="#2E2A26"/>
+          <circle cx="366" cy="645" r="8.5" fill="#FBF5E8"/><circle cx="386" cy="648" r="8.5" fill="#2E2A26"/><circle cx="288" cy="664" r="8.5" fill="#2E2A26"/><circle cx="310" cy="666" r="8.5" fill="#FBF5E8"/>
+        </g>
+        <!-- placed stone target: the white stone in hand hovers above this point -->
+        <circle cx="332" cy="644" r="11" fill="none" stroke="#B4472F" stroke-width="2" stroke-dasharray="3 3"/>
+      </g>
+
+      <!-- cards (lianliankan) -->
+      <g stroke="#2E2A26" stroke-width="2.4" stroke-linejoin="round">
+        <g transform="rotate(-16 440 640)"><rect x="424" y="606" width="40" height="56" rx="5" fill="#C9523C"/><circle cx="444" cy="634" r="7" fill="#FBF5E8" opacity=".85" stroke="none"/></g>
+        <g transform="rotate(8 480 640)"><rect x="462" y="604" width="40" height="58" rx="5" fill="#C9523C"/><circle cx="482" cy="633" r="7" fill="#FBF5E8" opacity=".85" stroke="none"/></g>
+        <g transform="rotate(-4 470 644)"><rect x="450" y="612" width="42" height="60" rx="5" fill="#FBF5E8"/><g stroke="none"><circle cx="471" cy="632" r="8" fill="#E0A458"/><circle cx="471" cy="632" r="3.4" fill="#B4472F"/><path d="M471,640 L471,660" stroke="#4F6B4A" stroke-width="2.4"/><ellipse cx="464" cy="652" rx="8" ry="4" fill="#4F6B4A" transform="rotate(28 464 652)"/></g></g>
+      </g>
+      <!-- tiny house + dice (monopoly) -->
+      <g stroke="#2E2A26" stroke-width="2.4" stroke-linejoin="round">
+        <rect x="540" y="640" width="44" height="36" rx="3" fill="#E0A458"/>
+        <path d="M534,642 L562,620 L590,642 Z" fill="#B4472F"/>
+        <path d="M570,626 L570,612 L580,612 L580,633" fill="#B4472F"/>
+        <rect x="548" y="650" width="12" height="26" fill="#FBF5E8"/>
+        <rect x="566" y="654" width="11" height="11" fill="#8FAFB5"/>
+        <rect x="590" y="668" width="18" height="18" rx="3" fill="#FBF5E8" transform="rotate(12 599 677)"/>
+        <circle cx="595" cy="676" r="1.8" fill="#2E2A26" stroke="none"/><circle cx="603" cy="679" r="1.8" fill="#2E2A26" stroke="none"/>
+      </g>
+
+      <!-- blue bird on branch -->
+      <g stroke="#2E2A26" stroke-width="2.4" stroke-linejoin="round">
+        <ellipse cx="520" cy="128" rx="20" ry="15" fill="#8FAFB5" transform="rotate(-10 520 128)"/>
+        <circle cx="540" cy="116" r="11" fill="#8FAFB5"/>
+        <path d="M550,114 L562,118 L550,122 Z" fill="#E0A458"/>
+        <path d="M508,124 C520,120 528,132 518,140" fill="#6E8FA0"/>
+        <circle cx="544" cy="114" r="1.8" fill="#2E2A26" stroke="none"/>
+        <path d="M512,140 L508,150 M520,140 L518,150" stroke="#2E2A26" stroke-width="1.8"/>
+      </g>
+
+      <!-- falling leaves -->
+      <g stroke="#2E2A26" stroke-width="1.6">
+        <path d="M420,300 C434,286 452,292 450,306 C438,318 424,314 420,300 Z" fill="#E0A458" transform="rotate(18 435 300)"/>
+        <path d="M572,360 C586,350 600,356 598,368 C588,378 576,372 572,360 Z" fill="#C9523C" transform="rotate(-22 585 365)"/>
+        <path d="M464,352 C474,342 488,346 486,356 C478,366 466,362 464,352 Z" fill="#8FA76F" transform="rotate(34 475 352)"/>
+      </g>
+
+      <!-- paper grain -->
+      <rect x="0" y="0" width="662" height="900" fill="url(#grain)"/>
+    </g>
+
+    <!-- ===== gutter ===== -->
+    <rect x="642" y="0" width="40" height="900" fill="url(#gutter)"/>
+    <line x1="662" y1="0" x2="662" y2="900" stroke="#7A6448" stroke-opacity=".14"/>
+
+    <!-- ===== RIGHT PAGE UI ===== -->
+    <g>
+      <!-- kicker -->
+      <g fill="#6A5B4D" font-family="Microsoft YaHei, sans-serif" font-size="13" letter-spacing="3.2">
+        <text x="760" y="104">ONLINE GAMES · 双人联机 · 第 01 页</text>
+      </g>
+      <path d="M746,100 C746,92 752,88 758,90 C760,96 754,102 746,100 Z" fill="#E0A458" stroke="#2E2A26" stroke-width="1.4"/>
+      <!-- title -->
+      <text x="754" y="214" font-family="STSong, SimSun, serif" font-weight="700" font-size="108" fill="#2E2A26" letter-spacing="5">联机小游戏</text>
+      <!-- subtitle -->
+      <text x="760" y="268" font-family="KaiTi, STKaiti, serif" font-size="24" fill="#6A5B4D">午后有空吗？来下一盘慢慢的小游戏。</text>
+
+      <!-- game rows -->
+      <g>
+        <!-- row 1 -->
+        <text x="760" y="338" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#B4472F">01</text>
+        <circle cx="826" cy="332" r="28" fill="#FBF5E8" stroke="#2E2A26" stroke-width="1.4" opacity=".95"/>
+        <circle cx="818" cy="332" r="9" fill="#2E2A26"/><circle cx="836" cy="334" r="9" fill="#FBF5E8" stroke="#2E2A26" stroke-width="1.6"/>
+        <text x="878" y="336" font-family="STSong, SimSun, serif" font-weight="700" font-size="34" fill="#2E2A26" letter-spacing="3">五子棋</text>
+        <text x="878" y="362" font-family="Microsoft YaHei, sans-serif" font-size="14.5" fill="#6A5B4D">黑先 · 五连获胜 · 支持悔棋与比分</text>
+        <text x="1376" y="336" text-anchor="end" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#B4472F">邀请朋友 →</text>
+        <line x1="760" y1="398" x2="1376" y2="398" stroke="#2E2A26" stroke-opacity=".18" stroke-width="1"/>
+
+        <!-- row 2 -->
+        <text x="760" y="440" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#B4472F">02</text>
+        <circle cx="826" cy="434" r="28" fill="#FBF5E8" stroke="#2E2A26" stroke-width="1.4" opacity=".95"/>
+        <g><rect x="810" y="420" width="15" height="22" rx="2" fill="#C9523C" transform="rotate(-14 817 431)"/><rect x="826" y="420" width="15" height="22" rx="2" fill="#4F6B4A" transform="rotate(14 834 431)"/><rect x="819" y="424" width="16" height="23" rx="2" fill="#FBF5E8" stroke="#2E2A26" stroke-width="1.3"/><circle cx="827" cy="434" r="4" fill="#E0A458"/></g>
+        <text x="878" y="438" font-family="STSong, SimSun, serif" font-weight="700" font-size="34" fill="#2E2A26" letter-spacing="3">连连看</text>
+        <text x="878" y="464" font-family="Microsoft YaHei, sans-serif" font-size="14.5" fill="#6A5B4D">双人各一盘 · 先清空者胜</text>
+        <text x="1376" y="438" text-anchor="end" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#B4472F">邀请朋友 →</text>
+        <line x1="760" y1="500" x2="1376" y2="500" stroke="#2E2A26" stroke-opacity=".18" stroke-width="1"/>
+
+        <!-- row 3 -->
+        <text x="760" y="542" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#B4472F">03</text>
+        <circle cx="826" cy="536" r="28" fill="#FBF5E8" stroke="#2E2A26" stroke-width="1.4" opacity=".95"/>
+        <g><rect x="813" y="534" width="22" height="18" rx="2" fill="#E0A458" stroke="#2E2A26" stroke-width="1.3"/><path d="M810,535 L824,522 L838,535 Z" fill="#B4472F" stroke="#2E2A26" stroke-width="1.3"/><rect x="833" y="543" width="11" height="11" rx="2" fill="#FBF5E8" stroke="#2E2A26" stroke-width="1.2"/><circle cx="837" cy="547" r="1.3" fill="#2E2A26"/><circle cx="841" cy="551" r="1.3" fill="#2E2A26"/></g>
+        <text x="878" y="540" font-family="STSong, SimSun, serif" font-weight="700" font-size="34" fill="#2E2A26" letter-spacing="3">大富翁</text>
+        <text x="878" y="566" font-family="Microsoft YaHei, sans-serif" font-size="14.5" fill="#6A5B4D">掷骰买地 · 收租盖房 · 破产判负</text>
+        <text x="1376" y="540" text-anchor="end" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#B4472F">邀请朋友 →</text>
+        <line x1="760" y1="602" x2="1376" y2="602" stroke="#2E2A26" stroke-opacity=".18" stroke-width="1"/>
+      </g>
+
+      <!-- join by room code -->
+      <text x="760" y="662" font-family="KaiTi, STKaiti, serif" font-size="20" fill="#6A5B4D">或凭房号，来敲敲门</text>
+      <rect x="760" y="680" width="304" height="52" rx="10" fill="#FBF5E8" stroke="#2E2A26" stroke-opacity=".4" stroke-width="1.3"/>
+      <text x="782" y="712" font-family="KaiTi, STKaiti, serif" font-size="19" fill="#9A8A76">输入 6 位房号</text>
+      <rect x="1080" y="680" width="150" height="52" rx="10" fill="#C9523C" stroke="#2E2A26" stroke-width="1.4"/>
+      <text x="1155" y="713" text-anchor="middle" font-family="STSong, SimSun, serif" font-weight="700" font-size="20" fill="#FBF5E8" letter-spacing="2">加入房间</text>
+      <text x="760" y="766" font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#887867">创建房间后，把邀请链接寄给朋友，对局就会开始。</text>
+
+      <!-- music bookmark -->
+      <rect x="760" y="808" width="336" height="38" rx="9" fill="#2E2A26" fill-opacity=".055" stroke="#2E2A26" stroke-opacity=".22" stroke-width="1"/>
+      <circle cx="784" cy="827" r="12" fill="#2E2A26"/><path d="M780,821 L792,827 L780,833 Z" fill="#FBF5E8"/>
+      <text x="806" y="832" font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#6A5B4D">音乐 · 森林歌单（可静音）</text>
+      <text x="1376" y="832" text-anchor="end" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#887867">跟随本地时间自动换装 · 晨光 / 月夜</text>
+
+      <!-- page number -->
+      <text x="1362" y="882" text-anchor="end" font-family="Georgia, serif" font-size="13" letter-spacing="4" fill="#9A8A76">— 01 —</text>
+      <text x="760" y="882" font-family="Georgia, serif" font-size="11" letter-spacing="3" fill="#9A8A76">A QUIET AFTERNOON, A SLOW GAME.</text>
+    </g>
+
+    </svg><div class="grain"></div></div></body></html>
