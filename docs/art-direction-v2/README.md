@@ -30,7 +30,7 @@
 | [HERO-PILOT-PLAN.md](HERO-PILOT-PLAN.md) | 工程 | **1 张 hero 试点**（《橡树下的午后棋局》）：3 缩略→色稿→成片→盲测；规格/步骤/成本/交付目录/STOP 条件 |
 | 咨询 `research/01-references.md`、`02-asset-sources.md`、`03-directions.md`（**内部，gitignored**） | 咨询 | 12 参考分析；独立素材源核对；三案 + 推荐 A + hero 草图说明 |
 | 咨询 `references/`、`boards/`（**内部，gitignored，本地查看**） | 咨询 | 参考图（Steam/绘本/画师；版权归原作者，仅内部）；**`board-A-morning-dew.png|html`、`board-B-lamplit-miniature.png|html`、`board-C-mistwood-poem.png|html`、`hero-sketch-A.png|html`**（1600px 整页渲染/构图草图）；**不入公开 repo、不进游戏** |
-| **`hero/`（P1 已交 v0.1，本地原创）** | 工程/美术 | **`hero/P1-STATUS.md`**（交付/自检/约稿预算/下一步）；`hero/thumbs/thumb-{A,B,C}.png`（3 灰阶，**选 A**）；`hero/color/hero-A-color-1440.png`（日间色稿；WebP 105.7KB）；`hero/characters/characters-v2.png`（4 角色设定）；源 `hero/src/`、`hero/exports/`；**未过闸、不进 `web/`** |
+| **`hero/`（P1 已交 v0.1，本地原创）** | 工程/美术 | **`hero/P1-STATUS.md`**（交付/自检/约稿预算/下一步/咨询评审 P0 清单）；**`hero/P1-REVIEW-consult.md`**（咨询评审：关系/折耳/白子/光影/纸纹/角色修改点；同意进 v0.2）；`hero/thumbs/thumb-{A,B,C}.png`（3 灰阶，**选 A**）；`hero/color/hero-A-color-1440.png`（日间色稿；WebP 105.7KB）；`hero/characters/characters-v2.png`（4 角色设定）；源 `hero/src/`、`hero/exports/`；**未过闸、不进 `web/`** |
 | [STYLE-BIBLE-v2.md](STYLE-BIBLE-v2.md) · [PALETTE-v2.md](PALETTE-v2.md) · [CHARACTERS-v2.md](CHARACTERS-v2.md) | 工程/美术 | A 方向风格圣经 / 6 色板+对比+Token / 4 角色设定（阿栗/小团/博士/阿财）与规则 |
 
 ## P1 内部 pilot 结果（21:00）
@@ -39,7 +39,8 @@
 - **日间色稿**：`hero/color/hero-A-color-1440.png`（1440×900；在咨询 A 构图/线稿基础上，工程统一 6 色、纸纹/暖光/暗角、字体与 UI；WebP 105.7KB；240px 缩略可读）；**色稿/结构稿 v0.1，不是最终手绘成片**；水彩笔触/毛羽/光影层次待精修。
 - **4 角色设定**：`hero/characters/characters-v2.png`（1800×1200）：阿栗 2.5 头身（苔绿背心+白棋子+叶芽）、小团 2.0（一耳耷拉+罂粟红围巾+茶杯）、猫头鹰博士 2.2（圆框眼镜+绿领结+黑子/旧书）、浣熊掌柜阿财 2.4（黑眼罩+蜜金围裙+账本+提灯）。
 - **文档**：`STYLE-BIBLE-v2.md`、`PALETTE-v2.md`、`CHARACTERS-v2.md`、`hero/P1-STATUS.md`（含自检、短板、约稿预算评估、下一步）。
-- **尚未做/待评审**：最终手绘质感精修、手机 4:5、4 表情/3 姿态、夜版、盲测 G3、全套；**未改 `web/`/未部署/未开 dev2；等 lead/top 反馈**。约稿评估：hero ¥1.5k–6k（推荐先约 hero）、hero+4 角色 ¥3k–12k、整套 ¥2–8 万；详见 `hero/P1-STATUS.md §4`。
+- **咨询 P1 评审已收**（`hero/P1-REVIEW-consult.md`，commit `73b40c2`）：方向/版式成立，同意进 **hero v0.2**；P0 最小清单=小团 3/4 转阿栗+一耳真折下+茶杯/双爪/茶汽露出；阿栗捏白子+淡红落点；桌子缩/角色道具放大/尾从凳后卷出；左上暖光+冷紫短影+深木色/桌旗；右页纸纹暗角减半/书脊收窄/标题与图标；角色耳尖/眼罩/围巾/身高标尺修改（详见 `hero/P1-STATUS.md §8`）。
+- **尚未做/待评审**：hero v0.2（按咨询 P0）、最终手绘质感精修、手机 4:5、4 表情/3 姿态、夜版、盲测 G3、全套；**未改 `web/`/未部署/未开 dev2；等 lead/top 反馈决定内部 v0.2 vs 约稿**。约稿评估：hero ¥1.5k–6k（推荐先约 hero）、hero+4 角色 ¥3k–12k、整套 ¥2–8 万；详见 `hero/P1-STATUS.md §4`。
 
 ## 咨询同步（20:46）
 - 咨询 `MOODBOARD.md`、`research/01–03`、3 张 moodboard PNG/HTML、`hero-sketch-A` **已全部交付**（`boards/` 20:43 渲染完成；`MOODBOARD.md` 20:44）。  
