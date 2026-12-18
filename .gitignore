@@ -33,3 +33,9 @@ docs/design/blender-samples/g2-batch3/backgrounds/
 docs/design/blender-samples/g2-batch3/characters/
 docs/design/blender-samples/g2-batch3/favicon/
 docs/design/blender-samples/g2-batch3/ui/
+
+
+# 美术方向 v2 · 内部参考图/研究/board：含第三方 Steam 截图、绘本扫描、画师图等，仅本地/内部，不提交公开 repo
+docs/art-direction-v2/references/
+docs/art-direction-v2/research/
+docs/art-direction-v2/boards/
