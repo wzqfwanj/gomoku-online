@@ -232,3 +232,13 @@ python tests/test_forest_ui.py --base https://wkeeli.cn/gomoku/
 3. **集成**（只动表现层）：WebP 压缩、hero/背景/角色 CSS 背景主题切换、LLK `data-kind` 图案、五子棋棋盘/棋子 sprite（Canvas 对齐与 fallback）、大富翁骰子/特殊图标/token/材质；保留所有文案/id/焦点/aria；CSP 0 违规；无外链。
 4. **回归**：主题 47、UI 150（更新为新资源断言/预算）、E2E 66、API 130、大富翁单元 63；新增 4 页×日/夜×桌面/手机新截图；性能对比；本地→备份/tag→部署→线上 E2E/UI→文档→回报。
 5. **回滚**：已打基线 tag `forest-2d-strict-auto-20261218`（`415d6bb`，已 push）；集成前再在 dev 建 `backup-forest-2d-strict-auto-*.tar.gz`；如 3D 集成异常，用备份 tar + `systemctl restart gomoku` 回滚到本记录当前 2D 线上版；旧 SVG 保留在 `web/assets/forest/` 历史中。
+
+### 9.4 公网样例 gallery（publish-blender-samples-link-1）
+
+- **公网链接**：<https://wkeeli.cn/gomoku/blender-preview/>（手机/电脑免登录直接打开；noindex；走现有 `/gomoku/` Caddy 公开路由，无 SSO；`/gomoku/blender-preview` 无尾斜杠会 302 到带斜杠）。直链总览：<https://wkeeli.cn/gomoku/blender-preview/sheets/overview_day_night.png>。
+- **内容**：`docs/design/blender-samples/` 全量部署到 dev `/opt/gomoku/web/blender-preview/`（66 个文件：index.html、favicon.svg、54 PNG、7 sheets、REPORT.md、manifest.json、README-PLATFORM.md）。展示图由 1024 改为 **512 档懒加载**（点击仍可看 1024 原图；54 张 1024/512/256 与 7 sheets 全部可访问）；加 `<meta name="robots" content="noindex, nofollow">` 与 favicon。
+- **接入方式（最小静态路由）**：`server.py` 新增只读 `PREVIEW_PREFIX="/blender-preview/"` → `web/blender-preview/`（独立于游戏主文件；仅白名单扩展名 `.html/.css/.js/.png/.svg/.json/.md/.txt/...`；真实路径必须落在 `web/blender-preview/` 内，拒绝 `..`/编码穿越/目录列举）；`/blender-preview` 无尾斜杠 302（保留 `X-Forwarded-Prefix` 的 `/gomoku` 前缀）。未改 Caddy、游戏 HTML/JS/CSS/玩法/协议/语音/音乐。
+- **部署**：`server.py` 备份 `/opt/gomoku/server.py.bak-before-blender-preview-20261218-082042`；新 `server.py` 上传 + `py_compile` + `systemctl restart gomoku`；预览目录 tar 解到 `/opt/gomoku/web/blender-preview/`。修复了首次解包路径 strip 错误（预览文件曾误落到 web 根，`web/index.html` 一度被覆盖；已立即从本地已知正确的游戏 index 恢复、把预览文件移入 `web/blender-preview/`、清理根目录残留，并回归验证主站正常；后续请勿用 `--strip-components=1` 解到 `web/`，正确做法是 `-C web/blender-preview` 解压或直接放在 `web/blender-preview/`）。
+- **验证**：`tests/test_blender_preview.py`（新增，默认测线上）**34 PASS**：免登录 200、html、标题、noindex、非 SSO、无尾斜杠 302 `/gomoku/blender-preview/`、gallery 内 64 个相对引用全部 200（PNG 61 / SVG 1 / MD 1 / JSON 1）、54 PNG + 7 sheets 可访问、桌面 1440 / 手机 375 全新 context 下 18 卡片/11 sheet 链接、展示图 18/18 懒加载成功、无横向溢出、无控制台错误/失败资源、游戏主入口 `/gomoku/` 仍为联机小游戏+严格自动主题、`/api/health` 200。另回归线上 E2E 66、UI 150、API 本地 130/单元 63 均通过。
+- **回滚**：恢复 `server.py.bak-before-blender-preview-20261218-082042` → `server.py`，`systemctl restart gomoku`，并删除 `/opt/gomoku/web/blender-preview/`；不影响游戏主文件。也可只保留预览路由不展示（删目录）。
+- **当前线上主游戏未受影响**：仍是 2D 水彩版 + 严格自动主题；Blender 素材尚未替换。

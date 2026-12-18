@@ -185,12 +185,40 @@ ASSET_TYPES = {
     ".json": "application/json; charset=utf-8",
 }
 
+# 只读展示页：/blender-preview/（Blender 3D 风格样例 gallery，和游戏主文件隔离）。
+# 仅允许预览目录下的白名单扩展名；不参与任何 API / 房间 / 语音逻辑。
+PREVIEW_PREFIX = "/blender-preview/"
+PREVIEW_DIR = os.path.join(WEB_DIR, "blender-preview")
+PREVIEW_TYPES = dict(ASSET_TYPES)
+PREVIEW_TYPES.update({
+    ".html": "text/html; charset=utf-8",
+    ".htm": "text/html; charset=utf-8",
+    ".ico": "image/x-icon",
+})
+
 
 def resolve_static(path: str):
     """把 URL 路径解析为 (绝对文件路径, Content-Type)，不存在/不允许时返回 None。"""
     entry = STATIC_FILES.get(path)
     if entry is not None:
         return os.path.join(WEB_DIR, entry[0]), entry[1]
+    if path == "/blender-preview/":
+        path = "/blender-preview/index.html"
+    if path.startswith(PREVIEW_PREFIX):
+        raw = unquote(path)
+        if "\x00" in raw or "\\" in raw:
+            return None
+        rel = posixpath.normpath(raw.lstrip("/"))
+        if not rel.startswith("blender-preview/"):
+            return None
+        preview_root = os.path.realpath(PREVIEW_DIR) + os.sep
+        filepath = os.path.realpath(os.path.join(WEB_DIR, *rel.split("/")))
+        if not filepath.startswith(preview_root):
+            return None
+        content_type = PREVIEW_TYPES.get(os.path.splitext(filepath)[1].lower())
+        if not content_type or not os.path.isfile(filepath):
+            return None
+        return filepath, content_type
     if not path.startswith(ASSET_PREFIX):
         return None
     raw = unquote(path)
@@ -1404,7 +1432,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
         path = parsed.path
-        if path == "/api/stream":
+        if path == "/blender-preview":
+            self._preview_redirect()
+        elif path == "/api/stream":
             self._handle_stream(parsed.query)
         elif path == "/api/health":
             self._send_json(200, {"ok": True, "rooms": room_count()})
@@ -1415,7 +1445,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_HEAD(self) -> None:  # noqa: N802
         path = urlparse(self.path).path
-        if resolve_static(path) is not None:
+        if path == "/blender-preview":
+            self._preview_redirect()
+        elif resolve_static(path) is not None:
             self._serve_static(path)
         else:
             self._error(404, "not_found")
@@ -1463,6 +1495,14 @@ class Handler(BaseHTTPRequestHandler):
             self.close_connection = True
 
     # -- 静态文件 -------------------------------------------------
+
+    def _preview_redirect(self) -> None:
+        """把 /blender-preview（无尾斜杠）补成带尾斜杠；经 Caddy 时保留 /gomoku 前缀。"""
+        prefix = (self.headers.get("X-Forwarded-Prefix") or "").rstrip("/")
+        self.send_response(302)
+        self.send_header("Location", prefix + "/blender-preview/")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
     def _serve_static(self, path: str) -> None:
         resolved = resolve_static(path)

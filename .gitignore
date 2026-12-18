@@ -12,3 +12,6 @@ assets-src/blender/out/png/
 assets-src/blender/out/sheets/
 assets-src/blender/out/preview/
 assets-src/blender/__pycache__/
+
+# Blender 样例公开展示页：部署副本（源/镜像在 docs/design/blender-samples），不重复入库
+web/blender-preview/
