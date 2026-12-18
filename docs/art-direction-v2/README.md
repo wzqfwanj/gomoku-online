@@ -42,6 +42,17 @@
 - **咨询 P1 评审已收**（`hero/P1-REVIEW-consult.md`，commit `73b40c2`）：方向/版式成立，同意进 **hero v0.2**；P0 最小清单=小团 3/4 转阿栗+一耳真折下+茶杯/双爪/茶汽露出；阿栗捏白子+淡红落点；桌子缩/角色道具放大/尾从凳后卷出；左上暖光+冷紫短影+深木色/桌旗；右页纸纹暗角减半/书脊收窄/标题与图标；角色耳尖/眼罩/围巾/身高标尺修改（详见 `hero/P1-STATUS.md §8`）。
 - **尚未做/待评审**：hero v0.2（按咨询 P0）、最终手绘质感精修、手机 4:5、4 表情/3 姿态、夜版、盲测 G3、全套；**未改 `web/`/未部署/未开 dev2；等 lead/top 反馈决定内部 v0.2 vs 约稿**。约稿评估：hero ¥1.5k–6k（推荐先约 hero）、hero+4 角色 ¥3k–12k、整套 ¥2–8 万；详见 `hero/P1-STATUS.md §4`。
 
+## 约稿包（top 已选约稿 · 2026-12-18 · `art-v2-commission-pack`）
+
+> top 已选「约稿」。约稿包已备好、可直接发画师；**本轮未联系任何画师/未采购/未付款/未调用 AI 生图/未动线上**。
+- **`commission/README.md`**：给 top 的一页（「我去请画师吗？你不能帮我画吗？」回答；top 只需选人+付款；A/B/C 预算；zip 清单；未做事项）。
+- **`commission/ART-COMMISSION-BRIEF.md`**：可直接发画师的完整需求书（风格 A/6 色/角色/构图/交付/时间/预算/版权买断/不要做/验收/流程）。
+- **`commission/ARTIST-SOURCING.md`**：找画师指南（米画师/画加/B站工房/站酷/涂鸦王国/小红书/闲鱼/淘宝链接；关键词；筛选评分；典型价格/流程/避坑；短私信+长企划模板；比稿策略；top 一页选择题）。
+- **`commission/AI-REFERENCE-OPTION.md`**：要不要先试百炼 AI 生图——**建议不当备选成片，最多内部参考**；对比/流程/prompt/风险。
+- **`commission/siteguide-hero-brief.zip`**：可直接发画师的单文件包（brief/TEXT-COPY/3 规范/palette+layout 图/hero-v02 桌面+手机/characters-v02；**无参考图/boards/research**）。
+- `commission/README-FOR-ARTIST.md`、`TEXT-COPY.md`、`SHORTLIST-TRACKER.md`、`palette-v2.png`、`layout-spec-v2.png`。
+- 下一步：lead/top 选预算（推荐 A：Hero only ¥1.5k–6k）→ lead 发单/收 3–5 份作品集报价 → 筛 2–3 → **top 选人+付款** → 走流程；验收/切图/盲测/上线由我方做。
+
 ## Hero v0.2 → v0.2.1（已交 · 2026-12-18 · `art-v2-directionA-p1-v02`）
 
 > **v0.2.1 快修（按咨询快评 `e74ca56`，发卷前）**：① 阿栗手臂改为「肩→短上臂→肘转折→前臂→爪捏白子」曲肘；② 小团折耳缩小约 25% 并改尖、直立耳降约 8%、脸再左移+倾 −8°、身体 −3°；手机入房按钮 38→44px；OFL 子集缺字检查 NONE；盲测表单去引导词；B 图/对比图已更新。③ 水彩/墨线质感仍未动（v0.3 或约稿）。详见 `hero/v02/SELF-CHECK-v02.md §8` 与 `hero/v02/P1-REVIEW-v02-consult.md`。

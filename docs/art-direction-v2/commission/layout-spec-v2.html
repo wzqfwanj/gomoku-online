@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:1600px;height:1100px;overflow:hidden;background:#F6EEDF;color:#2E2A26;font-family:"Microsoft YaHei",sans-serif}
+.page{width:1600px;height:1100px;padding:40px 52px;background:radial-gradient(ellipse at 8% 0%,rgba(255,255,255,.6),transparent 42%),#F6EEDF;position:relative}
+.k{font:700 12px/1.4 Georgia,serif;letter-spacing:3.2px;color:#6A5B4D}h1{font-family:"STSong","SimSun",serif;font-size:42px;margin:8px 0 4px;letter-spacing:2px}h1 small{font:400 14px Georgia,serif;letter-spacing:2.2px;color:#6A5B4D;margin-left:12px}.sub{font-size:13px;color:#5A4E42;line-height:1.7;margin:6px 0 18px}
+.cols{display:grid;grid-template-columns:1.28fr 1fr;gap:26px;align-items:start}
+.panel{background:#FBF6EA;border:1.5px solid rgba(46,42,38,.26);border-radius:12px;padding:14px 16px}.panel h3{font-family:"STSong","SimSun",serif;font-size:22px;margin:0 0 8px;letter-spacing:.5px}.panel h3 i{font:italic 700 12px Georgia,serif;color:#C9523C;margin-right:8px}
+.desk{position:relative;width:100%;aspect-ratio:1440/900;border:2px solid #2E2A26;border-radius:6px;overflow:hidden;background:#F6EEDF}
+.dl{position:absolute;left:0;top:0;width:46%;height:100%;background:linear-gradient(135deg,#E8D9BD,#D9CDB0);border-right:1px dashed rgba(46,42,38,.5);padding:12px}
+.dr{position:absolute;left:46%;top:0;width:54%;height:100%;background:#FBF6EA;padding:22px 26px}
+.dl .tag{display:inline-block;background:#2E2A26;color:#F6EEDF;font:700 10px Georgia,serif;letter-spacing:1px;padding:3px 7px;border-radius:3px}
+.dl .obj{position:absolute;border:1.5px dashed rgba(46,42,38,.55);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:#3A332C;text-align:center;line-height:1.45;background:rgba(251,246,234,.25)}
+.dt{font-family:"STSong","SimSun",serif;font-size:38px;font-weight:700;letter-spacing:2px;margin-top:8px}.ds{font-size:12px;color:#5A4E42;margin:6px 0 12px}
+.drow{display:flex;align-items:center;border-top:1px solid rgba(46,42,38,.22);padding:7px 0;font-size:10.5px}.drow b{font:700 13px Georgia,serif;color:#A43E34;width:24px}.drow .ic{width:26px;height:26px;border-radius:50%;border:1px solid #2E2A26;margin-right:8px;display:flex;align-items:center;justify-content:center;font-size:9px}.drow .tt{flex:1}.drow .tt b{display:block;font-family:"STSong","SimSun",serif;font-size:15px;color:#2E2A26;width:auto}.drow .tt span{font-size:9px;color:#5A4E42}.drow .go{font-size:9px;color:#8F3A2C}
+.mob{display:flex;gap:18px;align-items:flex-start}
+.ph{width:200px;border:2px solid #2E2A26;border-radius:16px;overflow:hidden;background:#FBF6EA;flex:none}
+.ph .art{height:250px;background:linear-gradient(135deg,#E8D9BD,#D9CDB0);position:relative;border-bottom:1px dashed rgba(46,42,38,.5)}.ph .safe{position:absolute;left:15%;top:8%;width:70%;height:84%;border:1.5px dashed #C9523C;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:9px;color:#8F3A2C;text-align:center;line-height:1.5;background:rgba(201,82,60,.05)}
+.ph .u{padding:8px 10px}.ph .u .ttl{font-family:"STSong","SimSun",serif;font-weight:700;font-size:20px}.ph .u p{font-size:8px;color:#5A4E42;margin:3px 0 5px}.ph .u .r{height:23px;border-top:1px solid rgba(46,42,38,.2);display:flex;align-items:center;font-size:7.5px;justify-content:space-between}.ph .u .inp{height:24px;border:1px solid rgba(46,42,38,.35);border-radius:4px;margin:4px 0 3px;display:flex;align-items:center;padding:0 6px;font-size:7px;color:#8A7B68}.ph .u .btn{height:24px;background:#B8452F;border-radius:4px;color:#FBF5E8;font-size:8px;display:flex;align-items:center;justify-content:center}
+.mspec{font-size:11px;line-height:1.75;color:#4A4037}.mspec b{color:#2E2A26}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}.box{background:#FBF6EA;border:1px solid rgba(46,42,38,.22);border-radius:9px;padding:11px 15px;font-size:11.5px;line-height:1.72;color:#4A4037}.box b{color:#2E2A26}
+.foot{position:absolute;left:52px;right:52px;bottom:16px;display:flex;justify-content:space-between;font-size:10px;color:#7A6B59}
+</style></head><body><div class="page"><div class="k">ART DIRECTION V2 · MORNING DEW · HERO LAYOUT SPEC</div><h1>版式与安全区 · 《橡树下的午后棋局》<small>LAYOUT & SAFE AREAS</small></h1><p class="sub">桌面 = 一本摊开的书：左页 0–46% 插画 / 右页 46–100% 暖纸 UI（1440×900 基准）；手机 375px 上下结构：顶部 4:5 插画（375×469 基准，成图 ≥750×938），主体落中央竖条安全区，下方紧凑 UI。</p>
+<div class="cols"><div class="panel"><h3><i>01</i>桌面 · 1440×900（建议 2880×1800 @2x）</h3>
+<div class="desk"><div class="dl"><span class="tag">左侧插画 46% · 662px</span>
+<div class="obj" style="left:19%;top:4%;width:33%;height:18%">橡树枝叶框景<br>左上暖光</div>
+<div class="obj" style="left:20%;top:40%;width:23%;height:25%">阿栗<br>捏白子 · 3/4 朝右</div>
+<div class="obj" style="left:60%;top:41%;width:22%;height:24%">小团<br>折耳 · 捧茶朝左</div>
+<div class="obj" style="left:14%;top:66%;width:74%;height:25%">深胡桃木圆桌 + 棋盘/三张卡/小屋骰子/茶壶；尾巴从凳后左下卷出</div>
+<div class="obj" style="left:55%;top:4%;width:19%;height:11%">蓝鸟 / 叶隙光斑</div>
+<div class="obj" style="left:5%;top:25%;width:18%;height:10%;border-style:dotted">留白/浅金纸面<br>≥35%</div>
+</div><div class="dr"><div style="font:700 9px Georgia,serif;letter-spacing:2px;color:#6A5B4D">ONLINE GAMES · 双人联机 · 第 01 页</div><div class="dt">联机小游戏</div><div class="ds">午后有空吗？来下一盘慢慢的小游戏。</div>
+<div class="drow"><span>01</span><span class="ic">●●</span><span class="tt"><b>五子棋</b><span>黑先 · 五连获胜 · 支持悔棋与比分</span></span><span class="go">邀请朋友 →</span></div>
+<div class="drow"><span>02</span><span class="ic">▤</span><span class="tt"><b>连连看</b><span>双人各一盘 · 先清空者胜</span></span><span class="go">邀请朋友 →</span></div>
+<div class="drow"><span>03</span><span class="ic">⌂</span><span class="tt"><b>大富翁</b><span>掷骰买地 · 收租盖房 · 破产判负</span></span><span class="go">邀请朋友 →</span></div>
+<div style="margin-top:10px;font-size:10px;color:#5A4E42">或凭房号，来敲敲门</div><div style="display:flex;gap:6px;margin-top:4px"><div class="inp" style="flex:1;height:24px;border:1px solid rgba(46,42,38,.35);border-radius:5px;font-size:8px;padding:5px 7px;color:#8A7B68">输入 6 位房号</div><div style="width:64px;height:24px;background:#B8452F;border-radius:5px;color:#FBF5E8;font-size:9px;display:flex;align-items:center;justify-content:center">加入房间</div></div>
+<div style="margin-top:8px;font-size:8px;color:#5A4E42">创建房间后，把邀请链接寄给朋友，对局就会开始。</div>
+<div style="margin-top:9px;width:70%;height:22px;border:1px solid rgba(46,42,38,.22);background:rgba(46,42,38,.055);border-radius:5px;font-size:8px;display:flex;align-items:center;padding:0 7px">▶ 音乐 · 森林歌单（可静音）</div>
+<div style="display:flex;justify-content:space-between;font-size:7.5px;color:#7A6B59;margin-top:9px"><span>A QUIET AFTERNOON, A SLOW GAME.</span><span>— 01 —</span></div>
+</div></div></div>
+<div class="panel"><h3><i>02</i>手机 · 4:5 插画（≥750×938）+ 375 整页</h3><div class="mob"><div class="ph"><div class="art"><div class="safe">安全区<br>阿栗（左）+ 小团（右）<br>+ 桌面三道具<br>在中央竖条内</div></div><div class="u"><div class="ttl">联机小游戏</div><p>午后有空吗？来下一盘慢慢的小游戏。</p><div class="r"><span>01 五子棋</span><span>邀请朋友 →</span></div><div class="r"><span>02 连连看</span><span>邀请朋友 →</span></div><div class="r"><span>03 大富翁</span><span>邀请朋友 →</span></div><div class="inp">输入 6 位房号</div><div class="btn">加入房间（≥44px 高）</div></div></div><div class="mspec"><b>4:5 插画</b><br>成图 ≥ 750×938px（建议 1500×1876 @2x）；主体（阿栗+小团+三件游戏道具）落中央竖条，左右边缘可裁 10–15%；上方留暖纸/树冠、下方留桌面/草地。<br><br><b>整页 375×844</b><br>标题 44–48px；章节行约 41–44px 高；入房按钮/输入 ≥44px；章节说明 ≥10px 且对比 ≥4.5:1；无横向溢出。<br><br><b>4:5 只当插画素材</b>，整页网页由我方用 HTML/CSS 接入；画师交整页预览/参考排版即可（如不擅长排字，我方排）。</div></div>
+</div></div>
+<div class="notes"><div class="box"><b>画师可自由重画，但请守住：</b>左页 46% / 右页 54% 的开本关系（或经我方同意的更优方案）；1 个主焦点（阿栗的脸+捏棋的手）+1 个次焦点（桌面三道具→小团茶杯茶汽）；S 形视线：左上暖光→阿栗脸/手→三道具→茶汽→右页标题；留白 ≥35% 干净纸面/单色静区；前景暗部框景占边缘 20–30%；远山 2 层薄涂；装饰 ≤2 种母题。</div><div class="box"><b>不要：</b>玻璃/奶油圆角卡片堆、彩色标题底条、发光/渐变字；3D 低模渲染+水彩滤镜；素材拼贴/AI 生成；对称舞台/中央空；Emoji 当图标；满屏颗粒/塑料高光/大片模糊；额外加功能/文案/装饰藤蔓。<br><b>交付以 v0.2 为方向示意，不要求照描</b>：请用你的水彩/手绘能力提升它；但角色关系、6 色纪律、内容道具、版式信息层级需保留。</div></div>
+<div class="foot"><span>游戏平台 · 美术方向 v2 · 晨露绘本 / Morning Dew · 约稿附件 · 与我方 v0.2 内部色稿配套</span><span>文字最终由我方 HTML/CSS 排版；画师仅需交原图/分层源 + 参考整页成片</span></div>
+</div></body></html>
