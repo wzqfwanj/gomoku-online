@@ -293,3 +293,12 @@ python tests/test_forest_ui.py --base https://wkeeli.cn/gomoku/
 - **截图**：`docs/screenshots/c-3d/batch2/`（16 张线上实拍，日/夜×桌面/手机×4 页）；此前 Batch1 截图保留 `docs/screenshots/c-3d/batch1/`；线上 G2 预览与首页另见 `docs/screenshots/live-20261218/`。
 - **回滚**：`/opt/gomoku/backup-web-before-batch2-20261218-1401.tar.gz`（回 Batch1 C 静态）；2D 全量仍为 `backup-before-c-integration-20261218-082854.tar.gz`。
 - **未做/后续**：Batch3 背景/其余头像/UI 装饰/favicon；`property-card` 视觉启用待评估；`board-blank` 备选未启用；五子棋星位/网格数据见 `docs/design/blender-samples/g2-batch2/batch2/G2-BATCH2-grid.json`。
+
+
+### 9.10 G2 Batch2 公网预览上线（14:17–14:20）
+
+- **链接**：<https://wkeeli.cn/gomoku/blender-preview/g2-batch2/>（手机可看、免登录、noindex）；4 张联系表直链 `.../g2-batch2/batch2/contact-sheet-{raccoon,llk,gomoku,monopoly}.png`；总 gallery 首页新增 **G2 Batch2「C 风格全量成片」**入口（Batch1 入口保留）。
+- **内容**：4 张 sheet + 43 张缩略卡（512/256/160/128 档）+ 报告/manifest/sha256.txt/grid/verify；公开目录 8.0MB/52 文件，不含 1024 原图（原图在仓库 `docs/design/blender-samples/g2-batch2/` 留档）。
+- **安全部署**：`g2-batch2-preview-20261218-141705.tar.gz`（7.97MB，sha `459d452e…`，63 条目全 `blender-preview/` 前缀）；远端 staging 解压、只拷 preview、校验 `web/index.html` 与 `g2-batch1/index.html` sha 前后不变、无根路径误落；**未重启 gomoku**；主站未动。
+- **验证**：`test_g2_batch2_preview.py` **57 PASS**（56 引用全 200；桌面/手机 47/47 图；无溢出/无 console error/失败资源/外链请求；旧 gallery 34、Batch1 35、游戏首页 200、根路径 g2-batch2 404）；`test_blender_preview.py` **34 PASS**（更新 72 引用/67 PNG）；`test_g2_preview.py` **35 PASS**。线上实拍 `docs/screenshots/live-20261218/g2-batch2-{mobile,desktop,mobile-cards}.png`、`gallery-desktop.png`。
+- **保留/未启用（已写入文档）**：`property-card`（地契卡）已压好/预览展示但主站暂未启用；`board-blank` 备选已压好/预览展示但主站未启用；`char_fox` 头像及其余头像（deer/squirrel/bird/bear）、4 页背景、UI 装饰/favicon **留待 Batch3**（等 top 充灵豆后再开）。`avatar_raccoon` 已压 12.9KB 备用。

@@ -352,3 +352,22 @@ staging 副本：`C:\Users\26876\Desktop\游戏平台-staging-c`（`web/` + `ser
 - 纯 CPU 渲染+后处理 **239.5s（4.0min）**（A 52.1 + B 53.4 + C 36.4 + D1 55.9 + P1 41.6）；窗口 13:37:44 开机→13:49 ≈12min，GPU 0%。
 - 报告列出的弱项（不阻断，可后补）：浣熊夜偏亮/内耳偏金；LLK 苹果/橘/柠檬高光块偏大、西瓜偏扁、桃似苹果；五子棋日盘斑块略明显；token 黑白均为兔脸徽；mono_house 32px 细节略密。本机 175 文件 34.9MB 镜像与 `assets-src/blender/out/final/` 源资产均已留档；Batch2 全部已压 WebP 并上线。
 - Batch3（E）未开始，等 top/lead 确认余额与开工；dev2 实例 13:37:44 起 Running，若不再继续需由含 token 会话 `linggou.ps1 status/stop`（本会话无 token，已转告 source）。
+
+
+## 14. G2 Batch2 公网预览发布（publish-g2-batch2-preview，2026-12-18 14:17）
+
+- **正式链接**：<https://wkeeli.cn/gomoku/blender-preview/g2-batch2/>（手机可看、免登录、noindex）；4 张联系表直链：`.../g2-batch2/batch2/contact-sheet-{raccoon,llk,gomoku,monopoly}.png`；总 gallery 首页已新增 **NEW · G2 Batch2「C 风格全量成片」** 入口（含 4 张 sheet 直链），G2 Batch1 入口保留。
+- **页面内容**：4 张 contact sheet（浣熊/头像、LLK 16、五子棋棋盘/备选/棋子、大富翁 P0+P1）+ **43 张缩略卡**（浣熊与头像 3、LLK 16、五子棋 8、大富翁 16），点击看同档 512/256/160/128 图；报告/manifest/sha256(.txt)/grid/verify 链接；移动优先 2 列（LLK 4 列）/桌面多列；`loading=lazy`；noindex + favicon。**只放缩略与 4 张 sheet（公开预览目录 8.0MB，52 文件），不含 1024 原图**（原图仍在仓库 `docs/design/blender-samples/g2-batch2/` 本机/远端留档）。
+- **保留/未启用项（按 top 要求写入文档）**：
+  - 大富翁 **`mono_property_card_{day,night}`（地契卡）**：已渲染/已压 WebP（28.1/31.0KB）并已随本页预览展示，但 **主站暂未启用**（避免文字对比风险，留待后续视觉评估）。
+  - 五子棋 **`gomoku_board_blank_{day,night}`（空白盘备选）**：已压 WebP（108.4/75.9KB）并随本页预览展示；**主站未启用**（完整网格盘已使用；blank 为 Canvas 画线回退方案，留档）。
+  - **`char_fox` 头像**：尚未制作/未接入；与其余头像（deer/squirrel/bird/bear）及 4 页背景、UI 装饰/favicon 一起 **留待 Batch3**（等 top 充灵豆后再开）。
+  - `char_raccoon` 头像 `avatar_raccoon.png` 已压 12.9KB 备用（当前页头用立绘）；`char_fox` 不属于 Batch2 已交付范围。
+- **部署包**：`C:\Users\26876\Desktop\游戏平台-deploy\g2-batch2-preview-20261218-141705.tar.gz`（7.97MB；sha256 `459d452e91157aeee4e68fafc4c80f468df01fc77a46eba93796635659ddf65e`；63 条目**全部 `blender-preview/` 前缀**：`blender-preview/index.html` + `blender-preview/g2-batch2/` 52 文件；不含游戏 index/server.py/g2-batch1 文件）。
+- **安全发布流程（沿用加固）**：上传 → 远端校验 tar 全前缀 + 含两个 index + 4 sheet → 解压到 `/opt/gomoku/web/.preview-stage-g2b2` → 只拷 `blender-preview/index.html` 与 `g2-batch2/` → 校验 `web/index.html` sha 前后不变（`GAME_INDEX_UNCHANGED`）、`g2-batch1/index.html` sha 前后不变（`G2_BATCH1_UNCHANGED`）、无根路径 `web/g2-batch2` 误落 → 删除 stage → 标题「联机小游戏」仍为游戏首页；**未重启 gomoku**。
+- **上线验证（14:18–14:20）**：
+  - `https://wkeeli.cn/gomoku/blender-preview/g2-batch2/` **200 text/html**；4 张 contact sheet **200 image/png**；旧 gallery **200**（含 G2 Batch2 + Batch1 入口）；G2 Batch1 预览 **200**；游戏首页 **200「联机小游戏」**；`/gomoku/g2-batch2/` **404**（未误落）。
+  - 新增 `tests/test_g2_batch2_preview.py`：**57 PASS**（免登录/标题/noindex/56 引用全 200：47 PNG + 3 HTML + 3 JSON + md/txt/svg；桌面 1440 与手机 375：4 sheets + 43 卡 = 47/47 图加载、无溢出、无 console error/失败资源/外链请求；旧 gallery/Batch1/游戏首页不受影响；根路径 404）。
+  - `test_blender_preview.py`（更新计数：72 引用 / 67 PNG）**34 PASS**；`test_g2_preview.py` **35 PASS**；游戏主文件未动（UI 228 仍适用）。
+  - 线上实拍：`docs/screenshots/live-20261218/g2-batch2-{mobile,desktop,mobile-cards}.png` 与更新后的 `gallery-desktop.png`（375 无溢出、无错误）。
+- **回滚/影响**：本次只新增 `web/blender-preview/g2-batch2/` 并更新 `web/blender-preview/index.html`；主站/游戏/旧预览文件未改；如需撤回，恢复 `web/blender-preview/index.html` 为上一版并删 `g2-batch2/` 即可（有 deploy/bad 及备份可查）；预览无服务重启、无数据影响。

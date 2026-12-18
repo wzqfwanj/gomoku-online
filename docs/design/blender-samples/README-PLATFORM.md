@@ -48,3 +48,6 @@
 4. 首屏约 3.0–3.4MB（含现有约 2MB 字体）可接受，还是另开任务做字体子集化？
 
 选定后：我立即通知 dev2 按 `PLATFORM-MANIFEST.md` 的 ID/尺寸/P0/P1 分批出全量（`out/final/{style}/{ID}/` + `manifest.sha256` + contact sheet + timings），同时我按 [BLENDER-ASSET-SPEC.md](../../BLENDER-ASSET-SPEC.md) 做 WebP 压缩/替换/Canvas 对齐/回归/部署/回滚。**未选定前不会提前批量、不会替换线上素材。**
+
+
+> **G2 Batch2 全量成片预览已上线（2026-12-18 14:17）**：<https://wkeeli.cn/gomoku/blender-preview/g2-batch2/>（手机可看、免登录、noindex；4 张 contact sheet：浣熊/头像、LLK 16、五子棋棋盘/备选/黑白石、大富翁 P0+P1；43 张缩略卡 512/256/160/128 档；原图 1024 在 `docs/design/blender-samples/g2-batch2/` 留档）。总 gallery 首页已加入口（Batch1 入口保留）。**保留项**：`mono_property_card`（地契卡）已压好/预览展示但主站暂未启用；`gomoku_board_blank` 备选已压好/预览展示但主站未启用；`char_fox` 头像及 deer/squirrel/bird/bear、4 页背景、UI 装饰/favicon **留待 Batch3**。验证见 [FAIRYTALE-IMPLEMENTATION.md](../../FAIRYTALE-IMPLEMENTATION.md) §9.10、[BLENDER-INTEGRATION-MAP.md](../../BLENDER-INTEGRATION-MAP.md) §14。

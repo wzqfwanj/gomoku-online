@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>G2 Batch2 · C 水彩手绘 3D 全量成片（浣熊 / LLK 16 / 五子棋 / 大富翁）</title>
+<style>
+:root{--paper:#FDF6E4;--card:#FFFBF0;--ink:#3A2A20;--muted:#7C6653;--berry:#B93B52;--forest:#2F6B4F;--honey:#E2A93B;--night:#221C3E;--nightcard:#2E2850;--nightink:#F8EBD2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 18px 70px}
+.tag{display:inline-block;background:#E8F1E5;color:var(--forest);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;letter-spacing:.04em}
+h1{font-size:30px;line-height:1.3;margin:8px 0 6px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+.note{background:var(--card);border:1.5px dashed rgba(124,102,83,.4);border-radius:14px;padding:12px 16px;margin:14px 0 20px;font-size:14.5px}
+.section-title{font-size:21px;color:var(--forest);margin:28px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.section-title small{font-size:13px;color:var(--muted);font-weight:400}
+.sheet{display:block;margin:0 0 16px}
+.sheet img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(124,102,83,.2);box-shadow:0 6px 18px rgba(90,60,30,.08)}
+.sheet-cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13.5px;margin-top:5px}
+a{color:var(--berry);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:13px}
+.grid.llk{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.grid.mono{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.grid.stones{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.card{margin:0;border-radius:16px;padding:10px 10px 9px;border:1.5px solid rgba(124,102,83,.22);box-shadow:0 4px 14px rgba(60,40,20,.07);background:var(--card)}
+.card.night{background:var(--night);color:var(--nightink);border-color:rgba(248,235,210,.18)}
+.card.raccoon{grid-column:span 2}
+.card img{display:block;width:100%;height:auto;border-radius:10px;background:transparent}
+.card figcaption{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:baseline;margin-top:6px;font-size:13px}
+.card figcaption b{font-size:14px}
+.card .sizes{margin-left:auto;font-size:12px;opacity:.85;font-weight:400}
+.card.night a{color:#F3C56B}
+.card a{color:inherit}
+.card .sub2{font-size:11.5px;color:var(--muted);display:block;width:100%;font-weight:400}
+.card.night .sub2{color:#C5B49E}
+.badge{display:inline-block;font-size:11px;border-radius:999px;padding:0 7px;background:rgba(47,107,79,.12);color:var(--forest);font-weight:700;margin-left:2px}
+.badge.warn{background:rgba(226,169,59,.22);color:#8a5a12}
+.badge.night{background:rgba(248,235,210,.14);color:#F3C56B}
+.card.night .badge{background:rgba(248,235,210,.14);color:#F3C56B}
+.llk .card{padding:8px 8px 7px;text-align:center}
+.llk .card img{max-width:96px;margin:0 auto}
+.llk .card figcaption{justify-content:center;font-size:12.5px}
+.stones .card img{max-width:90px;margin:0 auto}
+.links{background:var(--card);border-radius:14px;border:1.5px solid rgba(124,102,83,.22);padding:12px 16px;margin:20px 0;font-size:14px}
+footer{margin-top:32px;border-top:1px dashed rgba(124,102,83,.35);padding-top:14px;font-size:13px;color:var(--muted)}
+@media (max-width:640px){.wrap{padding:18px 12px 50px}h1{font-size:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid.llk{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.grid.mono{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid.stones{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:8px 8px 7px;border-radius:13px}.card.raccoon{grid-column:span 2}.card figcaption{font-size:12px;gap:2px 6px}.card figcaption b{font-size:13px}.card .sizes{font-size:11px}.llk .card{padding:6px 5px 5px}.llk .card figcaption{font-size:11.5px}.llk .card figcaption b{font-size:12px}.llk .card .sizes{display:none}.hint{display:none}}
+@media (max-width:390px){.grid{gap:8px}.grid.mono{gap:7px}.grid.llk{gap:5px}.card{padding:7px}.card figcaption b{font-size:12.5px}}
+</style></head><body><div class="wrap" id="top">
+<span class="tag">G2 · BATCH 2 · C 水彩手绘 3D 全量</span>
+<h1>G2 Batch2 · C 风格全量成片</h1>
+<p class="sub">浣熊掌柜阿财 + 头像 · 连连看 16 图案 · 五子棋棋盘/备选/黑白石 · 大富翁 6 图标 / 骰子表 / 双色棋子 / 房屋旅馆 / P1 盘底与地契卡 · dev2 Cycles CPU · 2026-12-18 13:37–13:49</p>
+<div class="note">这是 <b>G2 Batch2 全量成片</b>（43 资产）的移动端预览：4 张 contact sheet + 43 张缩略卡（512 / 256 / 160 / 128 档），点击可看同档大图；1024 原图在仓库 <code>docs/design/blender-samples/g2-batch2/</code>，联系表/报告/清单在本页可开。<br>主站已上线 <b>C Batch1 + Batch2</b>（hero/三卡图标/浣熊/LLK16/五子棋盘棋子/大富翁元件）；本页仅静态预览、不改主站。<br><span class="hint">当前说明：P1 盘底已启用；P1 地契卡、五子棋 blank 备选盘、其余头像（deer/squirrel/bird/fox/bear）与 4 页背景/UI 装饰留待 Batch3/后续；旧 2D 可回退。</span></div>
+
+<h2 class="section-title">一、全部成片总览 · 4 张 contact sheet <small>手机可滚；点开看原始 sheet</small></h2>
+<a class="sheet" href="batch2/contact-sheet-raccoon.png" target="_blank"><img src="batch2/contact-sheet-raccoon.png" alt="G2 Batch2 浣熊+头像 contact sheet" loading="eager"></a>
+<div class="sheet-cap"><span>🦝 A · 浣熊掌柜阿财（日/夜 + 头像，含 92px/48px 检视）</span><span><a href="batch2/contact-sheet-raccoon.png">打开原 sheet ↗</a></span></div>
+<a class="sheet" href="batch2/contact-sheet-llk.png" target="_blank"><img src="batch2/contact-sheet-llk.png" alt="G2 Batch2 连连看 16 图案 contact sheet" loading="lazy"></a>
+<div class="sheet-cap"><span>🍓 B · 连连看 16 图案（01 苹果…16 蝴蝶；每格含 48/96px 检视）</span><span><a href="batch2/contact-sheet-llk.png">打开原 sheet ↗</a></span></div>
+<a class="sheet" href="batch2/contact-sheet-gomoku.png" target="_blank"><img src="batch2/contact-sheet-gomoku.png" alt="G2 Batch2 五子棋棋盘棋子 contact sheet" loading="lazy"></a>
+<div class="sheet-cap"><span>⚫ C · 五子棋：15×15 精确网格盘（留白 66.56 / 步距 63.634286）+ blank 备选 + 黑白石（日/夜）</span><span><a href="batch2/contact-sheet-gomoku.png">打开原 sheet ↗</a></span></div>
+<a class="sheet" href="batch2/contact-sheet-monopoly.png" target="_blank"><img src="batch2/contact-sheet-monopoly.png" alt="G2 Batch2 大富翁元件 contact sheet" loading="lazy"></a>
+<div class="sheet-cap"><span>🎲 D · 大富翁：6 特殊格图标 / 骰子表 / 双色棋子 / 房屋旅馆 / P1 盘底与地契卡</span><span><a href="batch2/contact-sheet-monopoly.png">打开原 sheet ↗</a></span></div>
+
+<h2 class="section-title">二、A · 浣熊掌柜阿财 + 头像 <small>大富翁页已替换旧 SVG；C 立绘 1024×896 透明、头像 512 奶油圆徽</small></h2>
+<div class="grid">
+<figure class="card raccoon"><a href="sizes/characters/char_raccoon_day_512x448.png" target="_blank"><img src="sizes/characters/char_raccoon_day_512x448.png" alt="浣熊掌柜阿财 日间" loading="lazy"></a><figcaption><b>char_raccoon · 日</b><span class="badge">已上线</span><span class="sizes">512×448</span><span class="sub2">灰棕/奶油脸+眼罩纹+金币帽+马甲+账本+金币+小熊抱金币；草坡/蘑菇/蝴蝶</span></figcaption></figure>
+<figure class="card raccoon night"><a href="sizes/characters/char_raccoon_night_512x448.png" target="_blank"><img src="sizes/characters/char_raccoon_night_512x448.png" alt="浣熊掌柜阿财 夜间" loading="lazy"></a><figcaption><b>char_raccoon · 夜</b><span class="badge night">已上线</span><span class="sizes">512×448</span><span class="sub2">月夜暖灯+小熊抱金币；夜版偏亮月色（报告自评）</span></figcaption></figure>
+<figure class="card"><a href="sizes/characters/avatar_raccoon_256x256.png" target="_blank"><img src="sizes/characters/avatar_raccoon_256x256.png" alt="浣熊掌柜头像" loading="lazy"></a><figcaption><b>avatar_raccoon</b><span class="sizes">256 / 512</span><span class="sub2">奶油圆徽+蜂蜜珠点环；备用头像（当前页头用立绘）</span></figcaption></figure>
+</div>
+
+<h2 class="section-title">三、B · 连连看 16 图案 <small>单套共用暖光中性 · 160px 缩略 · 01 苹果 → 16 蝴蝶（严格顺序）</small></h2>
+<div class="grid llk">
+<figure class="card"><a href="sizes/llk/llk_tile_01_160.png" target="_blank"><img src="sizes/llk/llk_tile_01_160.png" alt="01 苹果" loading="lazy"></a><figcaption><b>01 苹果</b></figcaption></figure>
+<figure class="card"><a href="sizes/llk/llk_tile_02_160.png" target="_blank"><img src="sizes/llk/llk_tile_02_160.png" alt="02 橘子" loading="lazy"></a><figcaption><b>02 橘子</b></figcaption></figure>
+<figure class="card"><a href="sizes/llk/llk_tile_03_160.png" target="_blank"><img src="sizes/llk/llk_tile_03_160.png" alt="03 柠檬" loading="lazy"></a><figcaption><b>03 柠檬</b></figcaption></figure>
+<figure class="card"><a href="sizes/llk/llk_tile_04_160.png" target="_blank"><img src="sizes/llk/llk_tile_04_160.png" alt="04 葡萄" loading="lazy"></a><figcaption><b>04 葡萄</b></figcaption></figure>
+<figure class="card"><a href="sizes/llk/llk_tile_05_160.png" target="_blank"><img src="sizes/llk/llk_tile_05_160.png" alt="05 西瓜" loading="lazy"></a><figcaption><b>05 西瓜</b></figcaption></figure>
+<figure class="card"><a href="sizes/llk/llk_tile_06_160.png" target="_blank"><img src="sizes/llk/llk_tile_06_160.png" alt="06 草莓" loading="lazy"></a><figcaption><b>06 草莓</b></figcaption></figure>
+<figure class="card"><a href="sizes/llk/llk_tile_07_160.png" target="_blank"><img src="sizes/llk/llk_tile_07_160.png" alt="07 樱桃" loading="lazy"></a><figcaption><b>07 樱桃</b></figcaption></figure>
+<figure class="card"><a href="sizes/llk/llk_tile_08_160.png" target="_blank"><img src="sizes/llk/llk_tile_08_160.png" alt="08 猕猴桃" loading="lazy"></a><figcaption><b>08 猕猴桃</b></figcaption></figure>
+<figure class="card"><a href="sizes/llk/llk_tile_09_160.png" target="_blank"><img src="sizes/llk/llk_tile_09_160.png" alt="09 桃子" loading="lazy"></a><figcaption><b>09 桃子</b></figcaption></figure>
+<figure class="card"><a href="sizes/llk/llk_tile_10_160.png" target="_blank"><img src="sizes/llk/llk_tile_10_160.png" alt="10 菠萝" loading="lazy"></a><figcaption><b>10 菠萝</b></figcaption></figure>
+<figure class="card"><a href="sizes/llk/llk_tile_11_160.png" target="_blank"><img src="sizes/llk/llk_tile_11_160.png" alt="11 椰子" loading="lazy"></a><figcaption><b>11 椰子</b></figcaption></figure>
+<figure class="card"><a href="sizes/llk/llk_tile_12_160.png" target="_blank"><img src="sizes/llk/llk_tile_12_160.png" alt="12 香蕉" loading="lazy"></a><figcaption><b>12 香蕉</b></figcaption></figure>
+<figure class="card"><a href="sizes/llk/llk_tile_13_160.png" target="_blank"><img src="sizes/llk/llk_tile_13_160.png" alt="13 栗子" loading="lazy"></a><figcaption><b>13 栗子</b></figcaption></figure>
+<figure class="card"><a href="sizes/llk/llk_tile_14_160.png" target="_blank"><img src="sizes/llk/llk_tile_14_160.png" alt="14 蘑菇" loading="lazy"></a><figcaption><b>14 蘑菇</b></figcaption></figure>
+<figure class="card"><a href="sizes/llk/llk_tile_15_160.png" target="_blank"><img src="sizes/llk/llk_tile_15_160.png" alt="15 小鱼" loading="lazy"></a><figcaption><b>15 小鱼</b></figcaption></figure>
+<figure class="card"><a href="sizes/llk/llk_tile_16_160.png" target="_blank"><img src="sizes/llk/llk_tile_16_160.png" alt="16 蝴蝶" loading="lazy"></a><figcaption><b>16 蝴蝶</b></figcaption></figure>
+</div>
+<p class="sub" style="margin-top:8px">已上线：连连看双方 128 格全部使用这 16 张图案；Emoji 仅视觉隐藏（aria 文本保留）；提示/配对/消除/进度逻辑未动。</p>
+
+<h2 class="section-title">四、C · 五子棋：棋盘（含精确网格）+ blank 备选 + 黑白石 <small>留白 66.56 / 步距 63.634286 / 线宽 2.6 / 5 星位</small></h2>
+<div class="grid">
+<figure class="card"><a href="sizes/gomoku/gomoku_board_day_512.png" target="_blank"><img src="sizes/gomoku/gomoku_board_day_512.png" alt="五子棋棋盘 日间" loading="lazy"></a><figcaption><b>gomoku_board · 日</b><span class="badge">已上线</span><span class="sizes">512</span><span class="sub2">水彩奶油木盘 + 15×15 网格/星位；偏差 ≤0.53px（源 1024）</span></figcaption></figure>
+<figure class="card night"><a href="sizes/gomoku/gomoku_board_night_512.png" target="_blank"><img src="sizes/gomoku/gomoku_board_night_512.png" alt="五子棋棋盘 夜间" loading="lazy"></a><figcaption><b>gomoku_board · 夜</b><span class="badge night">已上线</span><span class="sizes">512</span><span class="sub2">深靛蓝月夜 + 金线/星位月光；偏差 ≤0.50px（源 1024）</span></figcaption></figure>
+<figure class="card"><a href="sizes/gomoku/gomoku_board_blank_day_512.png" target="_blank"><img src="sizes/gomoku/gomoku_board_blank_day_512.png" alt="五子棋空白备选盘 日间" loading="lazy"></a><figcaption><b>board_blank · 日</b><span class="badge warn">备选</span><span class="sizes">512</span><span class="sub2">无网格空白盘（Canvas 画线回退方案；当前未启用）</span></figcaption></figure>
+<figure class="card night"><a href="sizes/gomoku/gomoku_board_blank_night_512.png" target="_blank"><img src="sizes/gomoku/gomoku_board_blank_night_512.png" alt="五子棋空白备选盘 夜间" loading="lazy"></a><figcaption><b>board_blank · 夜</b><span class="badge warn">备选</span><span class="sizes">512</span><span class="sub2">空白夜盘；当前未启用</span></figcaption></figure>
+</div>
+<div class="grid stones" style="margin-top:12px">
+<figure class="card"><a href="sizes/gomoku/gomoku_stone_black_day_128.png" target="_blank"><img src="sizes/gomoku/gomoku_stone_black_day_128.png" alt="黑棋子 日间" loading="lazy"></a><figcaption><b>黑子 · 日</b><span class="sizes">128</span></figcaption></figure>
+<figure class="card night"><a href="sizes/gomoku/gomoku_stone_black_night_128.png" target="_blank"><img src="sizes/gomoku/gomoku_stone_black_night_128.png" alt="黑棋子 夜间" loading="lazy"></a><figcaption><b>黑子 · 夜</b><span class="sizes">128</span></figcaption></figure>
+<figure class="card"><a href="sizes/gomoku/gomoku_stone_white_day_128.png" target="_blank"><img src="sizes/gomoku/gomoku_stone_white_day_128.png" alt="白棋子 日间" loading="lazy"></a><figcaption><b>白子 · 日</b><span class="sizes">128</span></figcaption></figure>
+<figure class="card night"><a href="sizes/gomoku/gomoku_stone_white_night_128.png" target="_blank"><img src="sizes/gomoku/gomoku_stone_white_night_128.png" alt="白棋子 夜间" loading="lazy"></a><figcaption><b>白子 · 夜</b><span class="sizes">128</span></figcaption></figure>
+</div>
+<p class="sub" style="margin-top:8px">已上线：棋盘随主题切日夜（偏差校验/像素断言过），黑白石按 86–90% 直径适配 Canvas；落点/悔棋/五连/SSE/FX 未动。对齐数据见 <a href="batch2/G2-BATCH2-grid.json">G2-BATCH2-grid.json</a> / <a href="batch2/G2-BATCH2-gomoku-verify.json">gomoku-verify.json</a>。</p>
+
+<h2 class="section-title">五、D · 大富翁元件（P0 + P1） <small>6 图标 / 骰子 3×2 表 / 双色棋子 / 房屋旅馆 / P1 盘底 · 地契卡</small></h2>
+<div class="grid mono">
+<figure class="card"><a href="sizes/monopoly/mono_icon_go_160x160.png" target="_blank"><img src="sizes/monopoly/mono_icon_go_160x160.png" alt="起点图标" loading="lazy"></a><figcaption><b>icon_go</b><span class="sub2">起点</span></figcaption></figure>
+<figure class="card"><a href="sizes/monopoly/mono_icon_jail_160x160.png" target="_blank"><img src="sizes/monopoly/mono_icon_jail_160x160.png" alt="监狱图标" loading="lazy"></a><figcaption><b>icon_jail</b><span class="sub2">监狱</span></figcaption></figure>
+<figure class="card"><a href="sizes/monopoly/mono_icon_free_160x160.png" target="_blank"><img src="sizes/monopoly/mono_icon_free_160x160.png" alt="免费停车图标" loading="lazy"></a><figcaption><b>icon_free</b><span class="sub2">免费停车</span></figcaption></figure>
+<figure class="card"><a href="sizes/monopoly/mono_icon_gotojail_160x160.png" target="_blank"><img src="sizes/monopoly/mono_icon_gotojail_160x160.png" alt="进监狱图标" loading="lazy"></a><figcaption><b>icon_gotojail</b><span class="sub2">进监狱</span></figcaption></figure>
+<figure class="card"><a href="sizes/monopoly/mono_icon_chance_160x160.png" target="_blank"><img src="sizes/monopoly/mono_icon_chance_160x160.png" alt="机会图标" loading="lazy"></a><figcaption><b>icon_chance</b><span class="sub2">机会</span></figcaption></figure>
+<figure class="card"><a href="sizes/monopoly/mono_icon_tax_160x160.png" target="_blank"><img src="sizes/monopoly/mono_icon_tax_160x160.png" alt="缴税图标" loading="lazy"></a><figcaption><b>icon_tax</b><span class="sub2">缴税</span></figcaption></figure>
+</div>
+<div class="grid mono" style="margin-top:12px">
+<figure class="card"><a href="sizes/monopoly/mono_dice_day_384x256.png" target="_blank"><img src="sizes/monopoly/mono_dice_day_384x256.png" alt="骰子精灵表 日间" loading="lazy"></a><figcaption><b>mono_dice · 日</b><span class="badge">已上线</span><span class="sizes">384×256</span><span class="sub2">3×2 行优先 1–6 点</span></figcaption></figure>
+<figure class="card night"><a href="sizes/monopoly/mono_dice_night_384x256.png" target="_blank"><img src="sizes/monopoly/mono_dice_night_384x256.png" alt="骰子精灵表 夜间" loading="lazy"></a><figcaption><b>mono_dice · 夜</b><span class="badge night">已上线</span><span class="sizes">384×256</span><span class="sub2">暗夜蓝金骰；自动计数 [1..6] 通过</span></figcaption></figure>
+<figure class="card"><a href="sizes/monopoly/mono_token_black_160.png" target="_blank"><img src="sizes/monopoly/mono_token_black_160.png" alt="黑方棋子" loading="lazy"></a><figcaption><b>token · 黑</b><span class="badge">已上线</span><span class="sizes">160</span><span class="sub2">深苔绿圆徽+奶油兔脸</span></figcaption></figure>
+<figure class="card"><a href="sizes/monopoly/mono_token_white_160.png" target="_blank"><img src="sizes/monopoly/mono_token_white_160.png" alt="白方棋子" loading="lazy"></a><figcaption><b>token · 白</b><span class="badge">已上线</span><span class="sizes">160</span><span class="sub2">奶油玫瑰兔脸；黑白均为兔脸徽（报告注）</span></figcaption></figure>
+<figure class="card"><a href="sizes/monopoly/mono_house_64.png" target="_blank"><img src="sizes/monopoly/mono_house_64.png" alt="房屋" loading="lazy"></a><figcaption><b>mono_house</b><span class="badge">已上线</span><span class="sizes">64</span><span class="sub2">小木屋（32px 细节略密）</span></figcaption></figure>
+<figure class="card"><a href="sizes/monopoly/mono_hotel_64.png" target="_blank"><img src="sizes/monopoly/mono_hotel_64.png" alt="旅馆" loading="lazy"></a><figcaption><b>mono_hotel</b><span class="badge">已上线</span><span class="sizes">64</span><span class="sub2">旅馆</span></figcaption></figure>
+</div>
+<div class="grid mono" style="margin-top:12px">
+<figure class="card"><a href="sizes/monopoly/mono_board_bg_day_768.png" target="_blank"><img src="sizes/monopoly/mono_board_bg_day_768.png" alt="大富翁盘底 日间" loading="lazy"></a><figcaption><b>board_bg · 日</b><span class="badge">P1 已上线</span><span class="sizes">768</span><span class="sub2">7×7 淡格空盘底 + 手绘双线框/四角浆果金币蘑菇</span></figcaption></figure>
+<figure class="card night"><a href="sizes/monopoly/mono_board_bg_night_768.png" target="_blank"><img src="sizes/monopoly/mono_board_bg_night_768.png" alt="大富翁盘底 夜间" loading="lazy"></a><figcaption><b>board_bg · 夜</b><span class="badge night">P1 已上线</span><span class="sizes">768</span><span class="sub2">深靛蓝盘底 + 金边/星月/暖光点；云纹略强（报告自评）</span></figcaption></figure>
+<figure class="card"><a href="sizes/monopoly/mono_property_card_day_256.png" target="_blank"><img src="sizes/monopoly/mono_property_card_day_256.png" alt="地契纸卡 日间" loading="lazy"></a><figcaption><b>property_card · 日</b><span class="badge warn">暂未启用</span><span class="sizes">256 / 512</span><span class="sub2">圆角纸卡，中间留白供 DOM；已压好留待视觉启用</span></figcaption></figure>
+<figure class="card night"><a href="sizes/monopoly/mono_property_card_night_256.png" target="_blank"><img src="sizes/monopoly/mono_property_card_night_256.png" alt="地契纸卡 夜间" loading="lazy"></a><figcaption><b>property_card · 夜</b><span class="badge warn">暂未启用</span><span class="sizes">256 / 512</span><span class="sub2">夜版靛蓝+金线；已压好暂未启用</span></figcaption></figure>
+</div>
+<p class="sub" style="margin-top:8px">已上线：6 特殊格图标、骰子表（data-face 1–6）、双色棋子、房屋/旅馆、P1 盘底；<b>property_card 暂未启用</b>（避免文字对比风险），<b>board_blank 备选未启用</b>；玩法/租金/建房/回合未动。</p>
+
+<div class="links"><b>报告与数据</b>：<a href="G2-BATCH2-REPORT.md">G2-BATCH2-REPORT.md</a> · <a href="batch2/G2-BATCH2-manifest.json">G2-BATCH2-manifest.json</a> · <a href="batch2/G2-BATCH2-manifest.sha256.txt">sha256</a> · <a href="batch2/G2-BATCH2-grid.json">grid.json</a> · <a href="batch2/G2-BATCH2-gomoku-verify.json">gomoku-verify.json</a><br>
+<small>说明：本页卡片为 512 / 256 / 160 / 128 缩略（省流量），点击看同档图；源 1024 原图在仓库 <code>docs/design/blender-samples/g2-batch2/</code>（chars 9 / llk 16 / gomoku 8 / monopoly 16）。<br>
+当前主站：<a href="https://wkeeli.cn/gomoku/">联机小游戏（C Batch1+Batch2 已上线，严格自动主题）</a> · 返回 <a href="../">G0 三套风格样例 gallery</a> · <a href="../g2-batch1/">G2 Batch1 成片预览</a> · <a href="../c-staging/">G0 C staging</a></small></div>
+<footer>G2 Batch2 成片预览 · dev2 渲染 / 游戏平台 lead 发布 · 2026-12-18 · 仅样例预览，不改游戏代码 · noindex · 43 资产 / 4 contact sheet</footer>
+</div></body></html>

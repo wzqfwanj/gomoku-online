@@ -70,7 +70,7 @@ def main():
     print("[2] gallery 内全部相对引用")
     refs = sorted(set(re.findall(r'(?:href|src)="([^"]+)"', html)))
     refs = [r for r in refs if not r.startswith(("http://", "https://", "#", "mailto:"))]
-    check("引用数量 67（G0 64 + G2 入口 3：g2-batch1/ 页 + 日/夜 contact sheet）", len(refs) == 67, str(len(refs)))
+    check("引用数量 72（G0 64 + G2 Batch1 入口 3 + G2 Batch2 入口 5：页 + 4 sheets）", len(refs) == 72, str(len(refs)))
     bad = []
     ctypes = {}
     for ref in refs:
@@ -80,7 +80,7 @@ def main():
         if st != 200 or not data:
             bad.append((ref, st))
     check("全部相对引用 200 且有内容", not bad, str(bad[:5]))
-    check("图片资源 MIME 为 image/png（63 = G0 61 + G2 2 张 contact sheet）", ctypes.get("image/png") == 63, str(ctypes))
+    check("图片资源 MIME 为 image/png（67 = G0 61 + Batch1 2 sheets + Batch2 4 sheets）", ctypes.get("image/png") == 67, str(ctypes))
     check("SVG favicon 1 / markdown 1 / json 1", ctypes.get("image/svg+xml") == 1 and ctypes.get("text/markdown") == 1 and ctypes.get("application/json") == 1, str(ctypes))
     for ref in ["png/c_watercolor/c_watercolor_gomoku_icon_night_1024.png", "png/b_paper/b_paper_fox_day_256.png", "sheets/overview_day_night.png", "REPORT.md", "manifest.json"]:
         st, ct, _, data = fetch(base + ref)
