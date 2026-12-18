@@ -3,6 +3,9 @@
 > taskId：`wkeeli-outage-games-1`（来源 `session-0dc8c30d-12c8-4b35-94b6-f9066c5b50f7`）  
 > 结论：**非游戏平台本轮改动导致**。游戏平台只改了 `/gomoku/` 的只读静态白名单（`server.py`）并重启过 `gomoku` 子服务；**没有改 Caddy、没有改 systemd unit、没有改防火墙、没有动 aliyun/hub/lst**；最后一批 dev 变更在约 08:20–08:32 完成并线上验证 200，之后 08:40–08:45 只做本地集成/GitHub push，**未触碰 dev/aliyun**。当前本机到 dev/aliyun/wkeeli 全部超时，无法读取服务状态或执行回滚（回滚命令已备，见 §4）。
 
+> **09:05 根因已由 source/lead 查明（无需再排查代码/服务）**：**阿里云账号欠费**（费用与成本：账户可用额度 **¥-0.06**，已欠费，待还款 **¥60.53**）→ 欠费封公网 egress，wkeeli.cn / hub 全不可达。source 通过 ECS Workbench 已确认：**机器运行中、Caddy/gunicorn/sshd 正常、本机 127.0.0.1 有响应，但 ECS 出公网 100% 丢包**；**不是程序/Caddy/游戏平台部署问题**。已告知 top 交费；恢复后公有云出网即通。  
+> taskId `wkeeli-outage-games-2`：**暂停手动部署重试**；不修改服务器网络/账号设置；已备好本地预览页/部署脚本/低频率自动守候（见 §6），一旦 `https://wkeeli.cn/gomoku/` 恢复 200 自动发布 G2 Batch1 预览并跑线上自测；Batch1 主站部署脚本另备（手动触发）。
+
 ## 1. 我方操作时间线（全部可核对）
 
 | 时间（Asia/Shanghai） | 操作 | 目标 | 结果 |
@@ -61,3 +64,15 @@ ssh dev "cd /opt/gomoku && tar xzf backup-before-c-integration-20261218-082854.t
   - https://raw.githubusercontent.com/wzqfwanj/gomoku-online/main/docs/design/blender-samples/g2-batch1/contact-sheet-day.png
   - https://raw.githubusercontent.com/wzqfwanj/gomoku-online/main/docs/design/blender-samples/g2-batch1/contact-sheet-night.png
 - 一旦 aliyun/dev 恢复：① 部署预览包（几秒/静态）→ 发 `https://wkeeli.cn/gomoku/blender-preview/g2-batch1/`；② 部署 Batch1 主站包 → 线上 E2E 66/UI 176/预览 34+35；③ 复核 `wkeeli.cn/`、`/lst/`、hub 由对应会话确认。
+
+## 6. 欠费恢复后的自动发布准备（taskId wkeeli-outage-games-2）
+
+- **根因**：阿里云账号欠费（可用额度 -¥0.06、待还款 ¥60.53）→ ECS 出公网 100% 丢包；ECS 本机服务（Caddy/gunicorn/sshd）均正常；**非代码/部署问题**，不再排查服务、不再手动重试部署、不改服务器网络/账号设置。
+- **脚本（仓库 `scripts/`，PS 5.1 兼容 UTF-8 BOM；已用 `-CheckOnly` 验证：包发现/sha/未恢复检测正常）**：
+  - `scripts/deploy_g2_preview.ps1`：检测 `/gomoku/` 200 → ssh dev → scp 预览包 → 解压 `/opt/gomoku/web`（含备份旧 index，不 strip-components）→ 验证本地/公网 200 → 跑 `test_g2_preview.py`（35）+ `test_blender_preview.py`（34）。只动 `web/blender-preview/`，不碰主文件/不重启。
+  - `scripts/deploy_batch1_main.ps1`：主站 Batch1 部署（tar `gomoku-c-batch1-*.tar.gz` → py_compile → `systemctl restart gomoku` → health → 线上 UI 176/E2E 66）；**手动触发**（`-CheckOnly` 可探测是否就绪），默认不自动执行。
+  - `scripts/watch_and_publish_g2.ps1`：低频率守候（每 30s 一次 `/gomoku/` 探测，最长 180min；不刷接口），一旦 200 自动调用 `deploy_g2_preview.ps1`，失败则 60s 后重试；日志 `C:\Users\26876\Desktop\游戏平台-deploy\auto-publish-g2.log`。
+- **守候任务**：已启动后台 job `pwsh-0f10912eb6924006`（日志首行 09:05:26 watcher start；当前测试中 http=000/未恢复，等待中）。恢复后自动发布 G2 预览并写 SUCCESS；届时回报正式链接。
+- **本地预览页/文件已就绪**：`docs/design/blender-samples/g2-batch1/index.html` + 45 文件；`web/blender-preview/g2-batch1/`（本地部署镜像）；部署包 `C:\Users\26876\Desktop\游戏平台-deploy\g2-batch1-preview-20261218-085706.tar.gz`（19.5MB，sha256 `9f895a3c…`）；本地自测 35 PASS。
+- **备用手动命令**：`powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy_g2_preview.ps1`；`... -CheckOnly` 仅探测。Batch1 主站：`... -File scripts/deploy_batch1_main.ps1`（建议预览发布后/确认后执行）。
+- **恢复验证清单**：G2 预览 `https://wkeeli.cn/gomoku/blender-preview/g2-batch1/` 200、手机 375 无溢出、图片全 200；旧 gallery 34；主站 `/gomoku/` 200；若部署 Batch1 主站则 E2E 66 / UI 176；`/lst/`、hub 由对应会话确认。
