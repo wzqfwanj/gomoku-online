@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#F8F3E7"/>
+  <circle cx="32" cy="33" r="24" fill="#FBF4E6" opacity=".9"/>
+  <!-- 蘑菇屋 -->
+  <path d="M24 44C24 37 28 32 32 32S40 37 40 44Z" fill="#FFF6E5" stroke="#6B523F" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M12 31C14 17 24 9 32 9S50 17 52 31C42 36 22 36 12 31Z" fill="#C96158" stroke="#8E3F36" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="25" cy="21" r="3.4" fill="#FFF4E1"/><circle cx="37" cy="17" r="3" fill="#FFF4E1"/><circle cx="43" cy="26" r="2.6" fill="#FFF4E1"/>
+  <!-- 小叶与门 -->
+  <rect x="29" y="37" width="6" height="7" rx="3" fill="#5E8262"/>
+  <path d="M46 46C51 41 57 41 60 44 55 46 50 48 46 46Z" fill="#7D9E7F"/>
+  <path d="M8 48C12 44 17 44 20 46 15 48 11 50 8 48Z" fill="#A9C29E"/>
+  <circle cx="46" cy="14" r="2" fill="#E7B45F"/>
+</svg>

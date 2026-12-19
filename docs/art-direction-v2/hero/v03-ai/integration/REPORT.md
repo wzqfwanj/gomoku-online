@@ -129,3 +129,11 @@
 - 修复：aliyun `/etc/caddy/Caddyfile` 新增 **精确 308** `/gomoku/blender-preview/hero-v2` → `/hero-v2/` + 通用 308（`^/gomoku/blender-preview/([^/.]+)$`，覆盖 g2-batch1/2/3、c-staging、resume-*、png、sheets 等；文件不重定向）+ 根 `/gomoku/blender-preview` 308；备份 `Caddyfile.bak-hero-v2-20261219-1810`；`caddy validate` 通过；`systemctl reload caddy`；**未重启 gomoku**（dev MainPID 56740/NRestarts 0 前后不变；caddy MainPID 1770613/NRestarts 0 不变）。
 - 验证：hero-v2 无斜杠 308→200、带斜杠 200；g2-batch1/2/3 与 c-staging、gallery 根无斜杠 308→200；CSS/WebP 文件 200 未重定向；主站 `/gomoku/` 200 title「联机小游戏」；`/gomoku/api/health` 200 `{"ok":true,"rooms":2}`；无头 Edge 访问无斜杠自动跟随到 `/hero-v2/` 200、h1 正常、0 pageerror。
 - 详见 `TRAILING-SLASH-FIX.md`；snippet `deploy/caddy-hero-v2-trailing-slash.conf`。备注：无斜杠且带 query 时 redir 会丢 query（不影响不带 query 的分享链接）；主站/玩法/协议/服务端未动。
+
+
+---
+
+## 11. 游戏作品总览页 showcase（`games-showcase-page`）
+- **URL**：https://wkeeli.cn/gomoku/blender-preview/showcase/ （无斜杠 308→200；沿用 Caddy 通用 308）；静态；部署 dev `/opt/gomoku/web/blender-preview/showcase/`；**未动主站/app/Caddy/服务端**；0 新生成/0 AI 调用。
+- 内容：① 线上 C 3D 全套 4 页实拍 + 线上链接；② v2 E1 新首页预览（日/夜桌面、手机、旧C vs E1 对比）；③ A→E1 8 版候选稿（含 B1/E1 状态）；④ 8 首歌单 + 38 音效；⑤ ✅/🟡/⏸ 状态表（新画风目前只有主页；内页仍 C 3D）。**未放 references/boards/内部评审**。
+- QA：1440/375 均 18/18 图加载、0 console/pageerror/失败请求/4xx、无横向溢出；title/链接/字体正常；截图 `showcase/shots/`；源+资产镜像 `showcase/src/`；详报 `showcase/REPORT.md`。

@@ -58,6 +58,7 @@
 - **咨询 §6 复核通过（`ba110ea`）**：B1 微调通过 → **桌面审美首选**；E1 **达到并超过全端兜底标准**（当前唯一桌+手机同场景、主要图像级语义已修的完整候选）；D = lead/top 评估最强（46:54/9×9有子/手机4:5；四卡/白子/狐爪待修）；新增 **`hero/v03-ai/top3/index.html`** 同屏对比（B1/E1/D，统一纸面口径；D 仅 CSS 重渲染 `top3/hero-v03-AI-D-u-1440.png`，原 D 保留）；0 新生成；累计 38 张/13 请求；未上线；等 top。
 - **E1 真实首页接入（`art-v2-e1-home-integration`）**：staging 预览 **https://wkeeli.cn/gomoku/blender-preview/hero-v2/**（真实 app；三游戏/入房→现有 `?room=`；音乐/音效/自动主题/旧C回退保留；主站未动 sha 一致）；日 E1 + 夜 E1 暮色（CSS 过渡；旧C夜对比）；**9×9 接受 10×10 偏差不硬改**；截图 `hero/v03-ai/integration/shots/`；盲测 `integration/blind-test/`（A=线上C/B=E1新首页；桌+手机+夜；Q1–Q4）；报告 `integration/REPORT.md`；0 AI 调用/0 新图；主站替换等 lead 把关。
 - **E1-polish（`art-v2-e1-polish-ai`）**：百炼恢复后 3 请求/12 张全部成功（已停）；桌面日 9×9（AI 修狐爪指节/圆白子/三卡 + 矢量叠线兜底）；桌面夜 **AI 夜版**（月/提灯/萤火）；手机 4:5 精修（棋盘仍约10×10）；手机夜暮色过渡；staging 已更新并实拍 `integration/shots/polished-*`；盲测 B 图已换；报告 `e1-polish/REPORT.md` / `integration/REPORT.md §9`；B1 本轮跳过；主站未动等绿灯。
+- **作品总览页 showcase（`games-showcase-page`）**：https://wkeeli.cn/gomoku/blender-preview/showcase/ （静态预览；无斜杠 308→200）；一页看完：线上 C 3D 全套（4 页实拍+链接）、v2 E1 新首页预览（日/夜/手机/对比）、A→E1 8 版候选、8 首歌单+38 音效、✅/🟡/⏸ 状态表（新画风仅主页；内页仍 C 3D）。源/资产 `hero/v03-ai/showcase/src/`、截图 `showcase/shots/`、报告 `showcase/REPORT.md`；0 AI 调用/未动主站。
 - 本机 `bl` 为 2.24.0（skill 2.24.0；npm 2.25.0 未自动升级）；API 模式查不到 Console 用量（`bl usage summary` exit 3 `NotLogined`），**确切费用以百炼账单为准**；无报错/无额度提示。
 
 ## 约稿包（top 已选约稿 · 2026-12-18 · `art-v2-commission-pack`）
