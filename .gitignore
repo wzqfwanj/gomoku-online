@@ -47,3 +47,16 @@ assets-src/v2/fonts/
 docs/art-direction-v2/hero/v03-ai/gen-*/
 docs/art-direction-v2/hero/v03-ai/*-log.json
 docs/art-direction-v2/hero/v03-ai/_sheet-*.jpg
+
+
+# --- three-sets: large duplicate/raw assets (sources exist in G0/inner-pages; web/showcase holds optimized copies) ---
+docs/art-direction-v2/three-sets/*/_gen/assets/*
+!docs/art-direction-v2/three-sets/clay/_gen/assets/avatar-clay-*.png
+!docs/art-direction-v2/three-sets/clay/_gen/assets/paper-grain.webp
+docs/art-direction-v2/three-sets/b-paper/_gen/b-board-*.png
+docs/art-direction-v2/three-sets/b-paper/_gen/assets/*
+docs/art-direction-v2/three-sets/clay/_gen/*.log
+docs/art-direction-v2/three-sets/e1-watercolor/home-*.png
+docs/art-direction-v2/three-sets/e1-watercolor/gomoku-*.png
+docs/art-direction-v2/three-sets/b-paper/gomoku-*.png
+docs/screenshots/showcase/*-full.*

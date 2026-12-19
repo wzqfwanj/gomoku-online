@@ -196,6 +196,42 @@ def _inner_name(gid, prefix, p, used):
     return out
 
 
+THREE_SETS = [
+    ("paper", "b-paper", "B 纸艺版", "PAPERCRAFT · 低多边形纸艺", "纸艺", "B 纸艺 = 卡纸切边/叠层投影；首轮阿栗=既有 B 狐狸、小团=临时纸片兔（正式纸艺兔待渲染）"),
+    ("watercolor", "e1-watercolor", "E1 水彩版", "WATERCOLOR · 晨露绘本", "水彩", "E1 水彩：主页=线上实拍；五子棋=现有首轮样张（角色与主页一致性待返工）"),
+    ("clay", "clay", "粘土版", "HANDMADE CLAY · 软陶/毛毡", "粘土", "粘土 = 手捏黏土/毛毡；首轮阿栗=既有 G0 粘土狐、小团=临时软陶风头像（正式粘土兔/阿财待渲染）"),
+]
+THREE_PAGES = [("home", "主页"), ("gomoku", "五子棋"), ("llk", "连连看"), ("monopoly", "大富翁")]
+
+
+def scan_three():
+    base = ROOT / "docs" / "art-direction-v2" / "three-sets"
+    sets = []
+    for sid, folder, name, tag, typ, note in THREE_SETS:
+        d = base / folder if (base / folder).exists() else base / sid
+        item = {"id": sid, "name": name, "tagline": tag, "type": typ, "note": note, "pages": {}}
+        for pid, pname in THREE_PAGES:
+            imgs = {}
+            for t in ("day", "night"):
+                cands = [d / f"{pid}-{t}.png", d / f"{pid}-{t}.jpg", d / f"{pid}-{t}.webp",
+                         d / pid / f"{pid}-{t}.png", d / pid / f"{pid}-{t}.jpg"]
+                for c in cands:
+                    if c.exists():
+                        imgs[t] = c; break
+            item["pages"][pid] = {"name": pname, "day": imgs.get("day"), "night": imgs.get("night"),
+                                  "ready": bool(imgs.get("day") and imgs.get("night"))}
+        item["ready"] = sum(1 for v in item["pages"].values() if v["ready"])
+        sets.append(item)
+    compares = []
+    for pid, pname in THREE_PAGES:
+        for ext in ("jpg", "png", "webp"):
+            c = base / "compare" / f"{pid}.{ext}"
+            if c.exists():
+                compares.append((pid, pname, c)); break
+    cs = base / "contact-sheet.jpg"
+    return {"sets": sets, "compares": compares, "contact": cs if cs.exists() else None}
+
+
 def build(args):
     global ASSETS
     now = datetime.now(CST)
@@ -319,7 +355,32 @@ def build(args):
         g0.append({"label": label, "desc": desc, **a})
     manifest["sections"]["g0"] = g0
     manifest["counts"]["g0"] = len(g0)
+
+    # ---------------- three complete art sets (paper / watercolor / clay x home+gomoku+llk+monopoly x day/night) ----------------
+    tr = scan_three()
+    three_sets_out = []
+    three_count = 0
+    for st in tr["sets"]:
+        so = {"id": st["id"], "name": st["name"], "tagline": st["tagline"], "type": st["type"], "note": st["note"], "pages": {}, "ready": st["ready"]}
+        for pid, pname in THREE_PAGES:
+            pg = st["pages"][pid]
+            po = {"name": pname, "ready": pg["ready"], "day": None, "night": None}
+            for t in ("day", "night"):
+                if pg[t]:
+                    a = optimize(pg[t], f"three/{st['id']}/{pid}-{t}", max_w=1280, q=86)
+                    po[t] = a; three_count += 1
+            so["pages"][pid] = po
+        three_sets_out.append(so)
+    three_compares = {}
+    for pid, pname, c in tr["compares"]:
+        three_compares[pid] = {"name": pname, **optimize(c, f"three/compare/{pid}", max_w=1280, q=88)}
+    three_contact = optimize(tr["contact"], "three/contact-sheet", max_w=1280, q=88) if tr["contact"] else None
+    manifest["sections"]["three"] = {"sets": three_sets_out, "compares": three_compares, "contact": three_contact}
+    manifest["counts"]["three"] = {"images": three_count + len(three_compares) + (1 if three_contact else 0), "page_images": three_count, "pages_ready": sum(x["ready"] for x in three_sets_out),
+                                   "pages_total": len(three_sets_out) * len(THREE_PAGES),
+                                   "compares": len(three_compares)}
     total = (manifest["counts"]["timeline"]["contact"] + manifest["counts"]["timeline"]["picks"] + manifest["counts"]["e1_live"] + manifest["counts"]["g0"]
+             + three_count + len(three_compares) + (1 if three_contact else 0)
              + sum(v["compares"] + v["b"] + v["e1"] + v["other"] for k, v in manifest["counts"].items() if k.startswith("inner_")))
     manifest["counts"]["total_images"] = total
 
@@ -328,6 +389,52 @@ def build(args):
         return (f'<img src="{safe_text(a["src"])}" width="{a["w"]}" height="{a["h"]}" alt="{safe_text(alt)}" '
                 f'loading="{"eager" if eager else "lazy"}" decoding="async" class="{cls}">')
 
+    # ---------------- three-sets HTML ----------------
+    tr = manifest["sections"]["three"]
+    th = []
+    th.append('''<!-- ================= THREE ART SETS ================= -->
+<section class="sec" id="three"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="sec-num">00 / THREE ART SETS · 4 PAGES × DAY/NIGHT</span><h2>三套完整美术 · 24 张整页 mock <span class="badge dev">首轮已出 12/24</span></h2></div>
+    <div class="side">top 新需求：<b>B 纸艺 / E1 水彩 / 粘土</b> 三套完整美术，每套「主页 + 五子棋 + 连连看 + 大富翁」× 日/夜 = 24 张。本轮先出：<b>B 主页、粘土主页、粘土五子棋</b>（E1 主页复用线上实拍、B/E1 五子棋现有）→ 三套主页 + 三套五子棋已齐；连连看/大富翁待做。</div>
+  </div>
+  <div class="notice rose"><b>口径：</b>全部为 <b>1440×900 整页设计 mock（静态，非可玩页面）</b>；唯一已上线实拍是 E1 主页。粘土 9×9 棋盘为本地 Blender 4.5.10 新渲染（与 B/E1 同一 21 手棋局）；本轮 <b>0 AI 调用 / 0 付费</b>（粘土/纸艺均本地 CPU 渲染，E1 复用现有）。<b>诚实标注：</b>B/粘土「小团」为临时兔头像（正式 Blender 兔/阿财/图块待做）→ 首轮角色一致性未过，不冒充 PASS（见 PLAN §3.1）。</div>
+''')
+    if tr["compares"]:
+        th.append('  <div class="three-compares">\n')
+        for pid, pname in THREE_PAGES:
+            if pid in tr["compares"]:
+                c = tr["compares"][pid]
+                th.append(f'''    <figure class="card"><a class="img" href="{safe_text(c["src"])}" target="_blank" rel="noopener">{img_tag(c, "三套"+pname+"并排对比（B 纸艺 / E1 水彩 / 粘土）")}</a><figcaption><b>三套{pname} · 并排对比（日/夜）</b>　<a class="zoom" href="{safe_text(c["src"])}" target="_blank" rel="noopener">看大图 ↗</a></figcaption></figure>
+''')
+        th.append('  </div>\n')
+    th.append('  <div class="three-intro">\n')
+    for st in tr["sets"]:
+        th.append(f'''    <div class="tset {st["id"]}"><div class="tset-head"><span class="tset-dot"></span><h3>{safe_text(st["name"])}</h3><span class="tset-sub">{safe_text(st["tagline"])}</span><span class="tset-count">已出 {st["ready"]}/4 页</span></div>
+''')
+        for pid, pname in THREE_PAGES:
+            pg = st["pages"][pid]
+            if pg["ready"]:
+                th.append(f'''      <div class="tpage"><div class="tpage-head"><b>{pname}</b><span class="ok">日/夜已出</span></div><div class="tpage-imgs">
+        <figure class="card"><a class="img" href="{safe_text(pg["day"]["src"])}" target="_blank" rel="noopener">{img_tag(pg["day"], st["name"]+" · "+pname+" 日间")}</a><figcaption>日间</figcaption></figure>
+        <figure class="card"><a class="img" href="{safe_text(pg["night"]["src"])}" target="_blank" rel="noopener">{img_tag(pg["night"], st["name"]+" · "+pname+" 夜间")}</a><figcaption>夜间</figcaption></figure>
+      </div></div>
+''')
+            else:
+                eta = "G2 连连看" if pid == "llk" else ("G3 大富翁" if pid == "monopoly" else "待做")
+                th.append(f'''      <div class="tpage"><div class="tpage-head"><b>{pname}</b><span class="wait">待做 · {eta}</span></div><div class="tph">样张制作中 · 待补日/夜整页 mock</div></div>
+''')
+        th.append(f'''      <p class="tset-note">{safe_text(st["note"])}</p></div>
+''')
+    th.append('  </div>\n')
+    if tr["contact"]:
+        c = tr["contact"]
+        th.append(f'''  <figure class="card contact" style="margin-top:14px"><a class="img" href="{safe_text(c["src"])}" target="_blank" rel="noopener">{img_tag(c, "三套美术 · 24 张整页 mock 矩阵（首轮 12/24）")}</a><figcaption><b>三套美术 · 24 张 mock 矩阵</b>　行=主页/五子棋/连连看/大富翁；列=B 纸艺/E1 水彩/粘土；首轮已出 12/24（待做：连连看 6 + 大富翁 6）。</figcaption></figure>
+''')
+    th.append('''</div></section>
+
+''')
+    three_html = "".join(th)
     parts = []
     parts.append(f'''<!doctype html>
 <html lang="zh-CN">
@@ -484,6 +591,29 @@ figure{{margin:0}}
 .matgrid ul{{margin:0;padding-left:16px}}
 .matnote{{margin:6px 0 0;font-size:11.5px;color:var(--soft)}}
 @media(max-width:640px){{.matgrid{{grid-template-columns:1fr;gap:6px}}}}
+/* ---- three sets ---- */
+.three-intro{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 14px}}
+.tset{{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:13px 13px 12px;box-shadow:0 10px 26px -22px rgba(70,48,24,.55)}}
+.tset-head{{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:1px dashed var(--line2);padding-bottom:8px;margin-bottom:9px}}
+.tset-head h3{{font-family:'Noto Serif SC',serif;font-size:21px;margin:0;line-height:1.3;color:var(--ink)}}
+.tset-head .tset-sub{{font-size:10.5px;letter-spacing:.6px;color:var(--soft)}}
+.tset-head .tset-count{{margin-left:auto;font-size:11px;color:var(--accent);font-weight:700;white-space:nowrap}}
+.tset-head .tset-dot{{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 9px}}
+.tset.b-paper .tset-dot{{background:#B93B52}}.tset.e1-watercolor .tset-dot{{background:#4F6B4A}}.tset.clay .tset-dot{{background:#C8683F}}
+.tpage{{margin:0 0 10px}}
+.tpage:last-child{{margin-bottom:0}}
+.tpage-head{{display:flex;align-items:center;gap:7px;margin-bottom:5px;font-size:13px}}
+.tpage-head b{{font-family:'Noto Serif SC',serif;font-size:15px;color:var(--ink)}}
+.tpage-head .ok{{font-size:10px;color:#3F5D37;background:#EEF6E4;border:1px solid #A9C79B;border-radius:999px;padding:0 7px;font-weight:700}}
+.tpage-head .wait{{font-size:10px;color:#7A5A20;background:#FBF2DD;border:1px solid #E4C48C;border-radius:999px;padding:0 7px;font-weight:700}}
+.tpage-imgs{{display:grid;grid-template-columns:1fr 1fr;gap:7px}}
+.tpage-imgs .card{{border-radius:10px;box-shadow:none}}
+.tpage-imgs .card figcaption{{padding:4px 6px 5px;font-size:10px;color:var(--soft)}}
+.tph{{border:1.4px dashed var(--line2);border-radius:10px;background:repeating-linear-gradient(135deg,rgba(255,249,236,.65) 0 10px,rgba(246,238,223,.65) 10px 20px);padding:13px 8px;text-align:center;color:var(--soft);font-size:11px;line-height:1.6}}
+.tset-note{{font-size:10.5px;color:var(--soft);line-height:1.65;margin:8px 0 0;border-top:1px dotted var(--line);padding-top:6px}}
+.three-compares{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}}
+@media(max-width:980px){{.three-intro{{grid-template-columns:1fr}}.three-compares{{grid-template-columns:1fr}}}}
+@media(max-width:640px){{.tset-head h3{{font-size:19px}}.tpage-imgs{{gap:6px}}}}
 @media (max-width:980px){{
   h1{{font-size:40px}}
   .tl-desktop{{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -552,6 +682,8 @@ figure{{margin:0}}
   </div>
   <div class="notice rose"><b>重要状态：</b>首页目前仍是 <b>日/夜 2 态</b>（已上线 E1），<b>时间线尚未接入</b>——下面 8 张是候选稿，不是线上效果。待 top 选 A / B / C 后我再动；选定前不接、不假定选择。</div>
 ''')
+
+    parts.append(three_html)
 
     # timeline contact + picks
     if tl["contact"]:
@@ -704,6 +836,21 @@ figure{{margin:0}}
         current.append({"section": "e1_live", "title": "E1 新首页 · " + it["label"], **{k: it[k] for k in ("src", "w", "h", "bytes", "source")}})
     for it in g0:
         current.append({"section": "g0", "title": it["label"], **{k: it[k] for k in ("src", "w", "h", "bytes", "source")}})
+    # three-sets current items
+    for st in tr["sets"]:
+        for pid, pname in THREE_PAGES:
+            pg = st["pages"][pid]
+            for t in ("day", "night"):
+                if pg[t]:
+                    a = pg[t]
+                    current.append({"section": "three", "set": st["id"], "page": pid, "kind": t,
+                                    "title": f'{st["name"]} · {pname} · {"日间" if t == "day" else "夜间"}',
+                                    **{k: a[k] for k in ("src", "w", "h", "bytes", "source")}})
+    for pid, c in tr["compares"].items():
+        current.append({"section": "three", "kind": "compare", "title": f'三套 · {c["name"]} 并排对比', **{k: c[k] for k in ("src", "w", "h", "bytes", "source")}})
+    if tr["contact"]:
+        c = tr["contact"]
+        current.append({"section": "three", "kind": "contact", "title": "三套美术 · 24 张 mock 矩阵", **{k: c[k] for k in ("src", "w", "h", "bytes", "source")}})
     manifest["current"] = current
     manifest["archive"] = archive_entries
     manifest["archive_index"] = "archive/index.html"

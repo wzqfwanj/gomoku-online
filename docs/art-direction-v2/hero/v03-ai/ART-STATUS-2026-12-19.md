@@ -107,6 +107,13 @@
 - 验证：showcase/ 200（39,246B）、showcase 308→200、manifest/archive/归档 snapshot/assets 全 200、gallery 308→showcase、旧 showcase 200、主站 200 & sha 未变（`60fc1cef…`）；1440 页高 7674/375 页高 12285，22/22 图 loaded、0 error/4xx/失败、无横向溢出；截图 `docs/screenshots/showcase/`；当前与 archive 均 22 图。
 - 内容不变：时间线待选 A/B/C（未接入/首页仍日/夜2态）、内页双版本五子棋样张+占位自动扫描、E1 已上线 4 实拍、G0/全版本入口、线上游戏。
 
+## 3.11 三套完整美术首轮 ①+②（`games-three-art-sets` · 2026-12-19 22:39）
+- `/gomoku/showcase/` 顶部新增「三套完整美术 · 24 张整页 mock」版块（当前 `v20261219-2238`；37 图；archive `v20261219-2237`；包 8.3MB；showcase/gallery/无斜杠均 200；37/37 loaded、0 error/4xx、375 无溢出）。
+- 首轮已出 **12/24**：三套主页 6/6（B 主页新 2、E1 主页复用线上实拍 2、粘土主页新 2）+ 三套五子棋 6/6（粘土新 2、B/E1 现有 4 复用）；连连看/大富翁 0/6 待 G2/G3。
+- 新渲染：粘土 9×9 棋盘（21 手同 B/E1；基于 a_clay blend + clay_gomoku_board.py；Blender 4.5.10 CPU 48spp 1024²；日 63s/夜 60s；2 张）；B/粘土主页 + 粘土五子棋 HTML mock（Playwright 2160×1350 PNG）。
+- **0 AI 调用/0 付费**（turbo 余 8、pro 2 未动、3.0 未用）；**角色一致性如实未过**：B/粘土小团为临时头像，正式纸艺兔/粘土兔/阿财待渲染；E1/B 五子棋现有首轮待返工 → 展示页标注「首轮 mock / 临时兔 / 待正式化」，不冒充 PASS。
+- 交付/清单/估：`three-sets/ASSETS-INVENTORY.md`、`PLAN.md`（执行状态）、`REPORT.md`（§5）；`three-sets/compare/{home,gomoku}.jpg`、`contact-sheet.jpg`；剩 12 张 + 角色正式化 ~3.5–5.5 人日（并行 2–3 天），¥0 优先免费/本地 CPU。
+
 ## 4. 等 top 决定（未定前不产生任何 AI 费用）
 1. **充值 → 继续 B1/B2 图像级修整**（`prompts/FIX-B-r1.txt`：棋盘9×9/3卡/金杯→1–2/折耳65–75%/灰蓝鸟/降金/蓝影；每轮 ≤4 张、≤2 轮）+ B 同场景手机 4:5（3–4 张）；修后换盲测 B 图重测。或同样方式修 D（`prompts/FIX-D-r1.txt`：4卡→3卡/白子/狐爪；≤4 张/轮）。
 2. **不充值 / 用现有**：D 当前版（最强；四卡/白子/狐爪待修；手机 D 已有）或 E（手机一致；棋盘非9×9、约51:49）或 B1（约54:46；手机用 E 过渡并标注非 B）；三者均**不建议原图直接上线**。

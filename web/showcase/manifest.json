@@ -1,10 +1,10 @@
 {
   "gallery": "游戏美术 · 展示",
-  "version": "v20261219-2229",
+  "version": "v20261219-2238",
   "url": "https://wkeeli.cn/gomoku/showcase/",
-  "updated_at": "2026-12-19T22:29:00+08:00",
-  "updated_at_cst": "2026-12-19 22:29",
-  "build": "v20261219-2229",
+  "updated_at": "2026-12-19T22:38:56+08:00",
+  "updated_at_cst": "2026-12-19 22:38",
+  "build": "v20261219-2238",
   "counts": {
     "timeline": {
       "contact": 1,
@@ -32,7 +32,14 @@
     },
     "e1_live": 4,
     "g0": 3,
-    "total_images": 22
+    "three": {
+      "images": 15,
+      "page_images": 12,
+      "pages_ready": 6,
+      "pages_total": 12,
+      "compares": 2
+    },
+    "total_images": 37
   },
   "sections": {
     "timeline": {
@@ -394,7 +401,210 @@
         "bytes": 78654,
         "source": "docs/design/blender-samples/sheets/c_watercolor_sheet.png"
       }
-    ]
+    ],
+    "three": {
+      "sets": [
+        {
+          "id": "paper",
+          "name": "B 纸艺版",
+          "tagline": "PAPERCRAFT · 低多边形纸艺",
+          "type": "纸艺",
+          "note": "B 纸艺 = 卡纸切边/叠层投影；首轮阿栗=既有 B 狐狸、小团=临时纸片兔（正式纸艺兔待渲染）",
+          "pages": {
+            "home": {
+              "name": "主页",
+              "ready": true,
+              "day": {
+                "src": "assets/three/paper/home-day.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 72026,
+                "source": "docs/art-direction-v2/three-sets/b-paper/home-day.png"
+              },
+              "night": {
+                "src": "assets/three/paper/home-night.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 76516,
+                "source": "docs/art-direction-v2/three-sets/b-paper/home-night.png"
+              }
+            },
+            "gomoku": {
+              "name": "五子棋",
+              "ready": true,
+              "day": {
+                "src": "assets/three/paper/gomoku-day.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 88000,
+                "source": "docs/art-direction-v2/three-sets/b-paper/gomoku-day.png"
+              },
+              "night": {
+                "src": "assets/three/paper/gomoku-night.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 94372,
+                "source": "docs/art-direction-v2/three-sets/b-paper/gomoku-night.png"
+              }
+            },
+            "llk": {
+              "name": "连连看",
+              "ready": false,
+              "day": null,
+              "night": null
+            },
+            "monopoly": {
+              "name": "大富翁",
+              "ready": false,
+              "day": null,
+              "night": null
+            }
+          },
+          "ready": 2
+        },
+        {
+          "id": "watercolor",
+          "name": "E1 水彩版",
+          "tagline": "WATERCOLOR · 晨露绘本",
+          "type": "水彩",
+          "note": "E1 水彩：主页=线上实拍；五子棋=现有首轮样张（角色与主页一致性待返工）",
+          "pages": {
+            "home": {
+              "name": "主页",
+              "ready": true,
+              "day": {
+                "src": "assets/three/watercolor/home-day.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 122004,
+                "source": "docs/art-direction-v2/three-sets/e1-watercolor/home-day.png"
+              },
+              "night": {
+                "src": "assets/three/watercolor/home-night.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 127484,
+                "source": "docs/art-direction-v2/three-sets/e1-watercolor/home-night.png"
+              }
+            },
+            "gomoku": {
+              "name": "五子棋",
+              "ready": true,
+              "day": {
+                "src": "assets/three/watercolor/gomoku-day.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 147708,
+                "source": "docs/art-direction-v2/three-sets/e1-watercolor/gomoku-day.png"
+              },
+              "night": {
+                "src": "assets/three/watercolor/gomoku-night.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 100900,
+                "source": "docs/art-direction-v2/three-sets/e1-watercolor/gomoku-night.png"
+              }
+            },
+            "llk": {
+              "name": "连连看",
+              "ready": false,
+              "day": null,
+              "night": null
+            },
+            "monopoly": {
+              "name": "大富翁",
+              "ready": false,
+              "day": null,
+              "night": null
+            }
+          },
+          "ready": 2
+        },
+        {
+          "id": "clay",
+          "name": "粘土版",
+          "tagline": "HANDMADE CLAY · 软陶/毛毡",
+          "type": "粘土",
+          "note": "粘土 = 手捏黏土/毛毡；首轮阿栗=既有 G0 粘土狐、小团=临时软陶风头像（正式粘土兔/阿财待渲染）",
+          "pages": {
+            "home": {
+              "name": "主页",
+              "ready": true,
+              "day": {
+                "src": "assets/three/clay/home-day.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 61730,
+                "source": "docs/art-direction-v2/three-sets/clay/home-day.png"
+              },
+              "night": {
+                "src": "assets/three/clay/home-night.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 73550,
+                "source": "docs/art-direction-v2/three-sets/clay/home-night.png"
+              }
+            },
+            "gomoku": {
+              "name": "五子棋",
+              "ready": true,
+              "day": {
+                "src": "assets/three/clay/gomoku-day.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 70614,
+                "source": "docs/art-direction-v2/three-sets/clay/gomoku-day.png"
+              },
+              "night": {
+                "src": "assets/three/clay/gomoku-night.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 86734,
+                "source": "docs/art-direction-v2/three-sets/clay/gomoku-night.png"
+              }
+            },
+            "llk": {
+              "name": "连连看",
+              "ready": false,
+              "day": null,
+              "night": null
+            },
+            "monopoly": {
+              "name": "大富翁",
+              "ready": false,
+              "day": null,
+              "night": null
+            }
+          },
+          "ready": 2
+        }
+      ],
+      "compares": {
+        "home": {
+          "name": "主页",
+          "src": "assets/three/compare/home.webp",
+          "w": 1280,
+          "h": 685,
+          "bytes": 125632,
+          "source": "docs/art-direction-v2/three-sets/compare/home.jpg"
+        },
+        "gomoku": {
+          "name": "五子棋",
+          "src": "assets/three/compare/gomoku.webp",
+          "w": 1280,
+          "h": 685,
+          "bytes": 155384,
+          "source": "docs/art-direction-v2/three-sets/compare/gomoku.jpg"
+        }
+      },
+      "contact": {
+        "src": "assets/three/contact-sheet.webp",
+        "w": 1280,
+        "h": 1227,
+        "bytes": 145702,
+        "source": "docs/art-direction-v2/three-sets/contact-sheet.jpg"
+      }
+    }
   },
   "current": [
     {
@@ -623,27 +833,193 @@
       "h": 715,
       "bytes": 78654,
       "source": "docs/design/blender-samples/sheets/c_watercolor_sheet.png"
+    },
+    {
+      "section": "three",
+      "set": "paper",
+      "page": "home",
+      "kind": "day",
+      "title": "B 纸艺版 · 主页 · 日间",
+      "src": "assets/three/paper/home-day.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 72026,
+      "source": "docs/art-direction-v2/three-sets/b-paper/home-day.png"
+    },
+    {
+      "section": "three",
+      "set": "paper",
+      "page": "home",
+      "kind": "night",
+      "title": "B 纸艺版 · 主页 · 夜间",
+      "src": "assets/three/paper/home-night.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 76516,
+      "source": "docs/art-direction-v2/three-sets/b-paper/home-night.png"
+    },
+    {
+      "section": "three",
+      "set": "paper",
+      "page": "gomoku",
+      "kind": "day",
+      "title": "B 纸艺版 · 五子棋 · 日间",
+      "src": "assets/three/paper/gomoku-day.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 88000,
+      "source": "docs/art-direction-v2/three-sets/b-paper/gomoku-day.png"
+    },
+    {
+      "section": "three",
+      "set": "paper",
+      "page": "gomoku",
+      "kind": "night",
+      "title": "B 纸艺版 · 五子棋 · 夜间",
+      "src": "assets/three/paper/gomoku-night.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 94372,
+      "source": "docs/art-direction-v2/three-sets/b-paper/gomoku-night.png"
+    },
+    {
+      "section": "three",
+      "set": "watercolor",
+      "page": "home",
+      "kind": "day",
+      "title": "E1 水彩版 · 主页 · 日间",
+      "src": "assets/three/watercolor/home-day.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 122004,
+      "source": "docs/art-direction-v2/three-sets/e1-watercolor/home-day.png"
+    },
+    {
+      "section": "three",
+      "set": "watercolor",
+      "page": "home",
+      "kind": "night",
+      "title": "E1 水彩版 · 主页 · 夜间",
+      "src": "assets/three/watercolor/home-night.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 127484,
+      "source": "docs/art-direction-v2/three-sets/e1-watercolor/home-night.png"
+    },
+    {
+      "section": "three",
+      "set": "watercolor",
+      "page": "gomoku",
+      "kind": "day",
+      "title": "E1 水彩版 · 五子棋 · 日间",
+      "src": "assets/three/watercolor/gomoku-day.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 147708,
+      "source": "docs/art-direction-v2/three-sets/e1-watercolor/gomoku-day.png"
+    },
+    {
+      "section": "three",
+      "set": "watercolor",
+      "page": "gomoku",
+      "kind": "night",
+      "title": "E1 水彩版 · 五子棋 · 夜间",
+      "src": "assets/three/watercolor/gomoku-night.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 100900,
+      "source": "docs/art-direction-v2/three-sets/e1-watercolor/gomoku-night.png"
+    },
+    {
+      "section": "three",
+      "set": "clay",
+      "page": "home",
+      "kind": "day",
+      "title": "粘土版 · 主页 · 日间",
+      "src": "assets/three/clay/home-day.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 61730,
+      "source": "docs/art-direction-v2/three-sets/clay/home-day.png"
+    },
+    {
+      "section": "three",
+      "set": "clay",
+      "page": "home",
+      "kind": "night",
+      "title": "粘土版 · 主页 · 夜间",
+      "src": "assets/three/clay/home-night.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 73550,
+      "source": "docs/art-direction-v2/three-sets/clay/home-night.png"
+    },
+    {
+      "section": "three",
+      "set": "clay",
+      "page": "gomoku",
+      "kind": "day",
+      "title": "粘土版 · 五子棋 · 日间",
+      "src": "assets/three/clay/gomoku-day.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 70614,
+      "source": "docs/art-direction-v2/three-sets/clay/gomoku-day.png"
+    },
+    {
+      "section": "three",
+      "set": "clay",
+      "page": "gomoku",
+      "kind": "night",
+      "title": "粘土版 · 五子棋 · 夜间",
+      "src": "assets/three/clay/gomoku-night.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 86734,
+      "source": "docs/art-direction-v2/three-sets/clay/gomoku-night.png"
+    },
+    {
+      "section": "three",
+      "kind": "compare",
+      "title": "三套 · 主页 并排对比",
+      "src": "assets/three/compare/home.webp",
+      "w": 1280,
+      "h": 685,
+      "bytes": 125632,
+      "source": "docs/art-direction-v2/three-sets/compare/home.jpg"
+    },
+    {
+      "section": "three",
+      "kind": "compare",
+      "title": "三套 · 五子棋 并排对比",
+      "src": "assets/three/compare/gomoku.webp",
+      "w": 1280,
+      "h": 685,
+      "bytes": 155384,
+      "source": "docs/art-direction-v2/three-sets/compare/gomoku.jpg"
+    },
+    {
+      "section": "three",
+      "kind": "contact",
+      "title": "三套美术 · 24 张 mock 矩阵",
+      "src": "assets/three/contact-sheet.webp",
+      "w": 1280,
+      "h": 1227,
+      "bytes": 145702,
+      "source": "docs/art-direction-v2/three-sets/contact-sheet.jpg"
     }
   ],
   "archive": [
     {
-      "version": "v20261219-2226",
-      "updated_at": "2026-12-19 22:26",
-      "path": "archive/v20261219-2226/",
-      "index": "archive/v20261219-2226/index.html",
-      "manifest": "archive/v20261219-2226/manifest.json",
-      "items": 22
-    },
-    {
-      "version": "v20261219-2221",
-      "updated_at": "2026-12-19 22:21",
-      "path": "archive/v20261219-2221/",
-      "index": "archive/v20261219-2221/index.html",
-      "manifest": "archive/v20261219-2221/manifest.json",
-      "items": 22
+      "version": "v20261219-2237",
+      "updated_at": "2026-12-19 22:37",
+      "path": "archive/v20261219-2237/",
+      "index": "archive/v20261219-2237/index.html",
+      "manifest": "archive/v20261219-2237/manifest.json",
+      "items": 37
     }
   ],
   "archive_index": "archive/index.html",
-  "previous_version": "v20261219-2226",
-  "assets_total_bytes": 7753775
+  "previous_version": "v20261219-2237",
+  "assets_total_bytes": 8296392
 }
