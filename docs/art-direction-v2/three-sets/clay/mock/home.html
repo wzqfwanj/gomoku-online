@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440, initial-scale=1">
+<title>粘土版 · 联机小游戏主页样张</title>
+<link rel="stylesheet" href="../../../../../web/assets/fonts/lxgw/lxgwwenkai-regular.css">
+<link rel="stylesheet" href="../../../../../web/assets/fonts/lxgw/lxgwwenkai-bold.css">
+<style>
+@font-face{font-family:'Noto Serif SC';src:url('../../../../../web/assets/e1/NotoSerifSC-Bold-subset.woff2') format('woff2');font-weight:700 900;font-display:swap}
+@font-face{font-family:'Noto Serif SC';src:url('../../../../../web/assets/e1/NotoSerifSC-SemiBold-subset.woff2') format('woff2');font-weight:500 600;font-display:swap}
+:root{--bg:#F7EBD8;--bg-grad:radial-gradient(1100px 640px at 18% 10%,#FDF2DC,#F6E3C8 58%,#EFD8BA);--ink:#3B2A20;--muted:#7F6552;--soft:#A08872;--card:#FFF7E9;--card2:#FAE9D2;--line:#E4C9A4;--line2:#D0AD82;--accent:#C8683F;--accent2:#9E4A2A;--forest:#5C8263;--moss2:#C9DDAF;--honey:#F0B85A;--tape:#F2B58C;--tape2:#F8D2B2;--sun:#FBE0A2;--shadow:rgba(110,64,34,.28);--panel-shadow:0 18px 32px -18px rgba(90,54,28,.5);--panel:linear-gradient(180deg,#FFF8EB,#FCF0DC);--field:#FFFDF7;--btnink:#FFF9EE;--tile1:#F6D7B4;--tile2:#FBE8D0;--hill1:#F3D5B4;--hill2:#EDC49E;--hill3:#E4B58A;--hill4:#D9A57A}
+html[data-theme="night"]{--bg:#1B1840;--bg-grad:radial-gradient(1100px 650px at 18% 10%,#322A60,#241F47 58%,#18152F);--ink:#FBF1DD;--muted:#D1C0AA;--soft:#AD9C8E;--card:#2E2750;--card2:#393060;--line:#655691;--line2:#9080C4;--accent:#F5A27A;--accent2:#E6825C;--forest:#9AD8B6;--moss2:#6C9A8B;--honey:#FFD58A;--tape:#D69AA6;--tape2:#9A6E9C;--sun:#FFE6B2;--shadow:rgba(0,0,0,.55);--panel-shadow:0 20px 36px -18px rgba(0,0,0,.7);--panel:linear-gradient(180deg,#2A244C,#211C3E);--field:#39305F;--btnink:#FFF6EC;--tile1:#4E427B;--tile2:#3A315F;--hill1:#3A3163;--hill2:#2E2A56;--hill3:#24234B;--hill4:#1B1B3C}
+*{box-sizing:border-box}
+html,body{margin:0;width:1440px;height:900px;overflow:hidden}
+body{font-family:'LXGW WenKai','Microsoft YaHei',sans-serif;color:var(--ink);width:1440px;height:900px;position:relative;background:var(--bg);overflow:hidden}
+.only-night{display:none!important}
+html[data-theme="night"] .only-day{display:none!important}
+html[data-theme="night"] .only-night{display:block!important}
+.serif{font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-weight:700}
+/* backdrop */
+.bg{position:absolute;inset:0;background:var(--bg-grad);overflow:hidden;z-index:0}
+.bg .grain{position:absolute;inset:0;background-image:url('../../../../../web/assets/e1/paper-grain.webp');background-size:420px;opacity:.28;mix-blend-mode:multiply;pointer-events:none}
+html[data-theme="night"] .bg .grain{opacity:.14;mix-blend-mode:soft-light}
+.hills{position:absolute;left:0;bottom:0;width:1440px;height:900px}
+.bg .sun{position:absolute;right:210px;top:72px;width:126px;height:126px;border-radius:50%;background:var(--sun);opacity:.92;box-shadow:0 0 0 18px color-mix(in srgb,var(--sun) 32%,transparent),0 0 70px var(--sun)}
+html[data-theme="night"] .bg .sun{width:104px;height:104px;right:196px;top:86px;box-shadow:0 0 0 15px rgba(255,229,168,.12),0 0 60px rgba(255,229,168,.42)}
+.bg .sun::after{content:"";position:absolute;inset:16px;border-radius:50%;background:color-mix(in srgb,var(--sun) 68%,#FFF7E0);opacity:.65}
+html[data-theme="night"] .bg .sun::after{inset:10px;background:radial-gradient(circle at 64% 36%,transparent 0 52%,var(--sun) 54%)}
+.star{position:absolute;border-radius:50%;background:#FFE5A8;opacity:.85;box-shadow:0 0 8px #FFE5A8}
+.firefly{position:absolute;border-radius:50%;background:#FFE08A;box-shadow:0 0 10px 4px rgba(255,224,138,.55),0 0 26px 10px rgba(255,224,138,.22)}
+.cloud{position:absolute;background:var(--card);border-radius:999px;opacity:.8;box-shadow:0 6px 0 rgba(160,130,90,.10)}
+html[data-theme="night"] .cloud{opacity:.10;box-shadow:none}
+.tape{position:absolute;width:112px;height:28px;background:repeating-linear-gradient(90deg,var(--tape) 0 13px,var(--tape2) 13px 26px);opacity:.9;box-shadow:0 3px 6px rgba(60,40,20,.18);transform:rotate(-25deg);z-index:6;border-left:2px dotted rgba(255,255,255,.6);border-right:2px dotted rgba(255,255,255,.6)}
+html[data-theme="night"] .tape{opacity:.78}
+/* left scene */
+.scene{position:absolute;left:0;top:0;width:790px;height:900px;z-index:2;overflow:hidden}
+.scene .asset{position:absolute;filter:drop-shadow(0 20px 18px var(--shadow));z-index:3}
+.asset-fox{left:56px;bottom:88px;width:268px}
+.asset-forest{right:14px;bottom:108px;width:286px}
+.asset-board{left:338px;bottom:132px;width:248px;z-index:4;filter:drop-shadow(0 24px 20px var(--shadow));transform:rotate(1.5deg)}
+.asset-bunny{position:absolute;z-index:6;width:78px;left:300px;bottom:420px;border-radius:50%;overflow:hidden;border:4px solid var(--card);box-shadow:0 0 0 2px var(--line),0 14px 24px -8px var(--shadow);background:var(--card2)}
+.asset-bunny img{width:100%;height:100%;display:block;object-fit:cover}
+.scene .tape.t1{left:290px;top:230px;width:96px}
+.scene .tape.t2{left:150px;bottom:262px;width:82px;transform:rotate(22deg);background:repeating-linear-gradient(90deg,var(--forest) 0 12px,var(--moss2) 12px 24px)}
+.scene .tag{position:absolute;left:60px;top:150px;z-index:7;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-size:13.5px;box-shadow:var(--panel-shadow);transform:rotate(-2deg);color:var(--ink);max-width:240px;line-height:1.6}
+.scene .tag b{font-family:'Noto Serif SC',serif;color:var(--accent);margin-right:4px}
+.scene .stamp{position:absolute;left:36px;bottom:22px;z-index:8;font-size:10.5px;letter-spacing:1px;color:var(--soft);background:color-mix(in srgb,var(--card) 82%,transparent);padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+/* right panel */
+.panel{position:absolute;right:0;top:0;width:650px;height:900px;z-index:10;background:var(--panel);border-left:2px solid var(--line);box-shadow:-24px 0 40px -28px rgba(60,36,16,.35);padding:44px 58px 32px 56px;display:flex;flex-direction:column}
+html[data-theme="night"] .panel{box-shadow:-24px 0 40px -28px rgba(0,0,0,.7)}
+.panel .eyebrow{display:flex;align-items:center;gap:8px;font-family:'Noto Serif SC',serif;font-size:12px;letter-spacing:2.6px;color:var(--accent);font-weight:600;margin-bottom:10px}
+.panel .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+h1{font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-weight:700;font-size:62px;line-height:1.15;letter-spacing:1px;margin:0 0 8px;color:var(--ink)}
+.tagline{font-size:17px;color:var(--muted);margin:0 0 6px;line-height:1.6;letter-spacing:.3px}
+.hintline{font-size:11.5px;color:var(--soft);margin:0 0 16px;letter-spacing:.4px}
+.games{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+.game{display:flex;align-items:center;gap:14px;padding:11px 2px;border-bottom:1px dashed var(--line);text-decoration:none;color:var(--ink)}
+.game:last-child{border-bottom:none}
+.game .gicon{width:60px;height:60px;flex:0 0 60px;border-radius:16px;overflow:hidden;background:var(--card2);border:1.5px solid var(--line);box-shadow:0 6px 12px -8px var(--shadow);display:grid;place-items:center}
+.game .gicon img{width:100%;height:100%;object-fit:cover;display:block}
+.game .gicon.css{background:linear-gradient(160deg,var(--tile1),var(--tile2));position:relative}
+.game .gicon.css .mini{width:100%;height:100%;display:grid;place-items:center;font-size:27px;line-height:1}
+.game .gtxt{flex:1;min-width:0}
+.game .gtxt b{display:block;font-family:'Noto Serif SC',serif;font-size:23px;line-height:1.25;font-weight:700}
+.game .gtxt span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.game .go{font-family:'Noto Serif SC',serif;font-size:14px;font-weight:700;color:var(--accent);white-space:nowrap;letter-spacing:.3px}
+.joinlabel{font-size:14px;color:var(--muted);margin:16px 0 7px}
+.joinrow{display:flex;gap:9px}
+.joinrow .field{flex:1;height:48px;border-radius:14px;background:var(--field);border:2px solid var(--line);display:flex;align-items:center;padding:0 15px;color:var(--soft);font-size:15px;letter-spacing:2px}
+.joinrow .btn{height:48px;padding:0 24px;border-radius:14px;background:var(--accent);color:var(--btnink);border:2px solid var(--accent2);font-family:'Noto Serif SC',serif;font-weight:700;font-size:17px;letter-spacing:.6px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 5px 0 -1px var(--accent2),0 8px 16px -8px var(--shadow);white-space:nowrap}
+.panel .notes{font-size:11.5px;color:var(--soft);line-height:1.85;margin-top:12px}
+.panel .notes b{color:var(--muted);font-weight:700}
+.panel .foot{margin-top:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12.5px;color:var(--muted);box-shadow:0 8px 16px -12px var(--shadow)}
+.pill b{font-family:'Noto Serif SC',serif;color:var(--ink);font-size:13px}
+.pill .disc{width:26px;height:26px;border-radius:50%;background:var(--forest);display:grid;place-items:center;color:#FFF8EC;flex:0 0 26px}
+.pill .disc svg{width:11px;height:11px}
+.pill.ver{background:var(--accent);color:#FFF8EC;border-color:var(--accent2)}
+.pill.ver b{color:#FFF8EC}
+.panel .mockstamp{position:absolute;right:26px;bottom:18px;font-size:10.5px;color:var(--soft);letter-spacing:.8px}
+.scene .substamp{position:absolute;left:36px;bottom:22px;z-index:8;font-size:10.5px;letter-spacing:1px;color:var(--soft);background:color-mix(in srgb,var(--card) 82%,transparent);padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="bg">
+  <svg class="hills" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,588 C170,505 360,560 580,545 C800,530 980,640 1210,590 C1330,563 1400,575 1440,595 L1440,900 L0,900Z" fill="var(--hill1)"/>
+    <ellipse cx="230" cy="720" rx="420" ry="190" fill="var(--hill2)"/>
+    <ellipse cx="700" cy="782" rx="500" ry="190" fill="var(--hill3)"/>
+    <ellipse cx="1180" cy="740" rx="420" ry="180" fill="var(--hill2)"/>
+    <rect x="0" y="820" width="1440" height="90" fill="var(--hill4)"/>
+  </svg>
+  <div class="sun"></div>
+  <div class="cloud" style="left:120px;top:112px;width:120px;height:34px"></div>
+  <div class="cloud" style="left:560px;top:96px;width:150px;height:38px"></div>
+  <div class="cloud" style="left:660px;top:126px;width:86px;height:26px"></div>
+  <div class="only-night">
+    <span class="star" style="left:120px;top:150px;width:4px;height:4px"></span>
+    <span class="star" style="left:330px;top:190px;width:3px;height:3px"></span>
+    <span class="star" style="left:560px;top:140px;width:3px;height:3px"></span>
+    <span class="star" style="left:690px;top:210px;width:4px;height:4px"></span>
+    <span class="star" style="left:90px;top:300px;width:3px;height:3px"></span>
+    <span class="star" style="left:710px;top:340px;width:3px;height:3px"></span>
+    <span class="firefly" style="left:150px;top:410px;width:8px;height:8px"></span>
+    <span class="firefly" style="left:470px;top:380px;width:6px;height:6px"></span>
+    <span class="firefly" style="left:700px;top:452px;width:7px;height:7px"></span>
+    <span class="firefly" style="left:330px;top:690px;width:6px;height:6px"></span>
+    <span class="firefly" style="left:80px;top:700px;width:7px;height:7px"></span>
+  </div>
+  <div class="grain"></div>
+</div>
+
+<div class="scene">
+  <img class="asset asset-fox only-day" src="../_gen/assets/clay-fox-day.png" alt="粘土版 阿栗（日）">
+  <img class="asset asset-fox only-night" src="../_gen/assets/clay-fox-night.png" alt="粘土版 阿栗（夜）">
+  <img class="asset asset-forest only-day" src="../_gen/assets/clay-forest-day.png" alt="粘土版 森林（日）">
+  <img class="asset asset-forest only-night" src="../_gen/assets/clay-forest-night.png" alt="粘土版 森林（夜）">
+  <img class="asset asset-board only-day" src="../_gen/clay-board-day.png" alt="粘土版 9×9 棋盘（日）">
+  <img class="asset asset-board only-night" src="../_gen/clay-board-night.png" alt="粘土版 9×9 棋盘（夜）">
+  <div class="asset-bunny"><img class="only-day" src="../_gen/assets/avatar-clay-bunny-day.png" alt="小团（临时头像）"><img class="only-night" src="../_gen/assets/avatar-clay-bunny-night.png" alt="小团（临时头像，夜）"></div>
+  <span class="tape t1"></span><span class="tape t2"></span>
+  <div class="tag"><b>阿栗：</b>慢慢来，我等你。</div>
+  <div class="substamp">粘土版 · 主页 日间 · 首轮 mock（非可玩页面）</div>
+</div>
+
+<main class="panel">
+  <div class="eyebrow"><i></i>ONLINE GAMES · 双人联机 · 粘土版 · HANDMADE CLAY</div>
+  <h1>联机小游戏</h1>
+  <p class="tagline">捏一团软陶的午后，邀一位老朋友，下一盘慢慢的小游戏。</p>
+  <p class="hintline">粘土版 · 手捏黏土 / 毛毡 · 暖橙奶油 / 苔绿 / 蜜金 / 莓红</p>
+  <div class="games">
+    <a class="game" href="#gomoku"><span class="gicon"><img class="only-day" src="../_gen/clay-board-day.png" alt="五子棋图标"><img class="only-night" src="../_gen/clay-board-night.png" alt="五子棋图标（夜）"></span><span class="gtxt"><b>五子棋</b><span>黑先 · 五连获胜 · 支持悔棋与比分</span></span><span class="go">创建房间 →</span></a>
+    <a class="game" href="#llk"><span class="gicon css"><span class="mini">🍄🌼<br>🌰🍃</span></span><span class="gtxt"><b>连连看</b><span>双人各一盘 · 先清空者胜</span></span><span class="go">创建房间 →</span></a>
+    <a class="game" href="#monopoly"><span class="gicon css"><span class="mini">🎲🏠</span></span><span class="gtxt"><b>大富翁</b><span>掷骰买地 · 收租盖房 · 破产判负</span></span><span class="go">创建房间 →</span></a>
+  </div>
+  <p class="joinlabel">或凭房号，来敲敲门</p>
+  <div class="joinrow"><span class="field">输入 6 位房号</span><span class="btn">加入房间</span></div>
+  <p class="notes"><b>创建房间后，把邀请链接寄给朋友 ✦ 对局就会开始</b><br>跟随本地时间自动切换 日/夜 · 三款游戏 + 房间/邀请/观战/重连/语音（样张为静态设计稿）<br>首轮 mock：阿栗=既有 G0 粘土狐；小团=临时软陶风头像（正式粘土兔 Blender 模型待渲染）→ 角色一致性待正式化。</p>
+  <div class="foot">
+    <span class="pill"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><b>Morning</b> · 点击播放</span>
+    <span class="pill">🌿 8 首森林歌单</span><span class="pill">🔔 38 个音效</span>
+    <span class="pill ver"><b>粘土版 · 日间</b></span>
+  </div>
+  <div class="mockstamp">主页 mockup · 粘土版 · HANDMADE CLAY · 日间 · 2026-12-19</div>
+</main>
+<script>
+var q=new URLSearchParams(location.search);document.documentElement.dataset.theme=(q.get('theme')==='night'?'night':'day');
+</script>
+</body>
+</html>

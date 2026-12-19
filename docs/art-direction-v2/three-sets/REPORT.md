@@ -54,3 +54,15 @@
 - 现有 E1 五子棋 / B 五子棋旧样张与素材清单**保留在 `inner-pages/gomoku/` 原处**作 before/档案；新 after 图放 `three-sets/`，不覆盖旧文件。
 - 费用/额度：角色返工优先裁切合成（0 AI）；如必须 AI edit 只允许用 E1 免费额度（turbo 现 8/pro 现 2，内页计划已用 turbo 4，剩 turbo 4+pro 2），**不付费、不碰 3.0**；不足则改合成或暂停报 top。
 - 时间线 A/B/C 仍不假定；未改线上/`web/`；mock 非可玩。
+
+
+---
+
+## 5. 执行记录 · 首轮 ①+②（`games-three-art-sets`，2026-12-19 22:39）
+
+- **已出 12/24**：B 主页 日/夜（新）、粘土主页 日/夜（新）、粘土五子棋 日/夜（新，新 9×9 粘土棋盘 + 同 21 手）+ E1 主页 日/夜（线上实拍复用）+ B/E1 五子棋 日/夜（现有首轮复用）。compare：`compare/home.jpg`、`compare/gomoku.jpg`；矩阵：`contact-sheet.jpg`；清单：`ASSETS-INVENTORY.md`。
+- **新渲染**：`clay/src/clay_gomoku_board.py`（基于既有 `a_clay_gomoku_icon_{day,night}.blend`，保留盘框/格线/装饰/镜头/灯光；去旧 5 连子、加 21 手：黑 11 白 10，最后一手 (7,4) 莓红点）；Blender 4.5.10 CPU 48spp 1024²：日 63s / 夜 60s；`clay/_gen/clay-board-{day,night}.png`。**0 AI 调用/0 付费**（turbo 余 8、pro 2 未动、3.0 未用）。
+- **mock**：`b-paper/mock/home.html`、`clay/mock/home.html`、`clay/mock/gomoku.html`（静态 HTML/CSS；`_src/make_home_mocks.py` 生成 home；Playwright 1440×900 @1.5x → 2160×1350 PNG；0 console error / 0 4xx / 图片全载）。
+- **character consistency 如实**：canonical sheets 尚未制作；B/粘土小团仍为临时头像（PIL），B/E1 五子棋为既有首轮（角色待返工）→ 本轮 6 页均**未过 §3.1 PASS**，展示页显式标「首轮 mock / 临时兔 / 待正式化」；待 `games-art-character-consistency` 的正式兔/阿财就绪后替换并做 before/after。
+- **展示**：`/gomoku/showcase/` 顶部新增「三套完整美术 · 24 张整页 mock」版块（三套并排 compare + 三列套卡片 + 待做占位 + 矩阵）；`publish_showcase.py` 增 `scan_three()`；当前 `v20261219-2238`（updated 22:38；37 图；archive `v20261219-2237`；包 8.3MB；`/showcase/`、`/showcase`、`/gallery/` 均 200；37/37 图 loaded、0 error/4xx、375 无溢出）；旧时间线/内页双版本/E1 实拍/历史版本保留。
+- **下一步**：角色正式化（纸艺兔/粘土兔/阿财）→ G2 连连看三套（E1 可先 2 张 turbo 背景 + C3D tiles 复用；B/Clay 16 tiles 拼版渲染）→ G3 大富翁三套；估 ~3.5–5.5 人日（并行 2–3 天），费用 ¥0（免费额度/本地 CPU；不碰 3.0）。详见 `ASSETS-INVENTORY.md` §4。
