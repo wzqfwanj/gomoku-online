@@ -70,6 +70,11 @@
 - 一页：线上 C 3D 全套（4 页实拍+链接）→ v2 E1 新首页（日/夜桌+手机+旧C对比）→ A→E1 8 版候选稿（E1 主推/B1 桌面备选/C 未采用等）→ 8 首歌单+38 音效 → ✅/🟡/⏸ 状态表（**新画风目前只有主页；内页仍 C 3D**）；未放 references/boards/内部评审。
 - QA：1440/375 图 18/18、0 error/失败/4xx、无横向溢出；截图 `showcase/shots/`；源+资产 `showcase/src/`；报告 `showcase/REPORT.md`。
 
+## 3.6 全版本美术总览 showcase（urgent · 2026-12-19 18:2x）
+- URL：https://wkeeli.cn/gomoku/blender-preview/showcase/ （200；无斜杠 308→200；如仍 404 用 `?v=3` 硬刷新）；dev `/opt/gomoku/web/blender-preview/showcase/`；源/资产镜像 `showcase/src/`（48 files/5.06MB）；主站/Caddy/app 未动。
+- 已扩为**全版本**：① 第1代 2D 水彩森系（forest 旧截图 4 页；❌ 已弃用/偏 AI 味）→ ② G0 三风格 A 黏土/B 低纸/C 水彩（18 张=3 张各 6 图联系表；选 C）→ ③ 第2代 C 3D（Batch3 四页线上实拍 + Batch3 背景/角色/UI + Batch2 玩法件 4 表 + Batch1 日/夜门面；✅ 线上）→ ④ 第3代内部 v0.1（P1 3 缩略+色稿+4 角色）/v0.2/v0.2.1（对比/手机；内部基线未上线）→ ⑤ E1 新首页预览（日/夜桌+手机+旧C对比；🟡）→ ⑥ 8 版 AI 候选 A→E1 → ⑦ 8 歌曲+38 音效 → ⑧ 状态表（❌/✅/🟡，仅主页、内页仍 C 3D）。
+- QA：1440 43/43 图、0 error/4xx/无溢出（~11,782px）；375 43/43、0 error、无溢出（~19,070px）；截图 `showcase/shots/`（showcase-{desktop,mobile}.png + qa-desktop-*）；报告 `showcase/REPORT.md`。未放 references/boards/内部评审/KEY；0 AI 调用。
+
 ## 4. 等 top 决定（未定前不产生任何 AI 费用）
 1. **充值 → 继续 B1/B2 图像级修整**（`prompts/FIX-B-r1.txt`：棋盘9×9/3卡/金杯→1–2/折耳65–75%/灰蓝鸟/降金/蓝影；每轮 ≤4 张、≤2 轮）+ B 同场景手机 4:5（3–4 张）；修后换盲测 B 图重测。或同样方式修 D（`prompts/FIX-D-r1.txt`：4卡→3卡/白子/狐爪；≤4 张/轮）。
 2. **不充值 / 用现有**：D 当前版（最强；四卡/白子/狐爪待修；手机 D 已有）或 E（手机一致；棋盘非9×9、约51:49）或 B1（约54:46；手机用 E 过渡并标注非 B）；三者均**不建议原图直接上线**。

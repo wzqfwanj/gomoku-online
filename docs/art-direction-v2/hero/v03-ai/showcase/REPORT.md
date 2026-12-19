@@ -1,35 +1,37 @@
-# 游戏作品总览页 showcase（taskId `games-showcase-page`）
+# 美术版本总览页 showcase（**全版本** · taskId `games-showcase-page` / urgent）
 
-**URL**：**https://wkeeli.cn/gomoku/blender-preview/showcase/**（带尾斜杠；**不带斜杠也自动 308→200**，沿用已修复的 Caddy 通用预览子目录 308）
-- 静态预览页，部署于 dev `/opt/gomoku/web/blender-preview/showcase/`（仅预览目录）；**未动主站 `/gomoku/`、未改 app/玩法/协议/服务端、未重启任何服务**；未新增/修改 Caddy 配置（通用 308 已覆盖）。
-- 本地源：`web/blender-preview/showcase/`（`web/blender-preview` 被 gitignore → 同一份源+资产镜像已提交到 `docs/art-direction-v2/hero/v03-ai/showcase/src/`）；截图留档 `showcase/shots/`。
-- 目的：top 问「目前做了什么东西出来，是只有主页吗？」→ 一页看完：线上完整 C 3D 全套、v2「晨露绘本」E1 新首页预览、A→E1 候选稿、8 首歌单/38 音效、✅/🟡/⏸ 状态表。
+**URL**：**https://wkeeli.cn/gomoku/blender-preview/showcase/** （带尾斜杠 200；**不带斜杠 308→200**）
+- **实测 200**：2026-12-19 18:2x 多次 curl 200（36,824 B）+ 无头 Edge 正常；无斜杠 308→带斜杠 200。如 top 仍看到 404：多为旧缓存/早于部署的页面，请用 **`?v=3`** 或硬刷新：`https://wkeeli.cn/gomoku/blender-preview/showcase/?v=3`（同一页；`?v` 无副作用）。**无斜杠 `.../showcase?v=3` 也可**（308→带斜杠；query 可能被 redir 丢弃，仍到同一页）。
+- 部署：dev `/opt/gomoku/web/blender-preview/showcase/`（仅预览目录）；**未动主站 `/gomoku/`、app/玩法/协议/服务端/Caddy**；主站 index sha `9316c1a3…` 未变。Caddy 通用 308（上一任务）已覆盖无斜杠。静态页、无 inline style/script、无外链图片/字体 CDN。
+- 源+资产镜像：`docs/art-direction-v2/hero/v03-ai/showcase/src/`（48 files / 5.06 MB；`web/blender-preview` 被 gitignore）；QA 截图：`showcase/shots/`。
 
-## 页面内容（单页，5 段 + 顶部导航）
-1. **Hero**：标题「第 2 代 C 3D 全套已上线可玩；新画风 v2『晨露绘本』先做出了一张新首页。」+ 两个 CTA（先玩线上完整版 → `https://wkeeli.cn/gomoku/`；看 E1 新首页预览 → `/gomoku/blender-preview/hero-v2/`）+ 数据胶囊（4 页/日·夜·16 张线上实拍；3 款可玩；8 首歌单；38 音效；8 版 hero 候选；1 个新首页预览）。
-2. **① 现在线上能玩的（✅ 已上线）**：C 3D 全套 4 张线上实拍（`live-home/gomoku/llk/monopoly.jpg`，来自 `docs/screenshots/c-3d/batch3/` 日间实拍）+ 说明「第 2 代 C 3D，完整可玩」+ 线上链接 + 能力列表（房间/邀请/观战/重连/语音/自动日·夜；歌单/音效）。
-3. **② 新画风 v2「晨露绘本」· E1 新首页（🟡 预览）**：E1 日/夜桌面大图（`e1-day/night-desktop.jpg`）、手机日/夜（`e1-day/night-mobile.jpg`）、hero-v2 预览链接；状态说明（桌面日 9×9 矢量兜底、桌面夜 AI 夜版、手机日 4:5 精修、手机夜暮色过渡；仍存：夜/手机棋盘约10×10、金饰略多、狐脸偏写实、AI 味/无分层；未过盲测/合规不部署主站）；**旧 C vs E1 日/夜并排对比**（`compare-day.jpg`、`compare-night.jpg`）。
-4. **③ 候选稿一览（A→E1，8 版）**：A（备选·初代）/B（备选·咨询桌面审美）/C（未采用）/D（备选·曾评最强，46:54）/E、F（A 修整备选）/B1（桌面审美首选·未接入）/E1（**主推·预览中**）；每张缩略图+来源+一句话状态；注明均为 AI 生成候选 + 我方 UI、未上线；当前仅 E1 接入 hero-v2，B1 未接入。**未放 references/boards/内部评审/评审文档**；未复制内部评审文件。
-5. **④ 其他已做（✅ 已上线）**：8 首森林歌单（列曲目；Kevin MacLeod CC BY 4.0；默认关闭；链接线上 `assets/MUSIC-CREDITS.md`）+ 38 个自制音效（Web Audio 合成、0 音频文件、默认开、38 音色/0 素材版权；链接 GitHub `docs/SOUND-DESIGN.md`）。
-6. **⑤ 状态表**：✅ 已上线 = 第 2 代 C 3D 全套（首页/五子棋/连连看/大富翁 + 日/夜） + 歌单 + 音效；🟡 预览 = E1 新首页 `hero-v2`（未上线；B1 桌面备选未接入；待补全端 9×9/手机夜、盲测、合规）；⏸ 未做 = v2 内页（五子棋/连连看/大富翁的棋盘/图块/背景/头像等仍 C 3D）。**一句话**：「线上已经完整好玩；新画风 v2 目前做出了一个新首页（E1 预览中），但只有主页——内页还是 C 3D。」+ 下一步（等 top 拍板 E1/B1/保持/约稿）。
-7. Footer：静态总览（预览，不写主站）；线上以 `/gomoku/` 为准；截图来源；AI 候选/合规声明。
+## 页面内容（按时间全版本，一页长滚动；顶部 6 个锚点）
+1. **Hero**：「第 1 代 2D 水彩 · G0 三风格 · 第 2 代 C 3D 上线；再到第 3 代『晨露绘本』——所有版本的美术，一页看完。」+ CTA（先玩线上第 2 代 C 3D / 看第 3 代 E1 新首页预览）+ 数据胶囊（4 代；G0 3 风格×3 资产×日/夜=18 张；3 批 C 3D；v0.1/v0.2/v0.2.1；8 版 AI 候选；1 个新首页预览）。
+2. **① 第 1 代 · 2D 水彩森系 ❌ 已弃用（偏 AI 味）**：`forest/` 旧截图 4 页（首页/五子棋/连连看/大富翁，日间）→ `assets/gen1-*.jpg`；说明已下线、被 C 3D 替代、只作演进记录。
+3. **② G0 三风格试验 → 选 C**：A 黏土 / B 低纸 / C 水彩；每风格 1 张联系表（含 3 资产：首页狐狸/五子棋图标/蘑菇林场景 × 日/夜 = 6 张），**3 张共 18 张**（`g0-A-clay / g0-B-paper / g0-C-watercolor`；来源 `web/blender-preview/sheets/*`）；标注 C 选中、A/B 未选；附总 gallery 链接。
+4. **③ 第 2 代 · C 3D ✅ 线上完整可玩**：
+   - **Batch3 四页线上实拍**（当前线上）：`live-home/gomoku/llk/monopoly.jpg`（batch3 日间实拍）+ 线上链接 `https://wkeeli.cn/gomoku/` + 能力列表；
+   - **Batch3 联系表**：背景/角色头像/UI（`c-b3-*.jpg`）；
+   - **Batch2 玩法件**：五子棋棋盘/黑白石、连连看 16 图案、大富翁骰子/房屋/地契、浣熊/图标（`c-b2-*.jpg`）；
+   - **Batch1 门面**：日/夜联系表（首页狐狸/角色/图标，`c-b1-day/night.jpg`）。
+5. **④ 第 3 代 · 晨露绘本 · 内部原创 v0.1 → v0.2 → v0.2.1（内部基线，未上线）**：
+   - v0.1（P1）：3 缩略（A/B/C）+ 色稿（`v01-color`）+ 4 角色设定（`v01-characters`）+ 色稿/角色；
+   - v0.2 / v0.2.1：`v02-1440.jpg`（v0.2.1 首页 1440×900）+ `v02-mobile.jpg`（手机 4:5）+ `v01-vs-v02.jpg`（v0.1→v0.2.x 对比）+ `oldc-vs-v02.jpg`（旧 C vs v0.2.1）；说明内部稿偏矢量/平涂、未上线、只作基线。
+6. **⑤ 第 3 代当前主推 · AI 试稿 E1（🟡 预览）**：E1 日/夜桌面、手机日/夜、hero-v2 预览链接 `/gomoku/blender-preview/hero-v2/`；**旧 C vs E1 日/夜并排对比**（`compare-day/night.jpg`）；状态/短板/未上线说明；**仅主页，内页仍 C 3D**。
+7. **⑥ 第 3 代 AI 候选 A→E1（8 版）**：A（备选初代）/B（备选，B1 前身）/C（未采用）/D（备选·曾评最强）/E、F（A 修整备选）/B1（桌面审美首选，未接入）/E1（**主推·预览中**）；缩略图 + 来源 + 一句话；注明 AI 候选 + 我方 UI、未上线；**未放 references/boards/内部评审/KEY**。
+8. **⑦ 其他已做（✅ 已上线）**：8 首森林歌单（列名；CC BY 4.0；默认关；线上 MUSIC-CREDITS 链接）+ 38 个自制音效（Web Audio、0 音频文件、默认开；GitHub SOUND-DESIGN 链接）。
+9. **⑧ 状态表**：第 1 代 ❌ 已弃用；第 2 代 ✅ 线上完整可玩（C 3D 全套 + 歌单 + 音效）；第 3 代 🟡 预览（仅 E1 主页 hero-v2；**内页仍 C 3D/未做**）；一句话 + 下一步。
 
-## 资产（全部本地静态；无外链图片/字体 CDN）
-- `assets/`：18 张 JPEG（4 张 C 3D 线上实拍 1200×750；E1 日/夜桌面 1440×900；手机日/夜 750×1688；日/夜对比 1984×664；8 张候选 760×475）；Noto Serif SC 子集 2；纸纹；favicon。总 **2.68 MB**。
-- 字体：Noto Serif SC 子集本地 `@font-face`；LXGW WenKai 走主站同源 `/gomoku/assets/fonts/lxgw/...css`（200 已验证）。
-- 截图压缩：`live-*` 来自 batch3 原图缩到 1200×750 q84；E1 来自 `integration/shots/polished-*`；候选来自各版本 1440 合成图缩 760×475。原图未复制进 staging（避免臃肿）；未带任何参考图/boards/内部文档。
-- 页面：`index.html`（约 25KB、纯 HTML + 外链 CSS `showcase.css`；**无 inline style/script**、无 JS；照片 `<a target=_blank>` 看大图；`loading=lazy`；responsive）。CSP 兼容（同源样式/图片/字体）。
+## 验证（2026-12-19；无头 Edge / 独立 profile）
+- `showcase/` **200**（36,824 B / 约 36KB；title「美术版本总览 · 联机小游戏（第1代2D → G0三风格 → 第2代C 3D → 第3代晨露绘本）」）；无斜杠 **308→200**；`showcase.css`、`gen1-home.jpg`、`g0-C-watercolor.jpg`、`v01-color.jpg` 等 200。
+- **1440×1000**：43/43 图片 loaded、0 broken、0 pageerror、0 console error、0 4xx/失败请求；`scrollWidth=1440`；43 张图（4 forest + 3 G0 + 4 线上 + 3 B3 + 4 B2 + 2 B1 + 5 v0.1 + 4 v0.2 + 4 E1 + 2 对比 + 8 候选）；21 个 sheet/说明卡、8 候选、4 个 gen1；h1 56px 换行正常；页面高约 11,782px。
+- **375×844**：43/43 加载、0 error/4xx、`scrollWidth=375` 无横向溢出；h1 27px；长滚动约 19,070px（内容多；建议用顶部锚点跳转）；图片/文字可读。
+- 链接核对：线上 `/gomoku/` 200；hero-v2 200；MUSIC-CREDITS 200；SOUND-DESIGN GitHub 200；旧 C 回退等未动。
+- 截图：`showcase/shots/showcase-desktop.png`（全页）、`showcase-desktop-fold.png`、`showcase-mobile.png`、`showcase-mobile-fold.png`、`qa-desktop-gen1/g0/c3d/gen3/status.png`（分节）。
+- 说明：首次交付时确实已部署 200；如 lead 查询仍 404，可能是查询早于部署/缓存/CDN 旧响应；本轮重新部署并多次验证 200，**建议发 `.../showcase/?v=3`**。
 
-## 验证（无头 Edge / 独立 profile；2026-12-19）
-- `https://wkeeli.cn/gomoku/blender-preview/showcase/` → **200 text/html**（约 25KB），title「作品总览 · 联机小游戏（C 3D 全套 × v2 晨露绘本）」；`.../showcase`（无斜杠）→ **308** → 带斜杠；`showcase.css`/`live-home.jpg` → 200。
-- Playwright 1440×1000 与 375×844 各跑：**18/18 图片 loaded、0 broken、0 pageerror、0 console error、0 失败请求/0 4xx**；`scrollWidth = 1440 / 375` 无横向溢出；9 个区块（live/v2/cands/more/status 等）与 4 live/8 候选卡片存在；h1 62px（桌面）/29px（手机）；body 字体 LXGW WenKai 已加载；页面高度桌面约 6268px、手机约 10683px（锚点导航 + sticky 顶部，一页可滚动看完；移动端 2 列候选/1 列直播卡）。
-- 链接核对：线上 `/gomoku/` 200；`/gomoku/blender-preview/hero-v2/` 200；`assets/MUSIC-CREDITS.md` 200（16632 B）；GitHub `docs/SOUND-DESIGN.md` 200。
-- 移动截图肉眼核对：标题/正文/卡片可读，手机图并排 2 列，对比图可放大；无横向溢出。
-- 截图留档：`showcase/shots/showcase-desktop.png`（全页）、`showcase-desktop-fold.png`、`showcase-mobile.png`（全页）、`showcase-mobile-fold.png`、`qa-desktop-cands.png`、`qa-desktop-status.png`、`qa-mobile-v2.png`。
-
-## 诚实备注 / 待办
-- 一页较长（尤其手机约 5–6 屏滚动）；用顶部锚点导航；若 top 想更短可裁候选稿区，但当前保留全部 8 版供比较。
-- 候选一句话为简化版；细节以 `e1-polish/REPORT.md`/`integration/REPORT.md` 为准；未把内部评审/参考图/boards 放进 staging。
-- E1 夜版/手机棋盘仍约 10×10、手机夜为暮色（已在页面明示）；B1 无手机、图像级未改；均未上线。盲测/合规未核 → 不部署主站。
-- 未动主站/Caddy/app/服务端；只有静态预览新增。Caddy 通用 308 是上一任务 `hero-v2-trailing-slash-fix` 已加，本次仅验证。
-- 本轮 **0 次 AI 调用/0 新图**；成功累计仍 50 张/16 请求；费用以百炼账单为准；无 AI 费用产生。
+## 诚实备注 / 限制
+- 一页很长（桌面约 12k px、手机约 19k px）——因为要放下 1→3 代全部美术；顶部锚点 + sticky 导航；若 top 要更短可以折叠 G0/C 3D 联系表，但当前按「必须包含所有版本」全展开。
+- 候选/内部稿均未上线；AI 候选是 AI 生成 + 我方 UI；第 3 代只有 E1 首页预览（夜/手机棋盘仍约 10×10、手机夜为暮色）；内页未做仍 C 3D；盲测/合规未核 → 不部署主站。
+- 未放 references/boards/内部评审/KEY；只放公开实拍/联系表/AI 候选缩略图/内部原创稿缩略图（都是要展示给 top 的美术产物）。
+- 未动主站、Caddy、app/服务端；本轮 **0 AI 调用/0 新图**；费用以百炼账单为准。
