@@ -52,3 +52,13 @@
 - 源：`three-sets/_src/make_home_mocks.py`、`three-sets/b-paper/mock/home.html`、`three-sets/clay/mock/{home,gomoku}.html`、`three-sets/clay/src/clay_gomoku_board.py`、`three-sets/clay/_gen/clay-board-*.png`、`three-sets/clay/_gen/assets/*`、`three-sets/b-paper/_gen/assets/*`。
 - 展示：`web/showcase/`（v20261219-2238；37 图；archive `v20261219-2237`）；`scripts/publish_showcase.py` 新增三套扫描；`docs/SHOWCASE.md`。
 - 原 `PLAN.md`（`games-three-sets-design`/`games-art-character-consistency`）与本清单/`REPORT.md` 一起为准；旧文件/旧图未覆盖。
+
+
+---
+
+## 6. 角色一致性修正（`games-art-character-consistency`，2026-12-19 23:12）
+
+- **E1 水彩五子棋（日/夜）重做**：以 E1 主页 raw 为参考的 **qwen-image-2.1-turbo edit 2 次**（日 13s / 夜 8s；免费；未付费；**turbo 余 7/10、pro 2 未动、3.0 未用**）→ 背景 1664×928 保留同一对主页角色 → HTML 叠 9×9 棋盘（同 21 手）+ 暖纸 UI + 主页裁切头像 → `e1-watercolor/gomoku-{day,night}.png`（2160×1350）；旧图留档 before。
+- **canonical**：`_character-sheet/{watercolor,paper,clay}/`（`ali-*`、`tuantuan-*`、`avatar-*`（watercolor）、`sheet.jpg`、`SOURCE.md`）；`compare-character-consistency.jpg`；`_character-sheet/CHECKLIST.md`。工作源/raw/prompts/logs：`watercolor/_fix/`（prompt+log 进 git；raw/输出大图按 `.gitignore` 本地保留）。
+- **B 纸艺 / 粘土**：主页↔五子棋同一文件（同 B 狐/粘土狐 + 同一临时兔头像）→ 同套一致；正式兔/阿财仍待做（不计正式 PASS）。**未新增渲染**。
+- **展示**：当前 `v20261219-2312`（41 图；+角色对照 1 + 三套 sheet 3；archive `v20261219-2311`；包 10MB）；状态/清单/费用已同步 `REPORT.md §6`、`PLAN.md` 执行状态、`_character-sheet/CHECKLIST.md`。

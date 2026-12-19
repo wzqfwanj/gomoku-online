@@ -66,3 +66,16 @@
 - **character consistency 如实**：canonical sheets 尚未制作；B/粘土小团仍为临时头像（PIL），B/E1 五子棋为既有首轮（角色待返工）→ 本轮 6 页均**未过 §3.1 PASS**，展示页显式标「首轮 mock / 临时兔 / 待正式化」；待 `games-art-character-consistency` 的正式兔/阿财就绪后替换并做 before/after。
 - **展示**：`/gomoku/showcase/` 顶部新增「三套完整美术 · 24 张整页 mock」版块（三套并排 compare + 三列套卡片 + 待做占位 + 矩阵）；`publish_showcase.py` 增 `scan_three()`；当前 `v20261219-2238`（updated 22:38；37 图；archive `v20261219-2237`；包 8.3MB；`/showcase/`、`/showcase`、`/gallery/` 均 200；37/37 图 loaded、0 error/4xx、375 无溢出）；旧时间线/内页双版本/E1 实拍/历史版本保留。
 - **下一步**：角色正式化（纸艺兔/粘土兔/阿财）→ G2 连连看三套（E1 可先 2 张 turbo 背景 + C3D tiles 复用；B/Clay 16 tiles 拼版渲染）→ G3 大富翁三套；估 ~3.5–5.5 人日（并行 2–3 天），费用 ¥0（免费额度/本地 CPU；不碰 3.0）。详见 `ASSETS-INVENTORY.md` §4。
+
+
+---
+
+## 6. 角色一致性第一版（`games-art-character-consistency`，2026-12-19 23:12）
+
+- **诊断**：E1 旧五子棋背景（`inner-pages/gomoku/_gen/e1-bg-{day,night}/e1gbg*`，turbo t2i 生成）里的两只小动物与 E1 主页不是同一对——旧阿栗更成熟、张嘴露齿、背心/手色偏深；旧小团两耳直立、围巾/眼神/体型不同、站姿持杯 → **FAIL**。
+- **修正（E1 五子棋，日/夜）**：以 **E1 主页 raw**（`web/assets/e1/e1-home-2688x1536.webp` / `e1-night-2688x1536.webp`，存入 `_character-sheet/watercolor/home-*`）为参考做 **`qwen-image-2.1-turbo` edit**（prompt/日志 `_character-sheet/watercolor/_fix/`；日 13s / 夜 8s；**2 次免费调用**；不生成另一只狐/兔、不碰 3.0、未付费）→ 输出 `e1fix-{day,night}-try.png`（1664×928，同一对角色：笑眼/叶芽/背心/白尾尖；折耳/红围巾/圆身；满幅五子棋对局背景、桌心留空）→ `e1-watercolor/gomoku-{day,night}.png`（`mock/gomoku.html` + `_gen/bg-*`；叠 9×9 棋盘同 21 手 + 暖纸 UI + **主页裁切头像** `avatar-fox-*`/`avatar-tuantuan-*`；Playwright 1440×900@1.5x；6/6 图 loaded、0 error/0 4xx）。
+- **canonical 基准**：`_character-sheet/watercolor/{ali,tuantuan}-{day,night}.png` + `avatar-*` + `sheet.jpg` + `SOURCE.md`；`_character-sheet/{paper,clay}/{ali,tuantuan}-*` + `sheet.jpg` + `SOURCE.md`（B：既有 B 纸艺狐 + 旧临时纸片兔；粘土：G0 粘土狐 + 临时软陶风兔头像）。
+- **before/after**：`compare-character-consistency.jpg`（1380×2118：日/夜 × 阿栗/小团 × 主页 canonical / 旧内页 before FAIL / 新内页 after PASS）；`_character-sheet/CHECKLIST.md`（三套结论总表 + 逐项对照 + 方法/边界）。
+- **B 纸艺 / 粘土**：主页 ↔ 五子棋引用同一文件（B 狐 `b-fox-*`、粘土狐 `clay-fox-*`、同一临时兔头像）→ 同套一致；**正式纸艺兔/粘土兔/阿财未渲染，不标正式 PASS**；正式化时须三处同步并重出对照。
+- **展示**：`/gomoku/showcase/` 新增「角色一致性 · before / after」小节（对照大图 + 三套 sheet + 结论 + 规则）；三套版块 E1 五子棋换新图 + 说明；`publish_showcase.py` 增 `scan_character()`；当前 `v20261219-2312`（41 图；archive `v20261219-2311`；10MB；41/41 loaded、0 error/4xx、375 无溢出）。旧图保留 before（`inner-pages/gomoku/*` & `_gen/e1-bg-*` 未覆盖）。
+- **额度**：本轮 turbo 2 次（现余 7/10）、pro 2 未动、3.0 未用、未付费。**未做**：llk/monopoly 三套、阿财（三套）、正式纸艺兔/粘土兔。

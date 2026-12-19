@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440, initial-scale=1">
+<title>E1 水彩版 · 五子棋页样张</title>
+<link rel="stylesheet" href="../../../../../web/assets/fonts/lxgw/lxgwwenkai-regular.css">
+<link rel="stylesheet" href="../../../../../web/assets/fonts/lxgw/lxgwwenkai-bold.css">
+<style>
+@font-face{font-family:'Noto Serif SC';src:url('../../../../../web/assets/e1/NotoSerifSC-Bold-subset.woff2') format('woff2');font-weight:700 900;font-display:swap}
+@font-face{font-family:'Noto Serif SC';src:url('../../../../../web/assets/e1/NotoSerifSC-SemiBold-subset.woff2') format('woff2');font-weight:500 600;font-display:swap}
+:root{
+  --ink:#3A2A20; --muted:#6F5B4A; --soft:#8A755F;
+  --paper:#FBF4E6; --paper2:#F4E8D2; --line:#D8BE96; --line2:#BFA079;
+  --accent:#C9523C; --accent2:#9F3A2B; --forest:#4F6B4A; --honey:#E2A93B; --honey2:#C58F32; --berry:#B93B52;
+  --shadow:rgba(72,42,18,.42);
+}
+html[data-theme="night"]{ --ink:#3A2A20; --muted:#6F5B4A; --soft:#8A755F; --paper:#FBF4E6; --paper2:#F4E8D2; --line:#D8BE96; --line2:#BFA079; --accent:#C9523C; --accent2:#9F3A2B; --shadow:rgba(20,12,30,.55); }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:1440px;height:900px;overflow:hidden}
+body{font-family:'LXGW WenKai','Microsoft YaHei',sans-serif;color:var(--ink);position:relative;width:1440px;height:900px;background:#F6EEDF}
+.only-night{display:none!important}
+html[data-theme="night"] .only-day{display:none!important}
+html[data-theme="night"] .only-night{display:block!important}
+.bgimg{position:absolute;inset:0;width:1440px;height:900px;object-fit:cover;z-index:0}
+.vignette{position:absolute;inset:0;z-index:1;background:radial-gradient(1200px 650px at 50% 42%,transparent 52%,rgba(46,28,14,.26) 100%);pointer-events:none}
+html[data-theme="night"] .vignette{background:radial-gradient(1200px 650px at 50% 38%,rgba(255,200,130,.10) 0%,rgba(16,12,32,.14) 48%,rgba(10,8,24,.52) 100%)}
+.vignette::after{content:"";position:absolute;inset:0;background-image:url('../_gen/assets/paper-grain.webp');background-size:380px;opacity:.20;mix-blend-mode:multiply}
+html[data-theme="night"] .vignette::after{opacity:.16;mix-blend-mode:overlay}
+
+/* ---------- HUD (warm paper) ---------- */
+.hud{position:absolute;left:34px;right:34px;top:18px;height:70px;z-index:20;background:linear-gradient(180deg,rgba(253,247,235,.97),rgba(249,240,223,.95));border:1.5px solid rgba(198,166,120,.75);border-radius:20px;box-shadow:0 16px 32px -20px rgba(56,34,14,.6),inset 0 0 0 3px rgba(255,252,244,.6);display:flex;align-items:center;padding:0 22px;gap:15px;backdrop-filter:blur(3px)}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-weight:700;font-size:23px;letter-spacing:.6px;white-space:nowrap;color:#3A2A20}
+.brand .mark{width:34px;height:34px;border-radius:50%;background:#F5E7CD;border:1.5px solid #D8BE96;display:grid;place-items:center;flex:0 0 34px}
+.brand small{font-family:'LXGW WenKai','Microsoft YaHei';font-weight:400;font-size:10.5px;color:#8A755F;letter-spacing:2px;display:block;margin-top:-2px}
+.divider{width:1.5px;height:30px;background:repeating-linear-gradient(180deg,#D8BE96 0 5px,transparent 5px 9px);margin:0 2px}
+.chip{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 13px;background:rgba(244,232,210,.9);border:1.3px dashed #CDB28A;font-size:13.5px;color:#6F5B4A;white-space:nowrap}
+.chip b{font-family:'Noto Serif SC','Songti SC',serif;font-weight:700;color:#3A2A20;font-size:16px;letter-spacing:1.6px}
+.chip.copy{background:rgba(255,252,244,.85);border-style:solid;border-color:#D8BE96;color:#3A2A20;font-size:13px}
+.chip.copy svg{width:14px;height:14px;color:#8A755F}
+.score{display:flex;align-items:baseline;gap:5px;font-family:'Noto Serif SC','Songti SC',serif;font-weight:700;font-size:16.5px;letter-spacing:1px;white-space:nowrap;color:#3A2A20}
+.score .num{font-size:26px;color:var(--accent)}
+.turn{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#6F5B4A;margin-left:auto;white-space:nowrap}
+.turn .stone{width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFFEF9,#F1E7D4 58%,#D9C8AB);box-shadow:0 2px 4px rgba(60,40,20,.28)}
+.timer{font-family:'Noto Serif SC','Songti SC',serif;font-weight:700;font-size:14.5px;color:#3A2A20;background:rgba(244,232,210,.95);border:1.2px solid #D8BE96;border-radius:11px;padding:6px 12px;letter-spacing:.4px}
+.timer i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--honey);margin-right:5px;vertical-align:1px}
+
+/* ---------- player cards ---------- */
+.player{position:absolute;top:106px;width:276px;z-index:20;background:linear-gradient(180deg,rgba(253,247,235,.97),rgba(249,240,223,.94));border:1.5px solid rgba(198,166,120,.78);border-radius:18px;box-shadow:0 16px 30px -20px rgba(56,34,14,.65),inset 0 0 0 3px rgba(255,252,244,.55);padding:12px 13px;display:flex;align-items:center;gap:11px;backdrop-filter:blur(3px)}
+.player.left{left:34px}
+.player.right{right:34px}
+.player .ava{width:74px;height:74px;border-radius:50%;flex:0 0 74px;overflow:hidden;border:3px solid #FFF9EE;box-shadow:0 0 0 1.5px #CDB28A,0 6px 12px -5px rgba(50,30,10,.55);background:#F2E6CF}
+.player .ava img{width:100%;height:100%;object-fit:cover;display:block}
+.player .info{flex:1;min-width:0}
+.player .name{font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-weight:700;font-size:22px;line-height:1.18;display:flex;align-items:center;gap:6px;white-space:nowrap;color:#3A2A20}
+.player .name .seat{font-family:'LXGW WenKai';font-weight:700;font-size:10.5px;letter-spacing:1px;border-radius:999px;padding:2px 7px;border:1.2px solid #D8BE96;color:#6F5B4A;background:rgba(244,232,210,.9)}
+.player .sub{font-size:12px;color:#6F5B4A;margin-top:3px;letter-spacing:.2px;white-space:nowrap}
+.player .status{font-size:12px;margin-top:4px;display:flex;align-items:center;gap:5px;color:#3A2A20;white-space:nowrap}
+.player .status i{width:6px;height:6px;border-radius:50%;background:var(--honey);display:inline-block;box-shadow:0 0 0 3px rgba(226,169,59,.22)}
+.player.turn-on{border-color:#D9A85C;box-shadow:0 0 0 3px rgba(226,169,59,.24),0 16px 30px -20px rgba(56,34,14,.65),inset 0 0 0 3px rgba(255,252,244,.55)}
+.player .pts{font-family:'Noto Serif SC','Songti SC',serif;font-weight:700;font-size:11px;color:#B93B52;background:rgba(244,232,210,.85);border:1px solid rgba(216,190,150,.7);border-radius:9px;padding:3px 7px;white-space:nowrap;align-self:flex-start;margin-top:2px}
+
+/* ---------- paper notes ---------- */
+.note{position:absolute;z-index:18;background:linear-gradient(180deg,rgba(253,247,235,.97),rgba(248,238,220,.95));border:1.5px solid rgba(198,166,120,.75);border-radius:16px 16px 16px 4px;padding:8px 13px;font-size:13.5px;color:#3A2A20;box-shadow:0 12px 24px -16px rgba(50,30,14,.65);transform:rotate(1.2deg);white-space:nowrap;backdrop-filter:blur(3px)}
+.note b{font-family:'Noto Serif SC','Songti SC',serif;font-weight:700;color:#B93B52;margin-right:4px}
+.note.right{right:44px;top:224px}
+.note.right::after{content:"";position:absolute;left:18px;bottom:-9px;width:16px;height:16px;background:#F8EEDC;border-right:1.5px solid rgba(198,166,120,.75);border-bottom:1.5px solid rgba(198,166,120,.75);transform:rotate(45deg)}
+
+/* ---------- board (watercolor wood 9x9 + vector stones) ---------- */
+.board-shadow{position:absolute;left:512px;top:478px;width:396px;height:396px;border-radius:24px;z-index:8;background:radial-gradient(closest-side,rgba(30,18,8,.42),rgba(30,18,8,0) 78%);filter:blur(8px)}
+.board{position:absolute;left:0;top:0;width:370px;height:370px;z-index:12;border-radius:22px;padding:0;border:8px solid #8A5A32;background:
+  radial-gradient(120% 90% at 24% 18%,rgba(255,243,214,.92) 0%,rgba(255,243,214,0) 46%),
+  radial-gradient(90% 80% at 78% 86%,rgba(120,74,34,.40) 0%,rgba(120,74,34,0) 55%),
+  repeating-linear-gradient(93deg,rgba(110,72,36,.10) 0 2px,transparent 2px 7px,rgba(255,244,220,.10) 7px 9px,transparent 9px 13px),
+  linear-gradient(128deg,#F1D7A5 0%,#E9C68E 34%,#DDB47A 62%,#CFA267 100%);
+  box-shadow:0 3px 0 #6B4423,0 30px 46px -18px rgba(32,18,6,.75),inset 0 0 0 3px #C99A5D,inset 0 0 0 5px rgba(255,238,204,.55),inset 0 0 42px rgba(92,54,22,.36);
+}
+.board::before{content:"";position:absolute;inset:0;border-radius:14px;background-image:url('../_gen/assets/paper-grain.webp');background-size:300px;opacity:.38;mix-blend-mode:multiply;pointer-events:none}
+.board::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 10px 24px rgba(255,244,218,.22),inset 0 -16px 30px rgba(74,42,16,.28);pointer-events:none}
+.board svg{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:14px;overflow:hidden}
+.board-wrap{position:absolute;left:525px;top:462px;width:370px;height:370px;z-index:12}
+.board-wrap .tape{position:absolute;z-index:14;width:86px;height:22px;background:repeating-linear-gradient(90deg,#EBA3A8 0 11px,#F6C7BE 11px 22px);opacity:.88;box-shadow:0 3px 6px rgba(60,40,20,.22);transform:rotate(-27deg);border-left:2px dotted rgba(255,255,255,.6);border-right:2px dotted rgba(255,255,255,.6)}
+.board-wrap .tape.t1{left:-34px;top:-16px}
+.board-wrap .tape.t2{right:-34px;bottom:22px;transform:rotate(31deg);width:72px;background:repeating-linear-gradient(90deg,#7FA26A 0 10px,#BBD79E 10px 20px)}
+
+/* ---------- bottom ---------- */
+.controls{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:11px;z-index:25}
+.btn{font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-weight:700;font-size:15.5px;letter-spacing:.6px;border-radius:999px;padding:10px 21px;background:linear-gradient(180deg,#FDF7EB,#F6EAD5);color:#3A2A20;border:1.5px solid #D2B487;box-shadow:0 5px 0 -2px rgba(160,122,76,.55),0 14px 22px -14px rgba(50,26,10,.65);white-space:nowrap}
+.btn.primary{background:linear-gradient(180deg,#D8664F,#C9523C);color:#FFF8EC;border-color:#9F3A2B;box-shadow:0 5px 0 -2px #8E3224,0 14px 22px -12px rgba(50,20,10,.6)}
+.btn.undo{background:linear-gradient(180deg,#F2C46A,#E2A93B);border-color:#B9852B;color:#3A2A20}
+.btn.ghost{background:rgba(253,247,235,.72);border-style:dashed;box-shadow:none;color:#6F5B4A;backdrop-filter:blur(3px)}
+.chip-bottom{position:absolute;bottom:12px;z-index:25;display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,rgba(253,247,235,.96),rgba(247,236,217,.94));border:1.5px solid rgba(198,166,120,.78);border-radius:999px;padding:8px 13px;font-size:12.5px;color:#6F5B4A;box-shadow:0 12px 22px -16px rgba(50,30,14,.65),inset 0 0 0 2px rgba(255,252,244,.5);white-space:nowrap;backdrop-filter:blur(3px)}
+.chip-bottom b{font-family:'Noto Serif SC','Songti SC',serif;color:#3A2A20;font-size:13.5px}
+.chip-bottom.music{left:34px}
+.chip-bottom.voice{right:34px}
+.chip-bottom .disc{width:29px;height:29px;border-radius:50%;background:linear-gradient(180deg,#5E7E58,#4F6B4A);display:grid;place-items:center;color:#FFF8EC;flex:0 0 29px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.chip-bottom .disc svg{width:12px;height:12px}
+.eq{display:flex;align-items:flex-end;gap:2px;height:13px;margin-left:2px}
+.eq i{width:3px;background:var(--honey);border-radius:2px;display:block}
+.eq i:nth-child(1){height:5px}.eq i:nth-child(2){height:10px}.eq i:nth-child(3){height:7px}.eq i:nth-child(4){height:12px}.eq i:nth-child(5){height:6px}
+.stamp{position:absolute;left:50%;top:96px;transform:translateX(-50%);font-size:10px;letter-spacing:1.2px;color:rgba(255,248,232,.85);text-shadow:0 1px 2px rgba(20,12,6,.55);z-index:26;white-space:nowrap}
+html[data-theme="day"] .stamp{color:rgba(74,52,30,.72);text-shadow:0 1px 0 rgba(255,248,230,.45)}
+</style>
+<style>.stamp{display:none!important}</style>
+</head>
+<body>
+<img class="bgimg only-day" src="../_gen/bg-day.png" alt="E1 五子棋页日间背景">
+<img class="bgimg only-night" src="../_gen/bg-night.png" alt="E1 五子棋页夜间背景">
+<div class="vignette"></div>
+
+<header class="hud">
+  <div class="brand">
+    <span class="mark"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 5 4 9 4 14c0 4 3 7 8 8 5-1 8-4 8-8 0-5-3-9-8-12Z" fill="#C9523C"/><path d="M12 4v15" stroke="#E2A93B" stroke-width="1.5"/></svg></span>
+    <span>联机小游戏 · 五子棋<span><small>ONLINE GOMOKU · E1 WATERCOLOR · CHARACTER-FIX</small></span></span>
+  </div>
+  <span class="divider"></span>
+  <span class="chip">房间 <b>E1G54K</b></span>
+  <span class="chip copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>复制邀请链接</span>
+  <span class="score">黑 <span class="num">2</span> : <span class="num">1</span> 白</span>
+  <span class="turn">第 21 手 · 轮到白方</span>
+  <span class="timer"><i></i>小团思考中… 00:42</span>
+</header>
+
+<section class="player left turn-on">
+  <div class="ava"><img class="only-day" src="../_gen/assets/avatar-fox-day.png" alt="阿栗头像"><img class="only-night" src="../_gen/assets/avatar-fox-night.png" alt="阿栗头像（夜）"></div>
+  <div class="info">
+    <div class="name">阿栗 <span class="seat">黑方</span></div>
+    <div class="sub">你 · 先手 · 本地玩家</div>
+    <div class="status"><i></i>已落子，等小团下</div>
+  </div>
+  <span class="pts">胜 2</span>
+</section>
+<section class="player right">
+  <div class="ava"><img class="only-day" src="../_gen/assets/avatar-tuantuan-day.png" alt="小团头像"><img class="only-night" src="../_gen/assets/avatar-tuantuan-night.png" alt="小团头像（夜）"></div>
+  <div class="info">
+    <div class="name">小团 <span class="seat">白方</span></div>
+    <div class="sub">同桌好友 · 后手 · 在线</div>
+    <div class="status"><i></i>正在想这一步…</div>
+  </div>
+  <span class="pts">胜 1</span>
+</section>
+
+<div class="note right"><b>小团：</b>好棋！让我想想～</div>
+
+<div style="position:absolute;left:50%;top:96px;transform:translateX(-50%);z-index:20;font-size:11px;color:#7A6550;background:rgba(255,249,235,.86);border:1px solid #DCC9A8;border-radius:999px;padding:3px 12px;letter-spacing:.3px">角色一致性修正版：阿栗 / 小团 直接来自 E1 主页 canonical（同一对角色）</div>
+<div class="board-shadow"></div>
+<div class="board-wrap">
+  <span class="tape t1"></span><span class="tape t2"></span>
+  <div class="board">
+  <svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-label="9×9 五子棋棋盘与棋子">
+    <defs>
+      <radialGradient id="gB" cx="34%" cy="28%" r="72%"><stop offset="0%" stop-color="#77706A"/><stop offset="38%" stop-color="#3C3631"/><stop offset="78%" stop-color="#1C1815"/><stop offset="100%" stop-color="#0D0B09"/></radialGradient>
+      <radialGradient id="gW" cx="34%" cy="28%" r="74%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="46%" stop-color="#FBF4E4"/><stop offset="82%" stop-color="#EDE0C8"/><stop offset="100%" stop-color="#D9C6A2"/></radialGradient>
+      <radialGradient id="gWoodLight" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#FFF2D0" stop-opacity=".55"/><stop offset="100%" stop-color="#FFF2D0" stop-opacity="0"/></radialGradient>
+      <filter id="sh" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="1.2" dy="4.2" stdDeviation="2.6" flood-color="#2A1808" flood-opacity=".48"/></filter>
+      <filter id="shS" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx=".8" dy="2.4" stdDeviation="1.5" flood-color="#2A1808" flood-opacity=".38"/></filter>
+    </defs>
+    <!-- soft inner light on wood -->
+    <rect x="0" y="0" width="520" height="520" fill="url(#gWoodLight)" opacity=".55"/>
+    <!-- outer frame lines -->
+    <rect x="35" y="35" width="450" height="450" rx="10" fill="none" stroke="#6E4A26" stroke-opacity=".42" stroke-width="2.2"/>
+    <!-- 9x9 grid: 9 vertical + 9 horizontal -->
+    <g stroke="#5F3F22" stroke-opacity=".62" stroke-width="2.1" stroke-linecap="round">
+      <line x1="44" y1="44" x2="44" y2="476"/><line x1="98" y1="44" x2="98" y2="476"/><line x1="152" y1="44" x2="152" y2="476"/><line x1="206" y1="44" x2="206" y2="476"/><line x1="260" y1="44" x2="260" y2="476"/><line x1="314" y1="44" x2="314" y2="476"/><line x1="368" y1="44" x2="368" y2="476"/><line x1="422" y1="44" x2="422" y2="476"/><line x1="476" y1="44" x2="476" y2="476"/>
+      <line x1="44" y1="44" x2="476" y2="44"/><line x1="44" y1="98" x2="476" y2="98"/><line x1="44" y1="152" x2="476" y2="152"/><line x1="44" y1="206" x2="476" y2="206"/><line x1="44" y1="260" x2="476" y2="260"/><line x1="44" y1="314" x2="476" y2="314"/><line x1="44" y1="368" x2="476" y2="368"/><line x1="44" y1="422" x2="476" y2="422"/><line x1="44" y1="476" x2="476" y2="476"/>
+    </g>
+    <!-- star points -->
+    <g fill="#5F3F22" opacity=".72">
+      <circle cx="152" cy="152" r="4.4"/><circle cx="368" cy="152" r="4.4"/><circle cx="260" cy="260" r="4.4"/><circle cx="152" cy="368" r="4.4"/><circle cx="368" cy="368" r="4.4"/>
+    </g>
+    <!-- stones: same mid-game position as B paper board (21 moves; black last at 7,4) -->
+    <g filter="url(#sh)">
+      <!-- WHITE: (3,2)(4,2)(2,3)(5,3)(5,4)(3,5)(4,5)(6,3)(6,5)(2,5) -->
+      <circle cx="206" cy="152" r="23" fill="url(#gW)" stroke="#B9A47F" stroke-width="1.3"/>
+      <circle cx="260" cy="152" r="23" fill="url(#gW)" stroke="#B9A47F" stroke-width="1.3"/>
+      <circle cx="152" cy="206" r="23" fill="url(#gW)" stroke="#B9A47F" stroke-width="1.3"/>
+      <circle cx="314" cy="206" r="23" fill="url(#gW)" stroke="#B9A47F" stroke-width="1.3"/>
+      <circle cx="314" cy="260" r="23" fill="url(#gW)" stroke="#B9A47F" stroke-width="1.3"/>
+      <circle cx="206" cy="314" r="23" fill="url(#gW)" stroke="#B9A47F" stroke-width="1.3"/>
+      <circle cx="260" cy="314" r="23" fill="url(#gW)" stroke="#B9A47F" stroke-width="1.3"/>
+      <circle cx="368" cy="206" r="23" fill="url(#gW)" stroke="#B9A47F" stroke-width="1.3"/>
+      <circle cx="368" cy="314" r="23" fill="url(#gW)" stroke="#B9A47F" stroke-width="1.3"/>
+      <circle cx="152" cy="314" r="23" fill="url(#gW)" stroke="#B9A47F" stroke-width="1.3"/>
+    </g>
+    <g filter="url(#sh)">
+      <!-- BLACK: (2,2)(3,3)(4,4)(2,4)(3,4)(4,3)(6,4)(4,6)(1,5)(5,5)(7,4) -->
+      <circle cx="152" cy="152" r="23" fill="url(#gB)" stroke="#0D0B09" stroke-width="1.2"/>
+      <circle cx="206" cy="206" r="23" fill="url(#gB)" stroke="#0D0B09" stroke-width="1.2"/>
+      <circle cx="260" cy="260" r="23" fill="url(#gB)" stroke="#0D0B09" stroke-width="1.2"/>
+      <circle cx="152" cy="260" r="23" fill="url(#gB)" stroke="#0D0B09" stroke-width="1.2"/>
+      <circle cx="206" cy="260" r="23" fill="url(#gB)" stroke="#0D0B09" stroke-width="1.2"/>
+      <circle cx="260" cy="206" r="23" fill="url(#gB)" stroke="#0D0B09" stroke-width="1.2"/>
+      <circle cx="368" cy="260" r="23" fill="url(#gB)" stroke="#0D0B09" stroke-width="1.2"/>
+      <circle cx="260" cy="368" r="23" fill="url(#gB)" stroke="#0D0B09" stroke-width="1.2"/>
+      <circle cx="98" cy="314" r="23" fill="url(#gB)" stroke="#0D0B09" stroke-width="1.2"/>
+      <circle cx="314" cy="314" r="23" fill="url(#gB)" stroke="#0D0B09" stroke-width="1.2"/>
+      <circle cx="422" cy="260" r="23" fill="url(#gB)" stroke="#0D0B09" stroke-width="1.2"/>
+    </g>
+    <!-- last-move marker (berry ring + dot) on black (7,4) -->
+    <g filter="url(#shS)">
+      <circle cx="422" cy="260" r="23" fill="none" stroke="#D4583F" stroke-width="3.2"/>
+      <circle cx="422" cy="260" r="5.2" fill="#F7D6A2" stroke="#B93B52" stroke-width="1.6"/>
+    </g>
+  </svg>
+  </div>
+</div>
+
+<div class="chip-bottom music"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b>Morning</b><span class="eq"><i></i><i></i><i></i><i></i><i></i></span></div>
+<div class="controls">
+  <span class="btn undo">悔棋（剩 3）</span>
+  <span class="btn">认输</span>
+  <span class="btn ghost">返回大厅</span>
+</div>
+<div class="chip-bottom voice"><span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><b>加入语音</b>· 与同桌实时聊天</div>
+<div class="stamp">角色一致性修正版 · E1 水彩版 · 五子棋页 · 日/夜（与 E1 主页同一对阿栗/小团；非最终线上）</div>
+<script>
+var q=new URLSearchParams(location.search);document.documentElement.dataset.theme=(q.get('theme')==='night'?'night':'day');
+</script>
+</body>
+</html>

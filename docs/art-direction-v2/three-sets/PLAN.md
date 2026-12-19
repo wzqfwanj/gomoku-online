@@ -8,6 +8,8 @@
 
 > **执行状态 · 2026-12-19 22:39（`games-three-art-sets` 首轮 ①+②）**：**24 张矩阵已出 12/24**——三套主页 6/6（B 2 新、E1 2 线上实拍复用、粘土 2 新）+ 三套五子棋 6/6（粘土 2 新、B/E1 现有 4 复用）；连连看/大富翁 0/6（待 G2/G3）。本轮新做：B 主页 2、粘土主页 2、粘土五子棋 2（+新粘土 9×9 棋盘 2 渲染，Blender 4.5.10 CPU 日 63s/夜 60s，21 手同 B/E1）；**0 AI 调用/0 付费**；展示页 `/gomoku/showcase/` 已新增「三套完整美术」版块（当前 `v20261219-2238`，37 图，archive `v20261219-2237`）。**角色一致性如实：B/粘土小团仍为临时头像（正式纸艺兔/粘土兔/阿财未渲染）→ 首轮未过门槛、不冒充 PASS；E1/B 五子棋现有样张角色待返工**。详见 `ASSETS-INVENTORY.md`、`REPORT.md`。
 
+> **执行状态 · 2026-12-19 23:12（`games-art-character-consistency` 第一版对照）**：**E1 水彩五子棋角色已修正 → PASS**（以 E1 主页 raw 为参考的 qwen-image-2.1-turbo edit 2 次免费：日 13s / 夜 8s；直接保留同一对阿栗/小团；日/夜新版 `e1-watercolor/gomoku-{day,night}.png`；旧图留档 before）；**before/after 对照 `compare-character-consistency.jpg`** + 三套 canonical `_character-sheet/{watercolor,paper,clay}/`（sheet.jpg/SOURCE.md/裁切）。B 纸艺/粘土：主页↔五子棋引用同一文件（同 B 狐/粘土狐 + 同一临时兔头像）→ **同套一致（临时兔；正式兔/阿财待渲染，不冒充正式 PASS）**。展示页新增「角色一致性 · before / after」小节（当前 `v20261219-2312`；41 图；archive `v20261219-2311`；包 10MB）。turbo 余 7/10、pro 2 未动、3.0 未用、未付费；llk/monopoly 待 G2/G3。
+
 ## 1. 24 张 mock 矩阵（已有 6 / 新做 18）
 
 | 套 | 主页 日/夜 | 五子棋 日/夜 | 连连看 日/夜 | 大富翁 日/夜 | 合计 |
@@ -54,6 +56,8 @@
 ## 3. 验收标准
 
 ### 3.1 Character Consistency 验收（top 追加 · 一票否决硬门槛）
+
+> **执行（2026-12-19 23:12）**：E1 五子棋已按本门槛返工并通过（before/after 对照见 `compare-character-consistency.jpg`、结论见 `_character-sheet/CHECKLIST.md`）；B/粘土主页↔五子棋同资产（临时兔一致），正式纸艺兔/粘土兔/阿财未渲染 → 不标正式 PASS；llk/monopoly 交付前同样须过本门槛。
 
 **总则**：三套各自建立 **canonical `character-sheet`**（唯一角色基准），主页与三内页必须使用同一套角色设计；**任何一页 mock 的角色与 canonical 不一致 → 该 mock 判不通过、不得计入 24 张完成数**，不得用"大致像/换一只可爱动物"替代；**三套之间也不得串用角色资产**（纸艺/粘土不能拿水彩或 C3D 角色充数；水彩不能拿纸艺/粘土角色）。每批展示前，本门槛与 §3.2 同时验收。
 
