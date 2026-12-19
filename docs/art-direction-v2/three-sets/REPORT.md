@@ -1,0 +1,56 @@
+# 三套美术 · 执行与角色一致性报告（持续更新）
+
+> taskId `games-three-sets-design` / 追加 `games-art-character-consistency` · 2026-12-19 · 状态：**计划阶段（Character Consistency 硬门槛已写入 PLAN；尚未开始改图/重渲染）**
+> 范围：B 纸艺 / E1 水彩 / 粘土 × 主页+五子棋+连连看+大富翁 × 日/夜 = 24 张 1440×900 静态整页 mock；展示统一 `https://wkeeli.cn/gomoku/showcase/`（版本轮替 + 归档）。
+> 边界：不假定时间线 A/B/C；不付费、不碰 qwen-image-3.0；不把 mock 说成可玩；不改线上 `web/`。
+
+## 1. top 追加要求（2026-12-19）
+
+> 三套美术主页↔内页角色必须一致（尤其水彩：内页小动物和主页长得不一样要修正；纸艺/粘土同步检查）。每套建立 canonical `character-sheet`；每页 mock 交付前对照；水彩内页用「主页角色参考 edit」或「主页角色裁切合成」（AI 不稳就合成）；纸艺/粘土同一兔/狐贯穿 home+内页（临时兔统一/正式化）；角色一致性列为三套验收门槛与展示页一节。
+
+已在 `three-sets/PLAN.md` 落为：**§3.1 Character Consistency 验收（一票否决）**、矩阵/风险/目录/顺序更新；本文件记录执行与 before/after。
+
+## 2. Canonical Character Sheets（待制作 / 已确认基准）
+
+| 套 | canonical 来源 | 当前状态 | 锁定要点 |
+|---|---|---|---|
+| **E1 水彩** | 已上线 E1 主页日/夜 `web/assets/e1/e1-home-2688x1536.webp`、`e1-night-2688x1536.webp` + 手机两版，裁切 | **基准已在线上，sheet 待裁切落盘** | 阿栗=红狐/耳后叶/苔绿背心/白尾尖/浅橘手/2.5头身；小团=白兔/一耳折下/红围巾/圆身；日/夜各一份 |
+| **B 纸艺** | B 主页：阿栗=既有 `b_paper_fox_{day,night}_1024.png`；小团=**新正式纸艺兔**；阿财=新纸艺浣熊 | **待渲染/待出 sheet** | 纸艺切边/叠层投影；阿栗耳侧叶芽/白尾尖/浅橘手；小团一耳折下/红围巾/圆身；不得再用临时 PIL 纸片兔 |
+| **粘土 Clay** | 粘土主页：阿栗=G0 `a_clay_fox_{day,night}`；小团=**新粘土兔**；阿财=新粘土浣熊 | **待渲染/待出 sheet** | 手捏黏土/指印/哑光软陶/毛毡/柔光；阿栗苔绿背心/白尾尖/耳侧叶芽；小团一耳折下/红围巾/圆身 |
+
+> 计划落盘：`three-sets/character-sheets/<set>/sheet.jpg` + 单角色基准图 + `SOURCE.md`（记录来源文件、锁定属性、日期）。
+
+## 3. Before / After 对照表（按页交付前填写；初始状态如实记录）
+
+| 套 | 页面 | 角色 | 旧/当前问题 | canonical 对照 | 修正方式 | 修正后文件 | 结果 |
+|---|---|---|---|---|---|---|---|
+| E1 水彩 | 主页 日/夜 | 阿栗、小团 | —（canonical 来源） | 自身 | 复用线上实拍，不重绘 | `docs/screenshots/e1-live/home-*-desktop-1440.png` | **基准**（线上实拍） |
+| E1 水彩 | 五子棋 日/夜 | 阿栗、小团 | **已有原图内页小动物与 E1 主页不一致（top 点名）** | E1 主页角色裁切 | 优先：从 E1 主页裁切阿栗/小团→合成到五子棋场景（必要时用主页角色参考 edit，但 AI 漂移即失败）；旧图留作 before | `three-sets/e1-watercolor/gomoku-day.png` / `gomoku-night.png`（待做） | **待返工** |
+| E1 水彩 | 连连看 日/夜 | 小团 | 新页；不得自由生成新兔 | E1 主页小团裁切 | 背景新生成（turbo 2 张）只出无人/无角色场景；小团用主页裁切合成；棋盘/图块 CSS/复用 C3D | `three-sets/e1-watercolor/llk-*.png`（待做） | 待做（按门槛执行） |
+| E1 水彩 | 大富翁 日/夜 | 阿财（如出现） | 新页；E1 主页未含阿财水彩 canonical | 需从既有 E1/水彩角色参考选定 canonical（或不在该页露脸，仅用道具/徽章） | 先建阿财 canonical 基准再合成；不拿纸艺/粘土/3D 角色充水彩 | `three-sets/e1-watercolor/monopoly-*.png`（待做） | 待做（先定基准） |
+| B 纸艺 | 主页 日/夜 | 阿栗（已有）、小团（新） | 新主页需正式纸艺兔；旧临时兔不可作 canonical | 新 B 主页 asset | 渲染正式纸艺兔日/夜；阿栗复用既有纸艺狐；出 sheet | `three-sets/b-paper/home-*.png`（待做） | 待做 |
+| B 纸艺 | 五子棋 日/夜 | 阿栗、小团 | **已有原图阿栗=既有纸艺狐（对）；小团=临时 PIL 纸片兔（错，需统一/正式化）** | B 主页正式纸艺兔 | 复用正式纸艺兔资产替换临时兔；阿栗保持；旧图留 before | `three-sets/b-paper/gomoku-day.png` / `gomoku-night.png`（待做） | **待返工** |
+| B 纸艺 | 连连看 日/夜 | 小团（+阿栗可选） | 新页 | 同 B 主页资产 | 16 纸艺图块渲染；角色只用 B 主页同一资产 | `three-sets/b-paper/llk-*.png`（待做） | 待做 |
+| B 纸艺 | 大富翁 日/夜 | 阿财（+阿栗/小团可选） | 新页；纸艺阿财未渲染 | 同 B 主页阿财资产 | 新渲染纸艺阿财日/夜；与主页同一只 | `three-sets/b-paper/monopoly-*.png`（待做） | 待做 |
+| 粘土 | 主页 日/夜 | 阿栗（G0 已有）、小团（新） | 新主页；粘土兔/道具缺 | 新粘土主页 assets | 渲染粘土兔/阿财/棋盘/道具；复用 G0 粘土狐/蘑菇林；出 sheet | `three-sets/clay/home-*.png`（待做） | 待做 |
+| 粘土 | 五子棋 日/夜 | 阿栗、小团 | 新页；旧 G0 棋盘图标仅 8×8、不可当 9×9 盘 | 粘土主页同一对 | 新渲染 9×9 棋盘/子；阿栗/小团用主页同一资产 | `three-sets/clay/gomoku-*.png`（待做） | 待做 |
+| 粘土 | 连连看 日/夜 | 小团 | 新页 | 粘土主页同一小团 | 16 粘土图块；角色同主页资产 | `three-sets/clay/llk-*.png`（待做） | 待做 |
+| 粘土 | 大富翁 日/夜 | 阿财 | 新页；粘土阿财未渲染 | 粘土主页同一阿财 | 新渲染粘土阿财/棋盘/道具；与主页同一只 | `three-sets/clay/monopoly-*.png`（待做） | 待做 |
+
+> 说明：目前尚无任何一张"after"修正图；以上"待返工/待做"必须在实际改图/渲染后更新，**不得仅改文档就标通过**。每行通过条件见 PLAN §3.1-B（canonical/before/after 三图 + 8 项逐项对照 + PASS）。
+
+## 4. 每页交付前检查表（模板，随每页追加）
+
+- [ ] 从整页 mock 裁出角色区域，与 canonical sheet 并排（`compare/character-before-after/<set>-<page>.jpg`）
+- [ ] 8 项核对：物种/头身比 · 耳形（小团一耳折下）· 耳后叶芽（阿栗）· 背心/围巾/配饰颜色 · 尾巴/白尾尖 · 手色与形状（E1 浅橘手）· 圆身/表情眼神 · 材质/光向
+- [ ] E1：内页角色来自 E1 主页裁切合成或主页参考 edit（AI 漂移即失败改合成）；B/粘土：角色来自本套主页同一渲染资产（无临时替身）
+- [ ] 角色一致性 = PASS；若 FAIL 打「角色待返工」黄标、不计入 24 完成数
+- [ ] 更新本 REPORT 表格 + `ASSETS-INVENTORY.md` + 展示页（`/gomoku/showcase/`「角色一致性」版块）
+- [ ] mock 卡片仍标「设计样张·静态 mock·非可玩页面」
+
+## 5. 展示页与开发对齐（待办）
+
+- `/gomoku/showcase/` 新增 **「角色一致性 · Character Consistency」** 版块：三套 canonical sheets + 各页 before/after + PASS/待返工徽标；开发在 `scripts/publish_showcase.py` 扫描 `three-sets/character-sheets/` 与 `three-sets/compare/character-before-after/`，并纳入版本轮替/archive；本报告可作为文案/状态来源。
+- 现有 E1 五子棋 / B 五子棋旧样张与素材清单**保留在 `inner-pages/gomoku/` 原处**作 before/档案；新 after 图放 `three-sets/`，不覆盖旧文件。
+- 费用/额度：角色返工优先裁切合成（0 AI）；如必须 AI edit 只允许用 E1 免费额度（turbo 现 8/pro 现 2，内页计划已用 turbo 4，剩 turbo 4+pro 2），**不付费、不碰 3.0**；不足则改合成或暂停报 top。
+- 时间线 A/B/C 仍不假定；未改线上/`web/`；mock 非可玩。
