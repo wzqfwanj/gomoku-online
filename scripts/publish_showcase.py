@@ -197,9 +197,9 @@ def _inner_name(gid, prefix, p, used):
 
 
 THREE_SETS = [
-    ("paper", "b-paper", "B 纸艺版", "PAPERCRAFT · 低多边形纸艺", "纸艺", "B 纸艺 = 卡纸切边/叠层投影；首轮阿栗=既有 B 狐狸、小团=临时纸片兔（正式纸艺兔待渲染）"),
-    ("watercolor", "e1-watercolor", "E1 水彩版", "WATERCOLOR · 晨露绘本", "水彩", "E1 水彩：主页=线上实拍；五子棋=角色一致性修正版 v2（与主页同一对阿栗/小团；旧图留档 before）"),
-    ("clay", "clay", "粘土版", "HANDMADE CLAY · 软陶/毛毡", "粘土", "粘土 = 手捏黏土/毛毡；首轮阿栗=既有 G0 粘土狐、小团=临时软陶风头像（正式粘土兔/阿财待渲染）"),
+    ("paper", "b-paper", "B 纸艺版", "PAPERCRAFT · 低多边形纸艺", "纸艺", "B 纸艺 = 卡纸切边/叠层投影；阿栗=既有 B 狐狸、小团=临时纸片兔（正式纸艺兔待渲染）；连连看 8 对纸艺风图块（PIL 纸片）"),
+    ("watercolor", "e1-watercolor", "E1 水彩版", "WATERCOLOR · 晨露绘本", "水彩", "E1 水彩：主页=线上实拍；五子棋/连连看=以主页 raw 为参考 edit（同一对阿栗/小团；旧图留档 before）；连连看图块复用 C3D 水果 tiles"),
+    ("clay", "clay", "粘土版", "HANDMADE CLAY · 软陶/毛毡", "粘土", "粘土 = 手捏黏土/毛毡；阿栗=既有 G0 粘土狐、小团=临时软陶风头像（正式粘土兔/阿财待渲染）；连连看 8 对粘土风图块（PIL）"),
 ]
 THREE_PAGES = [("home", "主页"), ("gomoku", "五子棋"), ("llk", "连连看"), ("monopoly", "大富翁")]
 
@@ -427,8 +427,8 @@ def build(args):
     th.append('''<!-- ================= THREE ART SETS ================= -->
 <section class="sec" id="three"><div class="wrap">
   <div class="sec-head">
-    <div><span class="sec-num">00 / THREE ART SETS · 4 PAGES × DAY/NIGHT</span><h2>三套完整美术 · 24 张整页 mock <span class="badge dev">首轮已出 12/24</span></h2></div>
-    <div class="side">top 新需求：<b>B 纸艺 / E1 水彩 / 粘土</b> 三套完整美术，每套「主页 + 五子棋 + 连连看 + 大富翁」× 日/夜 = 24 张。本轮先出：<b>B 主页、粘土主页、粘土五子棋</b>（E1 主页复用线上实拍、B/E1 五子棋现有）→ 三套主页 + 三套五子棋已齐；连连看/大富翁待做。</div>
+    <div><span class="sec-num">00 / THREE ART SETS · 4 PAGES × DAY/NIGHT</span><h2>三套完整美术 · 24 张整页 mock <span class="badge dev">首轮已出 18/24</span></h2></div>
+    <div class="side">top 新需求：<b>B 纸艺 / E1 水彩 / 粘土</b> 三套完整美术，每套「主页 + 五子棋 + 连连看 + 大富翁」× 日/夜 = 24 张。本轮先出：<b>B 主页、粘土主页、粘土五子棋</b>（E1 主页复用线上实拍、B/E1 五子棋现有）→ 三套主页 + 五子棋 + 连连看已出；大富翁待做 G3。</div>
   </div>
   <div class="notice rose"><b>口径：</b>全部为 <b>1440×900 整页设计 mock（静态，非可玩页面）</b>；唯一已上线实拍是 E1 主页。粘土 9×9 棋盘为本地 Blender 4.5.10 新渲染（与 B/E1 同一 21 手棋局）；本轮 <b>0 AI 调用 / 0 付费</b>（粘土/纸艺均本地 CPU 渲染，E1 复用现有）。<b>诚实标注：</b>B/粘土「小团」为临时兔头像（正式 Blender 兔/阿财/图块待做）→ 首轮角色一致性未过，不冒充 PASS（见 PLAN §3.1）。</div>
 ''')
@@ -461,7 +461,7 @@ def build(args):
     th.append('  </div>\n')
     if tr["contact"]:
         c = tr["contact"]
-        th.append(f'''  <figure class="card contact" style="margin-top:14px"><a class="img" href="{safe_text(c["src"])}" target="_blank" rel="noopener">{img_tag(c, "三套美术 · 24 张整页 mock 矩阵（首轮 12/24）")}</a><figcaption><b>三套美术 · 24 张 mock 矩阵</b>　行=主页/五子棋/连连看/大富翁；列=B 纸艺/E1 水彩/粘土；首轮已出 12/24（待做：连连看 6 + 大富翁 6）。</figcaption></figure>
+        th.append(f'''  <figure class="card contact" style="margin-top:14px"><a class="img" href="{safe_text(c["src"])}" target="_blank" rel="noopener">{img_tag(c, "三套美术 · 24 张整页 mock 矩阵（首轮 18/24）")}</a><figcaption><b>三套美术 · 24 张 mock 矩阵</b>　行=主页/五子棋/连连看/大富翁；列=B 纸艺/E1 水彩/粘土；首轮已出 18/24（待做：连连看 6 + 大富翁 6）。</figcaption></figure>
 ''')
     th.append('''</div></section>
 

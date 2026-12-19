@@ -1,10 +1,10 @@
 {
   "gallery": "游戏美术 · 展示",
-  "version": "v20261219-2312",
+  "version": "v20261219-2321",
   "url": "https://wkeeli.cn/gomoku/showcase/",
-  "updated_at": "2026-12-19T23:12:19+08:00",
-  "updated_at_cst": "2026-12-19 23:12",
-  "build": "v20261219-2312",
+  "updated_at": "2026-12-19T23:21:01+08:00",
+  "updated_at_cst": "2026-12-19 23:21",
+  "build": "v20261219-2321",
   "counts": {
     "timeline": {
       "contact": 1,
@@ -33,17 +33,17 @@
     "e1_live": 4,
     "g0": 3,
     "three": {
-      "images": 15,
-      "page_images": 12,
-      "pages_ready": 6,
+      "images": 22,
+      "page_images": 18,
+      "pages_ready": 9,
       "pages_total": 12,
-      "compares": 2
+      "compares": 3
     },
     "character": {
       "compare": 1,
       "sheets": 3
     },
-    "total_images": 41
+    "total_images": 48
   },
   "sections": {
     "timeline": {
@@ -413,7 +413,7 @@
           "name": "B 纸艺版",
           "tagline": "PAPERCRAFT · 低多边形纸艺",
           "type": "纸艺",
-          "note": "B 纸艺 = 卡纸切边/叠层投影；首轮阿栗=既有 B 狐狸、小团=临时纸片兔（正式纸艺兔待渲染）",
+          "note": "B 纸艺 = 卡纸切边/叠层投影；阿栗=既有 B 狐狸、小团=临时纸片兔（正式纸艺兔待渲染）；连连看 8 对纸艺风图块（PIL 纸片）",
           "pages": {
             "home": {
               "name": "主页",
@@ -453,9 +453,21 @@
             },
             "llk": {
               "name": "连连看",
-              "ready": false,
-              "day": null,
-              "night": null
+              "ready": true,
+              "day": {
+                "src": "assets/three/paper/llk-day.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 79052,
+                "source": "docs/art-direction-v2/three-sets/b-paper/llk-day.png"
+              },
+              "night": {
+                "src": "assets/three/paper/llk-night.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 80542,
+                "source": "docs/art-direction-v2/three-sets/b-paper/llk-night.png"
+              }
             },
             "monopoly": {
               "name": "大富翁",
@@ -464,14 +476,14 @@
               "night": null
             }
           },
-          "ready": 2
+          "ready": 3
         },
         {
           "id": "watercolor",
           "name": "E1 水彩版",
           "tagline": "WATERCOLOR · 晨露绘本",
           "type": "水彩",
-          "note": "E1 水彩：主页=线上实拍；五子棋=角色一致性修正版 v2（与主页同一对阿栗/小团；旧图留档 before）",
+          "note": "E1 水彩：主页=线上实拍；五子棋/连连看=以主页 raw 为参考 edit（同一对阿栗/小团；旧图留档 before）；连连看图块复用 C3D 水果 tiles",
           "pages": {
             "home": {
               "name": "主页",
@@ -511,9 +523,21 @@
             },
             "llk": {
               "name": "连连看",
-              "ready": false,
-              "day": null,
-              "night": null
+              "ready": true,
+              "day": {
+                "src": "assets/three/watercolor/llk-day.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 123788,
+                "source": "docs/art-direction-v2/three-sets/e1-watercolor/llk-day.png"
+              },
+              "night": {
+                "src": "assets/three/watercolor/llk-night.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 109320,
+                "source": "docs/art-direction-v2/three-sets/e1-watercolor/llk-night.png"
+              }
             },
             "monopoly": {
               "name": "大富翁",
@@ -522,14 +546,14 @@
               "night": null
             }
           },
-          "ready": 2
+          "ready": 3
         },
         {
           "id": "clay",
           "name": "粘土版",
           "tagline": "HANDMADE CLAY · 软陶/毛毡",
           "type": "粘土",
-          "note": "粘土 = 手捏黏土/毛毡；首轮阿栗=既有 G0 粘土狐、小团=临时软陶风头像（正式粘土兔/阿财待渲染）",
+          "note": "粘土 = 手捏黏土/毛毡；阿栗=既有 G0 粘土狐、小团=临时软陶风头像（正式粘土兔/阿财待渲染）；连连看 8 对粘土风图块（PIL）",
           "pages": {
             "home": {
               "name": "主页",
@@ -569,9 +593,21 @@
             },
             "llk": {
               "name": "连连看",
-              "ready": false,
-              "day": null,
-              "night": null
+              "ready": true,
+              "day": {
+                "src": "assets/three/clay/llk-day.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 73374,
+                "source": "docs/art-direction-v2/three-sets/clay/llk-day.png"
+              },
+              "night": {
+                "src": "assets/three/clay/llk-night.webp",
+                "w": 1280,
+                "h": 800,
+                "bytes": 82406,
+                "source": "docs/art-direction-v2/three-sets/clay/llk-night.png"
+              }
             },
             "monopoly": {
               "name": "大富翁",
@@ -580,7 +616,7 @@
               "night": null
             }
           },
-          "ready": 2
+          "ready": 3
         }
       ],
       "compares": {
@@ -599,13 +635,21 @@
           "h": 685,
           "bytes": 145272,
           "source": "docs/art-direction-v2/three-sets/compare/gomoku.jpg"
+        },
+        "llk": {
+          "name": "连连看",
+          "src": "assets/three/compare/llk.webp",
+          "w": 1280,
+          "h": 685,
+          "bytes": 141218,
+          "source": "docs/art-direction-v2/three-sets/compare/llk.jpg"
         }
       },
       "contact": {
         "src": "assets/three/contact-sheet.webp",
         "w": 1280,
         "h": 1227,
-        "bytes": 141820,
+        "bytes": 203744,
         "source": "docs/art-direction-v2/three-sets/contact-sheet.jpg"
       }
     },
@@ -935,6 +979,30 @@
     },
     {
       "section": "three",
+      "set": "paper",
+      "page": "llk",
+      "kind": "day",
+      "title": "B 纸艺版 · 连连看 · 日间",
+      "src": "assets/three/paper/llk-day.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 79052,
+      "source": "docs/art-direction-v2/three-sets/b-paper/llk-day.png"
+    },
+    {
+      "section": "three",
+      "set": "paper",
+      "page": "llk",
+      "kind": "night",
+      "title": "B 纸艺版 · 连连看 · 夜间",
+      "src": "assets/three/paper/llk-night.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 80542,
+      "source": "docs/art-direction-v2/three-sets/b-paper/llk-night.png"
+    },
+    {
+      "section": "three",
       "set": "watercolor",
       "page": "home",
       "kind": "day",
@@ -980,6 +1048,30 @@
       "h": 800,
       "bytes": 78470,
       "source": "docs/art-direction-v2/three-sets/e1-watercolor/gomoku-night.png"
+    },
+    {
+      "section": "three",
+      "set": "watercolor",
+      "page": "llk",
+      "kind": "day",
+      "title": "E1 水彩版 · 连连看 · 日间",
+      "src": "assets/three/watercolor/llk-day.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 123788,
+      "source": "docs/art-direction-v2/three-sets/e1-watercolor/llk-day.png"
+    },
+    {
+      "section": "three",
+      "set": "watercolor",
+      "page": "llk",
+      "kind": "night",
+      "title": "E1 水彩版 · 连连看 · 夜间",
+      "src": "assets/three/watercolor/llk-night.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 109320,
+      "source": "docs/art-direction-v2/three-sets/e1-watercolor/llk-night.png"
     },
     {
       "section": "three",
@@ -1031,6 +1123,30 @@
     },
     {
       "section": "three",
+      "set": "clay",
+      "page": "llk",
+      "kind": "day",
+      "title": "粘土版 · 连连看 · 日间",
+      "src": "assets/three/clay/llk-day.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 73374,
+      "source": "docs/art-direction-v2/three-sets/clay/llk-day.png"
+    },
+    {
+      "section": "three",
+      "set": "clay",
+      "page": "llk",
+      "kind": "night",
+      "title": "粘土版 · 连连看 · 夜间",
+      "src": "assets/three/clay/llk-night.webp",
+      "w": 1280,
+      "h": 800,
+      "bytes": 82406,
+      "source": "docs/art-direction-v2/three-sets/clay/llk-night.png"
+    },
+    {
+      "section": "three",
       "kind": "compare",
       "title": "三套 · 主页 并排对比",
       "src": "assets/three/compare/home.webp",
@@ -1051,12 +1167,22 @@
     },
     {
       "section": "three",
+      "kind": "compare",
+      "title": "三套 · 连连看 并排对比",
+      "src": "assets/three/compare/llk.webp",
+      "w": 1280,
+      "h": 685,
+      "bytes": 141218,
+      "source": "docs/art-direction-v2/three-sets/compare/llk.jpg"
+    },
+    {
+      "section": "three",
       "kind": "contact",
       "title": "三套美术 · 24 张 mock 矩阵",
       "src": "assets/three/contact-sheet.webp",
       "w": 1280,
       "h": 1227,
-      "bytes": 141820,
+      "bytes": 203744,
       "source": "docs/art-direction-v2/three-sets/contact-sheet.jpg"
     },
     {
@@ -1102,15 +1228,15 @@
   ],
   "archive": [
     {
-      "version": "v20261219-2311",
-      "updated_at": "2026-12-19 23:11",
-      "path": "archive/v20261219-2311/",
-      "index": "archive/v20261219-2311/index.html",
-      "manifest": "archive/v20261219-2311/manifest.json",
+      "version": "v20261219-2312",
+      "updated_at": "2026-12-19 23:12",
+      "path": "archive/v20261219-2312/",
+      "index": "archive/v20261219-2312/index.html",
+      "manifest": "archive/v20261219-2312/manifest.json",
       "items": 41
     }
   ],
   "archive_index": "archive/index.html",
-  "previous_version": "v20261219-2311",
-  "assets_total_bytes": 9348077
+  "previous_version": "v20261219-2312",
+  "assets_total_bytes": 10102314
 }
