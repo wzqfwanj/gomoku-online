@@ -174,3 +174,12 @@ docs/screenshots/forest/          4 页×日/夜×桌面/手机共 16 张实现�
 ## License
 
 [MIT](LICENSE)
+
+
+---
+
+### 2026-12-19 · 首页 E1「晨露绘本」上线（第 3 代）
+
+- 首页已切换为 E1 新视觉：桌面日/夜（9×9 棋盘 + AI 夜版）、手机 4:5 精修 + 独立 AI 夜版；三游戏/入房/语音/音乐/音效/自动日·夜/旧 C 回退（`?legacy=1`）保持。**仅首页换新；内页（五子棋/连连看/大富翁）仍为第 2 代 C 3D。**
+- **AI 生成说明**：首页主视觉为 AI 生成，并经我方后期/程序修饰（非真人手绘）；桌面页脚有说明，移动端为不遮挡音乐条而隐藏（见本 README / `docs/art-direction-v2/hero/v03-ai/integration/E1-GO-LIVE.md`）。上线前备案/条款/AI 标识以负责人/法务确认为准。
+- 上线：2026-12-19 18:50–18:53；备份 `backup-web-before-e1-20261219-185026.tar.gz`；新 `web/index.html` sha256 `60fc1cef22323f263db0aa77999624417c10c11e0afd98f2506fbd92dacdfb40`；未重启 gomoku；回归与截图 `docs/screenshots/e1-live/`、报告 `docs/art-direction-v2/hero/v03-ai/integration/E1-GO-LIVE.md`。

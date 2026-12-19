@@ -259,8 +259,8 @@ html[data-theme="dark"] body.e1-home #view-home::before{
   html[data-theme="dark"] body.e1-home #view-home .fh-content{ background:#192233 !important; }
   html[data-theme="dark"] body.e1-home #view-home:not([hidden]){ background:#FBF6EA !important; }
   html[data-theme="dark"] body.e1-home #view-home::before{
-    background:url('/gomoku/blender-preview/hero-v2/assets/e1-mobile-750x938.webp') top center / 100% 100% no-repeat !important;
-    filter:brightness(.62) saturate(.86) contrast(1.03) hue-rotate(-8deg) !important;
+    background:url('/gomoku/blender-preview/hero-v2/assets/e1-mobile-night-750x938.webp') top center / 100% 100% no-repeat !important;
+    filter:none !important;
   }
   html[data-theme="dark"] body.e1-home #view-home .fh-content{ background:#FBF6EA !important; }
 }

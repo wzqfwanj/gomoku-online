@@ -15,3 +15,7 @@
 4. 验证：`showcase/` 200（15,994B）、`?v=4` 200、`/art/` 200、`hero-v2/` 200、主站 200；**52/52 图 HTTP 200（并发全量，7.22MB，0 失败）**；无头 Edge 1440×1000 & 375×844：**52/52 loaded、0 broken、0 pageerror、0 console error、0 4xx/失败请求**；`scrollWidth=1440/375` 无横向溢出；页高约 11,230 / 18,246px（长滚动）。本机 + aliyun 各自 curl 均 200。
 5. 截图：`online-now-shots/art-desktop-fold.png`、`art-desktop.png`（全页）、`art-mobile-fold.png`、`art-mobile.png`（全页）。
 6. 备注：页面中的 52 张图已优化为 `opt/...jpg`，故内容与本地同源（仅体积/格式优化）；原 52 张 PNG 仍在 docs 原路径；`web/blender-preview` 被 gitignore，部署包本地在 `web/blender-preview/showcase/`（不随 git）；本文件为部署/验证记录。
+
+
+## 2026-12-19 18:50 后续：E1 已上线主站
+- showcase 已把 E1 从「预览」改为「✅ 已上线主站 https://wkeeli.cn/gomoku/」；加状态表 banner（第1代❌/第2代✅/第3代E1首页✅、内页仍C 3D）；旧 staging hero-v2 保留；`?legacy=1` 旧 C 回退；AI 说明见页脚/README。

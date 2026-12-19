@@ -157,3 +157,14 @@
 - 首次手势前不创建 AudioContext、不响；固定 master 0.28 无独立音效音量滑块（跟随系统音量）；无 Web Audio 环境静默降级；iOS 静音键/系统音量遵循系统；大富翁部分音效由中文日志关键词驱动（改文案需同步 `monoLogSfx`）；观战公共事件会响、`ui-turn` 仅自己回合；同一状态多事件可能低音量叠响（可关开关/同类 60ms 节流）；`/sfx.js` 根路径 404（页面用 `/assets/sfx.js`，无重启）；`ui-hint` 为预留通用提示；无音频素材故无版权/许可问题，BGM CC BY 4.0/语音未变。
 
 **SFX 系统上线完成；C 风格全量 100% 收尾 + 音乐重选 + SFX 均已完成。**
+
+
+---
+
+## E1 上线主站（2026-12-19 18:50–18:53 · `games-e1-go-live`）
+
+- **E1 新首页已上线 https://wkeeli.cn/gomoku/**（第 3 代晨露绘本；桌面日/夜 9×9、手机 4:5 精修 + 独立 AI 夜版；旧 C 回退 `?legacy=1`；正常无预览牌）。
+- 备份 `backup-web-before-e1-20261219-185026.tar.gz`（dev `/opt/gomoku/`，100,365,734B，sha256 `f246bcdb…`）；旧 index sha `9316c1a3…` → **新 index sha `60fc1cef22323f263db0aa77999624417c10c11e0afd98f2506fbd92dacdfb40`**；title「联机小游戏」；gomoku MainPID 56740 / NRestarts 0（未重启）；未改 server/玩法/协议/Caddy。
+- 新增 `web/assets/e1/`（hero-e1.css/js + 首页图/夜图/手机日/手机夜 + Noto 子集 + 纸纹）；HTML 加 AI 说明（桌面页脚；手机隐藏防音乐条重叠）与 `?legacy=1` 回退。
+- 可选补全：桌面夜 9×9 叠线 ✅；手机独立 AI 夜版 ✅（1 请求/4 张）；手机日棋盘 9×9 未做（仍约 10×10，已知遗留）。
+- 回归：1440/1280/375 日/夜 0 error/无溢出；三游戏创建→`?room=`→返回大厅、无效房号 toast、音乐/音效/语音节点、旧 C 回退全部通过；首屏 日 2756KB / 夜 3087KB / 手机 2431/2382KB（≤3.4MB）。截图 `docs/screenshots/e1-live/`；详报 `docs/art-direction-v2/hero/v03-ai/integration/E1-GO-LIVE.md`。

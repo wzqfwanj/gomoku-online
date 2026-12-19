@@ -60,6 +60,7 @@
 - **E1-polish（`art-v2-e1-polish-ai`）**：百炼恢复后 3 请求/12 张全部成功（已停）；桌面日 9×9（AI 修狐爪指节/圆白子/三卡 + 矢量叠线兜底）；桌面夜 **AI 夜版**（月/提灯/萤火）；手机 4:5 精修（棋盘仍约10×10）；手机夜暮色过渡；staging 已更新并实拍 `integration/shots/polished-*`；盲测 B 图已换；报告 `e1-polish/REPORT.md` / `integration/REPORT.md §9`；B1 本轮跳过；主站未动等绿灯。
 - **作品总览页 showcase（`games-showcase-page`）**：https://wkeeli.cn/gomoku/blender-preview/showcase/ （静态预览；无斜杠 308→200）；一页看完：线上 C 3D 全套（4 页实拍+链接）、v2 E1 新首页预览（日/夜/手机/对比）、A→E1 8 版候选、8 首歌单+38 音效、✅/🟡/⏸ 状态表（新画风仅主页；内页仍 C 3D）。源/资产 `hero/v03-ai/showcase/src/`、截图 `showcase/shots/`、报告 `showcase/REPORT.md`；0 AI 调用/未动主站。
 - **全版本美术总览（showcase urgent）**：https://wkeeli.cn/gomoku/blender-preview/showcase/ （如缓存用 `?v=3`）——第1代 2D 水彩森系（❌已弃用）→ G0 三风格 18 张（A黏土/B低纸/C水彩，选C）→ 第2代 C 3D Batch1/2/3 全套+线上实拍（✅已上线）→ 第3代内部 v0.1/v0.2/v0.2.1 + AI 候选 A→E1 + E1 hero-v2 预览（🟡仅主页；内页仍C 3D）→ 歌单/音效 → 状态表；源/资产 `hero/v03-ai/showcase/src/`，报告 `showcase/REPORT.md`；未动主站；0 AI 调用。
+- **E1 已上线主站（`games-e1-go-live`；2026-12-19 18:50–18:53）**：**https://wkeeli.cn/gomoku/** 已切 E1 新首页；新 index sha `60fc1cef…`；备份 `backup-web-before-e1-20261219-185026.tar.gz`（sha256 `f246bcdb…`）；旧 C 回退 `?legacy=1`；未重启 gomoku；桌面日/夜 9×9、手机 AI 夜版；手机日棋盘仍约 10×10；AI 说明在桌面页脚+README；回归/截图 `docs/screenshots/e1-live/`、报告 `hero/v03-ai/integration/E1-GO-LIVE.md`；showcase 状态已改 ✅ 已上线。
 - 本机 `bl` 为 2.24.0（skill 2.24.0；npm 2.25.0 未自动升级）；API 模式查不到 Console 用量（`bl usage summary` exit 3 `NotLogined`），**确切费用以百炼账单为准**；无报错/无额度提示。
 
 ## 约稿包（top 已选约稿 · 2026-12-18 · `art-v2-commission-pack`）

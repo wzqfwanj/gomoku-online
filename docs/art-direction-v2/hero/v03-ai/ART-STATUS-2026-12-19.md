@@ -75,6 +75,14 @@
 - 已扩为**全版本**：① 第1代 2D 水彩森系（forest 旧截图 4 页；❌ 已弃用/偏 AI 味）→ ② G0 三风格 A 黏土/B 低纸/C 水彩（18 张=3 张各 6 图联系表；选 C）→ ③ 第2代 C 3D（Batch3 四页线上实拍 + Batch3 背景/角色/UI + Batch2 玩法件 4 表 + Batch1 日/夜门面；✅ 线上）→ ④ 第3代内部 v0.1（P1 3 缩略+色稿+4 角色）/v0.2/v0.2.1（对比/手机；内部基线未上线）→ ⑤ E1 新首页预览（日/夜桌+手机+旧C对比；🟡）→ ⑥ 8 版 AI 候选 A→E1 → ⑦ 8 歌曲+38 音效 → ⑧ 状态表（❌/✅/🟡，仅主页、内页仍 C 3D）。
 - QA：1440 43/43 图、0 error/4xx/无溢出（~11,782px）；375 43/43、0 error、无溢出（~19,070px）；截图 `showcase/shots/`（showcase-{desktop,mobile}.png + qa-desktop-*）；报告 `showcase/REPORT.md`。未放 references/boards/内部评审/KEY；0 AI 调用。
 
+## 3.7 E1 上线主站（`games-e1-go-live` · 2026-12-19 18:50–18:53）
+- **E1 已上线 https://wkeeli.cn/gomoku/**（top「按你的来/相信你」→ lead 拍板 E1；不换 B1/不约稿）。
+- 备份：dev `/opt/gomoku/backup-web-before-e1-20261219-185026.tar.gz`（100,365,734B，sha256 `f246bcdb…`）；旧 index sha `9316c1a3…`；**新 index sha `60fc1cef22323f263db0aa77999624417c10c11e0afd98f2506fbd92dacdfb40`**；title「联机小游戏」；未重启 gomoku（MainPID 56740/NRestarts 0）；未改 server/玩法/协议；Caddy 未改。
+- 合入：`web/index.html` + `web/assets/e1/{hero-e1.css,hero-e1.js,e1-home,e1-night,e1-mobile,e1-mobile-night,fonts,paper-grain}`；CSS/JS 放 `assets/e1/`（主站根文件白名单限制，首版 /hero-e1.css 404 已即时修正）；正常无预览牌；旧 C 回退 `?legacy=1`（页脚链接 + 回退小牌）；AI 说明桌面页脚（手机隐藏防音乐条重叠）+ README；移除 ZCOOL preload、手机不预载桌面图。
+- 可选补全：✅ 桌面夜 9×9 叠线；✅ 手机独立 AI 夜版（1 请求/4 张，e1mobnight_001，替换 CSS 暮色）；⏸ 手机日棋盘仍约 10×10。本轮 +4 张/1 请求；成功累计（我方）54 张/17 请求；已停调用。
+- 回归：1440/1280/375 日/夜无溢出/0 error（正常加载）；三游戏创建→`?room=`→返回大厅 OK（临时房 FK5B2N/3GEJ8C/C2RTNT 已离开）；无效房号 toast（唯一 404 为 /api/join 预期负向）；音乐可播、音效切换、voice-root 存在；旧 C 回退 OK；首屏体积日 2756KB / 夜 3087KB / 手机日 2431KB / 手机夜 2382KB（≤3.4MB）。截图 `docs/screenshots/e1-live/`（9 张）；报告 `hero/v03-ai/integration/E1-GO-LIVE.md`。
+- showcase 已更新：E1 ❌→✅ 已上线 / 状态表；旧 staging `/blender-preview/hero-v2/` 仍保留。
+
 ## 4. 等 top 决定（未定前不产生任何 AI 费用）
 1. **充值 → 继续 B1/B2 图像级修整**（`prompts/FIX-B-r1.txt`：棋盘9×9/3卡/金杯→1–2/折耳65–75%/灰蓝鸟/降金/蓝影；每轮 ≤4 张、≤2 轮）+ B 同场景手机 4:5（3–4 张）；修后换盲测 B 图重测。或同样方式修 D（`prompts/FIX-D-r1.txt`：4卡→3卡/白子/狐爪；≤4 张/轮）。
 2. **不充值 / 用现有**：D 当前版（最强；四卡/白子/狐爪待修；手机 D 已有）或 E（手机一致；棋盘非9×9、约51:49）或 B1（约54:46；手机用 E 过渡并标注非 B）；三者均**不建议原图直接上线**。
