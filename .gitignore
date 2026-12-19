@@ -60,3 +60,14 @@ docs/art-direction-v2/three-sets/e1-watercolor/home-*.png
 docs/art-direction-v2/three-sets/e1-watercolor/gomoku-*.png
 docs/art-direction-v2/three-sets/b-paper/gomoku-*.png
 docs/screenshots/showcase/*-full.*
+
+# character-sheet raw/big working files (canonical sized crops + sheet/avatars + prompts/logs are tracked)
+docs/art-direction-v2/three-sets/_character-sheet/watercolor/home-*.png
+docs/art-direction-v2/three-sets/_character-sheet/watercolor/fox-raw-*.png
+docs/art-direction-v2/three-sets/_character-sheet/watercolor/tuantuan-raw-*.png
+docs/art-direction-v2/three-sets/_character-sheet/watercolor/_raw-crops-check.jpg
+docs/art-direction-v2/three-sets/_character-sheet/watercolor/_fix/*.png
+docs/art-direction-v2/three-sets/_character-sheet/watercolor/_fix/home-*.jpg
+docs/art-direction-v2/three-sets/e1-watercolor/_gen/
+
+# e1 fixed mock html is tracked (small source); only _gen raw is ignored

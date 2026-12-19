@@ -1,10 +1,10 @@
 {
   "gallery": "游戏美术 · 展示",
-  "version": "v20261219-2237",
+  "version": "v20261219-2311",
   "url": "https://wkeeli.cn/gomoku/showcase/",
-  "updated_at": "2026-12-19T22:37:03+08:00",
-  "updated_at_cst": "2026-12-19 22:37",
-  "build": "v20261219-2237",
+  "updated_at": "2026-12-19T23:11:08+08:00",
+  "updated_at_cst": "2026-12-19 23:11",
+  "build": "v20261219-2311",
   "counts": {
     "timeline": {
       "contact": 1,
@@ -38,6 +38,10 @@
       "pages_ready": 6,
       "pages_total": 12,
       "compares": 2
+    },
+    "character": {
+      "compare": 1,
+      "sheets": 3
     },
     "total_images": 37
   },
@@ -467,7 +471,7 @@
           "name": "E1 水彩版",
           "tagline": "WATERCOLOR · 晨露绘本",
           "type": "水彩",
-          "note": "E1 水彩：主页=线上实拍；五子棋=现有首轮样张（角色与主页一致性待返工）",
+          "note": "E1 水彩：主页=线上实拍；五子棋=角色一致性修正版 v2（与主页同一对阿栗/小团；旧图留档 before）",
           "pages": {
             "home": {
               "name": "主页",
@@ -494,14 +498,14 @@
                 "src": "assets/three/watercolor/gomoku-day.webp",
                 "w": 1280,
                 "h": 800,
-                "bytes": 147708,
+                "bytes": 102336,
                 "source": "docs/art-direction-v2/three-sets/e1-watercolor/gomoku-day.png"
               },
               "night": {
                 "src": "assets/three/watercolor/gomoku-night.webp",
                 "w": 1280,
                 "h": 800,
-                "bytes": 100900,
+                "bytes": 78470,
                 "source": "docs/art-direction-v2/three-sets/e1-watercolor/gomoku-night.png"
               }
             },
@@ -593,17 +597,64 @@
           "src": "assets/three/compare/gomoku.webp",
           "w": 1280,
           "h": 685,
-          "bytes": 155384,
+          "bytes": 145272,
           "source": "docs/art-direction-v2/three-sets/compare/gomoku.jpg"
         }
       },
       "contact": {
         "src": "assets/three/contact-sheet.webp",
         "w": 1280,
-        "h": 1328,
-        "bytes": 145536,
+        "h": 1227,
+        "bytes": 141820,
         "source": "docs/art-direction-v2/three-sets/contact-sheet.jpg"
       }
+    },
+    "character": {
+      "compare": {
+        "src": "assets/character/compare-character-consistency.webp",
+        "w": 1200,
+        "h": 1842,
+        "bytes": 353870,
+        "source": "docs/art-direction-v2/three-sets/compare-character-consistency.jpg"
+      },
+      "sheets": [
+        {
+          "id": "watercolor",
+          "name": "E1 水彩",
+          "sub": "canonical = E1 主页线上实拍；五子棋 v2 已按主页角色修正",
+          "sheet": {
+            "src": "assets/character/sheet-watercolor.webp",
+            "w": 1280,
+            "h": 896,
+            "bytes": 93658,
+            "source": "docs/art-direction-v2/three-sets/_character-sheet/watercolor/sheet.jpg"
+          }
+        },
+        {
+          "id": "paper",
+          "name": "B 纸艺",
+          "sub": "canonical = 既有 B 纸艺狐 + 旧临时纸片兔（正式兔待渲染）",
+          "sheet": {
+            "src": "assets/character/sheet-paper.webp",
+            "w": 1280,
+            "h": 896,
+            "bytes": 80896,
+            "source": "docs/art-direction-v2/three-sets/_character-sheet/paper/sheet.jpg"
+          }
+        },
+        {
+          "id": "clay",
+          "name": "粘土",
+          "sub": "canonical = 既有 G0 粘土狐 + 临时软陶风兔头像（正式兔待渲染）",
+          "sheet": {
+            "src": "assets/character/sheet-clay.webp",
+            "w": 1280,
+            "h": 896,
+            "bytes": 71680,
+            "source": "docs/art-direction-v2/three-sets/_character-sheet/clay/sheet.jpg"
+          }
+        }
+      ]
     }
   },
   "current": [
@@ -915,7 +966,7 @@
       "src": "assets/three/watercolor/gomoku-day.webp",
       "w": 1280,
       "h": 800,
-      "bytes": 147708,
+      "bytes": 102336,
       "source": "docs/art-direction-v2/three-sets/e1-watercolor/gomoku-day.png"
     },
     {
@@ -927,7 +978,7 @@
       "src": "assets/three/watercolor/gomoku-night.webp",
       "w": 1280,
       "h": 800,
-      "bytes": 100900,
+      "bytes": 78470,
       "source": "docs/art-direction-v2/three-sets/e1-watercolor/gomoku-night.png"
     },
     {
@@ -995,7 +1046,7 @@
       "src": "assets/three/compare/gomoku.webp",
       "w": 1280,
       "h": 685,
-      "bytes": 155384,
+      "bytes": 145272,
       "source": "docs/art-direction-v2/three-sets/compare/gomoku.jpg"
     },
     {
@@ -1004,22 +1055,62 @@
       "title": "三套美术 · 24 张 mock 矩阵",
       "src": "assets/three/contact-sheet.webp",
       "w": 1280,
-      "h": 1328,
-      "bytes": 145536,
+      "h": 1227,
+      "bytes": 141820,
       "source": "docs/art-direction-v2/three-sets/contact-sheet.jpg"
+    },
+    {
+      "section": "character",
+      "kind": "compare",
+      "title": "E1 水彩 · 角色一致性 before/after",
+      "src": "assets/character/compare-character-consistency.webp",
+      "w": 1200,
+      "h": 1842,
+      "bytes": 353870,
+      "source": "docs/art-direction-v2/three-sets/compare-character-consistency.jpg"
+    },
+    {
+      "section": "character",
+      "kind": "sheet",
+      "title": "E1 水彩 · character-sheet",
+      "src": "assets/character/sheet-watercolor.webp",
+      "w": 1280,
+      "h": 896,
+      "bytes": 93658,
+      "source": "docs/art-direction-v2/three-sets/_character-sheet/watercolor/sheet.jpg"
+    },
+    {
+      "section": "character",
+      "kind": "sheet",
+      "title": "B 纸艺 · character-sheet",
+      "src": "assets/character/sheet-paper.webp",
+      "w": 1280,
+      "h": 896,
+      "bytes": 80896,
+      "source": "docs/art-direction-v2/three-sets/_character-sheet/paper/sheet.jpg"
+    },
+    {
+      "section": "character",
+      "kind": "sheet",
+      "title": "粘土 · character-sheet",
+      "src": "assets/character/sheet-clay.webp",
+      "w": 1280,
+      "h": 896,
+      "bytes": 71680,
+      "source": "docs/art-direction-v2/three-sets/_character-sheet/clay/sheet.jpg"
     }
   ],
   "archive": [
     {
-      "version": "v20261219-2236",
-      "updated_at": "2026-12-19 22:36",
-      "path": "archive/v20261219-2236/",
-      "index": "archive/v20261219-2236/index.html",
-      "manifest": "archive/v20261219-2236/manifest.json",
+      "version": "v20261219-2238",
+      "updated_at": "2026-12-19 22:38",
+      "path": "archive/v20261219-2238/",
+      "index": "archive/v20261219-2238/index.html",
+      "manifest": "archive/v20261219-2238/manifest.json",
       "items": 37
     }
   ],
   "archive_index": "archive/index.html",
-  "previous_version": "v20261219-2236",
-  "assets_total_bytes": 8296731
+  "previous_version": "v20261219-2238",
+  "assets_total_bytes": 8820809
 }

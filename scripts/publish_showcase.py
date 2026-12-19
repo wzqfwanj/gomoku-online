@@ -198,7 +198,7 @@ def _inner_name(gid, prefix, p, used):
 
 THREE_SETS = [
     ("paper", "b-paper", "B 纸艺版", "PAPERCRAFT · 低多边形纸艺", "纸艺", "B 纸艺 = 卡纸切边/叠层投影；首轮阿栗=既有 B 狐狸、小团=临时纸片兔（正式纸艺兔待渲染）"),
-    ("watercolor", "e1-watercolor", "E1 水彩版", "WATERCOLOR · 晨露绘本", "水彩", "E1 水彩：主页=线上实拍；五子棋=现有首轮样张（角色与主页一致性待返工）"),
+    ("watercolor", "e1-watercolor", "E1 水彩版", "WATERCOLOR · 晨露绘本", "水彩", "E1 水彩：主页=线上实拍；五子棋=角色一致性修正版 v2（与主页同一对阿栗/小团；旧图留档 before）"),
     ("clay", "clay", "粘土版", "HANDMADE CLAY · 软陶/毛毡", "粘土", "粘土 = 手捏黏土/毛毡；首轮阿栗=既有 G0 粘土狐、小团=临时软陶风头像（正式粘土兔/阿财待渲染）"),
 ]
 THREE_PAGES = [("home", "主页"), ("gomoku", "五子棋"), ("llk", "连连看"), ("monopoly", "大富翁")]
@@ -230,6 +230,25 @@ def scan_three():
                 compares.append((pid, pname, c)); break
     cs = base / "contact-sheet.jpg"
     return {"sets": sets, "compares": compares, "contact": cs if cs.exists() else None}
+
+
+def scan_character():
+    base = ROOT / "docs" / "art-direction-v2" / "three-sets"
+    cs = base / "_character-sheet"
+    out = {"compare": None, "sheets": [], "checklist": None}
+    for ext in ("jpg", "png", "webp"):
+        c = base / f"compare-character-consistency.{ext}"
+        if c.exists():
+            out["compare"] = c; break
+    for sid, name, sub in [("watercolor", "E1 水彩", "canonical = E1 主页线上实拍；五子棋 v2 已按主页角色修正"),
+                           ("paper", "B 纸艺", "canonical = 既有 B 纸艺狐 + 旧临时纸片兔（正式兔待渲染）"),
+                           ("clay", "粘土", "canonical = 既有 G0 粘土狐 + 临时软陶风兔头像（正式兔待渲染）")]:
+        sh = cs / sid / "sheet.jpg"
+        out["sheets"].append({"id": sid, "name": name, "sub": sub, "sheet": sh if sh.exists() else None})
+    ck = cs / "CHECKLIST.md"
+    if ck.exists():
+        out["checklist"] = ck
+    return out
 
 
 def build(args):
@@ -379,8 +398,21 @@ def build(args):
     manifest["counts"]["three"] = {"images": three_count + len(three_compares) + (1 if three_contact else 0), "page_images": three_count, "pages_ready": sum(x["ready"] for x in three_sets_out),
                                    "pages_total": len(three_sets_out) * len(THREE_PAGES),
                                    "compares": len(three_compares)}
+
+    # ---------------- character consistency (canonical sheets + before/after) ----------------
+    ch = scan_character()
+    char_sheets = []
+    for x in ch["sheets"]:
+        item = {"id": x["id"], "name": x["name"], "sub": x["sub"], "sheet": None}
+        if x["sheet"]:
+            item["sheet"] = optimize(x["sheet"], f"character/sheet-{x['id']}", max_w=1280, q=88)
+        char_sheets.append(item)
+    char_compare = optimize(ch["compare"], "character/compare-character-consistency", max_w=1200, q=90) if ch["compare"] else None
+    manifest["sections"]["character"] = {"compare": char_compare, "sheets": char_sheets}
+    manifest["counts"]["character"] = {"compare": 1 if char_compare else 0, "sheets": sum(1 for x in char_sheets if x["sheet"])}
     total = (manifest["counts"]["timeline"]["contact"] + manifest["counts"]["timeline"]["picks"] + manifest["counts"]["e1_live"] + manifest["counts"]["g0"]
              + three_count + len(three_compares) + (1 if three_contact else 0)
+             + manifest["counts"]["character"]["compare"] + manifest["counts"]["character"]["sheets"]
              + sum(v["compares"] + v["b"] + v["e1"] + v["other"] for k, v in manifest["counts"].items() if k.startswith("inner_")))
     manifest["counts"]["total_images"] = total
 
@@ -435,6 +467,38 @@ def build(args):
 
 ''')
     three_html = "".join(th)
+
+    # ---------------- character consistency HTML ----------------
+    chs = manifest["sections"]["character"]
+    chh = []
+    chh.append('''<!-- ================= CHARACTER CONSISTENCY ================= -->
+<section class="sec" id="character"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="sec-num">00b / CHARACTER CONSISTENCY · HARD GATE</span><h2>角色一致性 · before / after <span class="badge ok">E1 已修正</span></h2></div>
+    <div class="side">硬门槛：每套每页 mock 交付前，必须与同套 canonical <b>character-sheet</b> 逐项对照；<b>不得用新生成的“另一只狐/兔”代替主页角色</b>。阿栗 = 红狐/暖橘毛/深棕耳尖/耳后叶芽/苔绿针织背心/浅橘手爪/白尾尖/2.5 头身；小团 = 白兔/一耳折下/红围巾/圆身/黑亮圆眼/粉颊。</div>
+  </div>
+  <div class="char-verdict">
+    <div class="char-v fail"><b>E1 水彩 · 旧内页 before — FAIL</b>旧五子棋背景里的两只小动物是另生成的一对：阿栗更成熟、张嘴露齿、背心/手色偏深；小团两耳直立、围巾/眼神/体型不同、站姿持杯 → 与主页不是同一对。</div>
+    <div class="char-v pass"><b>E1 水彩 · 新内页 after — PASS</b>以 E1 主页 raw（日/夜）为参考做 qwen-image-2.1-turbo edit，<b>直接保留主页同一对阿栗/小团</b>（笑眼/叶芽/背心/白尾尖；折耳/红围巾/圆身），再叠 9×9 棋盘（同 21 手）+ UI；日/夜均一致。</div>
+    <div class="char-v warn"><b>B 纸艺 / 粘土 — 同套一致（临时兔；正式化待做）</b>主页 ↔ 五子棋引用<b>同一文件</b>：B 狐 + 同一临时纸片兔 / 粘土狐 + 同一临时软陶风兔头像 → 同套一致；<b>正式纸艺兔/粘土兔/阿财 Blender 模型尚未渲染</b>，不冒充正式 PASS。</div>
+  </div>
+''')
+    if chs["compare"]:
+        c = chs["compare"]
+        chh.append(f'''  <figure class="card contact"><a class="img" href="{safe_text(c["src"])}" target="_blank" rel="noopener">{img_tag(c, "E1 水彩 角色一致性 before/after：主页 canonical vs 旧内页 vs 新内页（日/夜，阿栗/小团）")}</a><figcaption><b>E1 水彩 · 角色一致性 before / after 对照</b>　主页 crop（canonical）｜旧内页 crop（before，FAIL）｜新内页 crop（after，PASS）· 日/夜 × 阿栗/小团 · 点击看大图　<a class="zoom" href="{safe_text(c["src"])}" target="_blank" rel="noopener">看大图 ↗</a></figcaption></figure>
+''')
+    if chs["sheets"]:
+        chh.append('  <div class="char-grid">\n')
+        for sh in chs["sheets"]:
+            if sh["sheet"]:
+                chh.append(f'''    <figure class="char-card"><a class="img" href="{safe_text(sh["sheet"]["src"])}" target="_blank" rel="noopener">{img_tag(sh["sheet"], sh["name"]+" character-sheet（canonical 角色基准）")}</a><figcaption><b>{safe_text(sh["name"])} · character-sheet</b>　{safe_text(sh["sub"])}</figcaption></figure>
+''')
+        chh.append('  </div>\n')
+    chh.append('''  <p class="char-note"><b>验收规则（已写入 PLAN §3.1 / REPORT / _character-sheet/CHECKLIST.md）：</b>三套每页 mock 交付前须过 character-sheet 对照；不一致不计完成、标 before 返工。E1 修正方法：以主页 raw 为参考的 qwen-image-2.1-turbo edit（仅 2 次免费调用；日 13s / 夜 8s；未生成“另一只狐/兔”、不碰 3.0、未付费）；B/粘土临时兔同文件跨页一致，正式兔/阿财待渲染。旧 E1 五子棋图留档 before（`inner-pages/gomoku/_gen/e1-bg-*`）。</p>
+</div></section>
+
+''')
+    char_html = "".join(chh)
     parts = []
     parts.append(f'''<!doctype html>
 <html lang="zh-CN">
@@ -614,6 +678,21 @@ figure{{margin:0}}
 .three-compares{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}}
 @media(max-width:980px){{.three-intro{{grid-template-columns:1fr}}.three-compares{{grid-template-columns:1fr}}}}
 @media(max-width:640px){{.tset-head h3{{font-size:19px}}.tpage-imgs{{gap:6px}}}}
+/* ---- character consistency ---- */
+.char-grid{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 12px}}
+.char-card{{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:8px 8px 7px;box-shadow:0 10px 24px -22px rgba(70,48,24,.5)}}
+.char-card a.img{{display:block;border-radius:9px;overflow:hidden;background:#f6eddd}}
+.char-card img{{width:100%;height:auto;display:block}}
+.char-card figcaption{{padding:5px 4px 2px;font-size:11px;color:var(--soft);line-height:1.55}}
+.char-card b{{font-family:'Noto Serif SC',serif;color:var(--ink);font-size:13px}}
+.char-verdict{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 12px}}
+.char-v{{border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.65;border:1px solid var(--line);background:var(--cream)}}
+.char-v b{{display:block;font-family:'Noto Serif SC',serif;font-size:14px;margin-bottom:2px;color:var(--ink)}}
+.char-v.pass{{border-color:#A9C79B;background:#F3F8EA}}.char-v.pass b{{color:#3F5D37}}
+.char-v.warn{{border-color:#E4C48C;background:#FBF4E2}}.char-v.warn b{{color:#7A5A20}}
+.char-v.fail{{border-color:#E0B0A6;background:#FBF0EC}}.char-v.fail b{{color:#8A3B2B}}
+.char-note{{font-size:11.5px;color:var(--soft);line-height:1.8;margin:8px 0 0}}
+@media(max-width:980px){{.char-grid,.char-verdict{{grid-template-columns:1fr}}}}
 @media (max-width:980px){{
   h1{{font-size:40px}}
   .tl-desktop{{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -684,6 +763,7 @@ figure{{margin:0}}
 ''')
 
     parts.append(three_html)
+    parts.append(char_html)
 
     # timeline contact + picks
     if tl["contact"]:
@@ -851,6 +931,14 @@ figure{{margin:0}}
     if tr["contact"]:
         c = tr["contact"]
         current.append({"section": "three", "kind": "contact", "title": "三套美术 · 24 张 mock 矩阵", **{k: c[k] for k in ("src", "w", "h", "bytes", "source")}})
+    # character consistency current items
+    if chs["compare"]:
+        c = chs["compare"]
+        current.append({"section": "character", "kind": "compare", "title": "E1 水彩 · 角色一致性 before/after", **{k: c[k] for k in ("src", "w", "h", "bytes", "source")}})
+    for sh in chs["sheets"]:
+        if sh["sheet"]:
+            c = sh["sheet"]
+            current.append({"section": "character", "kind": "sheet", "title": f'{sh["name"]} · character-sheet', **{k: c[k] for k in ("src", "w", "h", "bytes", "source")}})
     manifest["current"] = current
     manifest["archive"] = archive_entries
     manifest["archive_index"] = "archive/index.html"

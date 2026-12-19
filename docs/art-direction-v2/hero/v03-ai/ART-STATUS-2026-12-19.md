@@ -114,6 +114,12 @@
 - **0 AI 调用/0 付费**（turbo 余 8、pro 2 未动、3.0 未用）；**角色一致性如实未过**：B/粘土小团为临时头像，正式纸艺兔/粘土兔/阿财待渲染；E1/B 五子棋现有首轮待返工 → 展示页标注「首轮 mock / 临时兔 / 待正式化」，不冒充 PASS。
 - 交付/清单/估：`three-sets/ASSETS-INVENTORY.md`、`PLAN.md`（执行状态）、`REPORT.md`（§5）；`three-sets/compare/{home,gomoku}.jpg`、`contact-sheet.jpg`；剩 12 张 + 角色正式化 ~3.5–5.5 人日（并行 2–3 天），¥0 优先免费/本地 CPU。
 
+## 3.12 角色一致性第一版（`games-art-character-consistency` · 2026-12-19 23:12）
+- **E1 水彩五子棋已修正 → PASS**：旧内页两只≠主页（FAIL）；以 E1 主页 raw 为参考 `qwen-image-2.1-turbo` edit 2 次免费（日 13s/夜 8s；turbo 余 7/10、pro 2 未动、3.0 未用）→ 同一对阿栗/小团；叠 9×9 棋盘 21 手 + UI + 主页裁切头像；`e1-watercolor/gomoku-{day,night}.png`。
+- **canonical**：`three-sets/_character-sheet/{watercolor,paper,clay}/`（ali/tuantuan/avatar/sheet.jpg/SOURCE.md）；`compare-character-consistency.jpg`（before/after 日/夜 × 阿栗/小团）；`_character-sheet/CHECKLIST.md`（结论/逐项对照/方法）。
+- **B/粘土**：主页↔五子棋同一文件（B 狐/粘土狐 + 同一临时兔头像）→ 同套一致；正式纸艺兔/粘土兔/阿财待渲染 → 不标正式 PASS。
+- **展示**：`/gomoku/showcase/` 新增「角色一致性 · before / after」小节（对照大图 + 3 sheets + 结论/规则）；当前 `v20261219-2312`（41 图；archive `v20261219-2311`；10MB；41/41 loaded、0 error/4xx、375 无溢出）；旧 E1 图留档 before；PLAN §3.1/REPORT §6 已更新。**未做**：llk/monopoly 三套、阿财、正式兔。
+
 ## 4. 等 top 决定（未定前不产生任何 AI 费用）
 1. **充值 → 继续 B1/B2 图像级修整**（`prompts/FIX-B-r1.txt`：棋盘9×9/3卡/金杯→1–2/折耳65–75%/灰蓝鸟/降金/蓝影；每轮 ≤4 张、≤2 轮）+ B 同场景手机 4:5（3–4 张）；修后换盲测 B 图重测。或同样方式修 D（`prompts/FIX-D-r1.txt`：4卡→3卡/白子/狐爪；≤4 张/轮）。
 2. **不充值 / 用现有**：D 当前版（最强；四卡/白子/狐爪待修；手机 D 已有）或 E（手机一致；棋盘非9×9、约51:49）或 B1（约54:46；手机用 E 过渡并标注非 B）；三者均**不建议原图直接上线**。
