@@ -83,6 +83,14 @@
 - 回归：1440/1280/375 日/夜无溢出/0 error（正常加载）；三游戏创建→`?room=`→返回大厅 OK（临时房 FK5B2N/3GEJ8C/C2RTNT 已离开）；无效房号 toast（唯一 404 为 /api/join 预期负向）；音乐可播、音效切换、voice-root 存在；旧 C 回退 OK；首屏体积日 2756KB / 夜 3087KB / 手机日 2431KB / 手机夜 2382KB（≤3.4MB）。截图 `docs/screenshots/e1-live/`（9 张）；报告 `hero/v03-ai/integration/E1-GO-LIVE.md`。
 - showcase 已更新：E1 ❌→✅ 已上线 / 状态表；旧 staging `/blender-preview/hero-v2/` 仍保留。
 
+## 3.8 内页双版本启动：五子棋 B 纸艺 + E1 水彩样张（`games-inner-pages-dual` · 2026-12-19 晚）
+- top 新决策：内页不做单选，B 纸艺版与 E1 水彩版**都做**；三页均双版本推进；**E1 时间线 A/B/C 等看完 8 张稿再定——未动/不假定**。
+- 先只做五子棋：`docs/art-direction-v2/inner-pages/gomoku/`（`b-gomoku-{day,night}.png`、`e1-gomoku-{day,night}.png`、`compare.jpg`、`contact-sheet.jpg`、`ASSETS-INVENTORY.md`、`REPORT.md`、`mock/*.html`、`src/b_gomoku_board.py`）。
+- B：本地装 **Blender 4.5.10 LTS**（清华镜像 zip；winget 卡住已弃）→ 打开既有 B .blend 成功（49s 测试）；新渲染纸艺 9×9 棋盘日/夜（47s/45s，1024²，21 手棋局）；复用 B 狐/蘑菇林；纸片兔头像为临时；CSS 纸艺 UI；**0 AI 费用**。
+- E1：**turbo 免费 2 张**（日 t2i 6s / 夜 edit 14s；1664×928；阿栗左/小团右/空桌）；矢量 9×9 棋盘+21 手（与 B 同棋局）；头像从背景裁切；暖纸 UI；**pro 2/10 未动、turbo 8/10 余、未用 3.0、0 付费**。
+- 验证：4 张 mock 1440×900 无溢出、0 console/pageerror/0 失败、图片全载；线上未动；时间线未动。
+- ETA/estimate：样张阶段三页双版本约 2 天量级（再做连连看+大富翁 1–1.5 天）；可上线真实页面双版本三页约 12–15 人日（并行 6–7.5 工作日）；先五子棋双版本约 4–5 人日（并行 2–2.5 天）；详 `ASSETS-INVENTORY.md`。**等 lead/top 看样张。**
+
 ## 4. 等 top 决定（未定前不产生任何 AI 费用）
 1. **充值 → 继续 B1/B2 图像级修整**（`prompts/FIX-B-r1.txt`：棋盘9×9/3卡/金杯→1–2/折耳65–75%/灰蓝鸟/降金/蓝影；每轮 ≤4 张、≤2 轮）+ B 同场景手机 4:5（3–4 张）；修后换盲测 B 图重测。或同样方式修 D（`prompts/FIX-D-r1.txt`：4卡→3卡/白子/狐爪；≤4 张/轮）。
 2. **不充值 / 用现有**：D 当前版（最强；四卡/白子/狐爪待修；手机 D 已有）或 E（手机一致；棋盘非9×9、约51:49）或 B1（约54:46；手机用 E 过渡并标注非 B）；三者均**不建议原图直接上线**。

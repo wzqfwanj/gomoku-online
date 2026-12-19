@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440, initial-scale=1">
+<title>B 纸艺版 · 五子棋页样张</title>
+<link rel="stylesheet" href="../../../../../web/assets/fonts/lxgw/lxgwwenkai-regular.css">
+<link rel="stylesheet" href="../../../../../web/assets/fonts/lxgw/lxgwwenkai-bold.css">
+<style>
+@font-face{font-family:'Noto Serif SC';src:url('../../../../../web/assets/e1/NotoSerifSC-Bold-subset.woff2') format('woff2');font-weight:700 900;font-display:swap}
+@font-face{font-family:'Noto Serif SC';src:url('../../../../../web/assets/e1/NotoSerifSC-SemiBold-subset.woff2') format('woff2');font-weight:500 600;font-display:swap}
+:root{
+  --bg1:#FBF1DB; --bg2:#F5E5C8; --ink:#3A2A20; --muted:#7C6653; --soft:#9B836B;
+  --card:#FFF9EC; --card2:#F7EAD3; --line:#D9B98C; --line2:#C6A06C;
+  --accent:#B93B52; --accent2:#8E2A3D; --forest:#2F6B4F; --forest2:#234F3A; --moss:#8FBE84; --moss2:#BBD79E; --honey:#E2A93B; --honey2:#B57C22;
+  --hill1:#E5EDCD; --hill2:#C7DFB0; --hill3:#A5CC94; --hill4:#7FB07C;
+  --tape:#EBA3A8; --tape2:#F6C7BE; --shadow:rgba(80,52,28,.24); --panel-shadow:0 14px 30px -18px rgba(80,52,28,.45);
+  --sun:#F8D88C; --sunring:#F3C56B;
+}
+html[data-theme="night"]{
+  --bg1:#191633; --bg2:#2A2350; --ink:#F8EBD2; --muted:#C5B49E; --soft:#A898C0;
+  --card:#2A2445; --card2:#332C55; --line:#5B4F86; --line2:#8C7EC2;
+  --accent:#E27188; --accent2:#F194A6; --forest:#8FD3B0; --forest2:#5BAE97; --moss:#3D6E66; --moss2:#5A8A7C; --honey:#F6C77A; --honey2:#FFE5A8;
+  --hill1:#2B2A58; --hill2:#23244C; --hill3:#1C1F42; --hill4:#151A36;
+  --tape:#C9798F; --tape2:#8E5A86; --shadow:rgba(0,0,0,.5); --panel-shadow:0 18px 34px -18px rgba(0,0,0,.65);
+  --sun:#FFE5A8; --sunring:#F6C77A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:1440px;height:900px;overflow:hidden}
+body{font-family:'LXGW WenKai','Microsoft YaHei',sans-serif;color:var(--ink);background:var(--bg1);position:relative;width:1440px;height:900px}
+.serif{font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-weight:700}
+.only-night{display:none!important}
+html[data-theme="night"] .only-day{display:none!important}
+html[data-theme="night"] .only-night{display:block!important}
+
+/* ---------- background ---------- */
+.bg{position:absolute;inset:0;background:radial-gradient(1200px 700px at 22% 8%,var(--bg2),var(--bg1) 62%,var(--bg1));overflow:hidden}
+.bg .grain{position:absolute;inset:0;background-image:url('../_gen/assets/paper-grain.webp');background-size:420px;opacity:.5;mix-blend-mode:multiply;pointer-events:none}
+html[data-theme="night"] .bg .grain{opacity:.10;mix-blend-mode:soft-light}
+.hills{position:absolute;left:0;bottom:0;width:1440px;height:900px}
+.hills path{filter:drop-shadow(0 -5px 0 rgba(255,250,236,.35))}
+html[data-theme="night"] .hills path{filter:drop-shadow(0 -4px 0 rgba(160,150,220,.10))}
+.bg .sun{position:absolute;right:186px;top:66px;width:128px;height:128px;border-radius:50%;background:var(--sun);opacity:.9;box-shadow:0 0 0 18px color-mix(in srgb,var(--sun) 32%,transparent),0 0 70px var(--sun);}
+html[data-theme="night"] .bg .sun{width:108px;height:108px;right:170px;top:80px;background:var(--sun);box-shadow:0 0 0 16px rgba(255,229,168,.12),0 0 60px rgba(255,229,168,.45)}
+.bg .sun::after{content:"";position:absolute;inset:18px;border-radius:50%;background:color-mix(in srgb,var(--sun) 70%,#FFF7E0);opacity:.65}
+html[data-theme="night"] .bg .sun::after{inset:12px;background:radial-gradient(circle at 64% 36%,transparent 0 52%,var(--sun) 54%)}
+.star{position:absolute;border-radius:50%;background:#FFE5A8;opacity:.85;box-shadow:0 0 8px #FFE5A8}
+.firefly{position:absolute;border-radius:50%;background:#FFE08A;box-shadow:0 0 10px 4px rgba(255,224,138,.55),0 0 26px 10px rgba(255,224,138,.22);animation:none}
+.cloud{position:absolute;background:var(--card);border-radius:999px;opacity:.85;box-shadow:0 6px 0 rgba(160,130,90,.10)}
+html[data-theme="night"] .cloud{opacity:.10;box-shadow:none}
+.tape{position:absolute;width:118px;height:30px;background:repeating-linear-gradient(90deg,var(--tape) 0 14px,var(--tape2) 14px 28px);opacity:.92;box-shadow:0 3px 6px rgba(60,40,20,.18);transform:rotate(-24deg);border-left:2px dotted rgba(255,255,255,.65);border-right:2px dotted rgba(255,255,255,.65);z-index:5}
+html[data-theme="night"] .tape{opacity:.82}
+
+/* ---------- decorative papercraft assets ---------- */
+.bg-fox{position:absolute;left:30px;bottom:88px;width:270px;filter:drop-shadow(0 18px 14px var(--shadow));transform:rotate(-2.5deg);z-index:2}
+.bg-forest{position:absolute;right:22px;bottom:92px;width:300px;filter:drop-shadow(0 18px 14px var(--shadow));transform:rotate(2deg);z-index:2}
+.bg-forest .only-night,.bg-fox .only-night{display:none}
+html[data-theme="night"] .bg-forest .only-day,html[data-theme="night"] .bg-fox .only-day{display:none}
+html[data-theme="night"] .bg-forest .only-night,html[data-theme="night"] .bg-fox .only-night{display:block}
+.bg-forest img,.bg-fox img{width:100%;display:block}
+
+/* ---------- HUD ---------- */
+.hud{position:absolute;left:34px;right:34px;top:20px;height:72px;z-index:20;background:var(--card);border:2px solid var(--line);border-radius:22px;box-shadow:var(--panel-shadow),inset 0 0 0 3px color-mix(in srgb,var(--card2) 70%,transparent);display:flex;align-items:center;padding:0 22px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Noto Serif SC','Songti SC',serif;font-weight:700;font-size:23px;letter-spacing:.5px;white-space:nowrap}
+.brand .mark{width:36px;height:36px;border-radius:50%;background:var(--forest);display:grid;place-items:center;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--moss2) 55%,transparent)}
+.brand small{font-family:'LXGW WenKai','Microsoft YaHei';font-weight:400;font-size:12px;color:var(--muted);letter-spacing:2px;display:block;margin-top:-3px}
+.divider{width:2px;height:30px;background:repeating-linear-gradient(180deg,var(--line) 0 5px,transparent 5px 9px);margin:0 2px}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;background:var(--card2);border:1.5px dashed var(--line);font-size:14px;color:var(--muted);white-space:nowrap}
+.chip b{font-family:'Noto Serif SC',serif;font-weight:700;color:var(--ink);font-size:16px;letter-spacing:1.5px}
+.chip.copy{background:transparent;border-style:solid;border-color:var(--line);color:var(--ink);cursor:default;font-size:13.5px}
+.chip.copy svg{width:15px;height:15px}
+.score{display:flex;align-items:baseline;gap:6px;font-family:'Noto Serif SC',serif;font-weight:700;font-size:17px;letter-spacing:1px;margin-left:4px;white-space:nowrap}
+.score .num{font-size:26px;color:var(--accent)}
+.turn{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.turn .stone{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFFDF4,#E9D9BD 58%,#CDB99A);box-shadow:0 2px 4px rgba(60,40,20,.25)}
+.turn .stone.black{background:radial-gradient(circle at 34% 28%,#5A5148,#221D19 62%,#0F0D0B)}
+.timer{font-family:'Noto Serif SC',serif;font-weight:700;font-size:15px;color:var(--ink);background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;letter-spacing:.5px}
+
+/* ---------- player cards ---------- */
+.player{position:absolute;top:112px;width:326px;z-index:20;background:var(--card);border:2px solid var(--line);border-radius:20px;box-shadow:var(--panel-shadow),inset 0 0 0 3px color-mix(in srgb,var(--card2) 65%,transparent);padding:13px 14px;display:flex;align-items:center;gap:12px}
+.player.left{left:34px}
+.player.right{right:34px}
+.player .ava{width:82px;height:82px;border-radius:50%;flex:0 0 82px;overflow:hidden;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line),0 6px 12px -4px var(--shadow);background:var(--card2)}
+.player .ava img{width:100%;height:100%;object-fit:cover;display:block}
+.player .info{flex:1;min-width:0}
+.player .name{font-family:'Noto Serif SC',serif;font-weight:700;font-size:23px;line-height:1.2;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.player .name .seat{font-family:'LXGW WenKai';font-weight:700;font-size:11px;letter-spacing:1px;border-radius:999px;padding:3px 8px;border:1.3px solid var(--line);color:var(--muted);background:var(--card2)}
+.player .sub{font-size:13px;color:var(--muted);margin-top:4px;letter-spacing:.3px;white-space:nowrap}
+.player .status{font-size:12.5px;margin-top:5px;display:flex;align-items:center;gap:6px;color:var(--ink)}
+.player .status i{width:7px;height:7px;border-radius:50%;background:var(--honey);display:inline-block;box-shadow:0 0 0 3px color-mix(in srgb,var(--honey) 28%,transparent)}
+.player.turn-on{border-color:var(--honey);box-shadow:0 0 0 3px color-mix(in srgb,var(--honey) 28%,transparent),var(--panel-shadow)}
+.player .pts{font-family:'Noto Serif SC',serif;font-weight:700;font-size:12px;color:var(--accent);background:var(--card2);border-radius:10px;padding:4px 8px;white-space:nowrap;align-self:flex-start;margin-top:2px}
+
+/* ---------- bubble note ---------- */
+.note{position:absolute;z-index:18;background:var(--card);border:2px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 14px;font-size:14px;color:var(--ink);box-shadow:var(--panel-shadow);transform:rotate(1.5deg);white-space:nowrap}
+.note b{font-family:'Noto Serif SC',serif;color:var(--accent);margin-right:4px}
+.note.right{right:44px;top:244px}
+.note.left{left:44px;top:500px;border-radius:16px 16px 4px 16px;transform:rotate(-1.6deg)}
+
+/* ---------- board ---------- */
+.board-wrap{position:absolute;left:400px;top:128px;width:640px;height:640px;z-index:10;filter:drop-shadow(0 22px 18px var(--shadow))}
+.board-wrap>img{width:100%;height:100%;display:block}
+.board-wrap .tape.t1{left:-16px;top:4px;transform:rotate(-33deg);width:112px}
+.board-wrap .tape.t2{right:-18px;bottom:34px;transform:rotate(34deg);width:98px;background:repeating-linear-gradient(90deg,var(--forest) 0 13px,var(--moss) 13px 26px);opacity:.9}
+html[data-theme="night"] .board-wrap .tape.t2{background:repeating-linear-gradient(90deg,var(--honey) 0 13px,#C99A4E 13px 26px);opacity:.8}
+
+/* ---------- bottom controls ---------- */
+.controls{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;z-index:25}
+.btn{font-family:'Noto Serif SC',serif;font-weight:700;font-size:16px;letter-spacing:.6px;border-radius:999px;padding:11px 22px;background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 6px 0 -2px color-mix(in srgb,var(--line) 70%,transparent),var(--panel-shadow);white-space:nowrap}
+.btn.primary{background:var(--accent);color:#FFF8EC;border-color:var(--accent2);box-shadow:0 6px 0 -2px var(--accent2),var(--panel-shadow)}
+.btn.ghost{background:transparent;border-style:dashed;box-shadow:none;color:var(--muted)}
+.btn.undo{background:var(--honey);border-color:var(--honey2);color:#3A2A20}
+.chip-bottom{position:absolute;bottom:32px;z-index:25;display:flex;align-items:center;gap:9px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:9px 14px;font-size:13px;color:var(--muted);box-shadow:var(--panel-shadow);white-space:nowrap}
+.chip-bottom b{font-family:'Noto Serif SC',serif;color:var(--ink);font-size:14px}
+.chip-bottom.music{left:34px}
+.chip-bottom.voice{right:34px}
+.chip-bottom .disc{width:30px;height:30px;border-radius:50%;background:var(--forest);display:grid;place-items:center;color:#FFF8EC;flex:0 0 30px}
+.chip-bottom .disc svg{width:13px;height:13px}
+.eq{display:flex;align-items:flex-end;gap:2px;height:14px;margin-left:2px}
+.eq i{width:3px;background:var(--honey);border-radius:2px;display:block}
+.eq i:nth-child(1){height:5px}.eq i:nth-child(2){height:11px}.eq i:nth-child(3){height:8px}.eq i:nth-child(4){height:13px}.eq i:nth-child(5){height:6px}
+.stamp{position:absolute;left:50%;top:96px;transform:translateX(-50%);font-size:10.5px;letter-spacing:1.2px;color:var(--soft);z-index:26;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="bg">
+  <svg class="hills" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,610 C190,548 330,640 540,606 C760,570 940,655 1150,606 C1280,576 1380,600 1440,618 L1440,900 L0,900Z" fill="var(--hill1)"/>
+    <path d="M0,706 C200,646 390,718 610,692 C850,662 1040,742 1240,696 C1340,672 1410,690 1440,704 L1440,900 L0,900Z" fill="var(--hill2)"/>
+    <path d="M0,788 C220,742 430,804 690,776 C930,750 1140,816 1440,770 L1440,900 L0,900Z" fill="var(--hill3)"/>
+    <path d="M0,850 C240,814 480,862 760,838 C1040,814 1240,862 1440,832 L1440,900 L0,900Z" fill="var(--hill4)"/>
+  </svg>
+  <div class="sun"></div>
+  <div class="cloud" style="left:140px;top:120px;width:120px;height:36px"></div>
+  <div class="cloud" style="left:1040px;top:96px;width:160px;height:40px"></div>
+  <div class="cloud" style="left:1130px;top:126px;width:92px;height:28px"></div>
+  <!-- night stars + fireflies -->
+  <div class="only-night">
+    <span class="star" style="left:150px;top:120px;width:4px;height:4px"></span>
+    <span class="star" style="left:360px;top:150px;width:3px;height:3px"></span>
+    <span class="star" style="left:600px;top:118px;width:3px;height:3px"></span>
+    <span class="star" style="left:900px;top:140px;width:4px;height:4px"></span>
+    <span class="star" style="left:1010px;top:220px;width:3px;height:3px"></span>
+    <span class="star" style="left:120px;top:300px;width:3px;height:3px"></span>
+    <span class="star" style="left:1330px;top:240px;width:4px;height:4px"></span>
+    <span class="star" style="left:1250px;top:360px;width:3px;height:3px"></span>
+    <span class="firefly" style="left:120px;top:430px;width:8px;height:8px"></span>
+    <span class="firefly" style="left:330px;top:360px;width:6px;height:6px"></span>
+    <span class="firefly" style="left:1100px;top:400px;width:7px;height:7px"></span>
+    <span class="firefly" style="left:1290px;top:500px;width:8px;height:8px"></span>
+    <span class="firefly" style="left:240px;top:700px;width:6px;height:6px"></span>
+    <span class="firefly" style="left:1210px;top:700px;width:7px;height:7px"></span>
+  </div>
+  <div class="grain"></div>
+</div>
+
+<!-- decorative papercraft assets: fox (left) + mushroom forest (right) -->
+<div class="bg-fox">
+  <img class="only-day" src="../_gen/assets/b-fox-day.png" alt="纸艺阿栗">
+  <img class="only-night" src="../_gen/assets/b-fox-night.png" alt="纸艺阿栗（夜）">
+</div>
+<div class="bg-forest">
+  <img class="only-day" src="../_gen/assets/b-mushroom_forest-day.png" alt="纸艺蘑菇林">
+  <img class="only-night" src="../_gen/assets/b-mushroom_forest-night.png" alt="纸艺蘑菇林（夜）">
+</div>
+
+<!-- HUD -->
+<header class="hud">
+  <div class="brand">
+    <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 5 4 9 4 14c0 4 3 7 8 8 5-1 8-4 8-8 0-5-3-9-8-12Z" fill="#FFF4DE"/><path d="M12 4v15" stroke="#EBA3A8" stroke-width="1.5"/></svg></span>
+    <span>联机小游戏 · 五子棋<span><small>ONLINE GOMOKU · PAPER EDITION</small></span></span>
+  </div>
+  <span class="divider"></span>
+  <span class="chip">房间 <b>7K2M9P</b></span>
+  <span class="chip copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>复制邀请链接</span>
+  <span class="score">黑 <span class="num">2</span> : <span class="num">1</span> 白</span>
+  <span class="turn">第 21 手 · 轮到白方</span>
+  <span class="timer">小团思考中… 00:42</span>
+</header>
+
+<!-- player cards -->
+<section class="player left turn-on">
+  <div class="ava"><img src="../_gen/assets/avatar-b-fox-day.png" alt="阿栗头像"></div>
+  <div class="info">
+    <div class="name">阿栗 <span class="seat">黑方</span></div>
+    <div class="sub">你 · 先手 · 本地玩家</div>
+    <div class="status"><i></i>已落子，等小团下</div>
+  </div>
+  <span class="pts">胜 2</span>
+</section>
+<section class="player right">
+  <div class="ava"><img src="../_gen/assets/avatar-b-bunny-day.png" alt="小团头像"></div>
+  <div class="info">
+    <div class="name">小团 <span class="seat">白方</span></div>
+    <div class="sub">同桌好友 · 后手 · 在线</div>
+    <div class="status"><i></i>正在想这一步…</div>
+  </div>
+  <span class="pts">胜 1</span>
+</section>
+
+<!-- speech notes -->
+<div class="note right"><b>小团：</b>好棋！让我想想～</div>
+<div class="note left"><b>阿栗：</b>慢慢来，我等你。</div>
+
+<!-- 9x9 papercraft board (Blender CPU render, new asset) -->
+<div class="board-wrap">
+  <span class="tape t1"></span><span class="tape t2"></span>
+  <img class="only-day" src="../_gen/b-board/b-board-day.png" alt="B 纸艺 9×9 棋盘（日）">
+  <img class="only-night" src="../_gen/b-board/b-board-night.png" alt="B 纸艺 9×9 棋盘（夜）">
+</div>
+
+<!-- bottom -->
+<div class="chip-bottom music"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b>Morning</b><span class="eq"><i></i><i></i><i></i><i></i><i></i></span></div>
+<div class="controls">
+  <span class="btn undo">悔棋（剩 3）</span>
+  <span class="btn">认输</span>
+  <span class="btn ghost">返回大厅</span>
+</div>
+<div class="chip-bottom voice"><span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><b>加入语音</b>· 与同桌实时聊天</div>
+<div class="stamp">样张 mockup · B 纸艺版 · 五子棋页 · 日间/夜间（非最终线上）</div>
+<script>
+var q=new URLSearchParams(location.search);var t=q.get('theme')==='night'?'night':'day';document.documentElement.dataset.theme=t;
+document.querySelectorAll('.player .ava img').forEach(function(im){if(t==='night'){im.src=im.src.replace('-day.png','-night.png')}});
+</script>
+</body>
+</html>
