@@ -3,6 +3,7 @@
 > taskId `games-inner-dual-design` · 来源会话 `session-0dc8c30d-12c8-4b35-94b6-f9066c5b50f7`（top）· 2026-12-19 · 咨询（方案/验收，不改代码/不动线上）
 > **top 决策**：五子棋 / 连连看 / 大富翁三页都做双版本——**B 纸艺（Blender 质感/立体）** × **E1 水彩（晨露绘本连续感）**，并行、并排给 top 看。
 > **不做假定**：首页时间线 A/B/C 待 top 看完再定；本计划只覆盖内页 **日/夜两态**，不预做 6 段/其它时间线。先做 **五子棋样张**，过闸再铺另外两页。
+> **统一公网展示链接（与开发对齐）**：**`https://wkeeli.cn/gomoku/gallery/`**——内页 B/E1 双版本样张、对比图、E1 上线实拍、E1 时间线 8 张/contact-sheet/picks 等都放这一页；每次更新重跑发布脚本，同一 URL 自动更新（不另开预览地址）。本计划所有成果按 `docs/art-direction-v2/inner-pages/` 目录结构落盘，供开发扫描自动收录（§5）。
 
 ## 0. 必须与开发先对齐的 5 件事
 
@@ -57,7 +58,7 @@
 | **色板/角色一致** | 两版共用角色四大件+色板六色角色；夜版重排色板（深靛/月金/雾蓝/暖灯），不是简单压蓝滤镜；不新增未批准的高饱和主色；罂粟红面积 ≤8%。 |
 | **可读性** | 1440×900 与 375×844：9×9 棋盘线/落子点/星位清楚；LLK 16 种图块互不混淆（8×8 每格 ≥ 与线上现尺寸一致的可辨度）；Monopoly 棋子/骰子/房屋/图标/地产卡文字在日夜都清楚；文本对比 ≥4.5:1；夜间不暗成一团。 |
 | **性能/CSP** | 只加载当前皮肤资源；单页新增皮肤总重（背景+道具）建议 ≤1.2MB（WebP，背景 ≤350KB/张）；无外链、无新构建、无内联 style/script 破坏现有 CSP；字体仍自托管 OFL；图可预加载但不阻塞游戏首屏。 |
-| **对比给 top** | 同一房间/同一棋盘状态/同一得分/时间，桌面 1440×900 + 手机 375×844，日/夜各一套：**B 纸艺 | E1 水彩** 左右并排（上方标题不引导优劣）；先五子棋样张，过闸再 LLK、Monopoly。截图存 `docs/art-direction-v2/inner-pages/side-by-side/`（本地/不入公开仓库参考图规范另计）。 |
+| **对比给 top** | 同一房间/同一棋盘状态/同一得分/时间，桌面 1440×900 + 手机 375×844，日/夜各一套：**B 纸艺 | E1 水彩** 左右并排（上方标题不引导优劣）；先五子棋样张，过闸再 LLK、Monopoly。截图与对比图按 §5 存 `docs/art-direction-v2/inner-pages/gomoku/`（`b-paper/`、`e1-watercolor/`、`compare.jpg`），统一发布到 **https://wkeeli.cn/gomoku/gallery/** 给 top 看。 |
 
 **过闸规则（建议）**：五子棋样张两版都通过"能读能玩 + 9×9 + 布局/热区一致 + 材质/连续感"硬项，top 看完并排后再决定：平铺另外两页 / 先选一版先上 / 调风格；未过不批量铺。
 
@@ -114,6 +115,46 @@
 1. **9×9**：同意把五子棋规则从现网 15×15 改为 9×9（两版共用、开发改前后端+测试）？还是维持 15×15（美术按 15×15 做，内页就不画 9×9）？
 2. **E1 范围**：免费额度（pro4+turbo10）只做 §3.2 的 12 张 P0（背景/棋盘底/地产卡，复用 C3D 石子/水果/小道具/角色），是否接受？若 top 要"全部件都换 E1 水彩"，需要充值/额外额度再开可选包。
 3. **先看 G1**：批准 B 纸艺（本地 CPU、约 1–1.5 人日出五子棋样张）+ E1 水彩（免费 pro 4 张出五子棋背景/棋盘底）并行做五子棋并排；时间线 A/B/C 仍等 top 看完再定。
+
+---
+
+## 5. 落盘目录与统一公网画廊（给开发扫描自动收录）
+
+**统一公网展示链接：`https://wkeeli.cn/gomoku/gallery/`**（新路径避开旧缓存；之后 E1 时间线 8 张/contact-sheet/picks、E1 上线实拍、内页 B 纸艺 + E1 水彩双版本样张与对比都在这同一页；每次更新重跑发布脚本，**同一 URL 自动更新**，不另开临时预览链接）。
+
+**约定：所有可公开展示的成品截图/对比图按下面目录落盘，供开发扫描自动收录；原始生成候选/中间文件留在 `_gen/`（不进画廊、不公开）。**
+
+```
+docs/art-direction-v2/inner-pages/
+├─ DUAL-PLAN.md                        ← 本计划
+├─ gomoku/                             ← G1 先出
+│  ├─ b-paper/
+│  │  ├─ desktop-day.png               ← 1440×900 真实页面截图（B 纸艺）
+│  │  ├─ desktop-night.png
+│  │  ├─ mobile-day.png                ← 375×844（750×1688 @2x）
+│  │  ├─ mobile-night.png
+│  │  └─ assets/                       ← 可选：母版/切图/说明（不强制）
+│  ├─ e1-watercolor/
+│  │  ├─ desktop-day.png               ← E1 水彩，同一布局/同一局面
+│  │  ├─ desktop-night.png
+│  │  ├─ mobile-day.png
+│  │  ├─ mobile-night.png
+│  │  └─ assets/
+│  ├─ compare.jpg                      ← G1 主对比：B | E1 并排（桌面日间）
+│  ├─ compare-night.jpg                ← 可选：夜间并排
+│  ├─ compare-mobile.jpg               ← 可选：手机并排
+│  └─ STATUS.md                        ← 可选：版本/截图日期/过闸项/已知偏差
+├─ llk/                                ← G2 同结构（b-paper/、e1-watercolor/、compare.jpg）
+├─ monopoly/                           ← G3 同结构
+├─ gallery/ 或 _gen/                    ← 仅开发生成/中间物；_gen 不进画廊
+└─ _shared/（可选：色板/说明）
+```
+
+- **命名（照 lead 口径）**：`gomoku/b-paper/`、`gomoku/e1-watercolor/`、`gomoku/compare.jpg`；三页分别 `gomoku/`、`llk/`、`monopoly/`（目录名固定小写）。截图文件名固定 `desktop-day.png` / `desktop-night.png` / `mobile-day.png` / `mobile-night.png`，对比 `compare.jpg`；后续 LLK/Monopoly 沿用。
+- **发布流程（每轮）**：出图 → 存入上述目录 → 开发跑发布脚本（扫描目录→压缩→发布到 `gallery/`）→ 打开 **https://wkeeli.cn/gomoku/gallery/** 验证新图已出现（同一 URL，不清缓存靠新路径）；无须改链接。
+- **画廊呈现顺序建议**：G1 五子棋（B 纸艺 桌面日/夜 → E1 水彩 桌面日/夜 → 手机 → `compare.jpg`）→ LLK → Monopoly；上部保留 E1 时间线 8 张/contact-sheet/picks 与 E1 上线实拍，互不覆盖。
+- **公开边界**：gallery 是公网页面，只放**成品截图/对比 + AI 说明（E1 图注"AI 生成 + 我方后期/程序修饰"）+ 版本/日期**；不放原始候选、`_gen`、内部参考图、boards、references、prompt/request_id 明细；E1 时间线 A/B/C 未定前只展示已有的 8 张/总览作为候选，不在 gallery 宣称已上线时间线。
+- **与当前生成目录的关系**：当前工程侧 `gomoku/_gen/e1-bg-day/…`、`e1-bg-night/…` 是原始生成底材，合理；成品入 `gomoku/e1-watercolor/`，B 纸艺成品入 `gomoku/b-paper/`，最终合成截图/`compare.jpg` 才被画廊收录。若开发扫描脚本另有文件命名规则，以脚本为准并同步本文件。
 
 ---
 
