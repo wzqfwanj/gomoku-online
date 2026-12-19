@@ -1,0 +1,158 @@
+{
+  "task": "games-e1-timeline-free-trial-2",
+  "model": "qwen-image-2.1-pro",
+  "mode": "edit",
+  "date": "2026-12-19",
+  "desktop": [
+    {
+      "segment": "① 清晨 06–09",
+      "file": "picks/desktop-01-dawn.webp",
+      "size": [
+        1664,
+        928
+      ],
+      "bytes": 182730,
+      "source": "gen-tl2-dawn/tldawn.png",
+      "prompt": "prompts/TL-1-dawn.txt",
+      "base": "e1pol1_004.png",
+      "model": "qwen-image-2.1-pro",
+      "elapsed_sec": 19,
+      "blank_right_fraction": 0.382,
+      "caption": "早，来一盘？"
+    },
+    {
+      "segment": "② 上午 09–12",
+      "file": "picks/desktop-02-morning.webp",
+      "size": [
+        1664,
+        928
+      ],
+      "bytes": 187830,
+      "source": "gen-tl2-morning/tlmorning.png",
+      "prompt": "prompts/TL-2-morning.txt",
+      "base": "e1pol1_004.png",
+      "model": "qwen-image-2.1-pro",
+      "elapsed_sec": 18,
+      "blank_right_fraction": 0.467,
+      "caption": "上午有空吗？来下一盘。"
+    },
+    {
+      "segment": "③ 午后 12–15",
+      "file": "picks/desktop-03-noon.webp",
+      "size": [
+        1664,
+        928
+      ],
+      "bytes": 196034,
+      "source": "gen-tl2-noon/tlnoon.png",
+      "prompt": "prompts/TL-3-noon.txt",
+      "base": "e1pol1_004.png",
+      "model": "qwen-image-2.1-pro",
+      "elapsed_sec": 18,
+      "blank_right_fraction": 0.424,
+      "caption": "午后有空吗？来下一盘慢慢的小游戏。"
+    },
+    {
+      "segment": "④ 黄昏 15–18",
+      "file": "picks/desktop-04-dusk.webp",
+      "size": [
+        1664,
+        928
+      ],
+      "bytes": 172212,
+      "source": "gen-tl2-dusk/tldusk.png",
+      "prompt": "prompts/TL-4-dusk.txt",
+      "base": "e1pol1_004.png",
+      "model": "qwen-image-2.1-pro",
+      "elapsed_sec": 21,
+      "blank_right_fraction": 0.421,
+      "caption": "黄昏了，再来一局？"
+    },
+    {
+      "segment": "⑤ 夜晚 18–22",
+      "file": "picks/desktop-05-night.webp",
+      "size": [
+        1664,
+        928
+      ],
+      "bytes": 207952,
+      "source": "gen-tl2-night/tlnight.png",
+      "prompt": "prompts/TL-5-night.txt",
+      "base": "e1night_003.png",
+      "model": "qwen-image-2.1-pro",
+      "elapsed_sec": 18,
+      "blank_right_fraction": 0.412,
+      "caption": "夜深了，再下一盘？"
+    },
+    {
+      "segment": "⑥ 深夜 22–06",
+      "file": "picks/desktop-06-late.webp",
+      "size": [
+        1664,
+        928
+      ],
+      "bytes": 198920,
+      "source": "gen-tl2-late/tllate.png",
+      "prompt": "prompts/TL-6-late.txt",
+      "base": "e1night_003.png",
+      "model": "qwen-image-2.1-pro",
+      "elapsed_sec": 18,
+      "blank_right_fraction": 0.408,
+      "caption": "睡着了……明天再玩。"
+    }
+  ],
+  "mobile": [
+    {
+      "segment": "手机 · 清晨 06–09",
+      "file": "picks/mobile-mob-dawn.webp",
+      "size": [
+        1280,
+        1600
+      ],
+      "bytes": 378408,
+      "source": "gen-tl2-mob-dawn/tlmobdawn.png",
+      "prompt": "prompts/TL-M1-dawn.txt",
+      "base": "e1mob_003.png",
+      "model": "qwen-image-2.1-pro",
+      "elapsed_sec": 21,
+      "caption": "早，来一盘？"
+    },
+    {
+      "segment": "手机 · 深夜 22–06",
+      "file": "picks/mobile-mob-late.webp",
+      "size": [
+        1280,
+        1600
+      ],
+      "bytes": 470604,
+      "source": "gen-tl2-mob-late/tlmoblate.png",
+      "prompt": "prompts/TL-M2-late.txt",
+      "base": "e1mobnight_001.png",
+      "model": "qwen-image-2.1-pro",
+      "elapsed_sec": 21,
+      "caption": "睡着了……明天再玩。"
+    }
+  ],
+  "totals": {
+    "pro_images_generated": 8,
+    "pro_success_requests": 8,
+    "pro_format_failed_requests": 1,
+    "turbo_images": 0,
+    "paid_3_0_calls": 0,
+    "arrearage_errors": 0,
+    "quota_pro_before": "10/10",
+    "quota_pro_after": "4/10",
+    "quota_turbo_before": "10/10",
+    "quota_turbo_after": "10/10"
+  },
+  "timings_sec": {
+    "01-dawn": 19,
+    "02-morning": 18,
+    "03-noon": 18,
+    "04-dusk": 21,
+    "05-night": 18,
+    "06-late": 18,
+    "mob-dawn": 21,
+    "mob-late": 21
+  }
+}
