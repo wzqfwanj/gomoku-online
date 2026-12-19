@@ -18,7 +18,7 @@
   - 对比：`day-compare-desktop.png`、`night-compare-desktop.png`、`day-compare-mobile.png`
   - 带预览牌：`preview-with-chrome-desktop.png`、`preview-with-chrome-mobile.png`；宽屏 1280：`e1-day-1280x800.png`
   - 真实对局测试：`staging-game-view-test.png`（点「五子棋 创建房间」后实拍）；9×9 评估：`board-crop-e1.jpg`
-- 本地源：`web/blender-preview/hero-v2/`（`index.html`、`hero-e1.css`、`hero-e1.js`、`assets/`）；部署位置：dev `/opt/gomoku/web/blender-preview/hero-v2/`。
+- 本地源：`web/blender-preview/hero-v2/`（`index.html`、`hero-e1.css`、`hero-e1.js`、`assets/`；`web/blender-preview` 在 .gitignore 中，故同一份源已镜像到 **`docs/art-direction-v2/hero/v03-ai/integration/staging-src/`** 并提交；部署位置 dev `/opt/gomoku/web/blender-preview/hero-v2/`，本地/远端 7 个关键文件 sha 已核对一致）。
 
 ## 1. 部署与安全校验（未动主站）
 
