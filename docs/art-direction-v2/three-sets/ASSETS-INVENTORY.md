@@ -75,3 +75,16 @@
 - **角色一致性**：E1 连连看=主页 raw edit 同对角色（PASS）；B/粘土=同套同一狐/兔（临时兔；正式化待做）；见 `_character-sheet/CHECKLIST.md §5`。
 - **费用/工时**：E1 2 次免费 turbo（turbo 余 6/10；pro 2 未动；3.0 未用；¥0）；B/粘土 0 AI、0 CPU 渲染（PIL 图块）；本轮约 30–40 分钟。
 - **待做**：大富翁三套 6 张（G3）；正式兔/阿财；正式图块 Blender 版（当前 mock 级）；详见 §4 更新（剩余 6 张 + 正式化 ~2–3 人日）。
+
+
+---
+
+## 8. G3 大富翁三套 + 24/24 收官（2026-12-19 23:31）
+
+- **输出**：`three-sets/{b-paper,e1-watercolor,clay}/monopoly-{day,night}.png`（6 张，2160×1350）；`compare/monopoly.jpg`；`contact-sheet.jpg`（24/24）；展示 `v20261219-2331`（55 图；archive `v20261219-2328`；13MB）。
+- **E1**：2 次 `qwen-image-2.1-turbo` edit（以 E1 主页 raw 日/夜为参考；同一对角色；日 12s / 夜 8s；免费）→ `e1-watercolor/_gen/mono-bg-{day,night}.png`；`mock/monopoly.html`；7×7 环形 24 格（4 角 + 16 地产 + 4 特殊）；阿财仅店招/徽章不出脸；**10 图 loaded、0 error/0 4xx**。
+- **B 纸艺 / 粘土**：`mock/monopoly.html`；既有狐/蘑菇林 + CSS/emoji 棋盘（24 格）+ 软陶/纸艺 palette；**12 图 loaded、0 error/0 4xx**；0 AI、0 新渲染（mock 级，非 Blender 正式棋盘）。
+- **费用**：E1 本批 2 次免费 turbo → **余 4/10**；全程 6 次免费（五子棋 2 + 连连看 2 + 大富翁 2）、pro 2 未动、3.0 未用、未付费；B/粘土 0 AI（PIL/CSS 图块与棋盘）。
+- **角色**：E1 大富翁=主页 raw edit 同一对（PASS）；B/粘土=同套同一狐/临时兔（一致；正式化待做）；阿财不出脸 → 无新角色。CHECKLIST §6。
+- **24/24 完成核对**：`three-sets/{b-paper,e1-watercolor,clay}/{home,gomoku,llk,monopoly}-{day,night}.png` 各齐（12 页 ×2=24）；compare 4 张；contact 1；character 4；manifest `three.pages_ready=12/12`、`three.images=29`、`total=55`。
+- **待做（正式化/后续）**：正式纸艺兔/粘土兔/阿财 Blender 模型与替换；正式 B/粘土 图块/棋盘 Blender 版（当前 mock 级）；预估 ~1.5–2.5 人日（¥0 本地 CPU；不含新玩法/页面）。不碰时间线 A/B/C。
