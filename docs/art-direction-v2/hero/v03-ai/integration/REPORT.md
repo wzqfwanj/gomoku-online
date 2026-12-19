@@ -120,3 +120,12 @@
 - **首页 staging 已更新**：`e1-home-2688x1536.webp`（9×9 日，302KB）、`e1-night-2688x1536.webp`（AI 夜，391KB）、`e1-mobile-750x938.webp`（精修手机，100KB）；CSS：日间面板 51.4%（x=740）；**夜间桌面用 AI 夜图 + 暖纸 UI，面板右移至 57.5%（x=828）让提灯完整可见**，标题/文案自 x=880；手机夜暮色滤镜；旧 C 回退/自动主题/真实 app/API/音乐/音效/语音/入房保持；主站仍未动（sha `9316c1a3…`）。
 - **新截图（`shots/`）**：`polished-{day,night}-{desktop,mobile}.png`；已同步 `e1-{day,night}-{desktop,mobile}.png`、`v1-e1-*`（旧版保留）、`day/night-compare-*.png`、盲测 B 图；`board-crop-e1-9x9.jpg`（9×9 证据）。
 - **仍存/待办**：夜版 & 手机棋盘仍 ~10×10（如需全端 9×9 再补 2 张叠线，约 10–15 分钟）；手机夜为暮色过渡；金饰/暖色仍略多、狐脸偏写实、AI 味/无分层；B1 本轮未改（4→3 卡/B 手机仍缺；咨询桌面最爱）；盲测未发卷/合规未核；**主站替换等 lead 把关（未做）**；本轮 12 张/3 请求，累计成功（我方）50 张/16 请求；`bl usage summary` 查询显示 Images 41（可能滞后）；以百炼账单为准；**已停调用**。
+
+
+---
+
+## 10. 尾斜杠修复（`hero-v2-trailing-slash-fix`；aliyun Caddy 308）
+- 问题：`/gomoku/blender-preview/hero-v2` 无尾斜杠 = 404（聊天客户端/手机可能去斜杠）；带斜杠 = 200。
+- 修复：aliyun `/etc/caddy/Caddyfile` 新增 **精确 308** `/gomoku/blender-preview/hero-v2` → `/hero-v2/` + 通用 308（`^/gomoku/blender-preview/([^/.]+)$`，覆盖 g2-batch1/2/3、c-staging、resume-*、png、sheets 等；文件不重定向）+ 根 `/gomoku/blender-preview` 308；备份 `Caddyfile.bak-hero-v2-20261219-1810`；`caddy validate` 通过；`systemctl reload caddy`；**未重启 gomoku**（dev MainPID 56740/NRestarts 0 前后不变；caddy MainPID 1770613/NRestarts 0 不变）。
+- 验证：hero-v2 无斜杠 308→200、带斜杠 200；g2-batch1/2/3 与 c-staging、gallery 根无斜杠 308→200；CSS/WebP 文件 200 未重定向；主站 `/gomoku/` 200 title「联机小游戏」；`/gomoku/api/health` 200 `{"ok":true,"rooms":2}`；无头 Edge 访问无斜杠自动跟随到 `/hero-v2/` 200、h1 正常、0 pageerror。
+- 详见 `TRAILING-SLASH-FIX.md`；snippet `deploy/caddy-hero-v2-trailing-slash.conf`。备注：无斜杠且带 query 时 redir 会丢 query（不影响不带 query 的分享链接）；主站/玩法/协议/服务端未动。
