@@ -169,3 +169,13 @@ docs/art-direction-v2/hero/v03-ai/
 - **已做（不新生成）**：`b-fix/`：**B1** = B 原图 + UI/纸面修正（采样 B 纸色 #FBF7EA 渐变、26px 极淡书脊、UI 面板/底部上移约10px、统一浅色音乐条；约52:48，不硬裁）；`hero-v03-AI-B1-1440.png`（WebP 153.6KB）；`compare-v021-vs-AI-B1.png`、`compare-B-vs-B1.png`；`b-fix/index.html`；`b-fix/blind-test/`（仅桌面：A=线上C，B=B1；手机 B 未含）；`b-fix/REPORT.md`；`v03-ai/index.html` 已把 B/B1 置顶为主候选；**B 原图/旧 A/B/C/A-fix 全部保留**。
 - **⚠ Arrearage**：尝试 B1 图像级 edit 时 `bl image edit` 失败 `HTTP 400 / api_code Arrearage / overdue payment`（request_id `f79ac9fc-4072-98e3-937f-6ea572033f96`，2s）；**已立即停止所有 AI 调用、不再重试**；B1 未生成任何新图；**B 手机 4:5 未生成**；B1 图像级修整（棋盘/3卡/金杯/耳/蓝鸟/金饰/蓝紫影）未做。累计仍 **13 请求/38 张**（本轮 0 张；1 次失败请求）；费用请以百炼账单为准并处理充值；恢复前 AI 不再出图。
 - **够不够上线**：B1 桌面够格作主候选/临时上线候选；**不要原图直接上线**；先修图像级+补 B 手机 4:5+盲测/合规；长期/全套仍约稿（B 可作 target）；**top 转约稿立即停 AI**。
+
+
+---
+
+## 11. D 定点修整 round3（`art-v2-ai-round3-D-fix`）· Arrearage 阻断
+
+- lead：D（`hero-v03-AI-D-1440.png`；短 prompt 竖版 + 补子 edit；46:54、9×9 有子、手机 4:5、无水印、125KB）为目前最强；要修 **4卡→3卡、白子更圆、狐爪指节**（可选狐脸/降金），其余不动；做本地预览+盲测。
+- 尝试 `bl image edit`（输入 `gen-r2-short-edit/r2shortedit_001.png`；`prompts/FIX-D-r1.txt`；`--size 3:4 --n 4 --watermark false`）→ **2s 失败 `HTTP 400 / api_code Arrearage / overdue payment`**（request_id `fb0d6f90-6bbf-9631-93ec-54f98c3e95eb`）；**已停止所有 AI 调用、未重试**；本轮 **0 张生成**；累计成功仍 **13 请求 / 38 张**；D 未改（仍 4 卡/白子/狐爪待修）；不冒充修好。
+- **已交付（不需生成）**：`preview/`（`index.html` 桌面 1440×900 + `mobile.html` 375×844；链接到现有线上游戏 `https://wkeeli.cn/gomoku/` 与 `?room=`；可切旧 C 版对比；未动 web/未部署）；`blind-test-D/`（A=当前线上 C，B=D 当前未修版；桌面+手机；`盲测表单.md`、`KEY.md`、`README.md`；不显示 KEY）；`round3-D-fix/REPORT.md`；`round2.html`/`index.html` 已加 D/round3/preview 链接；`prompts/FIX-D-r1.txt` 备复用。
+- 选择：充值后跑 `FIX-D-r1.txt`（≤4 张/轮，最多 2 轮；手机 D 已有/如需修后另出）→ 修后换 B 图重测；否则用 D 当前版作方向验证；或 B1/A-fix E；或约稿（B/D 作 target）；**未过盲测/合规不部署；top 转约稿即停 AI**。
