@@ -48,6 +48,7 @@
 - **`hero/v03-ai/AI-TRIAL-REPORT.md`**：运行记录/14 张挑选/诚实评估（白子、手、棋盘、折耳、55:45、AI 味、版权标识）/「够不够上线」/下一步。
 - **`hero/v03-ai/hero-v03-AI-A-1440.png|webp`**（主候选 A；WebP 143.9KB）；**`hero-v03-AI-B-1440.png|webp`**（次候选 B；155.4KB）；`hero-v03-AI-C-1440.png|webp`（备选 C；缺白子）；`hero-v03-AI-{A,B,C}.html` 源。
 - **`hero/v03-ai/index.html`**：本地画廊；`contact-sheet.png`（14 选 6）；`compare-v021-vs-v03AI.png`（v0.2.1 vs AI A）；`picks/` 6 张 q95；`prompts/`；原始 14 张在 `gen-*/`（本地 gitignored）。
+- **Round 2（12:22–12:58）**：短硬 prompt 3:4 → edit 左页参考/补棋盘子 → **候选 D** `hero/v03-ai/hero-v03-AI-D-1440.png`（**精确 46:54**；WebP 125KB）+ `hero-v03-AI-D-mobile-750x1688.png`（手机 4:5；WebP 138KB）；`round2.html` / `contact-sheet-round2.png` / `compare-v021-vs-v03AI-D.png` / `watermark-check.png`；`AI-TRIAL-REPORT.md §8`。累计 10 请求 / 27 张；`--size 16:9→2688×1536`、`--size 3:4→1728×2368`、`--size 1664*928→1664×928` 均生效；抽检底右无可见水印。D 结构最贴 brief（46:54+手机+棋盘有子+卡/屋/骰/壶齐），仍存 4 卡→3 卡/白子/狐爪/AI 味，不建议原图直接上线。
 - **结论**：AI 够格作 hero 候选/临时上线候选，但需先修整（白子/手/棋盘/折耳/色数/版式）+ 手机 4:5 + 接入 + 盲测/合规（AI 标识/商用条款待核）；不建议原图直接上线；长期/全套/真手绘仍建议约稿，`commission/` 包继续有效。
 - 本机 `bl` 为 2.24.0（skill 2.24.0；npm 2.25.0 未自动升级）；API 模式查不到 Console 用量（`bl usage summary` exit 3 `NotLogined`），**确切费用以百炼账单为准**；无报错/无额度提示。
 
