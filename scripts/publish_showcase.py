@@ -197,9 +197,9 @@ def _inner_name(gid, prefix, p, used):
 
 
 THREE_SETS = [
-    ("paper", "b-paper", "B 纸艺版", "PAPERCRAFT · 低多边形纸艺", "纸艺", "B 纸艺 = 卡纸切边/叠层投影；阿栗=既有 B 狐狸、小团=临时纸片兔（正式纸艺兔待渲染）；连连看 8 对纸艺风图块（PIL 纸片）"),
-    ("watercolor", "e1-watercolor", "E1 水彩版", "WATERCOLOR · 晨露绘本", "水彩", "E1 水彩：主页=线上实拍；五子棋/连连看=以主页 raw 为参考 edit（同一对阿栗/小团；旧图留档 before）；连连看图块复用 C3D 水果 tiles"),
-    ("clay", "clay", "粘土版", "HANDMADE CLAY · 软陶/毛毡", "粘土", "粘土 = 手捏黏土/毛毡；阿栗=既有 G0 粘土狐、小团=临时软陶风头像（正式粘土兔/阿财待渲染）；连连看 8 对粘土风图块（PIL）"),
+    ("paper", "b-paper", "B 纸艺版", "PAPERCRAFT · 低多边形纸艺", "纸艺", "B 纸艺 = 卡纸切边/叠层投影；阿栗=既有 B 狐狸、小团=临时纸片兔（正式纸艺兔待渲染）；连连看 8 对纸艺风图块（PIL 纸片）；大富翁纸艺风 24 格棋盘（CSS mock）"),
+    ("watercolor", "e1-watercolor", "E1 水彩版", "WATERCOLOR · 晨露绘本", "水彩", "E1 水彩：主页=线上实拍；五子棋/连连看/大富翁=以主页 raw 为参考 edit（同一对阿栗/小团；旧图留档 before）；连连看图块复用 C3D 水果 tiles；大富翁 7×7 环形 24 格；阿财仅店招不出脸"),
+    ("clay", "clay", "粘土版", "HANDMADE CLAY · 软陶/毛毡", "粘土", "粘土 = 手捏黏土/毛毡；阿栗=既有 G0 粘土狐、小团=临时软陶风头像（正式粘土兔/阿财待渲染）；连连看 8 对粘土风图块（PIL）；大富翁粘土风 24 格棋盘（CSS mock）"),
 ]
 THREE_PAGES = [("home", "主页"), ("gomoku", "五子棋"), ("llk", "连连看"), ("monopoly", "大富翁")]
 
@@ -427,10 +427,10 @@ def build(args):
     th.append('''<!-- ================= THREE ART SETS ================= -->
 <section class="sec" id="three"><div class="wrap">
   <div class="sec-head">
-    <div><span class="sec-num">00 / THREE ART SETS · 4 PAGES × DAY/NIGHT</span><h2>三套完整美术 · 24 张整页 mock <span class="badge dev">首轮已出 18/24</span></h2></div>
-    <div class="side">top 新需求：<b>B 纸艺 / E1 水彩 / 粘土</b> 三套完整美术，每套「主页 + 五子棋 + 连连看 + 大富翁」× 日/夜 = 24 张。本轮先出：<b>B 主页、粘土主页、粘土五子棋</b>（E1 主页复用线上实拍、B/E1 五子棋现有）→ 三套主页 + 五子棋 + 连连看已出；大富翁待做 G3。</div>
+    <div><span class="sec-num">00 / THREE ART SETS · 4 PAGES × DAY/NIGHT</span><h2>三套完整美术 · 24 张整页 mock <span class="badge dev">24/24 已出齐</span></h2></div>
+    <div class="side">top 新需求：<b>B 纸艺 / E1 水彩 / 粘土</b> 三套完整美术，每套「主页 + 五子棋 + 连连看 + 大富翁」× 日/夜 = 24 张。本轮先出：<b>B 主页、粘土主页、粘土五子棋</b>（E1 主页复用线上实拍、B/E1 五子棋现有）→ 主页 / 五子棋 / 连连看 / 大富翁 全部出齐（24/24）。</div>
   </div>
-  <div class="notice rose"><b>口径：</b>全部为 <b>1440×900 整页设计 mock（静态，非可玩页面）</b>；唯一已上线实拍是 E1 主页。粘土 9×9 棋盘为本地 Blender 4.5.10 新渲染（与 B/E1 同一 21 手棋局）；本轮 <b>0 AI 调用 / 0 付费</b>（粘土/纸艺均本地 CPU 渲染，E1 复用现有）。<b>诚实标注：</b>B/粘土「小团」为临时兔头像（正式 Blender 兔/阿财/图块待做）→ 首轮角色一致性未过，不冒充 PASS（见 PLAN §3.1）。</div>
+  <div class="notice rose"><b>口径：</b>全部为 <b>1440×900 整页设计 mock（静态，非可玩页面）</b>；唯一已上线实拍是 E1 主页。粘土 9×9 棋盘为本地 Blender 4.5.10 新渲染（与 B/E1 同一 21 手棋局）；本轮 <b>0 AI 调用 / 0 付费</b>（粘土/纸艺均本地 CPU 渲染，E1 复用现有）。<b>诚实标注：</b>E1 五子棋/连连看/大富翁已按主页角色修正（同一对，PASS）；B/粘土「小团」为临时兔头像（正式 Blender 兔/阿财待做）→ 同套一致但正式化待做，不冒充正式资产；图块/大富翁棋盘部分为 mock 级（PIL/CSS/emoji），见 CHECKLIST。</div>
 ''')
     if tr["compares"]:
         th.append('  <div class="three-compares">\n')
@@ -461,7 +461,7 @@ def build(args):
     th.append('  </div>\n')
     if tr["contact"]:
         c = tr["contact"]
-        th.append(f'''  <figure class="card contact" style="margin-top:14px"><a class="img" href="{safe_text(c["src"])}" target="_blank" rel="noopener">{img_tag(c, "三套美术 · 24 张整页 mock 矩阵（首轮 18/24）")}</a><figcaption><b>三套美术 · 24 张 mock 矩阵</b>　行=主页/五子棋/连连看/大富翁；列=B 纸艺/E1 水彩/粘土；首轮已出 18/24（待做：连连看 6 + 大富翁 6）。</figcaption></figure>
+        th.append(f'''  <figure class="card contact" style="margin-top:14px"><a class="img" href="{safe_text(c["src"])}" target="_blank" rel="noopener">{img_tag(c, "三套美术 · 24 张整页 mock 矩阵（24/24）")}</a><figcaption><b>三套美术 · 24 张 mock 矩阵</b>　行=主页/五子棋/连连看/大富翁；列=B 纸艺/E1 水彩/粘土；24/24 已出齐。</figcaption></figure>
 ''')
     th.append('''</div></section>
 
@@ -732,7 +732,7 @@ figure{{margin:0}}
 <header class="topbar"><div class="topbar-in">
   <span class="brand"><span class="mark"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 5 4 9 4 14c0 4 3 7 8 8 5-1 8-4 8-8 0-5-3-9-8-12Z" fill="#FFF9EC"/><path d="M12 4v15" stroke="#E2A93B" stroke-width="1.5"/></svg></span>游戏美术 · 展示</span>
   <nav class="nav" aria-label="页面导航">
-    <a href="#timeline">时间线候选</a><a href="#inner">内页双版本</a><a href="#e1-live">E1 首页已上线</a><a href="#versions">全部版本</a><a href="#online">线上游戏</a><a href="archive/index.html">历史版本</a>
+    <a href="#timeline">时间线候选</a><a href="#inner">内页双版本（留档）</a><a href="#e1-live">E1 首页已上线</a><a href="#versions">全部版本</a><a href="#online">线上游戏</a><a href="archive/index.html">历史版本</a>
   </nav>
   <span class="updated"><i></i>更新 {updated} · {version}</span>
 </div></header>
@@ -744,7 +744,7 @@ figure{{margin:0}}
   <p class="lead">给 top 的<b>统一展示页</b>：E1 时间线候选、内页双版本样张、E1 新首页线上实拍与全部美术版本，都只在这一个链接。每次发布生成新版本、旧版自动归档到「历史版本」；新内容落地我重跑发布脚本，<b>还是这个 URL 自动轮替更新</b>。</p>
   <div class="pills">
     <span class="pill wait"><b>时间线</b> 待你选 A/B/C</span>
-    <span class="pill dev"><b>内页双版本</b> 进行中（五子棋样张已出）</span>
+    <span class="pill"><b>内页双版本</b> 留档（五子棋旧样张）</span>
     <span class="pill live"><b>E1 新首页</b> ✅ 已上线</span>
     <span class="pill">当前版本 <b>{version}</b></span>
     <span class="pill">最后更新 <b>{updated}</b>（北京时间）</span>
@@ -796,20 +796,20 @@ figure{{margin:0}}
     parts.append('''<!-- ================= INNER PAGES ================= -->
 <section class="sec" id="inner"><div class="wrap">
   <div class="sec-head">
-    <div><span class="sec-num">02 / INNER PAGES · DUAL VERSIONS</span><h2>内页双版本 · 进行中 <span class="badge dev">进行中</span></h2></div>
-    <div class="side">top 决策：内页不做单选，<b>B 纸艺版 + E1 水彩版都做</b>；三页（五子棋 / 连连看 / 大富翁）均按双版本推进。先五子棋样张，其余两页制作中——新图放到 <code>inner-pages/</code> 后重跑脚本自动收录。</div>
+    <div><span class="sec-num">02 / INNER PAGES · DUAL VERSIONS · ARCHIVE</span><h2>内页双版本 · 留档（五子棋样张） <span class="badge wait">历史留档</span></h2></div>
+    <div class="side">本区保留早期 <b>B 纸艺 / E1 水彩「双版本」五子棋样张与素材清单</b>作历史留档；三套完整美术（纸艺/水彩/粘土 × 四页）已在上方「三套完整美术」出齐（24/24），连连看/大富翁由三套版块覆盖，本区不再单独制作双版本。</div>
   </div>
-  <div class="notice"><b>自动收录规则：</b>把新图放到 <code>docs/art-direction-v2/inner-pages/&lt;gomoku|llk|monopoly&gt;/</code> 下：<code>b-paper/…</code>（B 纸艺）、<code>e1-watercolor/…</code>（E1 水彩）、<code>compare*.jpg</code>（总览）→ 重跑 <code>scripts/publish_showcase.py</code>，本页自动出现，无需改 HTML；同时旧版自动归档、当前图覆盖稳定路径。当前已有：<b>五子棋双版本样张</b>（顶层 b-gomoku-* / e1-gomoku-* 也识别）；连连看/大富翁待补。</div>
+  <div class="notice"><b>自动收录规则：</b>把新图放到 <code>docs/art-direction-v2/inner-pages/&lt;gomoku|llk|monopoly&gt;/</code> 下：<code>b-paper/…</code>（B 纸艺）、<code>e1-watercolor/…</code>（E1 水彩）、<code>compare*.jpg</code>（总览）→ 重跑 <code>scripts/publish_showcase.py</code>，本页自动出现，无需改 HTML；同时旧版自动归档、当前图覆盖稳定路径。当前留档：<b>五子棋双版本样张</b> + 素材清单（B/E1）；连连看/大富翁已由上方三套美术版块出齐（B 纸艺/E1 水彩/粘土 日/夜）。</div>
 ''')
     for gid, gname in GAMES:
         g = inner["games"][gid]
-        status = "样张已出 · 进行中" if g["ready"] else "样张制作中"
-        badge = '<span class="badge dev">制作中</span>' if not g["ready"] else '<span class="badge wait">样张已出 · 待审</span>'
+        status = "样张已出" if g["ready"] else "已由三套美术覆盖"
+        badge = '<span class="badge ok">已由三套美术覆盖</span>' if not g["ready"] else '<span class="badge wait">旧样张 · 留档</span>'
         parts.append(f'''  <div class="game-block">
     <div class="game-head"><h3>{gname}</h3>{badge}<span class="sub">B 纸艺版 × E1 水彩版 · 双版本</span></div>
 ''')
         if not g["ready"]:
-            parts.append(f'''    <div class="placeholder"><b>{gname} · 双版本样张制作中</b>待补：B 纸艺版 + E1 水彩版整页样张（日/夜）+ compare 对比图。<br><span class="paths">约定路径：<code>inner-pages/{gid}/b-paper/…</code> · <code>inner-pages/{gid}/e1-watercolor/…</code> · <code>inner-pages/{gid}/compare.jpg</code></span></div>
+            parts.append(f'''    <div class="placeholder"><b>{gname} · 已由「三套完整美术」覆盖</b>见上方三套版块：B 纸艺 / E1 水彩 / 粘土 的 {gname} 页（日/夜 + compare）；本区保留早期双版本五子棋样张与清单留档，不再单独制作双版本。<br><span class="paths">三套输出：<code>three-sets/&lt;b-paper|e1-watercolor|clay&gt;/{gid}-{{day,night}}.png</code></span></div>
 ''')
         else:
             comps = g["compares"]
