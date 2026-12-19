@@ -2,6 +2,16 @@
 
 > 2026-12-19 · top 新想法：小狐狸/小兔子从早玩到晚（清晨精神 → 上午专注 → 午后最开心 → 黄昏哈欠 → 夜晚眼皮打架还伸手摸棋 → 深夜趴桌快睡着）；首页从日/夜两态升级为 **6 段自动切换**（按本地时间，无手动按钮；文案随段变；crossfade 轻；保留旧 C 回退）。前置 `games-e1-go-live` 已完成（E1 已上线主站）。
 
+## 🧪 免费额度试水（taskId `e1-timeline-free-trial` · 2026-12-19 19:1x）→ **免费额度也被账户 Arrearage 拒绝；0 张；已停**
+top 拍板「按你的来」：先用 **qwen-image-2.1-pro / turbo 免费额度**（各 10 张，共 20 张）试 TL-1 清晨；不碰付费 3.0；失败即停。执行：
+1. 先查额度（调用前）：`bl usage free --model qwen-image-2.1-pro` → **Remaining 10 / Total 10**；`...-turbo` → **10 / 10**（均 100%，Auto-Stop OFF）。
+2. **edit 优先**：`bl image edit --model qwen-image-2.1-pro --image gen-e1pol-r1/e1pol1_004.png --prompt prompts/TL-1-dawn.txt --size 16:9 --n 1 ...` → **2 秒失败**：`HTTP 400 / api_code Arrearage / overdue payment`；`request_id=97d7322c-1239-9863-ad81-6a035213a36b`；0 图。
+3. **改走 text-to-image**（按 lead：不支持 edit 则 t2i 看能不能用）：`bl image generate --model qwen-image-2.1-pro --prompt prompts/TL-1-dawn-t2i.txt --size 16:9 --n 1 ...` → **2 秒失败**：`HTTP 400 / api_code Arrearage`；`request_id=b5e785e5-b186-9cd9-b75a-c903529e554b`；0 图。
+4. **失败即停**：未再试 turbo、未重试、未调用 qwen-image-3.0（付费）或任何其它模型；**0 张生成**；未动线上/主站。
+5. 证据（调用后复查）：`bl usage free` pro **10/10**、turbo **10/10**（免费额度**未被消耗**）；`bl usage summary` → **Images 54 / Successful Calls 137**（与试水前一致；即免费额度虽在，但账户级欠费使 API 在服务端直接拒绝，与模型/额度无关）；本轮失败请求 2 次（edit + t2i，均 pro；另外此前 19:1x 默认模型 3 次 Arrearage 失败未计入成功张数）。
+6. 结论：**不是模型不支持 edit，也不是免费额度用完，而是百炼账户仍处 Arrearage/overdue 状态 → 免费额度当前不可用**；需 lead/top 恢复账户状态（结清/解除欠费）后再试免费额度。**在此之前不再调用**；也没有可发的 contact sheet（0 张，不拿旧图冒充）。
+7. 恢复后免费额度方案（≤20 张，仍不碰 3.0）：① TL-1 清晨先 1 张验证质量（pro edit；不行再 t2i / turbo edit；若仍不支持再定）；② 可接受 → 6 段桌面各 1 张（6 张）+ 手机清晨/深夜 2 张 + 预留 ≤2 张 retry，合计 ≤10（全用 pro 10 张内；turbo 可作备份额度）；每段 n=1、失败即停；③ 出 `e1-timeline/contact-sheet.jpg` + 单图 + 标注（模型/耗时/张数/证据）→ 发 lead/top；**先不接首页**，等确认 v2.1。
+
 ## ⚠ 当前状态：百炼再次 Arrearage（欠费），本轮 0 张新图，已停止调用
 - 2026-12-19 19:1x 连续 3 次 `bl image edit`（清晨/上午/午后，各 `--n 2`）**全部 2–3 秒失败**：
   `HTTP 400 / api_code Arrearage / overdue payment`；request_id：`e63aead6-941f-96a4-b51c-69e8bf066b77`（清晨）、`73fe5dfa-8563-91cf-b39a-3278ae9875a4`（上午）、`5a2e6782-2f92-9c86-b1b5-15420aa3815f`（午后）。
