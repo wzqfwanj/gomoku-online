@@ -100,10 +100,10 @@
 - 时间线未接/未假定；内页样张仅五子棋；详见 `docs/GALLERY.md`。
 
 ## 3.10 统一入口迁移 + 版本化轮替 showcase（`games-showcase-unified` · 2026-12-19 22:10）
-- **唯一入口：https://wkeeli.cn/gomoku/showcase/**（带斜杠 200；**无斜杠 308→200**；旧 `/gomoku/gallery*` → 308 到 showcase；旧 `/gomoku/blender-preview/showcase/?v=6` 保留为全版本历史页 200）。
-- **版本化轮替已实现并实测**：当前 `v20261219-2214`（含素材清单/费用摘要；22 图；包 7.7MB）；archive 2 份 `v20261219-220949`、`v20261219-2209`（含 index/manifest/assets）；`manifest.json` 含 `version/updated_at/current[]/archive[]`；`archive/index.html` 历史版本页 200，当前页导航/顶部/页脚有「历史版本」入口。当前稳定路径 `assets/timeline/…`、`assets/inner/gomoku/…` 等；HTML `?v=<version>` 破缓存。
+- **唯一入口：https://wkeeli.cn/gomoku/showcase/**（带斜杠 200；**无斜杠也直接 200**（22:22 起；`<base href="/gomoku/showcase/">`、Caddy `handle /gomoku/showcase`、HTML no-store）；旧 `/gomoku/gallery*` 仍 308→showcase；旧 `/gomoku/gallery*` → 308 到 showcase；旧 `/gomoku/blender-preview/showcase/?v=6` 保留为全版本历史页 200）。
+- **版本化轮替已实现并实测**：当前 `v20261219-2221`（含素材清单/费用摘要；22 图；包 8MB）；archive 2 份 `v20261219-2214`、`v20261219-220949`（含 index/manifest/assets）；`manifest.json` 含 `version/updated_at/current[]/archive[]`；`archive/index.html` 历史版本页 200，当前页导航/顶部/页脚有「历史版本」入口。当前稳定路径 `assets/timeline/…`、`assets/inner/gomoku/…` 等；HTML `?v=<version>` 破缓存。
 - 发布：**`python scripts/publish_showcase.py`**（替代 gallery 脚本；扫描源→优化 WebP→当前+archive→部署 dev `/opt/gomoku/web/showcase/` + 镜像 `/opt/gomoku/web/blender-preview/showcase-unified/`→release tar `/opt/gomoku/showcase-releases/showcase-<ver>.tar.gz`）；规则/加图/回滚见 `docs/SHOWCASE.md`（`docs/GALLERY.md` 标 superseded）。
-- Caddy：`redir /gomoku/showcase /gomoku/showcase/ 308` + `handle_path /gomoku/showcase/*` → backend `/blender-preview/showcase-unified{uri}`；`/gomoku/gallery` & `/*` → 308 `/gomoku/showcase/`；备份 `Caddyfile.bak-before-showcase-final-20261219-2212`；替换了之前 alias 块；validate/reload，未重启 gomoku；未改 server.py。
+- Caddy：`redir /gomoku/showcase /gomoku/showcase/ 308` + `handle_path /gomoku/showcase/*` → backend `/blender-preview/showcase-unified{uri}`；`/gomoku/gallery` & `/*` → 308 `/gomoku/showcase/`；备份 `Caddyfile.bak-before-showcase-noslash-20261219-2222`（最新）/`…-final-20261219-2212`；替换了之前 alias 块；validate/reload，未重启 gomoku；未改 server.py。
 - 验证：showcase/ 200（39,246B）、showcase 308→200、manifest/archive/归档 snapshot/assets 全 200、gallery 308→showcase、旧 showcase 200、主站 200 & sha 未变（`60fc1cef…`）；1440 页高 7674/375 页高 12285，22/22 图 loaded、0 error/4xx/失败、无横向溢出；截图 `docs/screenshots/showcase/`；当前与 archive 均 22 图。
 - 内容不变：时间线待选 A/B/C（未接入/首页仍日/夜2态）、内页双版本五子棋样张+占位自动扫描、E1 已上线 4 实拍、G0/全版本入口、线上游戏。
 

@@ -1,12 +1,12 @@
 # 统一公网展示页 SHOWCASE（当前唯一入口；内部文档 · taskId `games-showcase-unified`）
 
 > **唯一发给 top 的入口 URL：`https://wkeeli.cn/gomoku/showcase/`**
-> （带斜杠 200；**不带斜杠 308→200**；静态、公开免登录。旧 `/gomoku/gallery/` 已 **308 → `/gomoku/showcase/`**；旧 `/gomoku/blender-preview/showcase/` 作为「全部美术版本」历史页保留（页面内已链 `?v=6`，仍 200）。
+> （带斜杠 **200**；**不带斜杠也 200 直接返回**（2026-12-19 22:22 起，不再 308；配合 `<base href="/gomoku/showcase/">` 相对资源正确）；静态、公开免登录；HTML `Cache-Control: no-store`。旧 `/gomoku/gallery/` 已 **308 → `/gomoku/showcase/`**；旧 `/gomoku/blender-preview/showcase/` 作为「全部美术版本」历史页保留（页面内已链 `?v=6`，仍 200）。
 > 长期规则：**所有待看/待选游戏美术素材都发到同一个 `/gomoku/showcase/`，只保留这一个入口 URL；每次发布生成新版本，旧版自动归档，当前图覆盖稳定路径；重跑同一脚本、同一 URL 自动更新。**
 
 ## 1. 当前版（页面顶部/`manifest.json` 为准）
-- **当前版本**：`v20261219-2214`（updated `2026-12-19 22:14` CST；含「五子棋双版本 · 素材清单 / 费用摘要」）；**22 图**，当前资源 ~2.41MB，全部 WebP（≤1280 宽）+ lazy；包 7.7MB（含 archive 2 份，≤10MB）。
-- **历史版本**：`v20261219-220949` 与 `v20261219-2209`（各 22 图，均已归档 `archive/<ver>/`；含当时 index/manifest/assets）。`archive/index.html` 可回访；当前版页面导航/顶部/页脚均有「历史版本」入口。**已实测轮替**：`v20261219-2209` → `v20261219-220949` → 当前 `v20261219-2214`，前两版均已自动归档；archive 列表 200。
+- **当前版本**：`v20261219-2221`（updated `2026-12-19 22:21` CST；含「五子棋双版本 · 素材清单 / 费用摘要」）；**22 图**，当前资源 ~2.41MB，全部 WebP（≤1280 宽）+ lazy；包 8MB（含 archive 2 份，≤10MB）。
+- **历史版本**：`v20261219-2214` 与 `v20261219-220949`（各 22 图，已归档 `archive/<ver>/`；含当时 index/manifest/assets；更早内容相同的 `v20261219-2209` 已从 archive 精简以保 ≤10MB，其 git 历史/发布包仍在）。`archive/index.html` 可回访；当前版页面导航/顶部/页脚均有「历史版本」入口。**已实测轮替**：`v20261219-2209` → `v20261219-220949` → `v20261219-2214` → 当前 `v20261219-2221`；最近两版已自动归档；archive 列表/归档快照（含 base 重写）200。
 - 内容（与上一版 gallery 相同）：
   1. **E1 时间线 · 待你选 A/B/C**（待选·未接入）：contact-sheet 大图 + 8 picks（桌面 6 段：清晨/上午/午后/黄昏/夜晚/深夜，段名+时间+主句+说明；手机清晨/深夜 2 张）；A/B/C 方案（A 原稿直接全量接入 ~1–1.5 天；B 先小修再全量 ~2–3 天（建议）；C 先保留日/夜两态 0 工时）；明确「**首页目前仍是日/夜 2 态，时间线尚未接入**；选定前不接、不假定选择」。
   2. **内页双版本 · 进行中**：五子棋 样张已出·待审（compare + contact-sheet + B 日/夜 + E1 日/夜 = 6 图）；连连看/大富翁 虚线圈占位；自动扫描 `inner-pages/`。
@@ -55,8 +55,9 @@ python scripts/publish_showcase.py --no-optimize
 
 ## 4. Caddy / 部署路径 / 回滚
 - **dev**：`/opt/gomoku/web/showcase/`（规范，51 文件，~5MB，含 archive）＋镜像 `/opt/gomoku/web/blender-preview/showcase-unified/`（同 51 文件）。**未改 server.py；未重启 gomoku**（MainPID 56740 / NRestarts 0）；主站 index sha 仍 `60fc1cef22323f263db0aa77999624417c10c11e0afd98f2506fbd92dacdfb40`。
-- **aliyun Caddy**（`/etc/caddy/Caddyfile`；备份 `Caddyfile.bak-before-showcase-final-20261219-2212`，另有 `…-unified-20261219-2210`）：
-  - `redir /gomoku/showcase /gomoku/showcase/ 308` → 无斜杠 308→200；
+- **aliyun Caddy**（`/etc/caddy/Caddyfile`；备份 `Caddyfile.bak-before-showcase-noslash-20261219-2222`（最新），另有 `…-final-20261219-2212`、`…-unified-20261219-2210`）：
+  - `handle /gomoku/showcase { header Cache-Control "no-store, max-age=0"; rewrite * /blender-preview/showcase-unified/index.html; reverse_proxy … }` → **无斜杠直接 200**（22:22 起，替代原 308）；
+  - `handle_path /gomoku/showcase/*` 内加 `header Cache-Control "no-store, max-age=0"`；当前页 `<base href="/gomoku/showcase/">`；归档页 base 重写为 `/gomoku/showcase/archive/<ver>/`；
   - `handle_path /gomoku/showcase/* { rewrite * /blender-preview/showcase-unified{uri}; reverse_proxy http://180.76.180.249:8086 { header_up X-Forwarded-Prefix /gomoku; flush_interval -1 } }`；
   - 旧 `/gomoku/gallery` 与 `/gomoku/gallery/*` → `redir * /gomoku/showcase/ 308`（只留一个入口；旧 gallery 文件保留但不服务；旧展示 URL 自动到新页）；
   - 旧 `/gomoku/blender-preview/showcase/` 历史总览页未动（200）；其他 `/gomoku/*` 路由未动；`caddy validate` Valid、`reload`（未重启 gomoku）。
@@ -68,9 +69,9 @@ python scripts/publish_showcase.py --no-optimize
 - **备份现状**：本轮首次部署 showcase 无旧 `web/showcase`（故无 `backup-showcase-before-*`）；release tar 已存 `/opt/gomoku/showcase-releases/showcase-v20261219-220949.tar.gz`（5.08MB，含当前+archive）；下次发布将自动生成 `backup-showcase-before-<newver>.tar.gz` 与 mirror 备份。旧 gallery 备份保留。
 
 ## 5. 验证（2026-12-19 22:10 CST；无头 Edge 独立 profile）
-- 公网：`/gomoku/showcase/` **200**（39,246 B）；**`/gomoku/showcase` 308 → `/gomoku/showcase/` → 200**；`manifest.json` 200（21,709 B）；`/archive/index.html` 200；`archive/v20261219-2209/index.html` + 其 assets + manifest 200；`/gomoku/gallery/` & `/gomoku/gallery` → **308 → `/gomoku/showcase/`**；旧 `/gomoku/blender-preview/showcase/?v=6` 200；`/gomoku/` 200。
-- 1440×1000：`scrollWidth=1440`、页高 ~7674；**22/22 图片 loaded、0 broken、0 pageerror、0 console error、0 4xx/失败**；字体 loaded；内容检查（当前版本 v20261219-220949、待你选 A/B/C、时间线尚未接入、日/夜 2 态、内页双版本、样张已出、制作中占位、E1 新首页已上线、全部美术版本、历史版本入口）全通过；archive 页 8 缩略图全载。
-- 375×844：`scrollWidth=375`、页高 ~12285；**22/22 loaded、0 error/0 4xx/0 失败**；顶栏导航换行不截、卡片单列/2 列、无溢出；截图核对。
+- 公网：`/gomoku/showcase/` **200**（40,857 B）；**`/gomoku/showcase` 无斜杠也直接 200**（同 HTML；不再 308）；`manifest.json` 200（21,709 B）；`/archive/index.html` 200；`archive/v20261219-2209/index.html` + 其 assets + manifest 200；`/gomoku/gallery/` & `/gomoku/gallery` → **308 → `/gomoku/showcase/`**；旧 `/gomoku/blender-preview/showcase/?v=6` 200；`/gomoku/` 200。
+- 1440×1000（带斜杠/无斜杠都测）：`scrollWidth=1440`；**22/22 图片 loaded、0 broken、0 pageerror、0 console error、0 4xx/失败**；字体 loaded；内容检查（当前版本 v20261219-220949、待你选 A/B/C、时间线尚未接入、日/夜 2 态、内页双版本、样张已出、制作中占位、E1 新首页已上线、全部美术版本、历史版本入口）全通过；archive 页 8 缩略图全载。
+- 375×844：`scrollWidth=375`；**22/22 loaded、0 error/0 4xx/0 失败**；顶栏导航换行不截、卡片单列/2 列、无溢出；截图核对。
 - 资源全量：22 图 + favicon 等经当前页加载全 200（2.45MB）；归档资源 200。
 - 主站：`/gomoku/` 200；`/api/health` `{"ok":true,...}`；主站 index sha 未变；gomoku active/PID 56740/NRestarts 0；Caddy active。
 - 截图：`docs/screenshots/showcase/showcase-desktop-fold.png`、`showcase-desktop-full.webp`、`showcase-mobile-fold.png`、`showcase-mobile-full.jpg`、`showcase-archive.png`。

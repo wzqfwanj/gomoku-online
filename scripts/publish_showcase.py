@@ -236,6 +236,7 @@ def build(args):
             shutil.copytree(OUT / "assets", adir / "assets")
         if (OUT / "index.html").exists():
             oldhtml = (OUT / "index.html").read_text(encoding="utf-8")
+            oldhtml = oldhtml.replace('<base href="/gomoku/showcase/">', f'<base href="/gomoku/showcase/archive/{oldver}/">')
             oldhtml = oldhtml.replace('href="archive/index.html"', 'href="../index.html"')
             (adir / "index.html").write_text(oldhtml, encoding="utf-8")
         if prev_manifest_path.exists():
@@ -332,6 +333,7 @@ def build(args):
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<base href="/gomoku/showcase/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>游戏美术 · 展示｜联机小游戏</title>
