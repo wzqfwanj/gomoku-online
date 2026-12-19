@@ -159,3 +159,13 @@ docs/art-direction-v2/hero/v03-ai/
 - **推荐 E**：`round2/hero-v03-AI-E-1440.png`（154.6KB）+ `round2/hero-v03-AI-mobile-750x1688.png`（113.8KB）；**修到**：圆白子+墨线/蜜金高光、浅橘自然手（拇指+食指）、兔折耳缩短、三卡齐、水彩更丰富；**未修到**：棋盘仍约10×10（非9×9）、插画仍约51–52%（非46–48%；UI 面板约51.4%起+渐变）、6色仍偏暖/金饰多、狐脸偏写实、AI味仍在；无分层源文件；盲测/合规未做。
 - `round2/REPORT.md` 详报；`round2/preview.html` 本地首页预览（含旧 C 回退对照）；`round2/blind-test/`（A=线上旧C，B=修后E；不显示KEY；表单/KEY/README）；`round2/compare-A-vs-fixed.png`、`compare-v021-vs-fixed.png`、`contact-sheet-fix.png`、`round2/index.html`。
 - **够不够上线**：E 够格作实际页面候选/临时上线候选；**不建议原图直接上线**；先修9×9/指节/色数+合规+接真实页面+盲测；长期全套仍约稿；top 若转约稿立即停 AI。
+
+
+---
+
+## 10. 咨询评审（B 主候选）+ B1 + Arrearage 阻断（2026-12-19 后续）
+
+- 咨询 `AI-TRIAL-REVIEW-consult.md`（`a52fe53`）：**B 提为主候选、A 备选、C 不推荐**（B：圆白子+拇指食指捏着悬空+阿栗低头落子、小团一耳侧下折+闭眼微笑捧热茶、蓝鸟小干净、奶白纸+苔绿远山+暖金光、红围巾最跳；A：白子像水滴/深棕手套/折耳偏大/满屏金秋；C：白子缺失/蓝鸟怪）。建议接受 B 约54:46（或52:48）、修右页纸色接缝/书脊/UI 上移/统一音乐条；图像级修棋盘/4卡→3/金杯→1–2/耳65–75%/蓝鸟灰蓝/降金；不原图直接上线；长期仍约稿。
+- **已做（不新生成）**：`b-fix/`：**B1** = B 原图 + UI/纸面修正（采样 B 纸色 #FBF7EA 渐变、26px 极淡书脊、UI 面板/底部上移约10px、统一浅色音乐条；约52:48，不硬裁）；`hero-v03-AI-B1-1440.png`（WebP 153.6KB）；`compare-v021-vs-AI-B1.png`、`compare-B-vs-B1.png`；`b-fix/index.html`；`b-fix/blind-test/`（仅桌面：A=线上C，B=B1；手机 B 未含）；`b-fix/REPORT.md`；`v03-ai/index.html` 已把 B/B1 置顶为主候选；**B 原图/旧 A/B/C/A-fix 全部保留**。
+- **⚠ Arrearage**：尝试 B1 图像级 edit 时 `bl image edit` 失败 `HTTP 400 / api_code Arrearage / overdue payment`（request_id `f79ac9fc-4072-98e3-937f-6ea572033f96`，2s）；**已立即停止所有 AI 调用、不再重试**；B1 未生成任何新图；**B 手机 4:5 未生成**；B1 图像级修整（棋盘/3卡/金杯/耳/蓝鸟/金饰/蓝紫影）未做。累计仍 **13 请求/38 张**（本轮 0 张；1 次失败请求）；费用请以百炼账单为准并处理充值；恢复前 AI 不再出图。
+- **够不够上线**：B1 桌面够格作主候选/临时上线候选；**不要原图直接上线**；先修图像级+补 B 手机 4:5+盲测/合规；长期/全套仍约稿（B 可作 target）；**top 转约稿立即停 AI**。
