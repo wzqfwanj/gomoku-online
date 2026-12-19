@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>本地预览 · 首页 hero v03-AI 修后候选 E</title><style>
+*{box-sizing:border-box}html,body{margin:0;background:#EFE7D8;color:#2E2A26;font-family:"Microsoft YaHei",sans-serif}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:8px 16px;background:#2E2A26;color:#FBF6EA;font-size:12px;flex-wrap:wrap}.top b{font-family:Georgia,serif;letter-spacing:1.5px}.top a{color:#F2C97A;text-decoration:none;margin-left:6px}.top button{background:#FBF6EA;color:#2E2A26;border:0;border-radius:5px;padding:5px 10px;font-size:12px;cursor:pointer}.top .sp{flex:1}
+.stage{max-width:1440px;margin:0 auto;background:#F6EEDF}.stage img{display:block;width:100%;height:auto}.desk{display:block}.mob{display:none}
+.note{max-width:1440px;margin:0 auto;padding:12px 18px;background:#FBF6EA;border-top:1px solid rgba(46,42,38,.2);font-size:12px;line-height:1.8;color:#5A4E42}.note b{color:#2E2A26}
+.fallback{display:none}.showfb .current{display:none}.showfb .fallback{display:block}.fallback img{display:block;width:100%;height:auto}.fbnote{padding:10px 16px;background:#F6EEDF;font-size:12px;line-height:1.7;border-bottom:1px solid rgba(46,42,38,.2)}
+@media(max-width:800px){.desk{display:none}.mob{display:block}.top{font-size:11px}}
+</style></head><body>
+<div class="top"><b>LOCAL PREVIEW</b> · 本地预览（非线上；未部署/未动 web）<span class="sp"></span>
+<button id="toggle">切到旧 C 回退</button><a href="index.html">本地画廊</a><a href="blind-test/index.html">盲测页</a></div>
+<div id="wrap">
+<div class="current"><div class="stage"><img class="desk" src="hero-v03-AI-E-1440.png" alt="Hero v03-AI 修后候选 E 桌面"><img class="mob" src="hero-v03-AI-mobile-750x1688.png" alt="Hero v03-AI 修后候选 E 手机"></div></div>
+<div class="fallback"><div class="fbnote"><b>旧 C 回退（当前线上版本）</b>：以下为当前线上 home 截图（batch3）；若 v03-AI 未过盲测/合规，可继续使用旧 C，<b>不改线上即可回退/保持</b>。真实回退若已部署新图，需保留旧 C 备份并切回旧 CSS/资源（本页仅展示对照，不含真实按钮/玩法）。</div><div class="stage"><img class="desk" src="../../../../screenshots/c-3d/batch3/home-day-desktop.png" alt="旧 C 桌面"><img class="mob" src="../../../../screenshots/c-3d/batch3/home-day-mobile.png" alt="旧 C 手机"></div></div>
+</div>
+<div class="note"><b>说明：</b>这是本地静态预览（模拟真实首页 hero，含旧 C 回退对照），<b>没有接入真实游戏逻辑/按钮/接口</b>；v03-AI 候选 E 为 AI 底图（A 原图两轮 edit）+ 我方 HTML UI 合成；<b>未过盲测与合规核验前不部署</b>。桌面 UI 面板从约 51% 起 + 纸面渐变；手机为 4:5 独立 edit + 紧凑 UI（375 无横向溢出）。切换按钮只做本地显示对照，不是线上回退开关。</div>
+<script>document.getElementById('toggle').addEventListener('click',function(){var w=document.getElementById('wrap');w.classList.toggle('showfb');this.textContent=w.classList.contains('showfb')?'切回修后候选 E':'切到旧 C 回退';});</script>
+</body></html>

@@ -149,3 +149,13 @@ docs/art-direction-v2/hero/v03-ai/
 - **确切费用仍无法查询**：Console 未登录（`bl usage summary` exit 3），API 响应无 usage/cost；**以百炼账单为准**。27 张可能接近或超过「≤¥10–15」意向，**无法确认**；如需继续请先看账单/确认预算；我这边已停止调用。
 - 尺寸：round1 全部 2688×1536；round2 3:4 均 1728×2368，像素测试 1664×928。`--watermark false` 在我们的输出中生效（抽检 4 张底右无水印）。
 - 原始文件：round2 原始 13 张在 `gen-r2-*/`（本地，gitignore）；`picks/` 增至 G（r2shortedit_001）、H（r2short_001）、I（r2edit_003）；`refs/`（v0.2.1 左页裁剪 + D 裁切）；`prompts/R2-*`；`contact-sheet-round2.png`；`watermark-check.png`；`round2.html`。
+
+
+---
+
+## 9. A 定点修整 + 手机 4:5（taskId `art-v2-ai-round2-fix`）
+
+- 以 A 底图 `recompose_001` 为输入：R1 4 张（fixr1_001=D底图）、R2 4 张（fixr2_001=E底图；fixr2_004=F）、手机 4:5 3 张（fixmob_002=手机底图）；新增 **3 请求/11 张**；累计 **13 请求/38 张**；全部成功、无报错；已停止调用；费用 Console 未登录查不到，以百炼账单为准。
+- **推荐 E**：`round2/hero-v03-AI-E-1440.png`（154.6KB）+ `round2/hero-v03-AI-mobile-750x1688.png`（113.8KB）；**修到**：圆白子+墨线/蜜金高光、浅橘自然手（拇指+食指）、兔折耳缩短、三卡齐、水彩更丰富；**未修到**：棋盘仍约10×10（非9×9）、插画仍约51–52%（非46–48%；UI 面板约51.4%起+渐变）、6色仍偏暖/金饰多、狐脸偏写实、AI味仍在；无分层源文件；盲测/合规未做。
+- `round2/REPORT.md` 详报；`round2/preview.html` 本地首页预览（含旧 C 回退对照）；`round2/blind-test/`（A=线上旧C，B=修后E；不显示KEY；表单/KEY/README）；`round2/compare-A-vs-fixed.png`、`compare-v021-vs-fixed.png`、`contact-sheet-fix.png`、`round2/index.html`。
+- **够不够上线**：E 够格作实际页面候选/临时上线候选；**不建议原图直接上线**；先修9×9/指节/色数+合规+接真实页面+盲测；长期全套仍约稿；top 若转约稿立即停 AI。
