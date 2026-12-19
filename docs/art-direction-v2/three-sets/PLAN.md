@@ -10,6 +10,8 @@
 
 > **执行状态 · 2026-12-19 23:12（`games-art-character-consistency` 第一版对照）**：**E1 水彩五子棋角色已修正 → PASS**（以 E1 主页 raw 为参考的 qwen-image-2.1-turbo edit 2 次免费：日 13s / 夜 8s；直接保留同一对阿栗/小团；日/夜新版 `e1-watercolor/gomoku-{day,night}.png`；旧图留档 before）；**before/after 对照 `compare-character-consistency.jpg`** + 三套 canonical `_character-sheet/{watercolor,paper,clay}/`（sheet.jpg/SOURCE.md/裁切）。B 纸艺/粘土：主页↔五子棋引用同一文件（同 B 狐/粘土狐 + 同一临时兔头像）→ **同套一致（临时兔；正式兔/阿财待渲染，不冒充正式 PASS）**。展示页新增「角色一致性 · before / after」小节（当前 `v20261219-2312`；41 图；archive `v20261219-2311`；包 10MB）。turbo 余 7/10、pro 2 未动、3.0 未用、未付费；llk/monopoly 待 G2/G3。
 
+> **执行状态 · 2026-12-19 23:21（G2 连连看三套完成）**：24 矩阵 **18/24**——主页 6/6、五子棋 6/6、**连连看 6/6 新出**（B/E1/粘土 各日/夜；E1 以 E1 主页 raw 为参考的 2 次免费 turbo edit，同一对阿栗/小团 + 复用 C3D 水果 tiles；B/粘土 既有狐/林 + 纸艺/粘土风 8 对图块（PIL）+ 同套主页角色头像）；**大富翁 0/6 待 G3**。角色一致性：E1 连连看背景来自主页 raw（同一对，PASS）；B/粘土 主页↔连连看同一狐/兔资产（同套一致；临时兔待正式化）。展示 `v20261219-2321`（48 图；archive `v20261219-2312`；11MB）；turbo 余 6/10、pro 2 未动、3.0 未用、未付费。详见 `ASSETS-INVENTORY.md §7`、`REPORT.md §7`。
+
 ## 1. 24 张 mock 矩阵（已有 6 / 新做 18）
 
 | 套 | 主页 日/夜 | 五子棋 日/夜 | 连连看 日/夜 | 大富翁 日/夜 | 合计 |

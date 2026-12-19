@@ -62,3 +62,16 @@
 - **canonical**：`_character-sheet/{watercolor,paper,clay}/`（`ali-*`、`tuantuan-*`、`avatar-*`（watercolor）、`sheet.jpg`、`SOURCE.md`）；`compare-character-consistency.jpg`；`_character-sheet/CHECKLIST.md`。工作源/raw/prompts/logs：`watercolor/_fix/`（prompt+log 进 git；raw/输出大图按 `.gitignore` 本地保留）。
 - **B 纸艺 / 粘土**：主页↔五子棋同一文件（同 B 狐/粘土狐 + 同一临时兔头像）→ 同套一致；正式兔/阿财仍待做（不计正式 PASS）。**未新增渲染**。
 - **展示**：当前 `v20261219-2312`（41 图；+角色对照 1 + 三套 sheet 3；archive `v20261219-2311`；包 10MB）；状态/清单/费用已同步 `REPORT.md §6`、`PLAN.md` 执行状态、`_character-sheet/CHECKLIST.md`。
+
+
+---
+
+## 7. G2 连连看三套（2026-12-19 23:21）
+
+- **输出**：`three-sets/{b-paper,e1-watercolor,clay}/llk-{day,night}.png`（6 张，2160×1350）；`compare/llk.jpg`；`contact-sheet.jpg`（18/24）；展示 `v20261219-2321`（48 图；archive `v20261219-2312`；11MB）。
+- **E1**：2 次 `qwen-image-2.1-turbo` edit（以 E1 主页 raw 日/夜为参考；同一对角色；日 12s / 夜 9s；免费）→ `e1-watercolor/_gen/llk-bg-{day,night}.png`；复用 `web/assets/blender/llk/tile-01..08.webp` → `_gen/llk/tile-*.png`（8 对，16 格）；`mock/llk.html`；头像=主页 `avatar-fox-*`/`avatar-tuantuan-*`；**22 图 loaded、0 error/0 4xx**。
+- **B 纸艺**：`b-paper/mock/llk.html`；既有 B 狐/蘑菇林；**纸艺风 8 对图块**（PIL，`_gen/llk/tile-01..08.png`；非 Blender 正式资产）；临时纸片兔头像；**24 图 loaded**。
+- **粘土**：`clay/mock/llk.html`；G0 粘土狐/蘑菇林；**粘土风 8 对图块**（PIL，`_gen/llk/tile-01..08.png`）；临时软陶风兔头像；**24 图 loaded**。
+- **角色一致性**：E1 连连看=主页 raw edit 同对角色（PASS）；B/粘土=同套同一狐/兔（临时兔；正式化待做）；见 `_character-sheet/CHECKLIST.md §5`。
+- **费用/工时**：E1 2 次免费 turbo（turbo 余 6/10；pro 2 未动；3.0 未用；¥0）；B/粘土 0 AI、0 CPU 渲染（PIL 图块）；本轮约 30–40 分钟。
+- **待做**：大富翁三套 6 张（G3）；正式兔/阿财；正式图块 Blender 版（当前 mock 级）；详见 §4 更新（剩余 6 张 + 正式化 ~2–3 人日）。

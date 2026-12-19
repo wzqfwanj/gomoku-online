@@ -79,3 +79,16 @@
 - **B 纸艺 / 粘土**：主页 ↔ 五子棋引用同一文件（B 狐 `b-fox-*`、粘土狐 `clay-fox-*`、同一临时兔头像）→ 同套一致；**正式纸艺兔/粘土兔/阿财未渲染，不标正式 PASS**；正式化时须三处同步并重出对照。
 - **展示**：`/gomoku/showcase/` 新增「角色一致性 · before / after」小节（对照大图 + 三套 sheet + 结论 + 规则）；三套版块 E1 五子棋换新图 + 说明；`publish_showcase.py` 增 `scan_character()`；当前 `v20261219-2312`（41 图；archive `v20261219-2311`；10MB；41/41 loaded、0 error/4xx、375 无溢出）。旧图保留 before（`inner-pages/gomoku/*` & `_gen/e1-bg-*` 未覆盖）。
 - **额度**：本轮 turbo 2 次（现余 7/10）、pro 2 未动、3.0 未用、未付费。**未做**：llk/monopoly 三套、阿财（三套）、正式纸艺兔/粘土兔。
+
+
+---
+
+## 7. G2 连连看三套（`games-three-art-sets-scope-lock`，2026-12-19 23:21）
+
+- **已出 6 张**：`three-sets/{b-paper,e1-watercolor,clay}/llk-{day,night}.png`（1440×900@1.5x → 2160×1350）；`compare/llk.jpg`（三套并排 日/夜）；`contact-sheet.jpg` 更新（18/24）。展示页自动收录（三套版块）；当前 `v20261219-2321`（48 图；archive `v20261219-2312`；11MB；48/48 loaded、0 error/4xx、375 无溢出）。
+- **E1 水彩**：以 E1 主页 raw 为参考 `qwen-image-2.1-turbo` edit 日/夜（日 12s / 夜 9s；2 次免费；**同一对阿栗/小团**，未生成另一只）→ `e1-watercolor/_gen/llk-bg-{day,night}.png`；覆盖 `mock/llk.html`：HUD/房间/比分、玩家卡（主页裁切头像）、4×4=16 格（8 对；取 `web/assets/blender/llk/tile-01..08` C3D 水果 tiles 复制到 `_gen/llk/`）、选中/已消态、提示/重排/返回、音乐/语音；16 图块 + 2 背景 + 2 头像 = 22 图 loaded、0 error/0 4xx。
+- **B 纸艺**：`b-paper/mock/llk.html`；既有 B 狐/蘑菇林 + 纸艺山丘 + 胶带；**纸艺风 8 对图块**（蘑菇/叶/橡果/雏菊/莓果/松果/栗子/星，PIL 绘制，`_gen/llk/tile-01..08.png`）；头像=既有 B 狐 + 临时纸片兔；24 图 loaded、0 error/0 4xx。
+- **粘土**：`clay/mock/llk.html`；G0 粘土狐/蘑菇林 + 软陶山丘；**粘土风 8 对图块**（同上 8 主题，PIL 软陶边/高光）；头像=G0 粘土狐 + 临时软陶风兔头像；24 图 loaded、0 error/0 4xx。
+- **角色一致性（连连看）**：E1 背景以主页 raw 为参考 edit → 同一对角色（日/夜均验证，可见两张脸/背心/折耳/红围巾/圆身）→ **PASS**；B/粘土 与主页同一文件（B 狐/粘土狐 + 同一临时兔头像）→ **同套一致**（正式兔/阿财待做，不标正式 PASS）。图块为 mock 级素材：B/粘土 为 PIL 纸片/软陶风图块（非 Blender 正式渲染）；E1 复用 C3D 水果 tiles（与线上 E1 一致）。均如实标注，不冒充正式资产。
+- **额度**：本轮 E1 LLK 2 次免费 turbo（日 12s / 夜 9s）；**turbo 余 6/10、pro 2 未动、3.0 未用、未付费**；B/粘土 0 AI、0 Blender 新渲染（PIL 图块）。
+- **未做**：大富翁三套（G3，6 张）；正式纸艺兔/粘土兔/阿财；正式 B/粘土 16 图块 Blender 版（当前 PIL mock 级）。
