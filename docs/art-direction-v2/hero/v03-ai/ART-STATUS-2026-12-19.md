@@ -58,6 +58,13 @@
 - 9×9：E1 手绘棋盘约 10×10/11×11 线；矢量叠 9×9 会双线/破坏水彩 → **按 lead 授权接受 10×10 偏差、不硬改**（证据 `integration/shots/board-crop-e1.jpg`）。
 - 交付：`integration/REPORT.md`、`integration/shots/`（E1 日/夜桌+手机、旧C 日/夜、对比、预览牌、1280、对局测试）、`integration/blind-test/`（A=线上 C、B=E1 新首页；桌面+手机+夜；Q1–Q4；KEY 隐藏；表单）；盲测未发卷/未声称通过；**主站替换等 lead 把关（未做）**；0 AI 调用/0 新图；成功累计仍 38 张/13 请求。
 
+## 3.4 E1-polish（`art-v2-e1-polish-ai`，百炼恢复后：3 请求/12 张，全部成功，已停）
+- 日间桌面 = `gen-e1pol-r1/e1pol1_004`（狐爪指节/圆白子/三卡/金饰略降）+ **矢量 9×9 兜底**（透视展开+inpaint+9横9竖+16子重排+落点；`e1-polish/picks/E1-polish-day-9x9.png`）→ staging `e1-home-2688x1536.webp`（302KB）。
+- AI 夜版桌面 = `e1night_003`（月光/提灯/萤火/深蓝紫+暖纸 UI，右面板 57.5% 让提灯露出；`e1-polish/picks/E1-polish-night-desktop.jpg`）→ `e1-night-2688x1536.webp`（391KB）；手机日 = `e1mob_003` 4:5 精修（`E1-polish-mobile-day.jpg`；棋盘仍约10×10）→ `e1-mobile-750x938.webp`（100KB）；手机夜 = 精修手机日图+CSS 暮色（非独立夜图，过渡）。
+- staging 已更新并实拍 `integration/shots/polished-{day,night}-{desktop,mobile}.png`；盲测 B 图已换 polish；旧图 `v1-e1-*` 保留；主站未动（sha `9316c1a3…`）。
+- 遗留：夜版/手机棋盘仍 ~10×10（只桌面日间叠 9×9）；手机夜为暮色；B1 可选本轮跳过（额度用满，优先 E1）；金饰/狐脸/AI味；盲测/合规未做；**主站等 lead 绿灯**。
+- 台账：本轮 12 张/3 请求（44s/49s/40s，无 Arrearage）；累计成功（我方）50 张/16 请求；`bl usage summary` 当时显示 Images 41（可能滞后）；以百炼账单为准；**已停止调用**。
+
 ## 4. 等 top 决定（未定前不产生任何 AI 费用）
 1. **充值 → 继续 B1/B2 图像级修整**（`prompts/FIX-B-r1.txt`：棋盘9×9/3卡/金杯→1–2/折耳65–75%/灰蓝鸟/降金/蓝影；每轮 ≤4 张、≤2 轮）+ B 同场景手机 4:5（3–4 张）；修后换盲测 B 图重测。或同样方式修 D（`prompts/FIX-D-r1.txt`：4卡→3卡/白子/狐爪；≤4 张/轮）。
 2. **不充值 / 用现有**：D 当前版（最强；四卡/白子/狐爪待修；手机 D 已有）或 E（手机一致；棋盘非9×9、约51:49）或 B1（约54:46；手机用 E 过渡并标注非 B）；三者均**不建议原图直接上线**。

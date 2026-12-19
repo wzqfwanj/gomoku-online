@@ -196,53 +196,22 @@ body.e1-home .music-bar{ z-index:70 !important; }
 .e1-chrome button:hover{background:rgba(251,246,234,.2)}
 html.clean .e1-chrome{display:none !important}
 
-/* ---------- night (E1 dusk treatment; automatic, no manual theme control) ---------- */
-.e1-stars{ display:none; }
-html[data-theme="dark"] body.e1-home #view-home:not([hidden]){ background:#182132 !important; }
+/* ---------- night: AI night art (desktop) + same warm-paper UI; mobile = dusk filter (auto only) ---------- */
+.e1-stars{ display:none !important; }
+html[data-theme="dark"] body.e1-home #view-home:not([hidden]){ background:#FBF6EA !important; }
 html[data-theme="dark"] body.e1-home #view-home::before{
-  filter:brightness(.58) saturate(.82) contrast(1.04) hue-rotate(-8deg);
+  background:url('/gomoku/blender-preview/hero-v2/assets/e1-night-2688x1536.webp') left center / cover no-repeat !important;
+  filter:none !important;
 }
-html[data-theme="dark"] body.e1-home .e1-stars{
-  display:block; position:absolute; inset:0; z-index:1; pointer-events:none;
-  background:
-    radial-gradient(ellipse at 10% 16%, rgba(255,235,175,.14), transparent 24%),
-    radial-gradient(ellipse at 84% 12%, rgba(190,205,255,.09), transparent 28%),
-    radial-gradient(ellipse at 30% 82%, rgba(255,205,130,.05), transparent 30%);
+/* night desktop: scene is wider (lantern at ~53%); shift paper panel right, keep warm paper UI */
+@media (min-width:901px){
+  html[data-theme="dark"] body.e1-home #view-home .fh-content{
+    left:57.5% !important; width:42.5% !important; padding-left:52px !important;
+    background:linear-gradient(90deg, rgba(253,247,234,0) 0%, rgba(253,247,234,.25) 2.5%, rgba(253,247,234,.62) 5%, rgba(253,247,234,.90) 7.5%, rgba(253,247,234,.985) 9.3%, #FBF6EA 10.6%, #FBF7EC 100%) !important;
+  }
+  /* dark lead nowrap */
+  html[data-theme="dark"] body.e1-home #view-home .fh-lead{ font-size:clamp(16px,1.3vw,18.5px) !important; white-space:nowrap !important; overflow:visible !important; }
 }
-.e1-stars i{ position:absolute; width:3px; height:3px; border-radius:50%; background:#FFEBC0; opacity:.78; box-shadow:0 0 6px 2px rgba(255,225,160,.5); }
-.e1-stars i:nth-child(1){left:4%;top:12%}.e1-stars i:nth-child(2){left:9%;top:26%}.e1-stars i:nth-child(3){left:14%;top:8%}
-.e1-stars i:nth-child(4){left:22%;top:18%}.e1-stars i:nth-child(5){left:28%;top:6%}.e1-stars i:nth-child(6){left:36%;top:15%}
-.e1-stars i:nth-child(7){left:43%;top:9%}.e1-stars i:nth-child(8){left:48%;top:22%}.e1-stars i:nth-child(9){left:5%;top:42%}
-.e1-stars i:nth-child(10){left:18%;top:36%}.e1-stars i:nth-child(11){left:33%;top:31%}.e1-stars i:nth-child(12){left:45%;top:38%}
-
-html[data-theme="dark"] body.e1-home #view-home .fh-content{
-  background:linear-gradient(90deg, rgba(27,35,52,0) 0%, rgba(27,35,52,.28) 2.5%, rgba(27,35,52,.64) 5%, rgba(27,35,52,.90) 7.5%, rgba(27,35,52,.985) 9.3%, #1D2638 10.6%, #192233 100%) !important;
-}
-html[data-theme="dark"] body.e1-home #view-home .fh-content::before{
-  background:linear-gradient(90deg,rgba(10,14,26,0),rgba(10,14,26,.28) 45%,rgba(10,14,26,.34) 55%,rgba(10,14,26,0)) !important;
-}
-html[data-theme="dark"] body.e1-home #view-home .fh-content::after{ opacity:.16 !important; mix-blend-mode:screen !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-eyebrow{ color:#CBBFA8 !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-title{ color:#F6ECD8 !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-lead{ color:#D3C7B4 !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-card{ border-bottom-color:rgba(243,234,216,.18) !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-card:first-child{ border-top-color:rgba(243,234,216,.18) !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-icon{ background:#2A3448 !important; border-color:rgba(243,234,216,.55) !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-text h2{ color:#F6ECD8 !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-text p{ color:#C9BFA9 !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-text p span + span::before{ color:#9C9284 !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-btn{ color:#F0B58A !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-btn:hover:not(:disabled){ color:#FFD1AE !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-divider{ color:#D3C7B4 !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-field{ background:#2A3448 !important; border-color:rgba(243,234,216,.35) !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-input{ color:#F6ECD8 !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-input::placeholder{ color:#9C9284 !important; }
-html[data-theme="dark"] body.e1-home #view-home #join-submit.fh-btn{ background:#C0703F !important; border-color:#E7B986 !important; color:#FFF7E8 !important; }
-html[data-theme="dark"] body.e1-home #view-home #join-submit.fh-btn:hover:not(:disabled){ background:#B56335 !important; color:#FFF7E8 !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-hint{ color:#C9BFA9 !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-footnote{ color:#A99F8D !important; }
-html[data-theme="dark"] body.e1-home #view-home .fh-footnote strong{ color:#CBBFA8 !important; }
-html[data-theme="dark"] body.e1-home .music-bar{ background:rgba(32,40,56,.92) !important; border-color:rgba(243,234,216,.18) !important; color:#E9DFCB !important; }
 
 /* ---------- mobile: 375×844 layout (E1 portrait 4:5 art top, compact paper UI below) ---------- */
 @media (max-width:900px){
@@ -288,4 +257,10 @@ html[data-theme="dark"] body.e1-home .music-bar{ background:rgba(32,40,56,.92) !
   .e1-chrome b{ font-size:9px !important; }
   .e1-chrome button{ font-size:10px !important; padding:3px 6px !important; }
   html[data-theme="dark"] body.e1-home #view-home .fh-content{ background:#192233 !important; }
+  html[data-theme="dark"] body.e1-home #view-home:not([hidden]){ background:#FBF6EA !important; }
+  html[data-theme="dark"] body.e1-home #view-home::before{
+    background:url('/gomoku/blender-preview/hero-v2/assets/e1-mobile-750x938.webp') top center / 100% 100% no-repeat !important;
+    filter:brightness(.62) saturate(.86) contrast(1.03) hue-rotate(-8deg) !important;
+  }
+  html[data-theme="dark"] body.e1-home #view-home .fh-content{ background:#FBF6EA !important; }
 }

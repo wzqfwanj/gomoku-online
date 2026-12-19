@@ -218,3 +218,11 @@ docs/art-direction-v2/hero/v03-ai/
 - 按 lead「对外已说默认按 E1 收尾上线」推进：**预览** https://wkeeli.cn/gomoku/blender-preview/hero-v2/ （staging；真实 app/API/音乐/音效/自动主题/旧C回退；主站未动，sha `9316c1a3…` 前后一致、title 联机小游戏）。
 - **0 AI 调用 / 0 新图**；成功累计仍 38 张/13 请求；欠费后未再调用；费用以百炼账单为准。
 - 详见 `integration/REPORT.md`：真实首页接入；日 E1 / 夜 E1 暮色（CSS，过渡方案；与旧 C 夜对比见 `integration/shots/night-compare-desktop.png`）；9×9 **接受 10×10 偏差不硬改**；盲测包 `integration/blind-test/`（A=线上 C，B=E1 新首页；桌面+手机+夜；Q1–Q4；KEY 隐藏）；截图 `integration/shots/`；主站替换等 lead 把关。
+
+
+---
+
+## 16. E1-polish（`art-v2-e1-polish-ai`；百炼恢复后）
+
+- 3 请求/12 张（R1 日修 4、R2 AI 夜 4、R3 手机 4）；全部成功；无 Arrearage；已停止调用；B1 可选跳过（额度用满，优先 E1）；累计成功（我方）50 张/16 请求；usage 当时显示 Images 41（可能滞后）；以百炼账单为准。
+- 详见 `e1-polish/REPORT.md` 与 `integration/REPORT.md §9`：桌面日 = `e1pol1_004` + **矢量 9×9 兜底**（清晰 9×9；16 子重排/淡红落点；inpaint 有轻微柔化；只叠桌面日间）；桌面夜 = **AI 夜版 `e1night_003`**（月/提灯/萤火；面板 57.5%）；手机日 = `e1mob_003` 4:5 精修（棋盘仍 ~10×10）；手机夜 = 精修手机日图+CSS 暮色（过渡）；金饰仍略多/狐脸偏写实/AI 味/无分层；B1 未改；盲测/合规未做；主站未动，等 lead 绿灯。
