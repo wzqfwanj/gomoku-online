@@ -1,4 +1,4 @@
-> ⚠️ **Superseded（2026-12-19 22:10）**：统一入口已改为 **https://wkeeli.cn/gomoku/showcase/**（版本化轮替、archive）；`/gomoku/gallery/` 现 **308 → `/gomoku/showcase/`**，旧 gallery 不再作为入口。发布脚本改为 **`scripts/publish_showcase.py`**；最新规则/用法以 **`docs/SHOWCASE.md`** 为准。本文件仅留作历史记录（gallery 的备份/releases 仍保留）。
+> ⚠️ **Superseded（2026-12-19 22:10）**：统一入口已改为 **https://wkeeli.cn/gomoku/showcase/**（版本化轮替、archive）；`/gomoku/gallery/` 现 **308 → `/gomoku/showcase/`**，旧 gallery 不再作为入口（现 `/gomoku/gallery/` 也直接 200 同一 showcase 页，仅作兼容 alias；主入口只发 `/gomoku/showcase/`）。发布脚本改为 **`scripts/publish_showcase.py`**；最新规则/用法以 **`docs/SHOWCASE.md`** 为准。本文件仅留作历史记录（gallery 的备份/releases 仍保留）。
 
 # 统一公网展示页 GALLERY（内部文档；taskId `games-unified-gallery`）
 

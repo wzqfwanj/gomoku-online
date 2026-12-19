@@ -1,7 +1,7 @@
 # 统一公网展示页 SHOWCASE（当前唯一入口；内部文档 · taskId `games-showcase-unified`）
 
 > **唯一发给 top 的入口 URL：`https://wkeeli.cn/gomoku/showcase/`**
-> （带斜杠 **200**；**不带斜杠也 200 直接返回**（2026-12-19 22:22 起，不再 308；配合 `<base href="/gomoku/showcase/">` 相对资源正确）；静态、公开免登录；HTML `Cache-Control: no-store`。旧 `/gomoku/gallery/` 已 **308 → `/gomoku/showcase/`**；旧 `/gomoku/blender-preview/showcase/` 作为「全部美术版本」历史页保留（页面内已链 `?v=6`，仍 200）。
+> （带斜杠 **200**；**不带斜杠也 200 直接返回**（2026-12-19 22:22 起，不再 308；配合 `<base href="/gomoku/showcase/">` 相对资源正确）；静态、公开免登录；HTML `Cache-Control: no-store`。**兼容 alias：`/gomoku/gallery/` 与 `/gomoku/gallery` 也直接 200 同一页（22:26 起，不再 308；Caddy 同一 backend；`/gomoku/gallery/manifest.json` 亦 200 同 manifest），但对外只发 `/gomoku/showcase/`。**旧 `/gomoku/gallery/` 现也直接 200 同一页（兼容 alias，对外不宣传；主入口仍只发 `/gomoku/showcase/`）；旧 `/gomoku/blender-preview/showcase/` 作为「全部美术版本」历史页保留（页面内已链 `?v=6`，仍 200）。
 > 长期规则：**所有待看/待选游戏美术素材都发到同一个 `/gomoku/showcase/`，只保留这一个入口 URL；每次发布生成新版本，旧版自动归档，当前图覆盖稳定路径；重跑同一脚本、同一 URL 自动更新。**
 
 ## 1. 当前版（页面顶部/`manifest.json` 为准）
@@ -59,7 +59,7 @@ python scripts/publish_showcase.py --no-optimize
   - `handle /gomoku/showcase { header Cache-Control "no-store, max-age=0"; rewrite * /blender-preview/showcase-unified/index.html; reverse_proxy … }` → **无斜杠直接 200**（22:22 起，替代原 308）；
   - `handle_path /gomoku/showcase/*` 内加 `header Cache-Control "no-store, max-age=0"`；当前页 `<base href="/gomoku/showcase/">`；归档页 base 重写为 `/gomoku/showcase/archive/<ver>/`；
   - `handle_path /gomoku/showcase/* { rewrite * /blender-preview/showcase-unified{uri}; reverse_proxy http://180.76.180.249:8086 { header_up X-Forwarded-Prefix /gomoku; flush_interval -1 } }`；
-  - 旧 `/gomoku/gallery` 与 `/gomoku/gallery/*` → `redir * /gomoku/showcase/ 308`（只留一个入口；旧 gallery 文件保留但不服务；旧展示 URL 自动到新页）；
+  - `/gomoku/gallery` 与 `/gomoku/gallery/*` → **直接 200 同一 showcase 页**（22:26 起，不再是 308；`handle`/`handle_path` rewrite 到 `/blender-preview/showcase-unified{uri}`；仅作兼容 alias，对外只发 `/gomoku/showcase/`；备份 `Caddyfile.bak-before-gallery-alias-20261219-2226`）；
   - 旧 `/gomoku/blender-preview/showcase/` 历史总览页未动（200）；其他 `/gomoku/*` 路由未动；`caddy validate` Valid、`reload`（未重启 gomoku）。
   - 注：Caddy 里另有之前 `games-showcase-alias-caddy` 加的 alias 块，已一并替换；现在 `showcase-unified` 出现 3 次（注释/rewrite/备份名无关）。
 - **回滚**：
@@ -69,7 +69,7 @@ python scripts/publish_showcase.py --no-optimize
 - **备份现状**：本轮首次部署 showcase 无旧 `web/showcase`（故无 `backup-showcase-before-*`）；release tar 已存 `/opt/gomoku/showcase-releases/showcase-v20261219-220949.tar.gz`（5.08MB，含当前+archive）；下次发布将自动生成 `backup-showcase-before-<newver>.tar.gz` 与 mirror 备份。旧 gallery 备份保留。
 
 ## 5. 验证（2026-12-19 22:10 CST；无头 Edge 独立 profile）
-- 公网：`/gomoku/showcase/` **200**（40,857 B）；**`/gomoku/showcase` 无斜杠也直接 200**（同 HTML；不再 308）；`manifest.json` 200（21,709 B）；`/archive/index.html` 200；`archive/v20261219-2209/index.html` + 其 assets + manifest 200；`/gomoku/gallery/` & `/gomoku/gallery` → **308 → `/gomoku/showcase/`**；旧 `/gomoku/blender-preview/showcase/?v=6` 200；`/gomoku/` 200。
+- 公网：`/gomoku/showcase/` **200**（40,857 B）；**`/gomoku/showcase` 无斜杠也直接 200**（同 HTML；不再 308）；**`/gomoku/gallery/`、`/gomoku/gallery`、`/gomoku/gallery/manifest.json` 也 200 同一页/同 manifest**（兼容 alias；无头 Edge 三入口 22/22 loaded、0 error）；`manifest.json` 200（21,709 B）；`/archive/index.html` 200；`archive/v20261219-2209/index.html` + 其 assets + manifest 200；`/gomoku/gallery/` & `/gomoku/gallery` → **308 → `/gomoku/showcase/`**；旧 `/gomoku/blender-preview/showcase/?v=6` 200；`/gomoku/` 200。
 - 1440×1000（带斜杠/无斜杠都测）：`scrollWidth=1440`；**22/22 图片 loaded、0 broken、0 pageerror、0 console error、0 4xx/失败**；字体 loaded；内容检查（当前版本 v20261219-220949、待你选 A/B/C、时间线尚未接入、日/夜 2 态、内页双版本、样张已出、制作中占位、E1 新首页已上线、全部美术版本、历史版本入口）全通过；archive 页 8 缩略图全载。
 - 375×844：`scrollWidth=375`；**22/22 loaded、0 error/0 4xx/0 失败**；顶栏导航换行不截、卡片单列/2 列、无溢出；截图核对。
 - 资源全量：22 图 + favicon 等经当前页加载全 200（2.45MB）；归档资源 200。
