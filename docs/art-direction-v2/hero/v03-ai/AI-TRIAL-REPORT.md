@@ -95,6 +95,7 @@ docs/art-direction-v2/hero/v03-ai/
   picks/                        # 6 张最佳原始 AI 图（q95 JPEG：A–F）
   prompts/P1-bookspread.txt, P3-cn-painterly.txt
   gen-*/                        # 原始 14 张（本地；gitignored，不提交 ~70MB）
+  images/                       # 并行试稿留下的 4 张（contact-sheet-trial1.jpg、trial-cn-1/2.png、trial-p1-1.png；非本报告 14 张统计，未用于 A/B/C 候选）
   *-log.json                    # bl 返回日志（含临时签名 URL；本地，gitignored，不提交）
 ```
 - 已保留 v0.2/v0.2.1/v0.1 全部文件，未删未改；线上/`web/`/dev2 未动；未联系画师/未采购/未付款。
