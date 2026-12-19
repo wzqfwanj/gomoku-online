@@ -5,8 +5,8 @@
 > 长期规则：**所有待看/待选游戏美术素材都发到同一个 `/gomoku/showcase/`，只保留这一个入口 URL；每次发布生成新版本，旧版自动归档，当前图覆盖稳定路径；重跑同一脚本、同一 URL 自动更新。**
 
 ## 1. 当前版（页面顶部/`manifest.json` 为准）
-- **当前版本**：`v20261219-2221`（updated `2026-12-19 22:21` CST；含「五子棋双版本 · 素材清单 / 费用摘要」）；**22 图**，当前资源 ~2.41MB，全部 WebP（≤1280 宽）+ lazy；包 8MB（含 archive 2 份，≤10MB）。
-- **历史版本**：`v20261219-2214` 与 `v20261219-220949`（各 22 图，已归档 `archive/<ver>/`；含当时 index/manifest/assets；更早内容相同的 `v20261219-2209` 已从 archive 精简以保 ≤10MB，其 git 历史/发布包仍在）。`archive/index.html` 可回访；当前版页面导航/顶部/页脚均有「历史版本」入口。**已实测轮替**：`v20261219-2209` → `v20261219-220949` → `v20261219-2214` → 当前 `v20261219-2221`；最近两版已自动归档；archive 列表/归档快照（含 base 重写）200。
+- **当前版本**：`v20261219-2226`（updated `2026-12-19 22:26` CST；含「五子棋双版本 · 素材清单 / 费用摘要」+ paper-grain 补齐）；**22 图**，当前资源 ~2.41MB，全部 WebP（≤1280 宽）+ lazy；包 8MB（含 archive 2 份，≤10MB；79 files）。
+- **历史版本**：`v20261219-2221` 与 `v20261219-2214`（各 22 图，已归档 `archive/<ver>/`，各含 index/manifest/assets/e1/paper-grain.webp；更早内容相同的 `v20261219-220949`/`v20261219-2209` 已从 archive 精简以保 ≤10MB，其 git 历史/发布包仍在）。`archive/index.html` 可回访；当前版页面导航/顶部/页脚均有「历史版本」入口。**已实测轮替**：`v20261219-2209` → `v20261219-220949` → `v20261219-2214` → `v20261219-2221` → 当前 `v20261219-2226`；最近两版已自动归档；archive 列表/归档快照（含 base 重写）200。
 - 内容（与上一版 gallery 相同）：
   1. **E1 时间线 · 待你选 A/B/C**（待选·未接入）：contact-sheet 大图 + 8 picks（桌面 6 段：清晨/上午/午后/黄昏/夜晚/深夜，段名+时间+主句+说明；手机清晨/深夜 2 张）；A/B/C 方案（A 原稿直接全量接入 ~1–1.5 天；B 先小修再全量 ~2–3 天（建议）；C 先保留日/夜两态 0 工时）；明确「**首页目前仍是日/夜 2 态，时间线尚未接入**；选定前不接、不假定选择」。
   2. **内页双版本 · 进行中**：五子棋 样张已出·待审（compare + contact-sheet + B 日/夜 + E1 日/夜 = 6 图）；连连看/大富翁 虚线圈占位；自动扫描 `inner-pages/`。
@@ -44,6 +44,7 @@ python scripts/publish_showcase.py --no-optimize
 | 内页双版本 | `docs/art-direction-v2/inner-pages/{gomoku,llk,monopoly}/**`：`compare*`/`contact*`→ compares；`b-paper/**` 或顶层 `b-*`→B 纸艺；`e1-watercolor/**` 或顶层 `e1-*`→E1 水彩；其余→other；忽略 `_gen/ mock/ previews/ src/ online-now-shots/` |
 | G0 | `docs/design/blender-samples/sheets/{a_clay_sheet,b_paper_sheet,c_watercolor_sheet}.png` |
 
+- 纸纹兜底：构建时把 `/gomoku/assets/e1/paper-grain.webp` 复制到当前与各归档 `assets/e1/paper-grain.webp` → `/gomoku/showcase/assets/e1/paper-grain.webp` 与 `/gomoku/gallery/assets/e1/paper-grain.webp` 均 200（CSS 仍用绝对 `/gomoku/assets/e1/paper-grain.webp`，实测浏览器请求 200）。
 - 优化：Pillow → WebP q86（contact q88）；桌面 ≤1280、手机 ≤760、G0 ≤900；稳定名（`assets/timeline/desktop-01-dawn.webp`、`assets/inner/gomoku/compare.webp`、`b-gomoku-day.webp`、`e1-gomoku-day.webp` 等；未来 `b-paper/day.png` → `assets/inner/llk/b-day.webp`）。
 - 部署：`web/showcase` → `scp -r` dev `/tmp/showcase-publish/` → 替换 `/opt/gomoku/web/showcase/`（规范副本）并镜像 `/opt/gomoku/web/blender-preview/showcase-unified/`（server 实际可服务目录）→ 存 `/opt/gomoku/showcase-releases/showcase-<version>.tar.gz`；若旧版存在先备份 `backup-showcase-before-<version>.tar.gz` / `backup-showcase-mirror-before-<version>.tar.gz`。
 - **以后加内容**：把图放入对应源目录 → 运行 `python scripts/publish_showcase.py` → 同一 URL 出现新版本、上一版自动进 archive；无需改 HTML/URL。
@@ -72,7 +73,7 @@ python scripts/publish_showcase.py --no-optimize
 - 公网：`/gomoku/showcase/` **200**（40,857 B）；**`/gomoku/showcase` 无斜杠也直接 200**（同 HTML；不再 308）；**`/gomoku/gallery/`、`/gomoku/gallery`、`/gomoku/gallery/manifest.json` 也 200 同一页/同 manifest**（兼容 alias；无头 Edge 三入口 22/22 loaded、0 error）；`manifest.json` 200（21,709 B）；`/archive/index.html` 200；`archive/v20261219-2209/index.html` + 其 assets + manifest 200；`/gomoku/gallery/` & `/gomoku/gallery` → **308 → `/gomoku/showcase/`**；旧 `/gomoku/blender-preview/showcase/?v=6` 200；`/gomoku/` 200。
 - 1440×1000（带斜杠/无斜杠都测）：`scrollWidth=1440`；**22/22 图片 loaded、0 broken、0 pageerror、0 console error、0 4xx/失败**；字体 loaded；内容检查（当前版本 v20261219-220949、待你选 A/B/C、时间线尚未接入、日/夜 2 态、内页双版本、样张已出、制作中占位、E1 新首页已上线、全部美术版本、历史版本入口）全通过；archive 页 8 缩略图全载。
 - 375×844：`scrollWidth=375`；**22/22 loaded、0 error/0 4xx/0 失败**；顶栏导航换行不截、卡片单列/2 列、无溢出；截图核对。
-- 资源全量：22 图 + favicon 等经当前页加载全 200（2.45MB）；归档资源 200。
+- 资源全量：22 图 + favicon 等经当前页加载全 200（2.41MB）；**paper-grain 修复（22:26 后）：`/gomoku/showcase/assets/e1/paper-grain.webp`、`/gomoku/gallery/assets/e1/paper-grain.webp` 均 200；浏览器加载 `/gomoku/assets/e1/paper-grain.webp` 200；`?v=...&x=1` 任意 query 在 showcase/ 与 gallery/ 均 200；归档 v2221 22/22 loaded**；当前 `v20261219-2226`（updated 22:26；archive `[v20261219-2221, v20261219-2214]`）。
 - 主站：`/gomoku/` 200；`/api/health` `{"ok":true,...}`；主站 index sha 未变；gomoku active/PID 56740/NRestarts 0；Caddy active。
 - 截图：`docs/screenshots/showcase/showcase-desktop-fold.png`、`showcase-desktop-full.webp`、`showcase-mobile-fold.png`、`showcase-mobile-full.jpg`、`showcase-archive.png`。
 

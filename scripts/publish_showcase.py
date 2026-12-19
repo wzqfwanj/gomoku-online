@@ -710,6 +710,15 @@ figure{{margin:0}}
     manifest["previous_version"] = archive_entries[0]["version"] if archive_entries else None
     archive_count = len(archive_entries)
 
+    # ---- 纸纹兜底：把 /gomoku/assets/e1/paper-grain.webp 也复制到当前 & 各归档 assets/e1/（有些静态检查器会相对 base 解析；补齐后两种路径都 200）----
+    grain = ROOT / "web" / "assets" / "e1" / "paper-grain.webp"
+    if grain.exists():
+        targets = [TMP / "assets"] + [d / "assets" for d in sorted((TMP / "archive").glob("*")) if d.is_dir() and d.name != "index.html"]
+        for ta in targets:
+            (ta / "e1").mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(grain, ta / "e1" / "paper-grain.webp")
+        eprint("[assets] paper-grain.webp copied to current + archive assets/e1/")
+
     # ---- 写当前页面（assets/ 与 manifest 加 ?v=<version> 破缓存；历史链接保持相对）----
     html = "".join(parts)
     html = re.sub(r'(src|href)="(assets/[^"?#]+\.(?:webp|svg))"', lambda m: f'{m.group(1)}="{m.group(2)}?v={version}"', html)
