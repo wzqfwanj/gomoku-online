@@ -91,6 +91,14 @@
 - 验证：4 张 mock 1440×900 无溢出、0 console/pageerror/0 失败、图片全载；线上未动；时间线未动。
 - ETA/estimate：样张阶段三页双版本约 2 天量级（再做连连看+大富翁 1–1.5 天）；可上线真实页面双版本三页约 12–15 人日（并行 6–7.5 工作日）；先五子棋双版本约 4–5 人日（并行 2–2.5 天）；详 `ASSETS-INVENTORY.md`。**等 lead/top 看样张。**
 
+## 3.9 统一公网展示页 gallery（`games-unified-gallery` · 2026-12-19 22:00）
+- **唯一发 top 的 URL：https://wkeeli.cn/gomoku/gallery/**（带/不带斜杠都 200；静态、公开、无登录；新路径避旧缓存）。之后所有待看内容只发这一个链接。
+- 内容：① E1 时间线「待你选 A/B/C」contact sheet + 8 picks（桌 6 + 手机 2，段名/文案）+ A/B/C 方案说明（A 原稿直接全量 / B 先小修再全量（建议）/ C 先保留日/夜两态）+ 明确「首页仍日/夜 2 态、时间线未接入」；② 内页双版本进行中：五子棋样张（compare/contact + B/E1 日/夜 6 图），连连看/大富翁占位（自动扫描 `inner-pages/`）；③ E1 新首页已上线实拍 4 张 + 链接；④ 全部版本入口/G0 三风格；⑤ 线上游戏。
+- 自动发布：`scripts/publish_gallery.py`（扫描本地源 → 优化 WebP ≤1280/hash → `web/gallery/{index.html,manifest.json,assets}` → 部署 dev `/opt/gomoku/web/gallery` + 镜像 `/opt/gomoku/web/blender-preview/gallery`；Caddy 精确 `handle /gomoku/gallery` + `handle_path /gomoku/gallery/*` 映射；因 server 静态白名单不含 /gallery；未改 server.py）；用法/加内容/回滚见 `docs/GALLERY.md`。
+- 部署：备份 `Caddyfile.bak-before-gallery-20261219-2200`；validate/reload Caddy；release tars `/opt/gomoku/gallery-releases/gallery-*.tar.gz` + `backup-gallery-before-*`；**主站 index sha 仍 `60fc1cef…` 未动；gomoku 未重启（PID 56740/NRestarts 0）**。
+- QA：`gallery/` 200、无斜杠 200；22 图 + favicon 全 200；1440/375 无横向溢出、22/22 loaded、0 error/4xx/failed；截图 `docs/screenshots/gallery/`；构建 v20261219-220025 / updated 22:00。
+- 时间线未接/未假定；内页样张仅五子棋；详见 `docs/GALLERY.md`。
+
 ## 4. 等 top 决定（未定前不产生任何 AI 费用）
 1. **充值 → 继续 B1/B2 图像级修整**（`prompts/FIX-B-r1.txt`：棋盘9×9/3卡/金杯→1–2/折耳65–75%/灰蓝鸟/降金/蓝影；每轮 ≤4 张、≤2 轮）+ B 同场景手机 4:5（3–4 张）；修后换盲测 B 图重测。或同样方式修 D（`prompts/FIX-D-r1.txt`：4卡→3卡/白子/狐爪；≤4 张/轮）。
 2. **不充值 / 用现有**：D 当前版（最强；四卡/白子/狐爪待修；手机 D 已有）或 E（手机一致；棋盘非9×9、约51:49）或 B1（约54:46；手机用 E 过渡并标注非 B）；三者均**不建议原图直接上线**。
