@@ -179,3 +179,13 @@ docs/art-direction-v2/hero/v03-ai/
 - 尝试 `bl image edit`（输入 `gen-r2-short-edit/r2shortedit_001.png`；`prompts/FIX-D-r1.txt`；`--size 3:4 --n 4 --watermark false`）→ **2s 失败 `HTTP 400 / api_code Arrearage / overdue payment`**（request_id `fb0d6f90-6bbf-9631-93ec-54f98c3e95eb`）；**已停止所有 AI 调用、未重试**；本轮 **0 张生成**；累计成功仍 **13 请求 / 38 张**；D 未改（仍 4 卡/白子/狐爪待修）；不冒充修好。
 - **已交付（不需生成）**：`preview/`（`index.html` 桌面 1440×900 + `mobile.html` 375×844；链接到现有线上游戏 `https://wkeeli.cn/gomoku/` 与 `?room=`；可切旧 C 版对比；未动 web/未部署）；`blind-test-D/`（A=当前线上 C，B=D 当前未修版；桌面+手机；`盲测表单.md`、`KEY.md`、`README.md`；不显示 KEY）；`round3-D-fix/REPORT.md`；`round2.html`/`index.html` 已加 D/round3/preview 链接；`prompts/FIX-D-r1.txt` 备复用。
 - 选择：充值后跑 `FIX-D-r1.txt`（≤4 张/轮，最多 2 轮；手机 D 已有/如需修后另出）→ 修后换 B 图重测；否则用 D 当前版作方向验证；或 B1/A-fix E；或约稿（B/D 作 target）；**未过盲测/合规不部署；top 转约稿即停 AI**。
+
+
+---
+
+## 12. 停止生成 / Arrearage 状态总表（`art-v2-ai-stop-arrears`）
+
+- 详见 **`ART-STATUS-2026-12-19.md`**：**成功累计 38 张 / 13 请求**；欠费后 **2 次失败尝试**（B1 R1、D R1；均 HTTP400 Arrearage，各 2s，0 张），**均未重试、之后未再调用**；费用以百炼账单为准；等 top 决定（充值继续 B1/B2 或 D 图像级修整 / 用现有 E 或 D / 转约稿）；**未定前不再产生任何 AI 费用**。
+- B1-UI 已按咨询/lead 对齐：约 **54:46**（UI 内容 x≈782=54.3%；纸面渐变自 x=700=48.6%）；纸色 `#FBF7EA`/淡书脊/UI 上移/音乐条统一；`b-fix/index.html`、`compare-v021-vs-AI-B1.png`、`compare-B-vs-B1.png`、`b-fix/REPORT.md`。
+- 手机 4:5：**暂用现有 E 场景** → `b-fix/mobile-fallback.html`（明确标注「非 B/B1 独立生成；仅版式过渡；不要当 B1 手机盲测/上线图」）；`b-fix/blind-test/` 仍仅桌面 C vs B1；D 手机已有（`hero-v03-AI-D-mobile-750x1688.png`）。
+- 未做需要 AI/人工修图的 9×9 棋盘/3卡/狐爪等；未部署、未动 web/线上、未删旧 A/B/C/D/E/F/B1；B1/D/E 均不建议原图直接上线。
