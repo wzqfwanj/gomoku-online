@@ -351,7 +351,7 @@ body{{margin:0;background:var(--paper);color:var(--ink);font-family:'LXGW WenKai
 body::before{{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
   radial-gradient(1100px 500px at 8% -5%,rgba(226,169,59,.14),transparent 60%),
   radial-gradient(900px 520px at 96% 4%,rgba(79,107,74,.12),transparent 62%)}}
-body::after{{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:url('/gomoku/assets/e1/paper-grain.webp');background-size:380px;opacity:.20;mix-blend-mode:multiply}}
+body::after{{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:url('assets/e1/paper-grain.webp');background-size:380px;opacity:.20;mix-blend-mode:multiply}}
 .wrap{{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:1}}
 .serif{{font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-weight:700}}
 a{{color:var(--accent);text-decoration:none}}

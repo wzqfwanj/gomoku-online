@@ -1,11 +1,12 @@
-> ⚠️ **Superseded（2026-12-19 22:10）**：统一入口已改为 **https://wkeeli.cn/gomoku/showcase/**（版本化轮替、archive）；`/gomoku/gallery/` 现 **308 → `/gomoku/showcase/`**，旧 gallery 不再作为入口（现 `/gomoku/gallery/` 也直接 200 同一 showcase 页，仅作兼容 alias；主入口只发 `/gomoku/showcase/`）。发布脚本改为 **`scripts/publish_showcase.py`**；最新规则/用法以 **`docs/SHOWCASE.md`** 为准。本文件仅留作历史记录（gallery 的备份/releases 仍保留）。
+# 统一公网展示页 GALLERY（内部历史文档；已被 SHOWCASE 取代）
 
-# 统一公网展示页 GALLERY（内部文档；taskId `games-unified-gallery`）
+> **对外唯一入口（唯一发给 top 的 URL）：`https://wkeeli.cn/gomoku/showcase/`**
+> **`/gomoku/gallery/` 与 `/gomoku/gallery` = 内部/兼容别名（alias）**：与 showcase 返回**同一页**（均 200，不再 308），**不再对外发送、不再作为独立入口**；内容/版本/轮替完全同一份。
+> 当前规范发布脚本：**`scripts/publish_showcase.py`**；最新规则（版本化 `vYYYYMMDD-HHMM`、`archive/<旧版本>/`、`manifest.version/current[]/archive[]`、回滚）见 **`docs/SHOWCASE.md`**。
+> 迁移记录：2026-12-19 22:10 起 `/gomoku/showcase/` 上线并成为唯一对外入口；22:26 起 gallery 改为直接 200 同页 alias（此前曾 308→showcase）；**URL 未改**。gallery 的旧发布脚本 `scripts/publish_gallery.py` 与旧 `/opt/gomoku/gallery-releases` 仅作历史/回滚保留，不再使用。
+> 说明：下方为 gallery 时期（2026-12-19 22:00 及之前）的历史记录；凡与「唯一发 top = /gallery/」「gallery 为规范入口」相关表述均已失效，以本段为准。
 
-> **唯一要发给 top 的公网链接**：**https://wkeeli.cn/gomoku/gallery/** （带/不带斜杠都 **200**；静态页；公开免登录；新路径避免旧缓存）。
-> 之后所有待看内容（E1 时间线 A/B/C、内页双版本样张、E1 线上实拍等）都只发这一个 URL；新内容落地后**重跑同一发布脚本**，同一 URL 自动更新（不换链接）。
-
-## 1. 当前内容（2026-12-19 22:00 构建 v20261219-220025；更新时间以页面顶部/`manifest.json` 为准）
+## 1. 历史内容快照（2026-12-19 22:00 构建 v20261219-220025；**当前版/最新清单以 `/gomoku/showcase/` 与 `docs/SHOWCASE.md` 为准**）
 - **顶部**：品牌「游戏美术 · 展示」+ 最后更新时间 + 自动发布版本号 + 锚点导航 + 图片总数。
 - **① E1 时间线 · 待你选 A/B/C**（待选 · 未接入）：`contact-sheet` 大图 + 8 张 picks（桌面 6 段：清晨/上午/午后/黄昏/夜晚/深夜；手机清晨/深夜；每张带段名、时间、一句话、说明）+ **A/B/C 选项说明** + 明确状态「首页目前仍是日/夜 2 态，时间线尚未接入；选定前不接、不假定选择」。
   - 可选项（页面同款）：**A 原稿直接全量接入**（~1–1.5 天；保留已知细节：桌面折耳变直立/爪偏深棕/留白 38–47%/棋盘约 10×10）；**B 先小修再全量接入（建议）**（~2–3 天；优先免费额度，超出报批）；**C 先保留日/夜两态**（时间线留档，0 工时）。

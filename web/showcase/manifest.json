@@ -1,10 +1,10 @@
 {
   "gallery": "游戏美术 · 展示",
-  "version": "v20261219-2226",
+  "version": "v20261219-2229",
   "url": "https://wkeeli.cn/gomoku/showcase/",
-  "updated_at": "2026-12-19T22:26:39+08:00",
-  "updated_at_cst": "2026-12-19 22:26",
-  "build": "v20261219-2226",
+  "updated_at": "2026-12-19T22:29:00+08:00",
+  "updated_at_cst": "2026-12-19 22:29",
+  "build": "v20261219-2229",
   "counts": {
     "timeline": {
       "contact": 1,
@@ -627,23 +627,23 @@
   ],
   "archive": [
     {
+      "version": "v20261219-2226",
+      "updated_at": "2026-12-19 22:26",
+      "path": "archive/v20261219-2226/",
+      "index": "archive/v20261219-2226/index.html",
+      "manifest": "archive/v20261219-2226/manifest.json",
+      "items": 22
+    },
+    {
       "version": "v20261219-2221",
       "updated_at": "2026-12-19 22:21",
       "path": "archive/v20261219-2221/",
       "index": "archive/v20261219-2221/index.html",
       "manifest": "archive/v20261219-2221/manifest.json",
       "items": 22
-    },
-    {
-      "version": "v20261219-2214",
-      "updated_at": "2026-12-19 22:14",
-      "path": "archive/v20261219-2214/",
-      "index": "archive/v20261219-2214/index.html",
-      "manifest": "archive/v20261219-2214/manifest.json",
-      "items": 22
     }
   ],
   "archive_index": "archive/index.html",
-  "previous_version": "v20261219-2221",
-  "assets_total_bytes": 7753737
+  "previous_version": "v20261219-2226",
+  "assets_total_bytes": 7753775
 }
