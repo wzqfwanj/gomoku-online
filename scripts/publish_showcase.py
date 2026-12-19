@@ -475,6 +475,13 @@ figure{{margin:0}}
 .foot .row{{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}}
 .foot a{{color:var(--muted);text-decoration:underline;text-underline-offset:2px}}
 
+.matbox{{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:11px 0 2px;font-size:12.3px;line-height:1.7;color:var(--muted)}}
+.matbox>b{{display:block;font-family:'Noto Serif SC',serif;font-size:15px;color:var(--ink);margin-bottom:5px}}
+.matgrid{{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+.matgrid h4{{margin:0 0 3px;font-family:'Noto Serif SC',serif;font-size:13.5px;color:var(--accent)}}
+.matgrid ul{{margin:0;padding-left:16px}}
+.matnote{{margin:6px 0 0;font-size:11.5px;color:var(--soft)}}
+@media(max-width:640px){{.matgrid{{grid-template-columns:1fr;gap:6px}}}}
 @media (max-width:980px){{
   h1{{font-size:40px}}
   .tl-desktop{{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -611,7 +618,8 @@ figure{{margin:0}}
                     parts.append(f'''      <figure class="card"><a class="img" href="{safe_text(it["src"])}" target="_blank" rel="noopener">{img_tag(it, it["title"])}</a><figcaption><b>{safe_text(it["title"])}</b><a class="zoom" href="{safe_text(it["src"])}" target="_blank" rel="noopener">看大图 ↗</a></figcaption></figure>
 ''')
                 parts.append('    </div>\n')
-            parts.append('''    <p class="paths">样张为 1440×900 整页设计 mockup（非真实可玩页面）；B=Blender 本地 CPU 渲染 + CSS 纸艺 UI；E1=qwen-image-2.1-turbo 免费额度 2 背景 + 矢量 9×9 + 暖纸 UI。下一张新图放进对应目录后重跑脚本即可自动加到本页。</p>
+            parts.append('''    <div class="matbox"><b>五子棋双版本 · 素材清单 / 费用摘要</b><div class="matgrid"><div><h4>B 纸艺版</h4><ul><li>复用：既有 B 纸艺狐 / 蘑菇林 / 图标 / 调色板 / style_b_paper.py；Blender 4.5.10 本机已装</li><li>新增：本地 Blender CPU 新渲染纸艺 9×9 棋盘日/夜 2 张（1024²，47s/45s，21 手棋局）；纸片兔头像为临时件；CSS 纸艺 UI/背景</li><li>费用：<b>¥0</b>（无 AI 调用；仅本机 CPU）</li></ul></div><div><h4>E1 水彩版</h4><ul><li>新增：qwen-image-2.1-turbo 免费额度背景 2 张（日 t2i 6s / 夜 edit 14s，1664×928）；矢量 9×9 棋盘 + 同 21 手；E1 头像裁切 4 张；暖纸 UI</li><li>费用：<b>¥0</b>（turbo 10→8、pro 2 未动；未用 3.0、未付费）</li></ul></div></div><p class="matnote">到可上线真实页面：五子棋双版本约 4–5 人日（并行 2–2.5 天）；三页双版本样张约 2 天量级、可上线真实页约 12–15 人日。完整清单/待做/estimate 见仓库 docs/art-direction-v2/inner-pages/gomoku/ASSETS-INVENTORY.md。</p></div>
+    <p class="paths">样张为 1440×900 整页设计 mockup（非真实可玩页面）；B=Blender 本地 CPU 渲染 + CSS 纸艺 UI；E1=qwen-image-2.1-turbo 免费额度 2 背景 + 矢量 9×9 + 暖纸 UI。下一张新图放进对应目录后重跑脚本即可自动加到本页。</p>
 ''')
         parts.append('  </div>\n')
     parts.append('</div></section>\n')
