@@ -42,6 +42,15 @@
 - **咨询 P1 评审已收**（`hero/P1-REVIEW-consult.md`，commit `73b40c2`）：方向/版式成立，同意进 **hero v0.2**；P0 最小清单=小团 3/4 转阿栗+一耳真折下+茶杯/双爪/茶汽露出；阿栗捏白子+淡红落点；桌子缩/角色道具放大/尾从凳后卷出；左上暖光+冷紫短影+深木色/桌旗；右页纸纹暗角减半/书脊收窄/标题与图标；角色耳尖/眼罩/围巾/身高标尺修改（详见 `hero/P1-STATUS.md §8`）。
 - **尚未做/待评审**：hero v0.2（按咨询 P0）、最终手绘质感精修、手机 4:5、4 表情/3 姿态、夜版、盲测 G3、全套；**未改 `web/`/未部署/未开 dev2；等 lead/top 反馈决定内部 v0.2 vs 约稿**。约稿评估：hero ¥1.5k–6k（推荐先约 hero）、hero+4 角色 ¥3k–12k、整套 ¥2–8 万；详见 `hero/P1-STATUS.md §4`。
 
+## AI 水彩试稿（v03-AI · 2026-12-19 · `art-v2-ai-watercolor-trial`）
+
+> top 反问「你说做不到，那我要你干嘛？」→ 已用本机百炼 `bl image generate/edit`（qwen-image-3.0）真跑一轮：**14 张 / 5 请求**；AI 水彩第一眼明显强于 v0.2.1 矢量稿；已挑 6 张、合成 A/B/C 候选（**我方 HTML UI**，AI 不生成文字）。**未上线/未动 web/未删 v0.1/v0.2；未联系画师/未采购**。
+- **`hero/v03-ai/AI-TRIAL-REPORT.md`**：运行记录/14 张挑选/诚实评估（白子、手、棋盘、折耳、55:45、AI 味、版权标识）/「够不够上线」/下一步。
+- **`hero/v03-ai/hero-v03-AI-A-1440.png|webp`**（主候选 A；WebP 143.9KB）；**`hero-v03-AI-B-1440.png|webp`**（次候选 B；155.4KB）；`hero-v03-AI-C-1440.png|webp`（备选 C；缺白子）；`hero-v03-AI-{A,B,C}.html` 源。
+- **`hero/v03-ai/index.html`**：本地画廊；`contact-sheet.png`（14 选 6）；`compare-v021-vs-v03AI.png`（v0.2.1 vs AI A）；`picks/` 6 张 q95；`prompts/`；原始 14 张在 `gen-*/`（本地 gitignored）。
+- **结论**：AI 够格作 hero 候选/临时上线候选，但需先修整（白子/手/棋盘/折耳/色数/版式）+ 手机 4:5 + 接入 + 盲测/合规（AI 标识/商用条款待核）；不建议原图直接上线；长期/全套/真手绘仍建议约稿，`commission/` 包继续有效。
+- 本机 `bl` 为 2.24.0（skill 2.24.0；npm 2.25.0 未自动升级）；API 模式查不到 Console 用量（`bl usage summary` exit 3 `NotLogined`），**确切费用以百炼账单为准**；无报错/无额度提示。
+
 ## 约稿包（top 已选约稿 · 2026-12-18 · `art-v2-commission-pack`）
 
 > top 已选「约稿」。约稿包已备好、可直接发画师；**本轮未联系任何画师/未采购/未付款/未调用 AI 生图/未动线上**。

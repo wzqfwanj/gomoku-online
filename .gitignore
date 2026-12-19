@@ -42,3 +42,8 @@ docs/art-direction-v2/boards/
 
 # v2 raw font source (25MB VF; only OFL subsets committed under hero/src/fonts)
 assets-src/v2/fonts/
+
+# AI trial raw generations & signed logs (local only; picks/composites/report committed)
+docs/art-direction-v2/hero/v03-ai/gen-*/
+docs/art-direction-v2/hero/v03-ai/*-log.json
+docs/art-direction-v2/hero/v03-ai/_sheet-*.jpg
