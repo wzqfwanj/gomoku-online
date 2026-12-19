@@ -56,6 +56,7 @@
 - **状态总表 `hero/v03-ai/ART-STATUS-2026-12-19.md`**（`art-v2-ai-stop-arrears`）：成功累计 **38 张/13 请求**；欠费后 B1 R1/D R1 两次失败（HTTP400 Arrearage，0 张，未重试、之后未调用）；**等 top 决定，未定前不再产生 AI 费用**；B1-UI ≈54:46（`b-fix/`）；手机 4:5 暂用现有 E 场景并标注非 B 独立生成（`b-fix/mobile-fallback.html`）；D 预览/盲测（`preview/`、`blind-test-D/`）；未上线。
 - **B1 复核（`9ea2400`）→ B1 微调 + E1 全端兜底（0 新生成）**：`b-fix/hero-v03-AI-B1-1440.png`（WebP 154.8KB；纸面渐变 x≈715–810、暖褐书脊、约52:48/UI内容约54:46；**桌面主候选**）；`e1/hero-v03-AI-E1-1440.png`（155.8KB）+ `e1/hero-v03-AI-E1-mobile-750x1688.png`（113.7KB；E 场景+B1 口径；**全端兜底，桌+手机同场景**）；`e1/index.html`、`e1/REPORT.md`、`e1/blind-test/`（C vs E1；桌面+手机）；`compare-B1-vs-E1.png`、`compare-v021-vs-E1.png`；欠费未调用，累计仍 38 张/13 请求；未上线。
 - **咨询 §6 复核通过（`ba110ea`）**：B1 微调通过 → **桌面审美首选**；E1 **达到并超过全端兜底标准**（当前唯一桌+手机同场景、主要图像级语义已修的完整候选）；D = lead/top 评估最强（46:54/9×9有子/手机4:5；四卡/白子/狐爪待修）；新增 **`hero/v03-ai/top3/index.html`** 同屏对比（B1/E1/D，统一纸面口径；D 仅 CSS 重渲染 `top3/hero-v03-AI-D-u-1440.png`，原 D 保留）；0 新生成；累计 38 张/13 请求；未上线；等 top。
+- **E1 真实首页接入（`art-v2-e1-home-integration`）**：staging 预览 **https://wkeeli.cn/gomoku/blender-preview/hero-v2/**（真实 app；三游戏/入房→现有 `?room=`；音乐/音效/自动主题/旧C回退保留；主站未动 sha 一致）；日 E1 + 夜 E1 暮色（CSS 过渡；旧C夜对比）；**9×9 接受 10×10 偏差不硬改**；截图 `hero/v03-ai/integration/shots/`；盲测 `integration/blind-test/`（A=线上C/B=E1新首页；桌+手机+夜；Q1–Q4）；报告 `integration/REPORT.md`；0 AI 调用/0 新图；主站替换等 lead 把关。
 - 本机 `bl` 为 2.24.0（skill 2.24.0；npm 2.25.0 未自动升级）；API 模式查不到 Console 用量（`bl usage summary` exit 3 `NotLogined`），**确切费用以百炼账单为准**；无报错/无额度提示。
 
 ## 约稿包（top 已选约稿 · 2026-12-18 · `art-v2-commission-pack`）

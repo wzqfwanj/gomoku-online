@@ -51,6 +51,13 @@
 - **同屏对比页**：`top3/index.html` —— B1 / E1 / D（统一纸面口径；D 重渲染为 `top3/hero-v03-AI-D-u-1440.png`，仅 CSS，原 D 保留；0 新生成）。对比含咨询一句话、短板、链接、欠费恢复后路线（E1→修棋盘9×9/指节/降金；B1→图像级+独立手机4:5 或作约稿 target）。
 - 欠费未恢复：0 次 AI 调用、0 新图；成功累计仍 38 张/13 请求；等 top 前不再调用。未上线/未动 web。
 
+## 3.3 E1 真实首页接入 · staging 预览上线（`art-v2-e1-home-integration`，0 新生成/未调用 AI）
+- 预览：**https://wkeeli.cn/gomoku/blender-preview/hero-v2/**（带尾斜杠；`?clean=1` 隐预览牌；`?legacy=1` 旧 C 起；左下「切回旧 C 版」对照）。本地源 `web/blender-preview/hero-v2/`；部署仅 dev `/opt/gomoku/web/blender-preview/hero-v2/`；**主站 `/gomoku/` 未动**：远端 `web/index.html` sha 前后 `9316c1a3…`、title「联机小游戏」；未重启、未改玩法/协议/服务端。
+- 真实首页接入：staging index = 主站 index 副本 + `<base href="/gomoku/">` + `body.e1-home` + `hero-e1.css/js`；真实 app.js/voice.js/sfx.js/music/API/弹窗/自动主题全部保留。三游戏→现有 `?room=` 玩法入口（实测五子棋建房 `G5Z94B`→`/gomoku/?room=G5Z94B`→对局→返回大厅）；无效房号 toast；音乐可播（Morning）、音效开关正常；旧 C 日/夜回退实拍；375×844 一屏、1440/1280/375 无横向溢出；0 pageerror/0 失败请求。
+- 夜色：选 **E1 同场景暮色处理**（CSS 调暗/冷调 + 暗纸 UI + 星点；0 新图）→ 日/夜/手机自洽；旧 C 夜更精致但画风跳，对比 `integration/shots/night-compare-desktop.png`；如 top 爱旧 C 夜可改夜间作用域（无需 AI）。
+- 9×9：E1 手绘棋盘约 10×10/11×11 线；矢量叠 9×9 会双线/破坏水彩 → **按 lead 授权接受 10×10 偏差、不硬改**（证据 `integration/shots/board-crop-e1.jpg`）。
+- 交付：`integration/REPORT.md`、`integration/shots/`（E1 日/夜桌+手机、旧C 日/夜、对比、预览牌、1280、对局测试）、`integration/blind-test/`（A=线上 C、B=E1 新首页；桌面+手机+夜；Q1–Q4；KEY 隐藏；表单）；盲测未发卷/未声称通过；**主站替换等 lead 把关（未做）**；0 AI 调用/0 新图；成功累计仍 38 张/13 请求。
+
 ## 4. 等 top 决定（未定前不产生任何 AI 费用）
 1. **充值 → 继续 B1/B2 图像级修整**（`prompts/FIX-B-r1.txt`：棋盘9×9/3卡/金杯→1–2/折耳65–75%/灰蓝鸟/降金/蓝影；每轮 ≤4 张、≤2 轮）+ B 同场景手机 4:5（3–4 张）；修后换盲测 B 图重测。或同样方式修 D（`prompts/FIX-D-r1.txt`：4卡→3卡/白子/狐爪；≤4 张/轮）。
 2. **不充值 / 用现有**：D 当前版（最强；四卡/白子/狐爪待修；手机 D 已有）或 E（手机一致；棋盘非9×9、约51:49）或 B1（约54:46；手机用 E 过渡并标注非 B）；三者均**不建议原图直接上线**。

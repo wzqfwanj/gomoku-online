@@ -209,3 +209,12 @@ docs/art-direction-v2/hero/v03-ai/
 - E1 **达到并超过全端兜底标准**：纸面/书脊/UI 与 B1 同口径；桌面+手机同场景（手机 E 独立 4:5，非裁切）；圆白子+浅橘爪、三卡、折耳已修；**当前唯一「桌面+手机同场景、主要图像级语义已修」的完整候选**；短板：棋盘约10×10非9×9、金饰/暖橘偏多、狐脸写实、指节简化、AI味/无分层。
 - 给 top：**B1 桌面审美首选；E1 全端兜底/完整候选（摩擦最小）；D lead/top 评估最强（严格46:54/9×9有子/手机4:5；四卡/白子/狐爪未修；咨询本轮未复核）**；均不建议原图直接上线。
 - 新增 **`top3/index.html`**：B1 / E1 / D 同屏 + 统一纸面口径（D 仅 CSS 重渲染为 `top3/hero-v03-AI-D-u-1440.png`，WebP 126.2KB；原 D 保留）；含咨询一句话对比/短板/链接/欠费恢复路线。**0 次 AI 调用、0 新图**；成功累计仍 38 张/13 请求；欠费后未再调用；费用以百炼账单为准；未上线。
+
+
+---
+
+## 15. E1 真实首页接入 · staging 预览（`art-v2-e1-home-integration`）
+
+- 按 lead「对外已说默认按 E1 收尾上线」推进：**预览** https://wkeeli.cn/gomoku/blender-preview/hero-v2/ （staging；真实 app/API/音乐/音效/自动主题/旧C回退；主站未动，sha `9316c1a3…` 前后一致、title 联机小游戏）。
+- **0 AI 调用 / 0 新图**；成功累计仍 38 张/13 请求；欠费后未再调用；费用以百炼账单为准。
+- 详见 `integration/REPORT.md`：真实首页接入；日 E1 / 夜 E1 暮色（CSS，过渡方案；与旧 C 夜对比见 `integration/shots/night-compare-desktop.png`）；9×9 **接受 10×10 偏差不硬改**；盲测包 `integration/blind-test/`（A=线上 C，B=E1 新首页；桌面+手机+夜；Q1–Q4；KEY 隐藏）；截图 `integration/shots/`；主站替换等 lead 把关。
